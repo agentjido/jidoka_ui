@@ -1,0 +1,142 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/.."
+export MIX_ENV=dev
+
+components=""
+generate_headless() {
+  components="$components $1"
+  mix mishka.ui.gen.headless "$1" --module "Jidoka.UI.Chelekom.$2" --sub --no-npm --yes
+}
+
+generate_headless button Button
+generate_headless anchor Anchor
+generate_headless card Card
+generate_headless alert Alert
+generate_headless empty_state EmptyState
+generate_headless progress Progress
+generate_headless pagination Pagination
+generate_headless alert_dialog AlertDialog
+generate_headless switch Switch
+generate_headless segmented_control SegmentedControl
+generate_headless combobox Combobox
+generate_headless code Code
+generate_headless file_input FileInput
+generate_headless dialog Dialog
+generate_headless menu Menu
+generate_headless popover Popover
+generate_headless textarea Textarea
+generate_headless pill Pill
+generate_headless separator Separator
+
+# Workbench layout and navigation
+generate_headless tabs Tabs
+generate_headless breadcrumb Breadcrumb
+generate_headless toolbar Toolbar
+generate_headless overflow_list OverflowList
+generate_headless accordion Accordion
+generate_headless tree Tree
+generate_headless splitter Splitter
+generate_headless scroll_area ScrollArea
+
+# Actions and overlays
+generate_headless action_icon ActionIcon
+generate_headless close_button CloseButton
+generate_headless context_menu ContextMenu
+generate_headless drawer Drawer
+generate_headless tooltip Tooltip
+generate_headless preview_card PreviewCard
+
+# Settings and filters
+generate_headless field Field
+generate_headless select Select
+generate_headless checkbox_group CheckboxGroup
+generate_headless radio_group RadioGroup
+generate_headless number_field NumberField
+generate_headless slider Slider
+generate_headless calendar Calendar
+generate_headless tags_input TagsInput
+generate_headless json_input JsonInput
+generate_headless mask_input MaskInput
+generate_headless pills_input PillsInput
+generate_headless toggle_group ToggleGroup
+generate_headless tree_select TreeSelect
+generate_headless otp_field OtpField
+
+# Feedback and inspection
+generate_headless toast Toast
+generate_headless loading_overlay LoadingOverlay
+generate_headless meter Meter
+generate_headless stepper Stepper
+generate_headless sparkline Sparkline
+generate_headless highlight Highlight
+
+# Navigation, content, and small controls
+generate_headless collapsible Collapsible
+generate_headless navigation_menu NavigationMenu
+generate_headless menubar Menubar
+generate_headless carousel Carousel
+generate_headless scroller Scroller
+generate_headless rating Rating
+generate_headless chip Chip
+generate_headless toggle Toggle
+generate_headless marquee Marquee
+generate_headless rolling_number RollingNumber
+generate_headless number_formatter NumberFormatter
+generate_headless visually_hidden VisuallyHidden
+generate_headless autocomplete Autocomplete
+generate_headless fieldset Fieldset
+generate_headless countdown Countdown
+generate_headless semi_circle_progress SemiCircleProgress
+
+mix mishka.ui.gen.component icon --module Jidoka.UIWeb.Components.Icon --sub --no-npm --yes
+mix mishka.ui.gen.component badge --module Jidoka.UI.Chelekom.Badge \
+  --variant transparent --color natural --size extra_small --rounded extra_small \
+  --no-deps --sub --no-npm --yes
+
+# The generator also writes Phoenix's assets/vendor staging files. Use the
+# selected components' metadata to ship the package's own asset entry points.
+# Component IDs are the whitespace-free literals in the calls above.
+elixir scripts/chelekom_assets.exs $components
+
+# A nested popover's close button belongs to its own popup.
+perl -0pi -e '
+  s/    this\.el\.querySelectorAll\("\[data-close\]"\)\.forEach\(\(b\) =>\n      b\.addEventListener\("click", this\.boundClose\),\n    \);/    this.el.querySelectorAll("[data-close]").forEach((b) => {\n      if (b.closest(\x27[data-part="popup"]\x27) === this.popup) {\n        b.addEventListener("click", this.boundClose);\n      }\n    });/ or die "Dialog close binding moved";
+' priv/static/jidoka_ui/chelekom/focus_trap.js
+
+# Expose host IDs and accessible names on the generated trigger buttons.
+for component in popover alert_dialog; do
+  perl -0pi -e '
+    s/^(  attr(?:\(| ):trigger_class,)/  attr(:trigger_attrs, :map, default: %{})\n$1/m or die "Trigger attribute moved";
+    s/^(\s+class=\{\["chelekom-[\w-]+__trigger", \@trigger_class\]\}\n)/$1        {\@trigger_attrs}\n/m or die "Trigger markup moved";
+  ' "lib/jidoka_ui_web/components/headless/$component.ex"
+done
+
+# Let a real button or link inside a tooltip own focus and its description.
+perl -0pi -e '
+  s/^(  attr(?:\(| ):trigger_class,)/  attr(:focusable_trigger, :boolean, default: true)\n$1/m or die "Tooltip trigger attribute moved";
+  s/(      <span\n        data-part="trigger"\n)        tabindex="0"\n        aria-label=\{\@trigger_label\}\n        aria-describedby=\{"#\{\@id\}-popup"\}/$1        tabindex={if \@focusable_trigger, do: "0"}\n        aria-label={\@focusable_trigger \&\& \@trigger_label}\n        aria-describedby={\@focusable_trigger \&\& "#{\@id}-popup"}/m or die "Tooltip trigger markup moved";
+' lib/jidoka_ui_web/components/headless/tooltip.ex
+
+# Close the tree picker on Escape and restore focus only when it is open.
+perl -0pi -e '
+  s/phx-window-keydown=\{close_panel\(\@id\)\}/phx-window-keydown={JS.concat(JS.focus(to: "##{\@id} [data-part=trigger][aria-expanded=true]"), close_panel(\@id))}/ or die "Tree picker Escape binding moved";
+' lib/jidoka_ui_web/components/headless/tree_select.ex
+
+# Keep hidden slides and duplicated marquee content out of keyboard navigation.
+perl -0pi -e '
+  s/^(\s+aria-hidden=\{position != \@index && "true"\}\n)/$1          inert={position != \@index}\n/m or die "Carousel slide markup moved";
+' lib/jidoka_ui_web/components/headless/carousel.ex
+perl -0pi -e '
+  s/data-part="group" aria-hidden="true"/data-part="group" aria-hidden="true" inert/ or die "Marquee copy markup moved";
+' lib/jidoka_ui_web/components/headless/marquee.ex
+
+# Keep the input IDs stable across patches and associate their visible labels.
+for component in autocomplete combobox; do
+  perl -0pi -e '
+    s/(^([ ]*)<input\n\2  type="text"\n)(\2  data-part="input")/$1${2}  id={\@id <> "-input"}\n$3/m or die "Search input markup moved";
+  ' "lib/jidoka_ui_web/components/headless/$component.ex"
+done
+
+mix format "lib/jidoka_ui_web/components/**/*.ex"

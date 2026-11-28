@@ -1,0 +1,45 @@
+defmodule JidokaUIStorybook.TemplatesIndex do
+  use PhoenixStorybook.Index
+
+  def folder_name, do: "All examples"
+  def folder_index, do: 4
+
+  def entry("inference"), do: [name: "Inference Settings", index: 15]
+
+  def entry("cases_workbench"), do: [name: "Cases workbench", index: 0]
+  def entry("review_console"), do: [name: "Review console", index: 1]
+  def entry("work_queue"), do: [name: "Work queue", index: 2]
+  def entry("activity"), do: [name: "Activity", index: 3]
+  def entry("settings_controls"), do: [name: "Settings controls", index: 4]
+  def entry("forms"), do: [name: "Form validation", index: 5]
+  def entry("states"), do: [name: "Feedback and navigation", index: 6]
+  def entry("evidence_content"), do: [name: "Evidence thread", index: 7]
+  def entry("operations_room"), do: [name: "Operations room", index: 8]
+  def entry("advanced_chat"), do: [name: "Advanced chat", index: 9]
+  def entry("appearance"), do: [name: "Appearance settings", index: 10]
+  def entry("declarative_table"), do: [name: "Gervaz table", index: 11]
+  def entry("declarative_form"), do: [name: "Gervaz form", index: 12]
+  def entry("icons"), do: [name: "Icon usage", index: 13]
+  def entry("authentication"), do: [name: "Authentication", index: 14]
+  def entry("marketing"), do: [name: "Marketing landing page", index: 16]
+  def entry("release_journal"), do: [name: "Release journal", index: 17]
+  def entry("marketing_pricing"), do: [name: "Pricing", index: 18]
+  def entry("marketing_about"), do: [name: "About & Contact", index: 19]
+  def entry("operations_inspection"), do: [name: "Operations inspection", index: 20]
+  def entry("form_fields"), do: [name: "Workspace form", index: 21]
+  def entry("structured_inputs"), do: [name: "Structured settings", index: 22]
+  def entry("searchable_inputs"), do: [name: "Searchable inputs", index: 23]
+  def entry("scheduling"), do: [name: "Review scheduling", index: 24]
+  def entry("workspace_shell"), do: [name: "Workspace shell", index: 25]
+  def entry("collection_tools"), do: [name: "Operations records", index: 26]
+  def entry("record_editor"), do: [name: "Record editor", index: 27]
+  def entry("record_details"), do: [name: "Record details and removal", index: 28]
+  def entry("async_feedback"), do: [name: "Feedback and diagnostics", index: 29]
+  def entry("workspace_access"), do: [name: "Onboarding and workspace access", index: 30]
+  def entry("source_ingestion"), do: [name: "Upload and ingest sources", index: 31]
+  def entry("agent_operations"), do: [name: "Agent operations and metrics", index: 32]
+  def entry("public_site_shell"), do: [name: "Public site shell", index: 33]
+  def entry("product_story"), do: [name: "Product story sections", index: 34]
+  def entry("marketing_case_study"), do: [name: "Release case study", index: 35]
+  def entry("trust_community"), do: [name: "Trust and community", index: 36]
+end

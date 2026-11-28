@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hancho run queue</title>
+    <link rel="stylesheet" href="ui/jidoka_ui.css">
+    <style>
+      body { margin: 0; }
+      .jidoka-shell { min-height: 100vh; box-sizing: border-box; }
+    </style>
+  </head>
+  <body class="jidoka-ui jidoka-theme" data-jidoka-theme="system"
+        data-jidoka-palette="standard" data-jidoka-density="compact">
+    <div class="jidoka-shell">
+      <main class="jidoka-shell__main">
+        <header class="jidoka-page-header">
+          <div class="jidoka-page-header__title">
+            <h1>Hancho run queue</h1>
+          </div>
+          <button class="jidoka-button" data-variant="primary" id="queue-run" type="button">
+            Queue sample run
+          </button>
+        </header>
+
+        <section class="jidoka-panel" aria-labelledby="sample-run">
+          <div data-part="body">
+            <h2 data-part="title" id="sample-run">Check workspace status</h2>
+            <div role="status">
+              <span class="jidoka-badge" data-tone="neutral" id="run-status">Ready</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const queueButton = document.querySelector("#queue-run");
+      const runStatus = document.querySelector("#run-status");
+
+      queueButton.addEventListener("click", () => {
+        runStatus.textContent = "Queued";
+        runStatus.dataset.tone = "info";
+        queueButton.disabled = true;
+      });
+    </script>
+  </body>
+</html>

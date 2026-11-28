@@ -1,0 +1,249 @@
+# Jidoka UI
+
+Phoenix components for Jidoka Labs tools. The library uses
+Chelekom-generated components and the Jidoka UI theme. The public Elixir
+namespace is Jidoka.UI. The Mix dependency is jidoka_ui.
+
+See the [documentation index](docs/README.md) for project plans and the review queue.
+
+## Prototype an app idea
+
+For a design spike, start with one HTML file, Jidoka UI's CSS, and browser
+JavaScript. The [static prototype guide](docs/guides/static-prototype.md) shows
+how to make a clickable screen in `spikes/`.
+
+Use the [Phoenix UI spike template](ui_spike/README.md) when you want
+the Jidoka UI HEEx components, hooks, and LiveView events in a standalone app.
+
+## View the gallery
+
+Use Elixir 1.20 with a compatible Erlang/OTP release to run the gallery.
+
+~~~sh
+cd storybook
+mix deps.get
+mix phx.server
+~~~
+
+The [**Design System**](http://localhost:4013/storybook) opens first. It shows
+visual foundations and one live preview for each component story. Select a
+story under **Components** to see its variations, HEEx, and attributes.
+**Blocks** groups reusable sections for a task. **Application UI** and
+**Marketing UI** show full pages and link to the parts they use. **All examples**
+includes the other recipes and reference screens.
+
+The header has separate controls for color mode and palette. Light, Dark, and
+System apply to the gallery and its previews. The palette menu applies one of
+the six palettes and includes that choice in the story URL. Use
+**Preview density** on Design System to compare Default and Compact.
+
+- [Advanced chat](http://localhost:4013/storybook/templates/advanced_chat) shows
+  room drafts, prompt shortcuts, queue and steer controls, voice controls,
+  and a versioned handoff brief. See the [design comparison](docs/inbox/docs/advanced-chat.md).
+- [Operations room](http://localhost:4013/storybook/templates/operations_room) shows
+  a chat room with agent responses, evidence, approvals, and threads. See the
+  [AI Chat component inventory](docs/inbox/docs/chat-components.md).
+- [Cases workbench](http://localhost:4013/storybook/templates/cases_workbench) shows
+  filters, LiveView streams, selection, evidence, and an approval preview.
+- [Browse and inspect](http://localhost:4013/storybook/templates/browse_and_inspect)
+  shows date and source filters, a resizable inspector, and a narrow-screen drawer.
+- [Agent run review](http://localhost:4013/storybook/templates/agent_run_review)
+  shows a revisioned approval, permission scope, failure, and stale approval.
+- [Appearance](http://localhost:4013/storybook/templates/appearance) shows the three
+  color modes, six palettes, and two densities.
+- [Activity](http://localhost:4013/storybook/templates/activity),
+  [Settings controls](http://localhost:4013/storybook/templates/settings_controls),
+  and [Evidence content](http://localhost:4013/storybook/templates/evidence_content)
+  show the rest of the shared workbench patterns.
+- [Declarative table](http://localhost:4013/storybook/templates/declarative_table) and
+  [Declarative form](http://localhost:4013/storybook/templates/declarative_form) use
+  Gervaz with the same public components.
+- [Authentication](http://localhost:4013/storybook/templates/authentication) shows
+  sign-in, registration, password recovery, and verification. See the
+  [Ash Authentication integration guide](docs/inbox/docs/authentication.md).
+- [Inference settings](http://localhost:4013/storybook/templates/inference) shows
+  searchable sources, test and scan results, and bounded run settings. It uses
+  the [Inference Selector](lib/jidoka_ui/inference.ex) with sample data.
+  See the [integration guide](docs/guides/inference-selector.md) for the
+  event mapping and host responsibilities.
+- [Marketing landing page](http://localhost:4013/storybook/templates/marketing)
+  shows a responsive header, hero, product preview, feature grid, pricing, and
+  FAQ. The [release journal](http://localhost:4013/storybook/templates/release_journal)
+  shows an article, related guides, and release notes.
+  [Marketing components](storybook/stories/components/marketing) also include
+  an example signup form.
+
+Set `JIDOKA_STORYBOOK_PORT` if port 4013 is in use. Restart Storybook after
+changing Elixir source. See the [component inventory](docs/inbox/docs/hozen-components.md)
+and the [design standards](docs/inbox/docs/design-standards.md).
+
+## Add the Git dependency
+
+Jidoka UI releases use tags in the public
+[agentjido/jidoka_ui repository](https://github.com/agentjido/jidoka_ui).
+Add this entry to `deps/0` in the host project's `mix.exs`.
+
+~~~elixir
+{:jidoka_ui, github: "agentjido/jidoka_ui", tag: "v0.5.0"}
+~~~
+
+Run `mix deps.get` and commit the updated `mix.lock` in the host project.
+The package requires Elixir `~> 1.18`, Phoenix `~> 1.8.0`, and Phoenix
+LiveView `~> 1.2`.
+
+For local development, use a path dependency.
+
+~~~elixir
+{:jidoka_ui, path: "../jidoka_ui"}
+~~~
+
+Import the package stylesheet from the host's assets/css/app.css.
+
+~~~css
+@import "../../deps/jidoka_ui/priv/static/jidoka_ui.css";
+~~~
+
+You can also serve `jidoka_ui.css` and the adjacent `jidoka_ui/` directory
+with Plug.Static from the jidoka_ui application. Storybook uses this method.
+The stylesheet uses plain CSS and supports Tailwind 4 imports. The generated
+component skin uses CSS `@scope` to keep its rules inside the theme wrapper.
+
+The package includes the Latin subsets of Inter and JetBrains Mono with
+their SIL Open Font Licenses. If you compile the CSS to `/assets/css/app.css`,
+serve the font directory next to that file. Put this plug before the host's
+static plug. Set `at` to the directory that contains your compiled stylesheet.
+
+~~~elixir
+plug Plug.Static,
+  at: "/assets/css",
+  from: {:jidoka_ui, "priv/static/jidoka_ui"},
+  only: ~w(fonts)
+~~~
+
+Alias `Jidoka.UI` as `UI` in your Phoenix module and wrap the area that uses
+the components in `UI.Theme.scope`.
+
+~~~heex
+<UI.Theme.scope mode="system" palette="standard" density="compact">
+  <UI.Button.button variant="secondary" phx-click="review">Review</UI.Button.button>
+  <UI.Badge.badge tone="warning">Needs review</UI.Badge.badge>
+</UI.Theme.scope>
+~~~
+
+An existing `jidoka-ui` wrapper can use `data-jidoka-theme`,
+`data-jidoka-palette`, and `data-jidoka-density` directly. Bind the values
+to the host's appearance settings.
+
+Register the package hooks in the host LiveSocket to activate the interactive
+controls. For a Git dependency, a standard Phoenix `assets/js/app.js` uses
+this import.
+
+~~~js
+import { hooks as jidokaHooks } from "../../deps/jidoka_ui/priv/static/jidoka_ui/hooks.js";
+
+const liveSocket = new LiveSocket("/live", Socket, {
+  hooks: { ...jidokaHooks, ...colocatedHooks, ...Hooks },
+  params: { _csrf_token: csrfToken },
+});
+~~~
+
+For a path dependency, use its actual path. For an unbundled module import,
+serve the package's `priv/static` through `Plug.Static` and preserve its
+directory structure. If the host
+already registers Chelekom hooks, check the shared names in
+[hooks.js](priv/static/jidoka_ui/hooks.js) and register one compatible
+implementation of each name.
+
+## Group content on a dashboard
+
+Use `UI.Layout.panel surface="inline"` for page sections such as recent
+orders or activity. Use the parent layout gap to separate the sections.
+Use `UI.Data.metric_group` to put related metrics on one surface with thin
+dividers, and `UI.Table.table surface="inline"` to place a table directly on
+that surface or on the page.
+
+## Render a data table
+
+Use `Jidoka.UI.Table.data_table/1` with a list of records or a LiveView stream.
+Declare columns with `:col` slots. Pass the current sort and selection from the
+host LiveView, and handle events in that LiveView. Place filter, bulk action,
+and pagination controls around the table as needed.
+
+See [Operations Records](storybook/stories/templates/collection_tools.story.exs)
+for a streamed table with sorting, selection, and pagination.
+
+## Compose a Gervaz layout
+
+Install Gervaz in the application that uses Ash. Keep the adapter next to that
+application's resources and layouts. Use MishkaGervaz.Behaviours.UIAdapter and
+override the callbacks the layout needs. Gervaz delegates other callbacks to its
+Tailwind adapter. Select the adapter in the resource's table or form.
+
+~~~elixir
+presentation do
+  ui_adapter MyAppWeb.GervazUI
+end
+~~~
+
+- [The example adapter](storybook/lib/demo/gervaz.ex) maps Gervaz text
+  buttons, badges, and basic form fields to Jidoka UI.
+- [The table template](storybook/lib/demo/release_table.ex) passes the Gervaz
+  stream and its DOM ID to `data_table/1`. Sort events target the Gervaz
+  LiveComponent, which handles filtering, sorting, and row actions.
+- [The form story](storybook/stories/templates/declarative_form.story.exs) places a
+  Gervaz group in UI.Layout.panel with a UI.Button submit button. Gervaz
+  handles validation and runs the Ash action.
+- [The Ash resource](storybook/lib/demo/release_task.ex) declares both
+  interfaces with in-memory data. See the [Gervaz adapter docs](https://mishka.tools/gervaz#adapters).
+
+Load the Gervaz styles and hooks for features that use them. Phoenix
+Storybook, Ash, and Gervaz are dependencies of the separate gallery app.
+
+## Add or upgrade a component
+
+Public component families live in lib/jidoka_ui/. The namespace entry point
+is lib/jidoka_ui.ex. Chelekom's generated code lives in
+lib/jidoka_ui_web/components/ and uses the Jidoka.UI.Chelekom namespace.
+The shared theme is in priv/static/jidoka_ui.css.
+
+Use the [Chelekom stories](storybook/stories/components/chelekom) for the
+generated modules and their HEEx. For dependent selects and number fields,
+change the component ID on a server reset to replace the hook with the new
+value and settings. Keep the ID stable during normal edits. Bind `value` and
+`on_change` for tabs that must stay selected across LiveView updates. For tooltip
+content that describes a real button or link, set `focusable_trigger={false}`
+and put `aria-describedby="<tooltip-id>-popup"` on that control.
+
+Set `search_sources` on `Jidoka.UI.Inference.selector/1` for larger source
+lists. It uses the same form fields and events as the native-select version.
+
+Use [Command palette](storybook/stories/components/actions/command_palette.story.exs)
+to bind command IDs to host actions. Use [Date picker](storybook/stories/components/forms/date_picker.story.exs)
+for a calendar or [Date range](storybook/stories/components/forms/date_range.story.exs)
+for two native dates. The [reorder list](storybook/stories/components/collections/reorder_list.story.exs)
+shows keyboard move controls and optional pointer drag. The host owns the order.
+
+1. Start with the [Chelekom headless catalog](https://mishka.tools/chelekom/docs/headless)
+   for a new shared control. Reuse its markup, slots, and behavior, and apply
+   Jidoka UI tokens. Use native HTML for controls that already meet the need.
+2. Use the generated API directly when it fits. Add a wrapper when a shared
+   default, integration fix, or compatibility contract needs one. Add a story
+   under `storybook/stories/components/` and check the keyboard behavior.
+   Use `storybook/stories/blocks/` for reusable sections and
+   `storybook/stories/templates/` for complete workflows. Include copyable
+   HEEx and host event examples. Follow the
+   [Storybook catalog guide](docs/guides/storybook-catalog.md).
+3. Keep changes to generated files in scripts/generate. When the Chelekom
+   version changes, regenerate and review the changes to slots, markup, state,
+   and hooks. Create a new Git tag for the update. Keep existing tags fixed.
+
+~~~sh
+mix deps.get
+scripts/generate
+mix format --check-formatted
+mix compile --warnings-as-errors
+mix test
+~~~
+
+Run mix format --check-formatted and mix compile --warnings-as-errors in the
+Storybook app as well. See [Chelekom source attribution](THIRD_PARTY.md).

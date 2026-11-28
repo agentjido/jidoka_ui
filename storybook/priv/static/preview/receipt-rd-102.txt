@@ -1,0 +1,5 @@
+Release Desk sample receipt
+Invoice RD-102
+Total $29.00
+Issued 2026-11-15
+Status Paid

@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light;
+  --psb-color-background: var(--jidoka-work-plane);
+  --psb-color-foreground: var(--jidoka-text);
+  --psb-color-card: var(--jidoka-work-plane);
+  --psb-color-card-foreground: var(--jidoka-text);
+  --psb-color-popover: var(--jidoka-floating);
+  --psb-color-popover-foreground: var(--jidoka-text);
+  --psb-color-primary: var(--jidoka-accent-ink);
+  --psb-color-primary-foreground: var(--jidoka-work-plane);
+  --psb-color-secondary: var(--jidoka-well);
+  --psb-color-secondary-foreground: var(--jidoka-text);
+  --psb-color-muted: var(--jidoka-well);
+  --psb-color-muted-foreground: var(--jidoka-muted);
+  --psb-color-accent: var(--jidoka-well);
+  --psb-color-accent-foreground: var(--jidoka-text);
+  --psb-color-destructive: var(--jidoka-danger);
+  --psb-color-border: var(--jidoka-border);
+  --psb-color-input: var(--jidoka-control-border);
+  --psb-color-ring: var(--jidoka-focus);
+  --psb-color-sidebar: var(--jidoka-canvas);
+  --psb-color-sidebar-foreground: var(--jidoka-text);
+  --psb-color-sidebar-muted: var(--jidoka-canvas);
+  --psb-color-sidebar-muted-foreground: var(--jidoka-muted);
+  --psb-color-sidebar-primary: var(--jidoka-accent-ink);
+  --psb-color-sidebar-primary-foreground: var(--jidoka-work-plane);
+  --psb-color-sidebar-accent: var(--jidoka-well);
+  --psb-color-sidebar-accent-foreground: var(--jidoka-text);
+  --psb-color-sidebar-border: var(--jidoka-border);
+  --psb-color-sidebar-ring: var(--jidoka-focus);
+  --psb-radius: 0.375rem;
+}
+
+:root.psb\:dark,
+:root:not([data-psb-color-mode]):has(.jidoka-storybook-dark) {
+  color-scheme: dark;
+}

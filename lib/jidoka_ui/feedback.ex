@@ -1,0 +1,210 @@
+defmodule Jidoka.UI.Feedback do
+  @moduledoc "Alerts, empty states, and task progress."
+  use Phoenix.Component
+
+  alias Jidoka.UI.Layout
+  alias Jidoka.UI.Chelekom.{Alert, EmptyState, Progress}
+
+  @doc "Shows a placeholder shape. Put aria-busy on the loading region and keep its accessible name."
+  attr(:shape, :string, values: ~w(text block circle), default: "text")
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  def skeleton(assigns) do
+    ~H"""
+    <span class={["jidoka-skeleton", @class]} data-shape={@shape} aria-hidden="true" {@rest}></span>
+    """
+  end
+
+  @doc "Shows a compact busy indicator with a visible label."
+  attr(:label, :string, required: true)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  def inline_loading(assigns) do
+    ~H"""
+    <span class={["jidoka-inline-loading", @class]} role="status" {@rest}>
+      <span class="jidoka-button__spinner" aria-hidden="true"></span>
+      {@label}
+    </span>
+    """
+  end
+
+  @doc "Shows an inline notice or a dismissible flash message."
+  attr(:id, :string, required: true)
+  attr(:title, :string, default: nil)
+  attr(:tone, :string, values: ~w(neutral info success warning danger), default: "info")
+  attr(:urgency, :string, values: ~w(polite assertive off), default: "off")
+  attr(:dismissible, :boolean, default: false)
+  attr(:on_dismiss, :any, default: nil)
+  attr(:close_label, :string, default: "Dismiss")
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+  slot(:actions)
+  slot(:inner_block, required: true)
+
+  def alert(assigns) do
+    ~H"""
+    <Alert.alert
+      id={@id}
+      urgency={@urgency}
+      dismissible={@dismissible}
+      on_dismiss={@on_dismiss}
+      close_label={@close_label}
+      class={["jidoka-alert", @class]}
+      data-tone={@tone}
+      {@rest}
+    >
+      <:title :if={@title}>{@title}</:title>
+      <:actions :if={@actions != []}>{render_slot(@actions)}</:actions>
+      {render_slot(@inner_block)}
+    </Alert.alert>
+    """
+  end
+
+  @doc "Explains why a collection is empty and gives an optional next step."
+  attr(:title, :string, required: true)
+  attr(:description, :string, default: nil)
+  attr(:variant, :string, values: ~w(panel inline), default: "panel")
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+  slot(:actions)
+
+  def empty_state(assigns) do
+    ~H"""
+    <EmptyState.empty_state
+      title={@title}
+      description={@description}
+      class={["jidoka-empty-state", @class]}
+      data-variant={@variant}
+      {@rest}
+    >
+      <:actions :if={@actions != []}>{render_slot(@actions)}</:actions>
+    </EmptyState.empty_state>
+    """
+  end
+
+  @doc "Shows measured or indeterminate task progress."
+  attr(:id, :string, required: true)
+  attr(:label, :string, required: true)
+  attr(:value, :integer, default: nil)
+  attr(:max, :integer, default: 100)
+  attr(:value_text, :string, default: nil)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  def progress(assigns) do
+    ~H"""
+    <Progress.progress
+      id={@id}
+      label={@label}
+      value={@value}
+      max={@max}
+      value_text={@value_text}
+      show_value={@value != nil}
+      class={["jidoka-progress", @class]}
+      {@rest}
+    />
+    """
+  end
+
+  @doc "Shows an explicit operational state with a label and a color cue."
+  attr(:state, :string,
+    values: ~w(current ready running complete warning stale unknown incomplete failed),
+    required: true
+  )
+
+  attr(:label, :string, default: nil)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  def status_indicator(assigns) do
+    ~H"""
+    <span class={["jidoka-status", @class]} data-state={@state} {@rest}>
+      <span class="jidoka-status__dot" aria-hidden="true"></span>
+      {@label || String.capitalize(@state)}
+    </span>
+    """
+  end
+
+  @doc "Shows the state of a service with optional diagnostic facts and host actions."
+  attr(:id, :string, required: true)
+  attr(:title, :string, required: true)
+
+  attr(:state, :string,
+    values: ~w(current ready running complete warning stale unknown incomplete failed),
+    required: true
+  )
+
+  attr(:status, :string, required: true)
+  attr(:description, :string, default: nil)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+  slot(:details)
+  slot(:actions)
+
+  def diagnostic_card(assigns) do
+    ~H"""
+    <Layout.panel id={@id} title={@title} class={@class} {@rest}>
+      <div class="jidoka-stack">
+        <div role="status" aria-atomic="true">
+          <.status_indicator state={@state} label={@status} />
+        </div>
+        <p :if={@description}>{@description}</p>
+        {render_slot(@details)}
+        <div :if={@actions != []} class="jidoka-actions">{render_slot(@actions)}</div>
+      </div>
+    </Layout.panel>
+    """
+  end
+
+  @doc "Keeps feedback in the work area during loading, empty, error, and ready states."
+  attr(:id, :string, required: true)
+  attr(:state, :string, values: ~w(loading empty error ready), required: true)
+  attr(:title, :string, default: nil)
+  attr(:description, :string, default: nil)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+  slot(:inner_block)
+  slot(:actions)
+
+  def workspace_state(assigns) do
+    default_title =
+      case assigns.state do
+        "loading" -> "Loading"
+        "empty" -> "No results"
+        "error" -> "Could not load results"
+        "ready" -> nil
+      end
+
+    assigns = assign(assigns, :state_title, assigns.title || default_title)
+
+    ~H"""
+    <div id={@id} class={["jidoka-workspace-state", @class]} {@rest}>
+      <span class="jidoka-visually-hidden" role="status" aria-atomic="true">
+        {if @state != "ready", do: @state_title}
+      </span>
+      <div class="jidoka-stack" aria-busy={to_string(@state == "loading")}>
+        <.progress :if={@state == "loading"} id={@id <> "-progress"} label={@state_title} />
+        <.empty_state
+          :if={@state == "empty"}
+          title={@state_title}
+          description={@description}
+        >
+          <:actions :if={@actions != []}>{render_slot(@actions)}</:actions>
+        </.empty_state>
+        <.alert
+          :if={@state == "error"}
+          id={@id <> "-error"}
+          tone="danger"
+          title={@state_title}
+        >
+          <:actions :if={@actions != []}>{render_slot(@actions)}</:actions>
+          {@description}
+        </.alert>
+        {if @state == "ready", do: render_slot(@inner_block)}
+      </div>
+    </div>
+    """
+  end
+end

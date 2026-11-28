@@ -1,0 +1,7 @@
+/_build/
+/deps/
+/assets/vendor/
+/storybook/_build/
+/storybook/deps/
+*.ez
+erl_crash.dump
