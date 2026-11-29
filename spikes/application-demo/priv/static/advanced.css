@@ -1,0 +1,219 @@
+.northline-advanced,
+.northline-advanced-stack,
+.northline-settings-layout {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--northline-gap);
+  align-content: start;
+}
+
+.northline-settings-layout {
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.northline-settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--northline-edge);
+  border-radius: 0.6rem;
+  background: var(--jidoka-work-plane);
+}
+
+.northline .northline-settings-nav .jidoka-link[data-variant="nav"] {
+  justify-content: start;
+  min-block-size: 2.5rem;
+  padding: 0.45rem 0.7rem;
+}
+
+.northline-form-grid,
+.northline-detail-grid,
+.northline-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--northline-gap);
+  margin: 0;
+}
+
+.northline-inline,
+.northline-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.northline-profile {
+  padding: 0.85rem;
+  border: 1px solid var(--northline-edge);
+  border-radius: 0.5rem;
+  background: var(--jidoka-well);
+}
+
+.northline-profile p,
+.northline-notification-group p,
+.northline-facts dt,
+.northline-detail-list li > span,
+.northline-table-note {
+  margin: 0;
+  color: var(--jidoka-muted);
+  font-size: 0.85rem;
+}
+
+.northline-facts dd {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.northline .northline-panel-link {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-block-start: 0.75rem;
+}
+
+.northline-notification-group {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.65rem 0.85rem 0.85rem;
+  border: 1px solid var(--northline-edge);
+  border-radius: 0.5rem;
+}
+
+.northline-notification-group legend {
+  padding-inline: 0.3rem;
+  font-weight: 650;
+}
+
+.northline-form-actions {
+  margin-block-start: 0.35rem;
+}
+
+.northline-save-result {
+  margin: 0;
+  font-weight: 600;
+}
+
+.northline-appearance-rows,
+.northline-detail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.northline-appearance-rows > div,
+.northline-detail-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.75rem 0;
+  border-block-end: 1px solid var(--northline-edge);
+}
+
+.northline[data-jidoka-density="compact"] .northline-appearance-rows > div {
+  padding-block: 0.35rem;
+}
+
+.northline-advanced input,
+.northline-advanced select {
+  min-inline-size: 0;
+}
+
+@media (max-width: 760px) {
+  .northline-settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .northline-settings-nav {
+    flex-flow: row wrap;
+  }
+}
+
+@media (max-width: 540px) {
+  .northline-form-grid,
+  .northline-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.northline .northline-run-counts > .jidoka-metric {
+  min-block-size: 0;
+}
+
+.northline-record-count {
+  margin-block: 0.6rem;
+}
+
+.northline-run-filters {
+  display: grid;
+  grid-template-columns: minmax(12rem, 24rem) minmax(8rem, 12rem) auto;
+  justify-content: start;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.northline-run-table table {
+  min-inline-size: 36rem;
+}
+
+.northline-source-table table {
+  min-inline-size: 45rem;
+}
+
+.northline-run-table small {
+  display: block;
+  font-weight: 400;
+}
+
+.northline-table-time {
+  white-space: nowrap;
+}
+
+.northline-run-logs {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+.northline-run-logs li {
+  display: grid;
+  grid-template-columns: 8rem 3rem minmax(0, 1fr);
+  gap: 0.35rem 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--northline-edge);
+  border-radius: 0.35rem;
+  background: var(--jidoka-well);
+}
+
+.northline-artifact {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--jidoka-well);
+}
+
+@media (max-width: 640px) {
+  .northline-run-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .northline-run-filters > :first-child,
+  .northline-run-logs li > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .northline-run-logs li {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+}
