@@ -35,7 +35,7 @@ Color mode, palette, and density are independent. Use
 
 - Use `system`, `light`, or `dark` for color mode. System mode follows the
   browser preference. The stylesheet uses native CSS color schemes.
-- Use `standard`, `ocean`, `forest`, `amethyst`, `ember`, or `rosewood` for the
+- Use `standard`, `ocean`, `forest`, `amethyst`, `ember`, `rosewood`, or `plum` for the
   palette. Standard uses charcoal surfaces in dark mode and a blue accent.
   The other palettes change the neutral hue, accent color, and focus color.
 - Use `default` or `compact` for density. Compact reduces padding and the

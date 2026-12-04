@@ -275,6 +275,23 @@ defmodule Jidoka.UI.ComponentContractTest do
     assert html =~ "jidoka-ui"
   end
 
+  test "plum palette is accepted and defined in the stylesheet" do
+    assigns = %{}
+
+    html =
+      rendered_to_string(~H"""
+      <UI.Theme.scope mode="dark" palette="plum">
+        <UI.Button.button>Review</UI.Button.button>
+      </UI.Theme.scope>
+      """)
+
+    assert html =~ ~s(data-jidoka-palette="plum")
+
+    css = File.read!(Path.expand("../priv/static/jidoka_ui.css", __DIR__))
+    assert css =~ ~s(.jidoka-ui[data-jidoka-palette="plum"])
+    assert css =~ "--jidoka-accent-dark: hsl(306 38% 50%);"
+  end
+
   test "table controls expose one sort direction and support a mixed visible selection" do
     assigns = %{}
 

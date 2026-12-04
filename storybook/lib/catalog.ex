@@ -19,7 +19,8 @@ defmodule JidokaUIStorybook.Catalog do
       forest: [name: "Forest"],
       amethyst: [name: "Amethyst"],
       ember: [name: "Ember"],
-      rosewood: [name: "Rosewood"]
+      rosewood: [name: "Rosewood"],
+      plum: [name: "Plum"]
     ],
     compilation_mode: :eager
 

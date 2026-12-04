@@ -11,7 +11,7 @@ supplied the shared patterns. The examples use sample records.
 | Action and batch previews | Review action bar, permission scope, confirmation dialog, disabled and pending actions | [Cases workbench](http://localhost:4013/storybook/templates/cases_workbench) |
 | Runs and audit history | Run summary, stage progress, timeline, audit event, loading, error and retry | [Activity](http://localhost:4013/storybook/templates/activity) and [Cases workbench](http://localhost:4013/storybook/templates/cases_workbench) |
 | Preferences and settings | Native fields and help text, field errors, validation summary, switch, segmented control, combobox, confirmation dialog | [Settings controls](http://localhost:4013/storybook/templates/settings_controls) and [Confirmation dialog](http://localhost:4013/storybook/components/review/confirmation_dialog) |
-| Appearance | System, light, dark, six palettes, default and compact density | [Appearance](http://localhost:4013/storybook/templates/appearance) |
+| Appearance | System, light, dark, seven palettes, default and compact density | [Appearance](http://localhost:4013/storybook/templates/appearance) |
 | Supporting agent and evidence views | Agent identity, message, composer, citation, file input, attachments, chart with table fallback | [Evidence content](http://localhost:4013/storybook/templates/evidence_content) |
 | Ash-backed tables and settings forms | Shared filters, sort headers, table, field groups, actions and result states | [Declarative table](http://localhost:4013/storybook/templates/declarative_table) and [Declarative form](http://localhost:4013/storybook/templates/declarative_form) |
 

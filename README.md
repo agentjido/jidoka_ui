@@ -34,7 +34,7 @@ includes the other recipes and reference screens.
 
 The header has separate controls for color mode and palette. Light, Dark, and
 System apply to the gallery and its previews. The palette menu applies one of
-the six palettes and includes that choice in the story URL. Use
+the seven palettes and includes that choice in the story URL. Use
 **Preview density** on Design System to compare Default and Compact.
 
 - [Advanced chat](http://localhost:4013/storybook/templates/advanced_chat) shows
@@ -50,7 +50,7 @@ the six palettes and includes that choice in the story URL. Use
 - [Agent run review](http://localhost:4013/storybook/templates/agent_run_review)
   shows a revisioned approval, permission scope, failure, and stale approval.
 - [Appearance](http://localhost:4013/storybook/templates/appearance) shows the three
-  color modes, six palettes, and two densities.
+  color modes, seven palettes, and two densities.
 - [Activity](http://localhost:4013/storybook/templates/activity),
   [Settings controls](http://localhost:4013/storybook/templates/settings_controls),
   and [Evidence content](http://localhost:4013/storybook/templates/evidence_content)

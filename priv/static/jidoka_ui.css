@@ -130,6 +130,15 @@
   --jidoka-ring-dark: hsl(342 72% 72%);
 }
 
+:root.jidoka-palette-plum, .jidoka-ui[data-jidoka-palette="plum"] {
+  --jidoka-neutral-light: 306;
+  --jidoka-neutral-dark: 306;
+  --jidoka-accent-light: hsl(306 38% 45%);
+  --jidoka-accent-dark: hsl(306 38% 50%);
+  --jidoka-ring-light: hsl(306 42% 50%);
+  --jidoka-ring-dark: hsl(306 62% 74%);
+}
+
 .jidoka-ui .jidoka-button,
 .jidoka-ui .jidoka-badge {
   box-sizing: border-box;

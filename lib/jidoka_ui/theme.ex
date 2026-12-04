@@ -31,7 +31,7 @@ defmodule Jidoka.UI.Theme do
   attr(:mode, :string, values: ~w(system light dark), default: "system")
 
   attr(:palette, :string,
-    values: ~w(standard ocean forest amethyst ember rosewood),
+    values: ~w(standard ocean forest amethyst ember rosewood plum),
     default: "standard"
   )
 

@@ -26,6 +26,13 @@ defmodule JidokaUIStorybook.ThemeScopeStory do
         slots: [
           "<p>Rosewood in dark mode with compact spacing.</p><Jidoka.UI.Button.button>Review</Jidoka.UI.Button.button>"
         ]
+      },
+      %Variation{
+        id: :plum_dark,
+        attributes: %{mode: "dark", palette: "plum"},
+        slots: [
+          "<p>Plum in dark mode.</p><Jidoka.UI.Button.button>Review</Jidoka.UI.Button.button>"
+        ]
       }
     ]
   end
