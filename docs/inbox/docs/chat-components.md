@@ -33,6 +33,17 @@ Use `on_jump` for a separate event when the reader selects the jump control.
 Put the composer inside the host form. Add `data-chat-send` to its submit
 button to make Enter send. Shift+Enter inserts a line break. Set
 `enter_to_send={false}` to use native textarea keyboard behavior.
+Cmd+Enter or Ctrl+Enter always sends.
+
+Set `rich` for a formatted editing surface. The surface writes Markdown to the
+host field, so the form still submits text. Select text to make it bold or
+italic. Pass `suggestions` to open a list when a word starts with a trigger
+character, such as `@` for Agents, `/` for commands, or `$` for skills. A
+suggestion can insert text, set a form field, or click a composer control.
+Pass `dictation` to add a microphone. The host handles the `begin` event,
+receives the upload, and pushes `jidoka:chat:dictation` with the transcript.
+To replace the draft from the server, push `jidoka:chat:draft`. See the
+`Chat.composer` documentation for the keys.
 
 Pass plain text or sanitized rich content to message slots. The application
 owns Markdown rendering, attachment access, message history, model requests,

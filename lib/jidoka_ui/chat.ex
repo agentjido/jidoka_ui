@@ -697,6 +697,35 @@ defmodule Jidoka.UI.Chat do
   Mark the submit button with `data-chat-send` to enable Enter to send.
   Shift+Enter inserts a newline. Set
   enter_to_send to false for applications that use the native textarea keys.
+  Cmd+Enter or Ctrl+Enter always sends.
+
+  ## Rich editing
+
+  Set `rich` to replace the textarea with an editing surface. The surface
+  supports bold and italic text and writes Markdown to the host field, so the
+  form submits Markdown. The textarea stays in the form as the field and as the
+  fallback when JavaScript is unavailable. The editor ignores server updates
+  to the field. To change the draft, push `jidoka:chat:draft` with the
+  composer `id` and `text`. The text replaces the draft only when the draft is
+  empty or still holds the last pushed text, unless `replace` is true. A new
+  composer `id` also starts a new draft.
+
+  `suggestions` opens a list when a trigger character starts a word. Each
+  group is a map with `trigger`, `title`, and `items`, and an optional
+  `field`. Each item has a `label` and can set `value`, `description`,
+  `aliases`, `insert`, and `control`. Choosing an item replaces the typed
+  token with `insert` (default empty), sets the group's form `field` to
+  `value`, and clicks the element in the composer that matches `control`.
+  Items with a `control` show only while that control is visible and enabled.
+
+  `dictation` adds a microphone control. Pass `provider`, `model`,
+  `duration_ms`, `max_bytes`, and `upload` (the LiveView upload name; render
+  its `live_file_input` in the same LiveView). Optional keys are `draft`,
+  `begin` (default `"begin-dictation"`), and `cancel` (default
+  `"cancel-dictation"`). The hook asks for consent once per provider, records
+  audio, and pushes `begin` with `id`, `model`, `draft`, and `duration`. A
+  reply of `%{accepted: true}` uploads the recording. Push
+  `jidoka:chat:dictation` with `id`, `draft`, and `text` or `error` to finish.
   """
   attr(:id, :string, required: true)
   attr(:field, Phoenix.HTML.FormField, required: true)
@@ -704,6 +733,9 @@ defmodule Jidoka.UI.Chat do
   attr(:placeholder, :string, default: nil)
   attr(:disabled, :boolean, default: false)
   attr(:enter_to_send, :boolean, default: true)
+  attr(:rich, :boolean, default: false, doc: "Use the Markdown editing surface.")
+  attr(:suggestions, :list, default: [], doc: "Suggestion groups for the rich surface.")
+  attr(:dictation, :map, default: nil, doc: "Dictation settings for the rich surface.")
   attr(:class, :any, default: nil)
   attr(:rest, :global)
   slot(:context)
@@ -712,12 +744,15 @@ defmodule Jidoka.UI.Chat do
   slot(:actions, required: true)
 
   def composer(assigns) do
+    assigns = assign(assigns, :rich_on, assigns.rich and not assigns.disabled)
+
     ~H"""
     <div
       id={@id}
       class={["jidoka-chat-composer", @class]}
       phx-hook="JidokaChatComposer"
       data-enter-to-send={to_string(@enter_to_send)}
+      data-rich={@rich_on && "true"}
       {@rest}
     >
       {render_slot(@context)}
@@ -726,18 +761,243 @@ defmodule Jidoka.UI.Chat do
           {render_slot(@attachments)}
         </div>
         {render_slot(@tools)}
-        <label for={@field.id} class="jidoka-visually-hidden">{@label}</label>
-        <Textarea.textarea
-          field={@field}
-          placeholder={@placeholder || @label}
-          disabled={@disabled}
-          min_rows={1}
-          max_rows={6}
-          autosize
-        />
+        <%= if @rich_on do %>
+          <.rich_field id={@id} field={@field} label={@label} placeholder={@placeholder || @label} />
+        <% else %>
+          <label for={@field.id} class="jidoka-visually-hidden">{@label}</label>
+          <Textarea.textarea
+            field={@field}
+            placeholder={@placeholder || @label}
+            disabled={@disabled}
+            min_rows={1}
+            max_rows={6}
+            autosize
+          />
+        <% end %>
+        <.dictation_controls :if={@rich_on && @dictation} id={@id} dictation={@dictation} />
         <div class="jidoka-chat-actions">{render_slot(@actions)}</div>
       </div>
+      <.suggestion_list :if={@rich_on && @suggestions != []} id={@id} groups={@suggestions} />
+      <div
+        :if={@rich_on && @dictation}
+        id={"#{@id}-dictation-notice"}
+        class="jidoka-chat-dictation-notice"
+        phx-update="ignore"
+        data-dictation-notice
+        hidden
+      >
+        <p data-dictation-message role="status"></p>
+        <Button.button variant="primary" data-dictation-confirm hidden>Record</Button.button>
+        <Button.button data-dictation-retry hidden>Retry</Button.button>
+        <Button.button variant="quiet" data-dictation-discard>Dismiss</Button.button>
+      </div>
     </div>
+    """
+  end
+
+  attr(:id, :string, required: true)
+  attr(:field, Phoenix.HTML.FormField, required: true)
+  attr(:label, :string, required: true)
+  attr(:placeholder, :string, required: true)
+
+  defp rich_field(assigns) do
+    ~H"""
+    <div id={"#{@id}-editor"} class="jidoka-chat-editor" phx-update="ignore" data-chat-editor-root>
+      <div data-chat-editor-fallback>
+        <label for={@field.id} class="jidoka-visually-hidden">{@label}</label>
+        <textarea
+          id={@field.id}
+          name={@field.name}
+          placeholder={@placeholder}
+          rows="2"
+          data-chat-field
+        >{Phoenix.HTML.Form.normalize_value("textarea", @field.value)}</textarea>
+      </div>
+      <div
+        id={"#{@id}-surface"}
+        class="jidoka-chat-editor__surface"
+        contenteditable="true"
+        role="textbox"
+        aria-multiline="true"
+        aria-label={@label}
+        data-placeholder={@placeholder}
+        data-chat-surface
+        hidden
+      ></div>
+      <div
+        id={"#{@id}-format"}
+        class="jidoka-chat-editor__format"
+        role="toolbar"
+        aria-label="Text formatting"
+        data-chat-format
+        hidden
+      >
+        <button type="button" data-chat-format-command="bold" aria-label="Bold" title="Bold">
+          <strong aria-hidden="true">B</strong>
+        </button>
+        <button type="button" data-chat-format-command="italic" aria-label="Italic" title="Italic">
+          <em aria-hidden="true">I</em>
+        </button>
+      </div>
+    </div>
+    """
+  end
+
+  attr(:id, :string, required: true)
+  attr(:groups, :list, required: true)
+
+  defp suggestion_list(assigns) do
+    ~H"""
+    <div
+      id={"#{@id}-suggestions"}
+      class="jidoka-chat-popup jidoka-chat-suggestions"
+      role="listbox"
+      aria-label="Suggestions"
+      data-chat-suggestions
+      hidden
+    >
+      <div
+        :for={{group, group_index} <- Enum.with_index(@groups)}
+        role="group"
+        aria-labelledby={"#{@id}-suggestions-#{group_index}-title"}
+        data-suggestion-group={group.trigger}
+        data-suggestion-field={group[:field]}
+        hidden
+      >
+        <p id={"#{@id}-suggestions-#{group_index}-title"} class="jidoka-chat-suggestions__title">
+          {group.title}
+        </p>
+        <div
+          :for={{item, index} <- Enum.with_index(group.items)}
+          id={"#{@id}-suggestion-#{group_index}-#{index}"}
+          role="option"
+          aria-selected="false"
+          class="jidoka-chat-menu__item"
+          data-suggestion-match={suggestion_match(item)}
+          data-suggestion-insert={item[:insert] || ""}
+          data-suggestion-value={item[:value]}
+          data-suggestion-control={item[:control]}
+        >
+          <strong>{item.label}</strong>
+          <span :if={item[:description]}>{item.description}</span>
+        </div>
+      </div>
+    </div>
+    """
+  end
+
+  defp suggestion_match(item) do
+    [item.label | List.wrap(item[:aliases])]
+    |> Enum.map_join(" ", &String.downcase(to_string(&1)))
+  end
+
+  attr(:id, :string, required: true)
+  attr(:dictation, :map, required: true)
+
+  defp dictation_controls(assigns) do
+    ~H"""
+    <Button.button
+      id={"#{@id}-dictation"}
+      variant="quiet"
+      class="jidoka-chat-dictation__mic"
+      aria-label="Start dictation"
+      title="Start dictation"
+      data-dictation-mic
+      data-provider={@dictation.provider}
+      data-model={@dictation.model}
+      data-duration-ms={@dictation.duration_ms}
+      data-max-bytes={@dictation.max_bytes}
+      data-upload={@dictation.upload}
+      data-draft={@dictation[:draft]}
+      data-begin-event={@dictation[:begin] || "begin-dictation"}
+      data-cancel-event={@dictation[:cancel] || "cancel-dictation"}
+    >
+      <.dictation_icon name="microphone" />
+    </Button.button>
+    <div
+      id={"#{@id}-dictation-controls"}
+      class="jidoka-chat-dictation"
+      phx-update="ignore"
+      data-dictation-controls
+      hidden
+    >
+      <button
+        type="button"
+        class="jidoka-chat-dictation__button"
+        aria-label="Cancel recording"
+        title="Cancel"
+        data-dictation-cancel
+      >
+        <.dictation_icon name="close" />
+      </button>
+      <canvas
+        class="jidoka-chat-dictation__meter"
+        width="480"
+        height="28"
+        aria-hidden="true"
+        data-dictation-meter
+        hidden
+      ></canvas>
+      <span class="jidoka-chat-dictation__time" aria-hidden="true" data-dictation-time hidden>
+        0:00
+      </span>
+      <span class="jidoka-chat-dictation__status" role="status" data-dictation-status></span>
+      <button
+        type="button"
+        class="jidoka-chat-dictation__button"
+        aria-label="Stop recording"
+        title="Stop recording"
+        data-dictation-stop
+        hidden
+      >
+        <.dictation_icon name="stop" />
+      </button>
+    </div>
+    """
+  end
+
+  attr(:name, :string, required: true)
+
+  defp dictation_icon(%{name: "microphone"} = assigns) do
+    ~H"""
+    <svg
+      viewBox="0 0 20 20"
+      width="18"
+      height="18"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    >
+      <rect x="7" y="2.5" width="6" height="10" rx="3" />
+      <path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" />
+    </svg>
+    """
+  end
+
+  defp dictation_icon(%{name: "stop"} = assigns) do
+    ~H"""
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="currentColor">
+      <rect x="5" y="5" width="10" height="10" rx="1.5" />
+    </svg>
+    """
+  end
+
+  defp dictation_icon(%{name: "close"} = assigns) do
+    ~H"""
+    <svg
+      viewBox="0 0 20 20"
+      width="16"
+      height="16"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    >
+      <path d="M5 5l10 10M15 5L5 15" />
+    </svg>
     """
   end
 end
