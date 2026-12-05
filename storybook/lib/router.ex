@@ -18,6 +18,7 @@ defmodule JidokaUIStorybook.Router do
 
   alias JidokaUIStorybook.StoryRedirect
 
+  get "/", StoryRedirect, "/storybook"
   get "/favicon.ico", StoryRedirect, "/storybook/assets/favicon/favicon-32x32.png"
   get "/storybook/button", StoryRedirect, "/storybook/components/actions/button"
   get "/storybook/badge", StoryRedirect, "/storybook/components/feedback/badge"

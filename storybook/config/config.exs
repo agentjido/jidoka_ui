@@ -23,5 +23,6 @@ config :jidoka_ui_storybook, JidokaUIStorybook.Endpoint,
   url: [host: "localhost"],
   pubsub_server: JidokaUIStorybook.PubSub,
   adapter: Bandit.PhoenixAdapter,
+  render_errors: [formats: [html: JidokaUIStorybook.ErrorHTML], layout: false],
   secret_key_base: "local-storybook-key-used-only-for-the-loopback-development-endpoint",
   live_view: [signing_salt: "jduistory"]
