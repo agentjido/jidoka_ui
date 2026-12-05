@@ -187,9 +187,19 @@ class ChatEditor {
   }
 
   updated() {
+    this.describe();
     this.suggestions?.update();
     this.dictation?.update();
     this.updateSelection();
+  }
+
+  // The editor ignores server patches, so copy the field description from its root.
+  describe() {
+    const id = this.root.querySelector("[data-chat-editor-root]")?.dataset.describedby;
+    for (const element of [this.surface, this.field]) {
+      if (id) element.setAttribute("aria-describedby", id);
+      else element.removeAttribute("aria-describedby");
+    }
   }
 
   disconnected() {

@@ -28,8 +28,9 @@ defmodule Jidoka.UI.Chat do
     """
   end
 
-  @doc "Displays the room identity and its controls."
+  @doc "Displays the room identity and its controls. Set `title_level` to h1 when the room is the page subject."
   attr(:title, :string, required: true)
+  attr(:title_level, :string, values: ~w(h1 h2 h3), default: "h2")
   attr(:description, :string, default: nil)
   attr(:class, :any, default: nil)
   attr(:rest, :global)
@@ -41,7 +42,7 @@ defmodule Jidoka.UI.Chat do
     <header class={["jidoka-chat-header", @class]} {@rest}>
       {render_slot(@identity)}
       <div class="jidoka-chat-header__title">
-        <h2>{@title}</h2>
+        <.dynamic_tag tag_name={@title_level}>{@title}</.dynamic_tag>
         <p :if={@description}>{@description}</p>
       </div>
       <div :if={@actions != []} class="jidoka-chat-actions">{render_slot(@actions)}</div>
@@ -710,6 +711,9 @@ defmodule Jidoka.UI.Chat do
   empty or still holds the last pushed text, unless `replace` is true. A new
   composer `id` also starts a new draft.
 
+  `describedby` names an element that describes the field. The rich surface
+  follows changes to it.
+
   `suggestions` opens a list when a trigger character starts a word. Each
   group is a map with `trigger`, `title`, and `items`, and an optional
   `field`. Each item has a `label` and can set `value`, `description`,
@@ -733,6 +737,7 @@ defmodule Jidoka.UI.Chat do
   attr(:placeholder, :string, default: nil)
   attr(:disabled, :boolean, default: false)
   attr(:enter_to_send, :boolean, default: true)
+  attr(:describedby, :string, default: nil, doc: "ID of an element that describes the message field.")
   attr(:rich, :boolean, default: false, doc: "Use the Markdown editing surface.")
   attr(:suggestions, :list, default: [], doc: "Suggestion groups for the rich surface.")
   attr(:dictation, :map, default: nil, doc: "Dictation settings for the rich surface.")
@@ -762,7 +767,13 @@ defmodule Jidoka.UI.Chat do
         </div>
         {render_slot(@tools)}
         <%= if @rich_on do %>
-          <.rich_field id={@id} field={@field} label={@label} placeholder={@placeholder || @label} />
+          <.rich_field
+            id={@id}
+            field={@field}
+            label={@label}
+            placeholder={@placeholder || @label}
+            describedby={@describedby}
+          />
         <% else %>
           <label for={@field.id} class="jidoka-visually-hidden">{@label}</label>
           <Textarea.textarea
@@ -772,6 +783,7 @@ defmodule Jidoka.UI.Chat do
             min_rows={1}
             max_rows={6}
             autosize
+            describedby={@describedby}
           />
         <% end %>
         <.dictation_controls :if={@rich_on && @dictation} id={@id} dictation={@dictation} />
@@ -799,10 +811,17 @@ defmodule Jidoka.UI.Chat do
   attr(:field, Phoenix.HTML.FormField, required: true)
   attr(:label, :string, required: true)
   attr(:placeholder, :string, required: true)
+  attr(:describedby, :string, default: nil)
 
   defp rich_field(assigns) do
     ~H"""
-    <div id={"#{@id}-editor"} class="jidoka-chat-editor" phx-update="ignore" data-chat-editor-root>
+    <div
+      id={"#{@id}-editor"}
+      class="jidoka-chat-editor"
+      phx-update="ignore"
+      data-chat-editor-root
+      data-describedby={@describedby}
+    >
       <div data-chat-editor-fallback>
         <label for={@field.id} class="jidoka-visually-hidden">{@label}</label>
         <textarea
@@ -810,6 +829,7 @@ defmodule Jidoka.UI.Chat do
           name={@field.name}
           placeholder={@placeholder}
           rows="2"
+          aria-describedby={@describedby}
           data-chat-field
         >{Phoenix.HTML.Form.normalize_value("textarea", @field.value)}</textarea>
       </div>
@@ -820,6 +840,7 @@ defmodule Jidoka.UI.Chat do
         role="textbox"
         aria-multiline="true"
         aria-label={@label}
+        aria-describedby={@describedby}
         data-placeholder={@placeholder}
         data-chat-surface
         hidden

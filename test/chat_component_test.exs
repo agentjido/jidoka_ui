@@ -76,6 +76,38 @@ defmodule Jidoka.UI.ChatComponentTest do
     refute html =~ "data-dictation-mic"
   end
 
+  test "a composer links its field to a host description in both modes" do
+    assigns = %{form: to_form(%{"body" => ""}, as: :chat)}
+
+    plain =
+      rendered_to_string(~H"""
+      <Chat.composer id="plain" field={@form[:body]} describedby="field-hint">
+        <:actions><UI.Button.button>Send</UI.Button.button></:actions>
+      </Chat.composer>
+      """)
+
+    rich =
+      rendered_to_string(~H"""
+      <Chat.composer id="rich" field={@form[:body]} describedby="field-hint" rich>
+        <:actions><UI.Button.button>Send</UI.Button.button></:actions>
+      </Chat.composer>
+      """)
+
+    assert plain =~ ~s(aria-describedby="field-hint")
+    assert length(String.split(rich, ~s(aria-describedby="field-hint"))) == 3
+    assert rich =~ ~s(data-describedby="field-hint")
+  end
+
+  test "a room header can use a page heading level" do
+    assigns = %{}
+
+    html = rendered_to_string(~H|<Chat.room_header title="Operations" title_level="h1" />|)
+    default = rendered_to_string(~H|<Chat.room_header title="Operations" />|)
+
+    assert html =~ "<h1>Operations</h1>"
+    assert default =~ "<h2>Operations</h2>"
+  end
+
   test "a disabled rich composer renders the plain textarea" do
     assigns = %{form: to_form(%{"body" => ""}, as: :chat)}
 
