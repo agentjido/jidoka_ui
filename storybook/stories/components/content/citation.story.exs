@@ -10,6 +10,12 @@ defmodule JidokaUIStorybook.CitationStory do
         id: :source,
         attributes: %{href: "/storybook/templates/evidence_content"},
         slots: ["Dependency scan output"]
+      },
+      %Variation{
+        id: :numbered,
+        description: "The index matches the sources list.",
+        attributes: %{href: "/storybook/templates/evidence_content", index: 1},
+        slots: ["Dependency scan output"]
       }
     ]
   end

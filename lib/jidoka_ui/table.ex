@@ -4,10 +4,18 @@ defmodule Jidoka.UI.Table do
 
   alias Jidoka.UI.Button
 
-  @doc "Styles a table and lets it scroll in a narrow container."
+  @doc """
+  Styles a table and lets it scroll in a narrow container.
+
+  `density` sets the row height: `compact` (2rem), `default` (2.5rem), or
+  `relaxed` (3rem). Without it, the theme density applies. Put
+  `data-type="number"` on numeric cells to align them at the end with
+  tabular figures.
+  """
   attr(:label, :string, required: true)
   attr(:class, :any, default: nil)
   attr(:surface, :string, values: ~w(outlined inline), default: "outlined")
+  attr(:density, :string, values: [nil | ~w(compact default relaxed)], default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
@@ -16,6 +24,7 @@ defmodule Jidoka.UI.Table do
     <div
       class={["jidoka-table-scroll", @class]}
       data-surface={@surface}
+      data-density={@density}
       tabindex="0"
       role="region"
       aria-label={@label}
@@ -50,6 +59,7 @@ defmodule Jidoka.UI.Table do
   attr(:empty, :boolean, default: nil)
   attr(:class, :any, default: nil)
   attr(:surface, :string, values: ~w(outlined inline), default: "outlined")
+  attr(:density, :string, values: [nil | ~w(compact default relaxed)], default: nil)
   attr(:rest, :global)
 
   slot :col, required: true do
@@ -57,6 +67,7 @@ defmodule Jidoka.UI.Table do
     attr(:row_header, :boolean)
     attr(:sort_key, :any)
     attr(:sort_direction, :string, values: ~w(ascending descending))
+    attr(:type, :string, values: ~w(text number))
   end
 
   slot(:selection)
@@ -70,7 +81,7 @@ defmodule Jidoka.UI.Table do
 
   def data_table(assigns) do
     ~H"""
-    <.table label={@label} class={@class} surface={@surface} {@rest}>
+    <.table label={@label} class={@class} surface={@surface} density={@density} {@rest}>
       <thead>
         <tr>
           <th :if={@selection != []} scope="col">
@@ -83,6 +94,7 @@ defmodule Jidoka.UI.Table do
             sort_key={Map.get(col, :sort_key)}
             direction={Map.get(col, :sort_direction)}
             target={@target}
+            type={Map.get(col, :type)}
           >
             {col.label}
           </.sort_header>
@@ -95,8 +107,12 @@ defmodule Jidoka.UI.Table do
           <tr id={id} data-selected={@row_selected && @row_selected.(record)}>
             <td :if={@selection != []}>{render_slot(@selection, {id, record})}</td>
             <%= for col <- @col do %>
-              <th :if={Map.get(col, :row_header)} scope="row">{render_slot(col, {id, record})}</th>
-              <td :if={!Map.get(col, :row_header)}>{render_slot(col, {id, record})}</td>
+              <th :if={Map.get(col, :row_header)} scope="row" data-type={Map.get(col, :type)}>
+                {render_slot(col, {id, record})}
+              </th>
+              <td :if={!Map.get(col, :row_header)} data-type={Map.get(col, :type)}>
+                {render_slot(col, {id, record})}
+              </td>
             <% end %>
             <td :for={action <- @action}>{render_slot(action, {id, record})}</td>
           </tr>
@@ -118,12 +134,13 @@ defmodule Jidoka.UI.Table do
   attr(:target, :any, default: nil)
   attr(:sort_key, :any, default: nil)
   attr(:control_id, :string, default: nil)
+  attr(:type, :string, values: [nil | ~w(text number)], default: nil)
   attr(:class, :any, default: nil)
   slot(:inner_block, required: true)
 
   def sort_header(assigns) do
     ~H"""
-    <th role="columnheader" scope="col" aria-sort={@direction} class={@class}>
+    <th role="columnheader" scope="col" aria-sort={@direction} data-type={@type} class={@class}>
       <Button.button
         :if={@on_sort}
         id={@control_id}

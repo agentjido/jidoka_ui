@@ -20,7 +20,9 @@ defmodule JidokaUIStorybook.Catalog do
       amethyst: [name: "Amethyst"],
       ember: [name: "Ember"],
       rosewood: [name: "Rosewood"],
-      plum: [name: "Plum"]
+      plum: [name: "Plum"],
+      "high-contrast": [name: "High contrast"],
+      colorblind: [name: "Colorblind"]
     ],
     compilation_mode: :eager
 

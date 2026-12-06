@@ -121,11 +121,24 @@ defmodule Jidoka.UI.Activity do
     """
   end
 
-  @doc "Describes one event and its time. Use it inside a timeline."
+  @doc """
+  Describes one event and its time. Use it inside a timeline.
+
+  Set `kind` to show who or what acted with a badge on the timeline rail:
+  `agent`, `evidence`, `artifact`, `decision`, or `retry`. Set `condensed`
+  for low-signal events, such as retries, so that decisions stand out.
+  """
   attr(:title, :string, required: true)
   attr(:time, :string, required: true)
   attr(:datetime, :string, default: nil)
   attr(:actor, :string, default: nil)
+
+  attr(:kind, :string,
+    values: [nil | ~w(agent evidence artifact decision retry)],
+    default: nil
+  )
+
+  attr(:condensed, :boolean, default: false)
   attr(:class, :any, default: nil)
   attr(:rest, :global)
   slot(:status)
@@ -133,7 +146,13 @@ defmodule Jidoka.UI.Activity do
 
   def audit_event(assigns) do
     ~H"""
-    <li class={["jidoka-audit-event", @class]} {@rest}>
+    <li
+      class={["jidoka-audit-event", @class]}
+      data-kind={@kind}
+      data-condensed={@condensed}
+      {@rest}
+    >
+      <span :if={@kind} class="jidoka-audit-event__badge" aria-hidden="true"></span>
       <div class="jidoka-toolbar">
         <strong>{@title}</strong>
         {render_slot(@status)}
@@ -144,6 +163,17 @@ defmodule Jidoka.UI.Activity do
       </div>
       <div :if={@inner_block != []}>{render_slot(@inner_block)}</div>
     </li>
+    """
+  end
+
+  @doc "Separates timeline events by day or by another period."
+  attr(:label, :string, required: true)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  def timeline_break(assigns) do
+    ~H"""
+    <li class={["jidoka-timeline__break", @class]} {@rest}>{@label}</li>
     """
   end
 

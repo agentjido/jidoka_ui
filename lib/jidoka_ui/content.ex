@@ -169,8 +169,13 @@ defmodule Jidoka.UI.Content do
     """
   end
 
-  @doc "Links a claim to a source with contextual link text."
+  @doc """
+  Links a claim to a source with contextual link text.
+
+  Set `index` to show a source number that matches a sources list.
+  """
   attr(:href, :string, required: true)
+  attr(:index, :integer, default: nil)
   attr(:class, :any, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -181,8 +186,64 @@ defmodule Jidoka.UI.Content do
       href={@href}
       class={["jidoka-citation", @class]}
       data-object="evidence"
+      data-index={@index}
       {@rest}
     >{render_slot(@inner_block)}</Navigation.link>
+    """
+  end
+
+  @doc """
+  Marks content that an agent wrote. Keep it next to the author or the field
+  until a person reviews the content.
+  """
+  attr(:label, :string, default: "AI")
+  attr(:description, :string, default: "Written by an agent")
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  def ai_label(assigns) do
+    ~H"""
+    <span class={["jidoka-ai-label", @class]} title={@description} {@rest}>
+      {@label}<span class="jidoka-visually-hidden">: {@description}</span>
+    </span>
+    """
+  end
+
+  @doc """
+  Shows the review state of agent-made content and how the agent made it.
+
+  Each `fact` names one input, such as the inference profile, the tools, the
+  sources, or the run time. The host supplies the review action in `actions`.
+  """
+  attr(:reviewed_by, :string, default: nil, doc: "Name of the reviewer. Nil means not reviewed.")
+  attr(:summary, :string, default: "How this was made")
+  attr(:open, :boolean, default: false)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  slot :fact do
+    attr(:label, :string, required: true)
+  end
+
+  slot(:actions)
+
+  def provenance(assigns) do
+    ~H"""
+    <footer class={["jidoka-provenance", @class]} {@rest}>
+      <Jidoka.UI.Badge.badge tone={if @reviewed_by, do: "success", else: "warning"}>
+        {if @reviewed_by, do: "Reviewed by #{@reviewed_by}", else: "Not reviewed"}
+      </Jidoka.UI.Badge.badge>
+      <details :if={@fact != []} class="jidoka-provenance__details" open={@open}>
+        <summary>{@summary}</summary>
+        <dl class="jidoka-facts">
+          <div :for={fact <- @fact}>
+            <dt>{fact.label}</dt>
+            <dd>{render_slot(fact)}</dd>
+          </div>
+        </dl>
+      </details>
+      <div :if={@actions != []} class="jidoka-provenance__actions">{render_slot(@actions)}</div>
+    </footer>
     """
   end
 

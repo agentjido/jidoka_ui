@@ -62,12 +62,20 @@ defmodule Jidoka.UI.Feedback do
     """
   end
 
-  @doc "Explains why a collection is empty and gives an optional next step."
+  @doc """
+  Explains why a collection is empty and gives a next step.
+
+  For a first-run state, name the event that fills the collection. For a
+  filtered state, name the filters and how many items they hide. Put one
+  primary action and, when useful, one link to learn more in `actions`.
+  The `visual` slot takes a decorative icon. The panel variant shows it.
+  """
   attr(:title, :string, required: true)
   attr(:description, :string, default: nil)
   attr(:variant, :string, values: ~w(panel inline), default: "panel")
   attr(:class, :any, default: nil)
   attr(:rest, :global)
+  slot(:visual)
   slot(:actions)
 
   def empty_state(assigns) do
@@ -79,6 +87,7 @@ defmodule Jidoka.UI.Feedback do
       data-variant={@variant}
       {@rest}
     >
+      <:indicator :if={@visual != [] && @variant == "panel"}>{render_slot(@visual)}</:indicator>
       <:actions :if={@actions != []}>{render_slot(@actions)}</:actions>
     </EmptyState.empty_state>
     """

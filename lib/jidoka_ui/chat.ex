@@ -171,6 +171,12 @@ defmodule Jidoka.UI.Chat do
   attr(:datetime, :string, default: nil)
   attr(:text, :string, default: nil, doc: "Plain message text. Line breaks are preserved.")
   attr(:state, :string, values: ~w(ready streaming edited failed), default: "ready")
+
+  attr(:generated, :boolean,
+    default: false,
+    doc: "Shows an AI label next to the author. Put a provenance footer in `details`."
+  )
+
   attr(:class, :any, default: nil)
   attr(:rest, :global)
   slot(:identity)
@@ -187,6 +193,7 @@ defmodule Jidoka.UI.Chat do
       data-chat-message
       data-role={@role}
       data-state={@state}
+      data-generated={@generated}
       class={["jidoka-chat-message", @class]}
       {@rest}
     >
@@ -201,6 +208,7 @@ defmodule Jidoka.UI.Chat do
       <div class="jidoka-chat-message__body">
         <header class="jidoka-chat-message__meta">
           <strong>{@author}</strong>
+          <Jidoka.UI.Content.ai_label :if={@generated} />
           <small :if={@description} class="jidoka-chat-message__role">{@description}</small>
           <time :if={@time} datetime={@datetime}>{@time}</time>
           <small :if={@state == "edited"}>Edited</small>
@@ -737,7 +745,12 @@ defmodule Jidoka.UI.Chat do
   attr(:placeholder, :string, default: nil)
   attr(:disabled, :boolean, default: false)
   attr(:enter_to_send, :boolean, default: true)
-  attr(:describedby, :string, default: nil, doc: "ID of an element that describes the message field.")
+
+  attr(:describedby, :string,
+    default: nil,
+    doc: "ID of an element that describes the message field."
+  )
+
   attr(:rich, :boolean, default: false, doc: "Use the Markdown editing surface.")
   attr(:suggestions, :list, default: [], doc: "Suggestion groups for the rich surface.")
   attr(:dictation, :map, default: nil, doc: "Dictation settings for the rich surface.")

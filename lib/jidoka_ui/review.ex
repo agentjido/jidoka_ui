@@ -133,8 +133,19 @@ defmodule Jidoka.UI.Review do
   attr(:reviewed, :map, default: nil)
   attr(:open, :boolean, default: false)
   attr(:available, :boolean, default: true)
-  attr(:on_open_change, :string, required: true)
-  attr(:on_confirm, :string, required: true)
+
+  attr(:on_open_change, :string,
+    required: true,
+    doc:
+      "Event pushed when the dialog opens or closes, with `%{\"open\" => boolean}`. The host sets `open`."
+  )
+
+  attr(:on_confirm, :string,
+    required: true,
+    doc:
+      "Event sent by the confirm button with `%{\"id\" => id, \"revision\" => revision}` as strings. Reject a stale revision."
+  )
+
   attr(:target, :string, default: nil)
   attr(:trigger_label, :string, default: "Review approval")
   attr(:confirm_label, :string, default: "Approve")

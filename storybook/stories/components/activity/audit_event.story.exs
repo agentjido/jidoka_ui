@@ -24,6 +24,27 @@ defmodule JidokaUIStorybook.AuditEventStory do
           "<:status><Jidoka.UI.Feedback.status_indicator state=\"complete\" /></:status>",
           "The inventory contains four repositories."
         ]
+      },
+      %Variation{
+        id: :decision,
+        attributes: %{
+          title: "Approved publish",
+          time: "09:20",
+          datetime: "09:20",
+          actor: "Mike H.",
+          kind: "decision"
+        }
+      },
+      %Variation{
+        id: :condensed_retry,
+        attributes: %{
+          title: "Retried dependency fetch",
+          time: "09:13",
+          datetime: "09:13",
+          actor: "Release agent",
+          kind: "retry",
+          condensed: true
+        }
       }
     ]
   end

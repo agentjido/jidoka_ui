@@ -75,7 +75,12 @@ defmodule Jidoka.UI.Upload do
   attr(:processed, :integer, required: true)
   attr(:total, :integer, required: true)
   attr(:failed, :list, default: [])
-  attr(:on_retry, :string, default: nil)
+
+  attr(:on_retry, :string,
+    default: nil,
+    doc: "Event sent by Retry failed sources. It has no values."
+  )
+
   attr(:source_href, :string, default: nil)
   attr(:target, :any, default: nil)
   attr(:class, :any, default: nil)

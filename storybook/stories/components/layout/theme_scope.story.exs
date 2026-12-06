@@ -33,6 +33,22 @@ defmodule JidokaUIStorybook.ThemeScopeStory do
         slots: [
           "<p>Plum in dark mode.</p><Jidoka.UI.Button.button>Review</Jidoka.UI.Button.button>"
         ]
+      },
+      %Variation{
+        id: :high_contrast_dark,
+        description: "AAA text, 3:1 edges, and 3px focus rings.",
+        attributes: %{mode: "dark", palette: "high-contrast"},
+        slots: [
+          "<p>High contrast in dark mode.</p><Jidoka.UI.Button.button>Review</Jidoka.UI.Button.button> <Jidoka.UI.Badge.badge tone=\"danger\">Blocked</Jidoka.UI.Badge.badge>"
+        ]
+      },
+      %Variation{
+        id: :colorblind_light,
+        description: "Success is blue and danger is orange. Status shapes stay.",
+        attributes: %{mode: "light", palette: "colorblind"},
+        slots: [
+          "<p><Jidoka.UI.Feedback.status_indicator state=\"current\" /> <Jidoka.UI.Feedback.status_indicator state=\"failed\" label=\"Scan failed\" /></p><Jidoka.UI.Button.button variant=\"danger\">Delete</Jidoka.UI.Button.button>"
+        ]
       }
     ]
   end

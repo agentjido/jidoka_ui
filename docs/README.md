@@ -21,6 +21,10 @@
 ## Reference
 
 - [External component and block catalogs](reference/external-ui-catalogs.md)
+- [Design systems for inspiration](reference/design-system-inspiration.md)
+- [Keyboard contracts](reference/keyboard-contracts.md) give the keys, roles,
+  and focus model of each interactive component.
+- [Design system hill climb for Jido applications](plans/2026-12-05-design-system-hill-climb.md)
   indexes Petal, Flowbite, Flowbite Blocks, and Mishka Chelekom.
 - [Jidoka UI design standards](inbox/docs/design-standards.md) describe the
   shared surfaces, color modes, and spacing.
