@@ -11,7 +11,8 @@ defmodule JidokaUIStorybook.EmptyStateStory do
         description: "First run: name the event that fills the list.",
         attributes: %{
           title: "No cases yet",
-          description: "A case opens when an agent flags a release for review. Set up a watch to start."
+          description:
+            "A case opens when an agent flags a release for review. Set up a watch to start."
         },
         slots: [
           "<:visual><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 13h5l1.5 2.5h5L16 13h5\"/><path d=\"M5.5 5h13L21 13v6H3v-6Z\"/></svg></:visual>",

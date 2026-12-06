@@ -40,6 +40,12 @@ defmodule Jidoka.UI.Chelekom.Toast do
     doc: "Stable key: re-triggering refreshes the matching toast instead of stacking a duplicate"
   )
 
+  attr(:politeness, :string,
+    default: "polite",
+    values: ~w(polite assertive),
+    doc: "The viewport live region politeness"
+  )
+
   attr(:class, :any, default: nil, doc: "Extra classes for the root")
   attr(:trigger_class, :any, default: nil, doc: "Extra classes for the trigger button part")
 
@@ -91,7 +97,7 @@ defmodule Jidoka.UI.Chelekom.Toast do
       <ol
         data-part="viewport"
         tabindex="-1"
-        aria-live="polite"
+        aria-live={@politeness}
         aria-atomic="false"
         class={["chelekom-toast__viewport", @viewport_class]}
       >

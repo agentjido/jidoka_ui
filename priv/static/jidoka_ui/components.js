@@ -239,3 +239,65 @@ export const JidokaReorder = {
     this.clearTarget();
   },
 };
+
+// C7: moves focus to the next item whose text starts with the typed letters.
+// Letters typed within 500ms build one search string.
+export const JidokaTypeahead = {
+  mounted() {
+    this.query = "";
+    this.onKeydown = (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1 || event.key === " ") return;
+      const selector = this.el.dataset.item || "[role=treeitem]";
+      const current = event.target.closest(selector);
+      if (!current || !this.el.contains(current)) return;
+
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => (this.query = ""), 500);
+      this.query += event.key.toLowerCase();
+
+      const items = [...this.el.querySelectorAll(selector)].filter((item) => item.getClientRects().length);
+      const start = items.indexOf(current) + (this.query.length === 1 ? 1 : 0);
+      const ordered = items.slice(start).concat(items.slice(0, start));
+      const text = (item) =>
+        (item.querySelector("[data-part=label-text], [data-part=label]") || item).textContent.trim().toLowerCase();
+      const match = ordered.find((item) => text(item).startsWith(this.query));
+      if (!match) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      // Let the owning widget move focus, so it keeps its own roving state.
+      const handled = !match.dispatchEvent(new CustomEvent("jidoka:focus-item", { bubbles: true, cancelable: true }));
+      if (handled) return;
+      for (const item of items) item.setAttribute("tabindex", item === match ? "0" : "-1");
+      match.focus();
+    };
+    this.el.addEventListener("keydown", this.onKeydown, true);
+  },
+
+  destroyed() {
+    clearTimeout(this.timer);
+    this.el.removeEventListener("keydown", this.onKeydown, true);
+  },
+};
+
+// C15: opens the shortcut help dialog when the user types "?" outside a text field.
+export const JidokaShortcutHelp = {
+  mounted() {
+    this.onKeydown = (event) => {
+      if (event.key !== "?" || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      const field = event.target.closest?.("input, textarea, select, [role=textbox], [role=combobox], [role=searchbox]");
+      if (field || event.target.isContentEditable) return;
+      const trigger = this.el.querySelector("[data-part=trigger]");
+      if (!trigger || trigger.getAttribute("aria-expanded") === "true") return;
+
+      event.preventDefault();
+      trigger.click();
+    };
+    window.addEventListener("keydown", this.onKeydown);
+    this.el.querySelector("[data-part=trigger]")?.setAttribute("aria-keyshortcuts", "Shift+?");
+  },
+
+  destroyed() {
+    window.removeEventListener("keydown", this.onKeydown);
+  },
+};

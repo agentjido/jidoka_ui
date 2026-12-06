@@ -129,8 +129,9 @@ const ToggleGroup = {
     const items = this.enabledItems();
     const idx = items.indexOf(e.target.closest('[data-part="item"]'));
     if (idx < 0) return;
-    const next = this.vertical ? "ArrowDown" : "ArrowRight";
-    const prev = this.vertical ? "ArrowUp" : "ArrowLeft";
+    const rtl = !this.vertical && getComputedStyle(this.el).direction === "rtl";
+    const next = this.vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    const prev = this.vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
     let target = null;
     if (e.key === next) {
       target = items[this.loop ? (idx + 1) % items.length : Math.min(items.length - 1, idx + 1)];

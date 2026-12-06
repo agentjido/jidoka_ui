@@ -1,6 +1,6 @@
 import { chelekomHooks } from "./chelekom.js";
 import { JidokaChatComposer, JidokaChatTranscript } from "./chat.js";
-import { JidokaClearField, JidokaCommand, JidokaLocalTime, JidokaLogViewport, JidokaReorder, JidokaSectionNav } from "./components.js";
+import { JidokaClearField, JidokaCommand, JidokaLocalTime, JidokaLogViewport, JidokaReorder, JidokaSectionNav, JidokaShortcutHelp, JidokaTypeahead } from "./components.js";
 
 const { ContextMenu, Drawer, HeadlessCarousel, HeadlessCombobox, Popover } = chelekomHooks;
 
@@ -194,6 +194,8 @@ export const hooks = {
   JidokaLogViewport,
   JidokaReorder,
   JidokaSectionNav,
+  JidokaShortcutHelp,
+  JidokaTypeahead,
 };
 
 export default hooks;

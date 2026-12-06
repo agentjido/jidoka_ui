@@ -160,8 +160,9 @@ const Menubar = {
   // ---- keyboard -------------------------------------------------------------
 
   onTriggerKey(e, i) {
-    const next = this.vertical ? "ArrowDown" : "ArrowRight";
-    const prev = this.vertical ? "ArrowUp" : "ArrowLeft";
+    const rtl = !this.vertical && getComputedStyle(this.el).direction === "rtl";
+    const next = this.vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    const prev = this.vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
     const openKey = this.vertical ? "ArrowRight" : "ArrowDown";
 
     if (e.key === next) {
@@ -233,7 +234,8 @@ const Menubar = {
     } else if (!this.vertical && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
       // hop to the adjacent top-level menu from inside a popup
       e.preventDefault();
-      this.step(i, e.key === "ArrowRight" ? +1 : -1);
+      const rtl = getComputedStyle(this.el).direction === "rtl";
+      this.step(i, (e.key === "ArrowRight") !== rtl ? +1 : -1);
     }
   },
 

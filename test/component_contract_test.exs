@@ -287,9 +287,11 @@ defmodule Jidoka.UI.ComponentContractTest do
 
     assert html =~ ~s(data-jidoka-palette="plum")
 
-    css = File.read!(Path.expand("../priv/static/jidoka_ui.css", __DIR__))
+    alias Jidoka.UI.Tokens.{Color, Stylesheet}
+    css = Stylesheet.read(Path.expand("../priv/static/jidoka_ui.css", __DIR__))
     assert css =~ ~s(.jidoka-ui[data-jidoka-palette="plum"])
-    assert css =~ "--jidoka-accent-dark: hsl(306 38% 50%);"
+    {:ok, plum} = Color.eval("hsl(306 38% 50%)", :dark)
+    assert css =~ "--jidoka-accent-dark: #{Color.to_hex(plum)};"
   end
 
   test "table controls expose one sort direction and support a mixed visible selection" do

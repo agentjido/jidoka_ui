@@ -154,8 +154,11 @@ defmodule JidokaUIStorybook.Recipe do
     |> String.split("`")
     |> Enum.with_index()
     |> Enum.map(fn
-      {part, index} when rem(index, 2) == 1 -> ["<code>", Phoenix.HTML.html_escape(part) |> Phoenix.HTML.safe_to_string(), "</code>"]
-      {part, _index} -> Phoenix.HTML.html_escape(part) |> Phoenix.HTML.safe_to_string()
+      {part, index} when rem(index, 2) == 1 ->
+        ["<code>", Phoenix.HTML.html_escape(part) |> Phoenix.HTML.safe_to_string(), "</code>"]
+
+      {part, _index} ->
+        Phoenix.HTML.html_escape(part) |> Phoenix.HTML.safe_to_string()
     end)
     |> IO.iodata_to_binary()
     |> Phoenix.HTML.raw()
@@ -179,7 +182,11 @@ defmodule JidokaUIStorybook.Recipe do
 
   def recipe(assigns) do
     ~H"""
-    <section class="jidoka-recipe" id={"recipe-" <> @recipe.id} aria-labelledby={"recipe-" <> @recipe.id <> "-title"}>
+    <section
+      class="jidoka-recipe"
+      id={"recipe-" <> @recipe.id}
+      aria-labelledby={"recipe-" <> @recipe.id <> "-title"}
+    >
       <header class="jidoka-recipe__head">
         <div>
           <h2 id={"recipe-" <> @recipe.id <> "-title"}>{@recipe.name}</h2>
@@ -207,8 +214,7 @@ defmodule JidokaUIStorybook.Recipe do
             title={@recipe.name <> " preview"}
             loading="lazy"
             src={preview_src(@recipe, @theme)}
-          >
-          </iframe>
+          ></iframe>
           <Jidoka.UI.Navigation.link patch={"/storybook/" <> @recipe.path}>Open the story</Jidoka.UI.Navigation.link>
         </:panel>
         <:panel value="source">
@@ -219,7 +225,9 @@ defmodule JidokaUIStorybook.Recipe do
           <p :if={@recipe.events == []}>This block sends no host events in its story.</p>
           <Jidoka.UI.Table.table :if={@recipe.events != []} label={@recipe.name <> " host events"}>
             <thead>
-              <tr><th scope="col">Event</th><th scope="col">Sent by</th><th scope="col">Values</th></tr>
+              <tr>
+                <th scope="col">Event</th><th scope="col">Sent by</th><th scope="col">Values</th>
+              </tr>
             </thead>
             <tbody>
               <tr :for={event <- @recipe.events}>
@@ -230,8 +238,12 @@ defmodule JidokaUIStorybook.Recipe do
                   <span :if={!event.doc && event.values != []}>
                     <code>{"%{" <> Enum.map_join(event.values, ", ", &~s("#{&1}" => _)) <> "}"}</code>
                   </span>
-                  <span :if={!event.doc && event.values == [] && event.trigger in ~w(phx-submit phx-change)}>Form params</span>
-                  <span :if={!event.doc && event.values == [] && event.trigger not in ~w(phx-submit phx-change)}>No values. See the story for the payload.</span>
+                  <span :if={
+                    !event.doc && event.values == [] && event.trigger in ~w(phx-submit phx-change)
+                  }>Form params</span>
+                  <span :if={
+                    !event.doc && event.values == [] && event.trigger not in ~w(phx-submit phx-change)
+                  }>No values. See the story for the payload.</span>
                 </td>
               </tr>
             </tbody>
@@ -257,8 +269,11 @@ defmodule JidokaUIStorybook.Recipe do
   defp install(recipe) do
     usage =
       case recipe[:module] do
-        nil -> "<UI.Theme.scope>\n  <%!-- Paste the block source here. --%>\n</UI.Theme.scope>"
-        module -> "<UI.Theme.scope>\n  <#{String.replace(module, "Jidoka.UI.", "UI.")}.#{recipe.function} ... />\n</UI.Theme.scope>"
+        nil ->
+          "<UI.Theme.scope>\n  <%!-- Paste the block source here. --%>\n</UI.Theme.scope>"
+
+        module ->
+          "<UI.Theme.scope>\n  <#{String.replace(module, "Jidoka.UI.", "UI.")}.#{recipe.function} ... />\n</UI.Theme.scope>"
       end
 
     """

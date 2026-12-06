@@ -203,8 +203,26 @@ defmodule Jidoka.UI.Field do
   attr(:checked, :boolean, default: nil)
   attr(:disabled, :boolean, default: false)
   attr(:required, :boolean, default: false)
+
+  attr(:optional, :boolean,
+    default: false,
+    doc: "Adds \"(optional)\" to the label. Mark optional fields, not required ones."
+  )
+
+  attr(:counter, :boolean,
+    default: false,
+    doc: "Shows the character count. Give `maxlength` to show the limit."
+  )
+
+  attr(:loading, :boolean, default: false, doc: "Shows a busy indicator in the control.")
   attr(:class, :any, default: nil, doc: "Extra classes on the field wrapper.")
   attr(:control_class, :any, default: nil, doc: "Extra classes on the native control.")
+
+  slot(:leading,
+    doc: "A decorative visual or short text before the value, such as an icon or a unit."
+  )
+
+  slot(:trailing, doc: "A decorative visual or short text after the value.")
 
   attr(:rest, :global,
     include:
@@ -229,7 +247,19 @@ defmodule Jidoka.UI.Field do
       |> assign(errors: assigns.errors || [])
       |> assign_new(:control_id, fn -> assigns.id || assigns.name end)
 
-    assigns = assign(assigns, :described_by, described_by(assigns))
+    assigns =
+      assigns
+      |> assign_new(:leading, fn -> [] end)
+      |> assign_new(:trailing, fn -> [] end)
+      |> assign_new(:optional, fn -> false end)
+      |> assign_new(:counter, fn -> false end)
+      |> assign_new(:loading, fn -> false end)
+
+    assigns =
+      assign(assigns,
+        described_by: described_by(assigns),
+        adorned: assigns.leading != [] or assigns.trailing != [] or assigns.loading
+      )
 
     ~H"""
     <input
@@ -248,10 +278,35 @@ defmodule Jidoka.UI.Field do
         class={@type in ["checkbox", "radio"] && "jidoka-field__choice"}
       >
         <.control :if={@type in ["checkbox", "radio"]} {assigns} />
-        {@label}
+        {@label}<span :if={@optional} class="jidoka-field__optional"> (optional)</span>
       </label>
-      <.control :if={!@label or @type not in ["checkbox", "radio"]} {assigns} />
+      <div
+        :if={(!@label or @type not in ["checkbox", "radio"]) and @adorned}
+        class="jidoka-input-adorned"
+        data-loading={@loading}
+      >
+        <span :if={@leading != []} class="jidoka-input-adorned__leading" aria-hidden="true">
+          {render_slot(@leading)}
+        </span>
+        <.control {assigns} />
+        <span :if={@trailing != []} class="jidoka-input-adorned__trailing" aria-hidden="true">
+          {render_slot(@trailing)}
+        </span>
+        <span :if={@loading} class="jidoka-input-adorned__loader" role="status">
+          <span class="jidoka-button__spinner" aria-hidden="true"></span>
+          <span class="jidoka-visually-hidden">Loading</span>
+        </span>
+      </div>
+      <.control :if={(!@label or @type not in ["checkbox", "radio"]) and !@adorned} {assigns} />
       <p :if={@description} id={"#{@control_id}-help"} class="jidoka-field__help">{@description}</p>
+      <p
+        :if={@counter}
+        id={"#{@control_id}-count"}
+        class="jidoka-field__count jidoka-numeric"
+        data-over={over_limit?(@value, @rest[:maxlength]) && "true"}
+      >
+        {count_text(@value, @rest[:maxlength])}
+      </p>
       <ul :if={@errors != []} id={"#{@control_id}-errors"} class="jidoka-field__errors">
         <li :for={error <- @errors}>{error}</li>
       </ul>
@@ -332,7 +387,8 @@ defmodule Jidoka.UI.Field do
   defp described_by(assigns) do
     [
       assigns.description && "#{assigns.control_id}-help",
-      assigns.errors != [] && "#{assigns.control_id}-errors"
+      assigns.errors != [] && "#{assigns.control_id}-errors",
+      assigns[:counter] && "#{assigns.control_id}-count"
     ]
     |> Enum.filter(& &1)
     |> case do
@@ -340,6 +396,34 @@ defmodule Jidoka.UI.Field do
       ids -> Enum.join(ids, " ")
     end
   end
+
+  defp over_limit?(value, max) do
+    case limit(max) do
+      nil -> false
+      limit -> value |> to_string() |> String.length() > limit
+    end
+  end
+
+  defp count_text(value, max) do
+    count = value |> to_string() |> String.length()
+
+    case limit(max) do
+      nil -> "#{count} characters"
+      limit -> "#{count} of #{limit} characters"
+    end
+  end
+
+  # A `maxlength` that is not a whole number gives no limit, as in the browser.
+  defp limit(max) when is_integer(max) and max >= 0, do: max
+
+  defp limit(max) when is_binary(max) do
+    case Integer.parse(String.trim(max)) do
+      {limit, ""} when limit >= 0 -> limit
+      _other -> nil
+    end
+  end
+
+  defp limit(_max), do: nil
 
   defp control_value("checkbox", _value), do: "true"
   defp control_value("file", _value), do: nil

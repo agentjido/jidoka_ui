@@ -63,6 +63,16 @@ export default {
     this.el.addEventListener("keydown", this.onKeyDown);
     this.el.addEventListener("focusout", this.onFocusOut);
 
+    // Other hooks (such as JidokaTypeahead) ask the tree to move focus, so the
+    // tree keeps its roving tab stop and focus ring in step.
+    this.onFocusItem = (e) => {
+      const item = e.target.closest(SELECT.item);
+      if (!item || !this.el.contains(item)) return;
+      e.preventDefault();
+      this.focus(item);
+    };
+    this.el.addEventListener("jidoka:focus-item", this.onFocusItem);
+
     if (this.opts.clearOnOutsideClick) {
       document.addEventListener("click", this.onOutside);
     }
@@ -113,6 +123,7 @@ export default {
     this.el.removeEventListener("click", this.onClick);
     this.el.removeEventListener("keydown", this.onKeyDown);
     this.el.removeEventListener("focusout", this.onFocusOut);
+    this.el.removeEventListener("jidoka:focus-item", this.onFocusItem);
     document.removeEventListener("click", this.onOutside);
   },
 

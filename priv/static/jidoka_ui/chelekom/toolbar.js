@@ -74,8 +74,9 @@ const Toolbar = {
     const cur = items.indexOf(target);
     if (cur < 0) return;
 
-    const next = this.vertical ? "ArrowDown" : "ArrowRight";
-    const prev = this.vertical ? "ArrowUp" : "ArrowLeft";
+    const rtl = !this.vertical && getComputedStyle(this.el).direction === "rtl";
+    const next = this.vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    const prev = this.vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
 
     // a text input keeps its own cursor movement; only navigate at the boundaries
     if (target.matches('[data-part="input"]') && (e.key === next || e.key === prev)) {

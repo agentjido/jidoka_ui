@@ -83,6 +83,13 @@ defmodule Jidoka.UI.Controls do
   attr(:description, :string, default: nil)
   attr(:errors, :list, default: [])
   attr(:empty_label, :string, default: "No matches")
+
+  attr(:loading, :boolean,
+    default: false,
+    doc: "Show the async loading row while the host fetches options."
+  )
+
+  attr(:loading_label, :string, default: "Loading options")
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
@@ -144,6 +151,10 @@ defmodule Jidoka.UI.Controls do
         </:option>
         <:empty>{@empty_label}</:empty>
       </Combobox.combobox>
+      <p role="status" class="jidoka-combobox__loading" data-loading={@loading && "true"}>
+        <span :if={@loading} class="jidoka-button__spinner" aria-hidden="true"></span>
+        {if @loading, do: @loading_label}
+      </p>
       <p :if={@description} id={@id <> "-help"} class="jidoka-field__help">{@description}</p>
       <ul :if={@errors != []} id={@id <> "-errors"} class="jidoka-field__errors">
         <li :for={error <- @errors}>{error}</li>
@@ -155,6 +166,12 @@ defmodule Jidoka.UI.Controls do
   @doc "Lists form errors with optional links that move the user to each field."
   attr(:id, :string, required: true)
   attr(:title, :string, default: "Check the form")
+
+  attr(:focus, :boolean,
+    default: false,
+    doc: "Move focus to the summary when it shows errors, such as after a failed submit."
+  )
+
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
@@ -165,7 +182,12 @@ defmodule Jidoka.UI.Controls do
   def validation_summary(assigns) do
     ~H"""
     <div id={@id} class={["jidoka-validation", @class]} aria-live="polite" {@rest}>
-      <div :if={@error != []}>
+      <div
+        :if={@error != []}
+        id={@id <> "-errors"}
+        tabindex={@focus && "-1"}
+        phx-mounted={@focus && Phoenix.LiveView.JS.focus()}
+      >
         <strong>{@title}</strong>
         <ul>
           <li :for={error <- @error}>

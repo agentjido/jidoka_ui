@@ -1,0 +1,2022 @@
+{
+  "color": [
+    {
+      "group": "color",
+      "name": "--jidoka-accent-light",
+      "values": {
+        "amethyst": {
+          "dark": "#712fbc",
+          "light": "#712fbc"
+        },
+        "colorblind": {
+          "dark": "#0856af",
+          "light": "#0856af"
+        },
+        "ember": {
+          "dark": "#b1480b",
+          "light": "#b1480b"
+        },
+        "forest": {
+          "dark": "#16744b",
+          "light": "#16744b"
+        },
+        "high-contrast": {
+          "dark": "#0645ad",
+          "light": "#0645ad"
+        },
+        "ocean": {
+          "dark": "#0a748a",
+          "light": "#0a748a"
+        },
+        "plum": {
+          "dark": "#9e4796",
+          "light": "#9e4796"
+        },
+        "rosewood": {
+          "dark": "#b52651",
+          "light": "#b52651"
+        },
+        "standard": {
+          "dark": "#0856af",
+          "light": "#0856af"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-accent-dark",
+      "values": {
+        "amethyst": {
+          "dark": "#8548ca",
+          "light": "#8548ca"
+        },
+        "colorblind": {
+          "dark": "#116dd6",
+          "light": "#116dd6"
+        },
+        "ember": {
+          "dark": "#b54e11",
+          "light": "#b54e11"
+        },
+        "forest": {
+          "dark": "#1c7f54",
+          "light": "#1c7f54"
+        },
+        "high-contrast": {
+          "dark": "#9ccaff",
+          "light": "#9ccaff"
+        },
+        "ocean": {
+          "dark": "#10788d",
+          "light": "#10788d"
+        },
+        "plum": {
+          "dark": "#b04fa6",
+          "light": "#b04fa6"
+        },
+        "rosewood": {
+          "dark": "#c42958",
+          "light": "#c42958"
+        },
+        "standard": {
+          "dark": "#116dd6",
+          "light": "#116dd6"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-ring-light",
+      "values": {
+        "amethyst": {
+          "dark": "#803bce",
+          "light": "#803bce"
+        },
+        "colorblind": {
+          "dark": "#0b67d0",
+          "light": "#0b67d0"
+        },
+        "ember": {
+          "dark": "#ce540d",
+          "light": "#ce540d"
+        },
+        "forest": {
+          "dark": "#1b8d5c",
+          "light": "#1b8d5c"
+        },
+        "high-contrast": {
+          "dark": "#0645ad",
+          "light": "#0645ad"
+        },
+        "ocean": {
+          "dark": "#0c88a1",
+          "light": "#0c88a1"
+        },
+        "plum": {
+          "dark": "#b54aaa",
+          "light": "#b54aaa"
+        },
+        "rosewood": {
+          "dark": "#ca2b5b",
+          "light": "#ca2b5b"
+        },
+        "standard": {
+          "dark": "#0b67d0",
+          "light": "#0b67d0"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-ring-dark",
+      "values": {
+        "amethyst": {
+          "dark": "#ba90ea",
+          "light": "#ba90ea"
+        },
+        "colorblind": {
+          "dark": "#74b3fb",
+          "light": "#74b3fb"
+        },
+        "ember": {
+          "dark": "#f8a862",
+          "light": "#f8a862"
+        },
+        "forest": {
+          "dark": "#54dea2",
+          "light": "#54dea2"
+        },
+        "high-contrast": {
+          "dark": "#ffd33d",
+          "light": "#ffd33d"
+        },
+        "ocean": {
+          "dark": "#41d3f1",
+          "light": "#41d3f1"
+        },
+        "plum": {
+          "dark": "#e694de",
+          "light": "#e694de"
+        },
+        "rosewood": {
+          "dark": "#eb84a3",
+          "light": "#eb84a3"
+        },
+        "standard": {
+          "dark": "#74b3fb",
+          "light": "#74b3fb"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-canvas",
+      "values": {
+        "amethyst": {
+          "dark": "#16101e",
+          "light": "#f5f2f8"
+        },
+        "colorblind": {
+          "dark": "#191c1b",
+          "light": "#f3f5f7"
+        },
+        "ember": {
+          "dark": "#1e1610",
+          "light": "#f8f5f2"
+        },
+        "forest": {
+          "dark": "#101e18",
+          "light": "#f2f8f5"
+        },
+        "high-contrast": {
+          "dark": "#000000",
+          "light": "#ffffff"
+        },
+        "ocean": {
+          "dark": "#101a1e",
+          "light": "#f2f6f8"
+        },
+        "plum": {
+          "dark": "#1e101c",
+          "light": "#f8f2f7"
+        },
+        "rosewood": {
+          "dark": "#1e1013",
+          "light": "#f8f2f3"
+        },
+        "standard": {
+          "dark": "#191c1b",
+          "light": "#f3f5f7"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-work-plane",
+      "values": {
+        "amethyst": {
+          "dark": "#211929",
+          "light": "#ffffff"
+        },
+        "colorblind": {
+          "dark": "#222624",
+          "light": "#ffffff"
+        },
+        "ember": {
+          "dark": "#292119",
+          "light": "#ffffff"
+        },
+        "forest": {
+          "dark": "#192922",
+          "light": "#ffffff"
+        },
+        "high-contrast": {
+          "dark": "#0a0c0e",
+          "light": "#ffffff"
+        },
+        "ocean": {
+          "dark": "#192529",
+          "light": "#ffffff"
+        },
+        "plum": {
+          "dark": "#291928",
+          "light": "#ffffff"
+        },
+        "rosewood": {
+          "dark": "#29191c",
+          "light": "#ffffff"
+        },
+        "standard": {
+          "dark": "#222624",
+          "light": "#ffffff"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-well",
+      "values": {
+        "amethyst": {
+          "dark": "#1c1523",
+          "light": "#ede9f1"
+        },
+        "colorblind": {
+          "dark": "#272c29",
+          "light": "#edf0f3"
+        },
+        "ember": {
+          "dark": "#231c15",
+          "light": "#f1ede9"
+        },
+        "forest": {
+          "dark": "#15231d",
+          "light": "#e9f1ee"
+        },
+        "high-contrast": {
+          "dark": "#16191c",
+          "light": "#eef1f4"
+        },
+        "ocean": {
+          "dark": "#151f23",
+          "light": "#e9eff1"
+        },
+        "plum": {
+          "dark": "#231521",
+          "light": "#f1e9f0"
+        },
+        "rosewood": {
+          "dark": "#231518",
+          "light": "#f1e9eb"
+        },
+        "standard": {
+          "dark": "#272c29",
+          "light": "#edf0f3"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-floating",
+      "values": {
+        "amethyst": {
+          "dark": "#2b2234",
+          "light": "#ffffff"
+        },
+        "colorblind": {
+          "dark": "#2c312e",
+          "light": "#ffffff"
+        },
+        "ember": {
+          "dark": "#342b22",
+          "light": "#ffffff"
+        },
+        "forest": {
+          "dark": "#22342d",
+          "light": "#ffffff"
+        },
+        "high-contrast": {
+          "dark": "#16191c",
+          "light": "#ffffff"
+        },
+        "ocean": {
+          "dark": "#223034",
+          "light": "#ffffff"
+        },
+        "plum": {
+          "dark": "#342233",
+          "light": "#ffffff"
+        },
+        "rosewood": {
+          "dark": "#342226",
+          "light": "#ffffff"
+        },
+        "standard": {
+          "dark": "#2c312e",
+          "light": "#ffffff"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-border",
+      "values": {
+        "amethyst": {
+          "dark": "#443a50",
+          "light": "#d6cfde"
+        },
+        "colorblind": {
+          "dark": "#3c4540",
+          "light": "#cfd5da"
+        },
+        "ember": {
+          "dark": "#50443a",
+          "light": "#ded6cf"
+        },
+        "forest": {
+          "dark": "#3a5046",
+          "light": "#cfded7"
+        },
+        "high-contrast": {
+          "dark": "#858f99",
+          "light": "#6b7480"
+        },
+        "ocean": {
+          "dark": "#3a4a50",
+          "light": "#cfdade"
+        },
+        "plum": {
+          "dark": "#503a4e",
+          "light": "#decfdc"
+        },
+        "rosewood": {
+          "dark": "#503a3e",
+          "light": "#decfd2"
+        },
+        "standard": {
+          "dark": "#3c4540",
+          "light": "#cfd5da"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-control-border",
+      "values": {
+        "amethyst": {
+          "dark": "#89799a",
+          "light": "#746685"
+        },
+        "colorblind": {
+          "dark": "#79859a",
+          "light": "#667385"
+        },
+        "ember": {
+          "dark": "#9a8979",
+          "light": "#857466"
+        },
+        "forest": {
+          "dark": "#799a8c",
+          "light": "#668577"
+        },
+        "high-contrast": {
+          "dark": "#d0d7de",
+          "light": "#1f252b"
+        },
+        "ocean": {
+          "dark": "#79919a",
+          "light": "#667c85"
+        },
+        "plum": {
+          "dark": "#9a7997",
+          "light": "#856681"
+        },
+        "rosewood": {
+          "dark": "#9a7980",
+          "light": "#85666c"
+        },
+        "standard": {
+          "dark": "#79859a",
+          "light": "#667385"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-text",
+      "values": {
+        "amethyst": {
+          "dark": "#e8e3ed",
+          "light": "#28242e"
+        },
+        "colorblind": {
+          "dark": "#e6ebe8",
+          "light": "#242930"
+        },
+        "ember": {
+          "dark": "#ede8e3",
+          "light": "#2e2824"
+        },
+        "forest": {
+          "dark": "#e3ede9",
+          "light": "#242e29"
+        },
+        "high-contrast": {
+          "dark": "#ffffff",
+          "light": "#0a0c0e"
+        },
+        "ocean": {
+          "dark": "#e3eaed",
+          "light": "#242b2e"
+        },
+        "plum": {
+          "dark": "#ede3ec",
+          "light": "#2e242d"
+        },
+        "rosewood": {
+          "dark": "#ede3e5",
+          "light": "#2e2426"
+        },
+        "standard": {
+          "dark": "#e6ebe8",
+          "light": "#242930"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-muted",
+      "values": {
+        "amethyst": {
+          "dark": "#b4a9c1",
+          "light": "#5b5068"
+        },
+        "colorblind": {
+          "dark": "#a9b4ad",
+          "light": "#515a63"
+        },
+        "ember": {
+          "dark": "#c1b4a9",
+          "light": "#685b50"
+        },
+        "forest": {
+          "dark": "#a9c1b7",
+          "light": "#50685d"
+        },
+        "high-contrast": {
+          "dark": "#d6dce2",
+          "light": "#2b3138"
+        },
+        "ocean": {
+          "dark": "#a9bbc1",
+          "light": "#506168"
+        },
+        "plum": {
+          "dark": "#c1a9bf",
+          "light": "#685065"
+        },
+        "rosewood": {
+          "dark": "#c1a9ae",
+          "light": "#685055"
+        },
+        "standard": {
+          "dark": "#a9b4ad",
+          "light": "#515a63"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-accent",
+      "values": {
+        "amethyst": {
+          "dark": "#8548ca",
+          "light": "#712fbc"
+        },
+        "colorblind": {
+          "dark": "#116dd6",
+          "light": "#0856af"
+        },
+        "ember": {
+          "dark": "#b54e11",
+          "light": "#b1480b"
+        },
+        "forest": {
+          "dark": "#1c7f54",
+          "light": "#16744b"
+        },
+        "high-contrast": {
+          "dark": "#9ccaff",
+          "light": "#0645ad"
+        },
+        "ocean": {
+          "dark": "#10788d",
+          "light": "#0a748a"
+        },
+        "plum": {
+          "dark": "#b04fa6",
+          "light": "#9e4796"
+        },
+        "rosewood": {
+          "dark": "#c42958",
+          "light": "#b52651"
+        },
+        "standard": {
+          "dark": "#116dd6",
+          "light": "#0856af"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-accent-hover",
+      "values": {
+        "amethyst": {
+          "dark": "#713dac",
+          "light": "#6028a0"
+        },
+        "colorblind": {
+          "dark": "#0e5db6",
+          "light": "#074995"
+        },
+        "ember": {
+          "dark": "#9a420e",
+          "light": "#973d0a"
+        },
+        "forest": {
+          "dark": "#186c47",
+          "light": "#136240"
+        },
+        "high-contrast": {
+          "dark": "#c2deff",
+          "light": "#05388c"
+        },
+        "ocean": {
+          "dark": "#0e6678",
+          "light": "#096375"
+        },
+        "plum": {
+          "dark": "#96438d",
+          "light": "#873c7f"
+        },
+        "rosewood": {
+          "dark": "#a7234b",
+          "light": "#9a2145"
+        },
+        "standard": {
+          "dark": "#0e5db6",
+          "light": "#074995"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-on-accent",
+      "values": {
+        "amethyst": {
+          "dark": "#ffffff",
+          "light": "#ffffff"
+        },
+        "colorblind": {
+          "dark": "#ffffff",
+          "light": "#ffffff"
+        },
+        "ember": {
+          "dark": "#ffffff",
+          "light": "#ffffff"
+        },
+        "forest": {
+          "dark": "#ffffff",
+          "light": "#ffffff"
+        },
+        "high-contrast": {
+          "dark": "#0a0c0e",
+          "light": "#ffffff"
+        },
+        "ocean": {
+          "dark": "#ffffff",
+          "light": "#ffffff"
+        },
+        "plum": {
+          "dark": "#ffffff",
+          "light": "#ffffff"
+        },
+        "rosewood": {
+          "dark": "#ffffff",
+          "light": "#ffffff"
+        },
+        "standard": {
+          "dark": "#ffffff",
+          "light": "#ffffff"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-accent-ink",
+      "values": {
+        "amethyst": {
+          "dark": "#ba90ea",
+          "light": "#712fbc"
+        },
+        "colorblind": {
+          "dark": "#74b3fb",
+          "light": "#0856af"
+        },
+        "ember": {
+          "dark": "#f8a862",
+          "light": "#b1480b"
+        },
+        "forest": {
+          "dark": "#54dea2",
+          "light": "#16744b"
+        },
+        "high-contrast": {
+          "dark": "#9ccaff",
+          "light": "#0645ad"
+        },
+        "ocean": {
+          "dark": "#41d3f1",
+          "light": "#0a748a"
+        },
+        "plum": {
+          "dark": "#e694de",
+          "light": "#9e4796"
+        },
+        "rosewood": {
+          "dark": "#eb84a3",
+          "light": "#b52651"
+        },
+        "standard": {
+          "dark": "#74b3fb",
+          "light": "#0856af"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-header",
+      "values": {
+        "amethyst": {
+          "dark": "#301c47",
+          "light": "#382e61"
+        },
+        "colorblind": {
+          "dark": "#172d43",
+          "light": "#19395d"
+        },
+        "ember": {
+          "dark": "#412310",
+          "light": "#4c352c"
+        },
+        "forest": {
+          "dark": "#123325",
+          "light": "#1d423f"
+        },
+        "high-contrast": {
+          "dark": "#000000",
+          "light": "#0a0c0e"
+        },
+        "ocean": {
+          "dark": "#102f37",
+          "light": "#1a4252"
+        },
+        "plum": {
+          "dark": "#411f3e",
+          "light": "#463555"
+        },
+        "rosewood": {
+          "dark": "#431622",
+          "light": "#4d2b41"
+        },
+        "standard": {
+          "dark": "#172d43",
+          "light": "#19395d"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-on-header",
+      "values": {
+        "amethyst": {
+          "dark": "#f7faff",
+          "light": "#f7faff"
+        },
+        "colorblind": {
+          "dark": "#f7faff",
+          "light": "#f7faff"
+        },
+        "ember": {
+          "dark": "#f7faff",
+          "light": "#f7faff"
+        },
+        "forest": {
+          "dark": "#f7faff",
+          "light": "#f7faff"
+        },
+        "high-contrast": {
+          "dark": "#f7faff",
+          "light": "#f7faff"
+        },
+        "ocean": {
+          "dark": "#f7faff",
+          "light": "#f7faff"
+        },
+        "plum": {
+          "dark": "#f7faff",
+          "light": "#f7faff"
+        },
+        "rosewood": {
+          "dark": "#f7faff",
+          "light": "#f7faff"
+        },
+        "standard": {
+          "dark": "#f7faff",
+          "light": "#f7faff"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-on-header-muted",
+      "values": {
+        "amethyst": {
+          "dark": "#c7c5d3",
+          "light": "#c9c9d9"
+        },
+        "colorblind": {
+          "dark": "#c1c9d2",
+          "light": "#c2ccd8"
+        },
+        "ember": {
+          "dark": "#cbc6c6",
+          "light": "#cecbcc"
+        },
+        "forest": {
+          "dark": "#c0cacb",
+          "light": "#c3ced1"
+        },
+        "high-contrast": {
+          "dark": "#bcbec2",
+          "light": "#bec1c5"
+        },
+        "ocean": {
+          "dark": "#c0c9cf",
+          "light": "#c2ced5"
+        },
+        "plum": {
+          "dark": "#cbc5d1",
+          "light": "#cccbd6"
+        },
+        "rosewood": {
+          "dark": "#ccc3ca",
+          "light": "#cec8d1"
+        },
+        "standard": {
+          "dark": "#c1c9d2",
+          "light": "#c2ccd8"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-hover-surface",
+      "values": {
+        "amethyst": {
+          "dark": "rgb(232 227 237 / 8%)",
+          "light": "rgb(40 36 46 / 8%)"
+        },
+        "colorblind": {
+          "dark": "rgb(230 235 232 / 8%)",
+          "light": "rgb(36 41 48 / 8%)"
+        },
+        "ember": {
+          "dark": "rgb(237 232 227 / 8%)",
+          "light": "rgb(46 40 36 / 8%)"
+        },
+        "forest": {
+          "dark": "rgb(227 237 233 / 8%)",
+          "light": "rgb(36 46 41 / 8%)"
+        },
+        "high-contrast": {
+          "dark": "rgb(255 255 255 / 8%)",
+          "light": "rgb(10 12 14 / 8%)"
+        },
+        "ocean": {
+          "dark": "rgb(227 234 237 / 8%)",
+          "light": "rgb(36 43 46 / 8%)"
+        },
+        "plum": {
+          "dark": "rgb(237 227 236 / 8%)",
+          "light": "rgb(46 36 45 / 8%)"
+        },
+        "rosewood": {
+          "dark": "rgb(237 227 229 / 8%)",
+          "light": "rgb(46 36 38 / 8%)"
+        },
+        "standard": {
+          "dark": "rgb(230 235 232 / 8%)",
+          "light": "rgb(36 41 48 / 8%)"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-selected-surface",
+      "values": {
+        "amethyst": {
+          "dark": "#30253c",
+          "light": "#f1eaf8"
+        },
+        "colorblind": {
+          "dark": "#2a343a",
+          "light": "#e6eef7"
+        },
+        "ember": {
+          "dark": "#3e2e21",
+          "light": "#f7ede7"
+        },
+        "forest": {
+          "dark": "#1f3b2f",
+          "light": "#e8f1ed"
+        },
+        "high-contrast": {
+          "dark": "#191f26",
+          "light": "#e6ecf7"
+        },
+        "ocean": {
+          "dark": "#1d363d",
+          "light": "#e7f1f3"
+        },
+        "plum": {
+          "dark": "#3c253a",
+          "light": "#f5edf4"
+        },
+        "rosewood": {
+          "dark": "#3c242a",
+          "light": "#f8e9ee"
+        },
+        "standard": {
+          "dark": "#2a343a",
+          "light": "#e6eef7"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-focus",
+      "values": {
+        "amethyst": {
+          "dark": "#ba90ea",
+          "light": "#803bce"
+        },
+        "colorblind": {
+          "dark": "#74b3fb",
+          "light": "#0b67d0"
+        },
+        "ember": {
+          "dark": "#f8a862",
+          "light": "#ce540d"
+        },
+        "forest": {
+          "dark": "#54dea2",
+          "light": "#1b8d5c"
+        },
+        "high-contrast": {
+          "dark": "#ffd33d",
+          "light": "#0645ad"
+        },
+        "ocean": {
+          "dark": "#41d3f1",
+          "light": "#0c88a1"
+        },
+        "plum": {
+          "dark": "#e694de",
+          "light": "#b54aaa"
+        },
+        "rosewood": {
+          "dark": "#eb84a3",
+          "light": "#ca2b5b"
+        },
+        "standard": {
+          "dark": "#74b3fb",
+          "light": "#0b67d0"
+        }
+      }
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-overlay-scrim",
+      "values": {
+        "amethyst": {
+          "dark": "rgb(20 14 27 / 58%)",
+          "light": "rgb(20 14 27 / 58%)"
+        },
+        "colorblind": {
+          "dark": "rgb(14 19 27 / 58%)",
+          "light": "rgb(14 19 27 / 58%)"
+        },
+        "ember": {
+          "dark": "rgb(27 20 14 / 58%)",
+          "light": "rgb(27 20 14 / 58%)"
+        },
+        "forest": {
+          "dark": "rgb(14 27 21 / 58%)",
+          "light": "rgb(14 27 21 / 58%)"
+        },
+        "high-contrast": {
+          "dark": "rgb(14 19 27 / 58%)",
+          "light": "rgb(14 19 27 / 58%)"
+        },
+        "ocean": {
+          "dark": "rgb(14 23 27 / 58%)",
+          "light": "rgb(14 23 27 / 58%)"
+        },
+        "plum": {
+          "dark": "rgb(27 14 25 / 58%)",
+          "light": "rgb(27 14 25 / 58%)"
+        },
+        "rosewood": {
+          "dark": "rgb(27 14 17 / 58%)",
+          "light": "rgb(27 14 17 / 58%)"
+        },
+        "standard": {
+          "dark": "rgb(14 19 27 / 58%)",
+          "light": "rgb(14 19 27 / 58%)"
+        }
+      }
+    },
+    {
+      "group": "status",
+      "name": "--jidoka-info",
+      "values": {
+        "amethyst": {
+          "dark": "#90c1f9",
+          "light": "#0b4f9d"
+        },
+        "colorblind": {
+          "dark": "#90c1f9",
+          "light": "#0b4f9d"
+        },
+        "ember": {
+          "dark": "#90c1f9",
+          "light": "#0b4f9d"
+        },
+        "forest": {
+          "dark": "#90c1f9",
+          "light": "#0b4f9d"
+        },
+        "high-contrast": {
+          "dark": "#9ccaff",
+          "light": "#0645ad"
+        },
+        "ocean": {
+          "dark": "#90c1f9",
+          "light": "#0b4f9d"
+        },
+        "plum": {
+          "dark": "#90c1f9",
+          "light": "#0b4f9d"
+        },
+        "rosewood": {
+          "dark": "#90c1f9",
+          "light": "#0b4f9d"
+        },
+        "standard": {
+          "dark": "#90c1f9",
+          "light": "#0b4f9d"
+        }
+      }
+    },
+    {
+      "group": "status",
+      "name": "--jidoka-success",
+      "values": {
+        "amethyst": {
+          "dark": "#81d9a9",
+          "light": "#1a663b"
+        },
+        "colorblind": {
+          "dark": "#79b8ff",
+          "light": "#0a5ec2"
+        },
+        "ember": {
+          "dark": "#81d9a9",
+          "light": "#1a663b"
+        },
+        "forest": {
+          "dark": "#81d9a9",
+          "light": "#1a663b"
+        },
+        "high-contrast": {
+          "dark": "#7ee2a0",
+          "light": "#03561f"
+        },
+        "ocean": {
+          "dark": "#81d9a9",
+          "light": "#1a663b"
+        },
+        "plum": {
+          "dark": "#81d9a9",
+          "light": "#1a663b"
+        },
+        "rosewood": {
+          "dark": "#81d9a9",
+          "light": "#1a663b"
+        },
+        "standard": {
+          "dark": "#81d9a9",
+          "light": "#1a663b"
+        }
+      }
+    },
+    {
+      "group": "status",
+      "name": "--jidoka-warning",
+      "values": {
+        "amethyst": {
+          "dark": "#f9d276",
+          "light": "#7f4e05"
+        },
+        "colorblind": {
+          "dark": "#f9d276",
+          "light": "#7f4e05"
+        },
+        "ember": {
+          "dark": "#f9d276",
+          "light": "#7f4e05"
+        },
+        "forest": {
+          "dark": "#f9d276",
+          "light": "#7f4e05"
+        },
+        "high-contrast": {
+          "dark": "#ffd33d",
+          "light": "#6b4000"
+        },
+        "ocean": {
+          "dark": "#f9d276",
+          "light": "#7f4e05"
+        },
+        "plum": {
+          "dark": "#f9d276",
+          "light": "#7f4e05"
+        },
+        "rosewood": {
+          "dark": "#f9d276",
+          "light": "#7f4e05"
+        },
+        "standard": {
+          "dark": "#f9d276",
+          "light": "#7f4e05"
+        }
+      }
+    },
+    {
+      "group": "status",
+      "name": "--jidoka-danger",
+      "values": {
+        "amethyst": {
+          "dark": "#f59e9e",
+          "light": "#a62121"
+        },
+        "colorblind": {
+          "dark": "#ffa657",
+          "light": "#a94600"
+        },
+        "ember": {
+          "dark": "#f59e9e",
+          "light": "#a62121"
+        },
+        "forest": {
+          "dark": "#f59e9e",
+          "light": "#a62121"
+        },
+        "high-contrast": {
+          "dark": "#ffaba8",
+          "light": "#a1111f"
+        },
+        "ocean": {
+          "dark": "#f59e9e",
+          "light": "#a62121"
+        },
+        "plum": {
+          "dark": "#f59e9e",
+          "light": "#a62121"
+        },
+        "rosewood": {
+          "dark": "#f59e9e",
+          "light": "#a62121"
+        },
+        "standard": {
+          "dark": "#f59e9e",
+          "light": "#a62121"
+        }
+      }
+    },
+    {
+      "group": "object",
+      "name": "--jidoka-object-agent",
+      "values": {
+        "amethyst": {
+          "dark": "#4ecae9",
+          "light": "#126c87"
+        },
+        "colorblind": {
+          "dark": "#4ecae9",
+          "light": "#126c87"
+        },
+        "ember": {
+          "dark": "#4ecae9",
+          "light": "#126c87"
+        },
+        "forest": {
+          "dark": "#4ecae9",
+          "light": "#126c87"
+        },
+        "high-contrast": {
+          "dark": "#4ecae9",
+          "light": "#126c87"
+        },
+        "ocean": {
+          "dark": "#4ecae9",
+          "light": "#126c87"
+        },
+        "plum": {
+          "dark": "#4ecae9",
+          "light": "#126c87"
+        },
+        "rosewood": {
+          "dark": "#4ecae9",
+          "light": "#126c87"
+        },
+        "standard": {
+          "dark": "#4ecae9",
+          "light": "#126c87"
+        }
+      }
+    },
+    {
+      "group": "object",
+      "name": "--jidoka-object-artifact",
+      "values": {
+        "amethyst": {
+          "dark": "#ecbb5b",
+          "light": "#8e5e15"
+        },
+        "colorblind": {
+          "dark": "#ecbb5b",
+          "light": "#8e5e15"
+        },
+        "ember": {
+          "dark": "#ecbb5b",
+          "light": "#8e5e15"
+        },
+        "forest": {
+          "dark": "#ecbb5b",
+          "light": "#8e5e15"
+        },
+        "high-contrast": {
+          "dark": "#ecbb5b",
+          "light": "#8e5e15"
+        },
+        "ocean": {
+          "dark": "#ecbb5b",
+          "light": "#8e5e15"
+        },
+        "plum": {
+          "dark": "#ecbb5b",
+          "light": "#8e5e15"
+        },
+        "rosewood": {
+          "dark": "#ecbb5b",
+          "light": "#8e5e15"
+        },
+        "standard": {
+          "dark": "#ecbb5b",
+          "light": "#8e5e15"
+        }
+      }
+    },
+    {
+      "group": "object",
+      "name": "--jidoka-object-thread",
+      "values": {
+        "amethyst": {
+          "dark": "#a283ec",
+          "light": "#6b39d0"
+        },
+        "colorblind": {
+          "dark": "#a283ec",
+          "light": "#6b39d0"
+        },
+        "ember": {
+          "dark": "#a283ec",
+          "light": "#6b39d0"
+        },
+        "forest": {
+          "dark": "#a283ec",
+          "light": "#6b39d0"
+        },
+        "high-contrast": {
+          "dark": "#a283ec",
+          "light": "#6b39d0"
+        },
+        "ocean": {
+          "dark": "#a283ec",
+          "light": "#6b39d0"
+        },
+        "plum": {
+          "dark": "#a283ec",
+          "light": "#6b39d0"
+        },
+        "rosewood": {
+          "dark": "#a283ec",
+          "light": "#6b39d0"
+        },
+        "standard": {
+          "dark": "#a283ec",
+          "light": "#6b39d0"
+        }
+      }
+    },
+    {
+      "group": "object",
+      "name": "--jidoka-object-evidence",
+      "values": {
+        "amethyst": {
+          "dark": "#4bceab",
+          "light": "#237665"
+        },
+        "colorblind": {
+          "dark": "#4bceab",
+          "light": "#237665"
+        },
+        "ember": {
+          "dark": "#4bceab",
+          "light": "#237665"
+        },
+        "forest": {
+          "dark": "#4bceab",
+          "light": "#237665"
+        },
+        "high-contrast": {
+          "dark": "#4bceab",
+          "light": "#237665"
+        },
+        "ocean": {
+          "dark": "#4bceab",
+          "light": "#237665"
+        },
+        "plum": {
+          "dark": "#4bceab",
+          "light": "#237665"
+        },
+        "rosewood": {
+          "dark": "#4bceab",
+          "light": "#237665"
+        },
+        "standard": {
+          "dark": "#4bceab",
+          "light": "#237665"
+        }
+      }
+    },
+    {
+      "group": "status",
+      "name": "--jidoka-danger-action",
+      "values": {
+        "amethyst": {
+          "dark": "#991e1e",
+          "light": "#991e1e"
+        },
+        "colorblind": {
+          "dark": "#a94600",
+          "light": "#a94600"
+        },
+        "ember": {
+          "dark": "#991e1e",
+          "light": "#991e1e"
+        },
+        "forest": {
+          "dark": "#991e1e",
+          "light": "#991e1e"
+        },
+        "high-contrast": {
+          "dark": "#ffaba8",
+          "light": "#a1111f"
+        },
+        "ocean": {
+          "dark": "#991e1e",
+          "light": "#991e1e"
+        },
+        "plum": {
+          "dark": "#991e1e",
+          "light": "#991e1e"
+        },
+        "rosewood": {
+          "dark": "#991e1e",
+          "light": "#991e1e"
+        },
+        "standard": {
+          "dark": "#991e1e",
+          "light": "#991e1e"
+        }
+      }
+    },
+    {
+      "expr": "var(--jidoka-canvas)",
+      "group": "surface",
+      "name": "--jidoka-surface-1"
+    },
+    {
+      "expr": "var(--jidoka-work-plane)",
+      "group": "surface",
+      "name": "--jidoka-surface-2"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-text) 5%, var(--jidoka-work-plane))",
+      "group": "surface",
+      "name": "--jidoka-surface-3"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-text) 10%, var(--jidoka-work-plane))",
+      "group": "surface",
+      "name": "--jidoka-surface-4"
+    },
+    {
+      "group": "data visualization",
+      "name": "--jidoka-data-cat-1",
+      "values": {
+        "standard": {
+          "dark": "#5aa9f2",
+          "light": "#0b6bcb"
+        }
+      }
+    },
+    {
+      "group": "data visualization",
+      "name": "--jidoka-data-cat-2",
+      "values": {
+        "standard": {
+          "dark": "#f2884e",
+          "light": "#c4501a"
+        }
+      }
+    },
+    {
+      "group": "data visualization",
+      "name": "--jidoka-data-cat-3",
+      "values": {
+        "standard": {
+          "dark": "#3fc495",
+          "light": "#1d7f5c"
+        }
+      }
+    },
+    {
+      "group": "data visualization",
+      "name": "--jidoka-data-cat-4",
+      "values": {
+        "standard": {
+          "dark": "#e774c0",
+          "light": "#9f3fa6"
+        }
+      }
+    },
+    {
+      "group": "data visualization",
+      "name": "--jidoka-data-cat-5",
+      "values": {
+        "standard": {
+          "dark": "#d9b437",
+          "light": "#8a6d00"
+        }
+      }
+    },
+    {
+      "group": "data visualization",
+      "name": "--jidoka-data-cat-6",
+      "values": {
+        "standard": {
+          "dark": "#8f9cf5",
+          "light": "#4155c9"
+        }
+      }
+    },
+    {
+      "group": "data visualization",
+      "name": "--jidoka-data-cat-7",
+      "values": {
+        "standard": {
+          "dark": "#f17aa0",
+          "light": "#b3315b"
+        }
+      }
+    },
+    {
+      "group": "data visualization",
+      "name": "--jidoka-data-cat-8",
+      "values": {
+        "standard": {
+          "dark": "#9ccc5a",
+          "light": "#4c7a0d"
+        }
+      }
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 20%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-seq-1"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 40%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-seq-2"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 60%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-seq-3"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 80%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-seq-4"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 100%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-seq-5"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-danger) 100%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-div-1"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-danger) 50%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-div-2"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-muted) 30%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-div-3"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-info) 50%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-div-4"
+    },
+    {
+      "expr": "color-mix(in srgb, var(--jidoka-info) 100%, var(--jidoka-work-plane))",
+      "group": "data visualization",
+      "name": "--jidoka-data-div-5"
+    }
+  ],
+  "palettes": [
+    "standard",
+    "ocean",
+    "forest",
+    "amethyst",
+    "ember",
+    "rosewood",
+    "plum",
+    "high-contrast",
+    "colorblind"
+  ],
+  "tokens": [
+    {
+      "group": "color",
+      "name": "--jidoka-neutral-light",
+      "value": "214"
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-neutral-dark",
+      "value": "218"
+    },
+    {
+      "group": "elevation",
+      "name": "--jidoka-elevation-sunken",
+      "value": "inset 0 1px 2px light-dark(hsl(218 30% 10% / 8%), hsl(0 0% 0% / 45%))"
+    },
+    {
+      "group": "elevation",
+      "name": "--jidoka-elevation-raised",
+      "value": "0 1px 1px light-dark(hsl(218 30% 10% / 8%), hsl(0 0% 0% / 50%))"
+    },
+    {
+      "group": "elevation",
+      "name": "--jidoka-elevation-overlay",
+      "value": "0 0 0 1px light-dark(hsl(218 30% 10% / 10%), hsl(0 0% 100% / 12%)), 0 0.75rem 1.75rem -0.375rem light-dark(hsl(218 30% 10% / 22%), hsl(0 0% 0% / 70%))"
+    },
+    {
+      "group": "status shape",
+      "name": "--jidoka-shape-neutral",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%204a4%204%200%201%201%200%208A4%204%200%200%201%208%204Z%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "status shape",
+      "name": "--jidoka-shape-info",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%200a8%208%200%201%201%200%2016A8%208%200%200%201%208%200ZM7.2%207h1.6v5H7.2ZM7.2%204h1.6v1.6H7.2Z%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "status shape",
+      "name": "--jidoka-shape-success",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%200a8%208%200%201%201%200%2016A8%208%200%200%201%208%200ZM11.5%205.1%207.1%209.7%205.1%207.7%204%208.8l3.1%203.1%205.5-5.7Z%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "status shape",
+      "name": "--jidoka-shape-warning",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%20.8%2015.6%2014.6H.4ZM7.2%205.6h1.6v4.6H7.2ZM7.2%2011.3h1.6v1.6H7.2Z%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "status shape",
+      "name": "--jidoka-shape-danger",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M4.7.5h6.6l4.2%204.2v6.6l-4.2%204.2H4.7L.5%2011.3V4.7ZM5.2%204.1%208%206.9l2.8-2.8%201.1%201.1L9.1%208l2.8%202.8-1.1%201.1L8%209.1l-2.8%202.8-1.1-1.1L6.9%208%204.1%205.2Z%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "status shape",
+      "name": "--jidoka-shape-running",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%200a8%208%200%201%201%200%2016A8%208%200%200%201%208%200Zm0%202a6%206%200%201%200%200%2012A6%206%200%200%200%208%202ZM6.4%205v6l4.8-3Z%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "status shape",
+      "name": "--jidoka-shape-stale",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%200a8%208%200%201%201%200%2016A8%208%200%200%201%208%200Zm0%202a6%206%200%201%200%200%2012A6%206%200%200%200%208%202ZM7.2%204h1.6v3.6l2.5%201.5-.8%201.4-3.3-2Z%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "status shape",
+      "name": "--jidoka-shape-incomplete",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%200a8%208%200%201%201%200%2016A8%208%200%200%201%208%200Zm0%202a6%206%200%201%200%200%2012A6%206%200%200%200%208%202ZM8%202v12A6%206%200%200%201%208%202Z%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "status shape",
+      "name": "--jidoka-shape-unknown",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%200a8%208%200%201%201%200%2016A8%208%200%200%201%208%200Zm0%202a6%206%200%201%200%200%2012A6%206%200%200%200%208%202Z%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "icon",
+      "name": "--jidoka-icon-agent",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%277%27%20width%3D%2714%27%20height%3D%2711%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M12%203v4M9%2012h.01M15%2012h.01%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "icon",
+      "name": "--jidoka-icon-evidence",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8Z%27%2F%3E%3Cpath%20d%3D%27M14%203v5h5M9%2013h6M9%2017h4%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "icon",
+      "name": "--jidoka-icon-artifact",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m12%203%208%204.5v9L12%2021l-8-4.5v-9Z%27%2F%3E%3Cpath%20d%3D%27m4%207.5%208%204.5%208-4.5M12%2012v9%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "icon",
+      "name": "--jidoka-icon-decision",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m5%2012%205%205%209-10%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "icon",
+      "name": "--jidoka-icon-retry",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2012a9%209%200%200%201%2015-6.7L21%208M21%203v5h-5M21%2012a9%209%200%200%201-15%206.7L3%2016M3%2021v-5h5%27%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-thread",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M4%205h16v11H9l-5%204Z%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-tool",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M14.7%206.3a4%204%200%200%200-5.4%205.4L4%2017l3%203%205.3-5.3a4%204%200%200%200%205.4-5.4l-2.5%202.5-2.4-.6-.6-2.4Z%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-run",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22m10%208%206%204-6%204Z%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-approval",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M12%203%204%206v6c0%204.5%203.4%208%208%209%204.6-1%208-4.5%208-9V6Z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-signal",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M3%2012h4l3-7%204%2014%203-7h4%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-memory",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%202v3M15%202v3M9%2019v3M15%2019v3M2%209h3M2%2015h3M19%209h3M19%2015h3%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-file",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8Z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-source",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M4%204h6a2%202%200%200%201%202%202v14a2%202%200%200%200-2-2H4ZM20%204h-6a2%202%200%200%200-2%202v14a2%202%200%200%201%202-2h6Z%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-connector",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M9%207V3M15%207V3M7%207h10v4a5%205%200%200%201-10%200ZM12%2016v5%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-workflow",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2215%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M6%209v3a3%203%200%200%200%203%203h6%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-copy",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%208V6a2%202%200%200%200-2-2H6a2%202%200%200%200-2%202v8a2%202%200%200%200%202%202h2%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-edit",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M4%2020h4L19%209l-4-4L4%2016Z%22%2F%3E%3Cpath%20d%3D%22m13%207%204%204%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-delete",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M4%207h16M10%2011v6M14%2011v6M6%207l1%2013h10l1-13M9%207V4h6v3%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-stop",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-play",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M7%204v16l13-8Z%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-pause",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M8%205v14M16%205v14%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-more",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M5%2012h.01M12%2012h.01M19%2012h.01%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-external",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M14%204h6v6M20%204l-9%209M18%2014v5a1%201%200%200%201-1%201H5a1%201%200%200%201-1-1V7a1%201%200%200%201%201-1h5%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-add",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-close",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M6%206l12%2012M18%206%206%2018%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-search",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22m20%2020-4-4%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-filter",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M4%205h16l-6%208v6l-4-2v-4Z%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-undo",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M9%2014%204%209l5-5%22%2F%3E%3Cpath%20d%3D%22M4%209h10a6%206%200%200%201%200%2012h-3%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "name": "--jidoka-icon-send",
+      "group": "icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22m4%2012%2016-8-6%2016-2-6Z%22%2F%3E%3Cpath%20d%3D%22m12%2014%208-10%22%2F%3E%3C%2Fsvg%3E\")"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-font",
+      "value": "Inter, system-ui, sans-serif"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-mono",
+      "value": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-type-meta",
+      "value": "0.6875rem"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-type-label",
+      "value": "0.75rem"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-type-control",
+      "value": "0.8125rem"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-type-body",
+      "value": "0.875rem"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-type-section",
+      "value": "1rem"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-type-overlay",
+      "value": "1.125rem"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-type-page",
+      "value": "1.25rem"
+    },
+    {
+      "group": "shape",
+      "name": "--jidoka-radius",
+      "value": "0.125rem"
+    },
+    {
+      "group": "size",
+      "name": "--jidoka-control-height",
+      "value": "2.25rem"
+    },
+    {
+      "group": "size",
+      "name": "--jidoka-touch-target",
+      "value": "2.75rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-cell-padding",
+      "value": "0.4375rem"
+    },
+    {
+      "group": "elevation",
+      "name": "--jidoka-shadow",
+      "value": "var(--jidoka-elevation-overlay)"
+    },
+    {
+      "group": "motion",
+      "name": "--jidoka-motion-fast",
+      "value": "var(--jidoka-duration-fast)"
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-popover-layer",
+      "value": "12"
+    },
+    {
+      "group": "color",
+      "name": "--jidoka-modal-layer",
+      "value": "1000"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-space",
+      "value": "var(--jidoka-space-16)"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-panel-padding",
+      "value": "var(--jidoka-space-16)"
+    },
+    {
+      "group": "shape",
+      "name": "--jidoka-rule",
+      "value": "1px solid var(--jidoka-border)"
+    },
+    {
+      "group": "surface",
+      "name": "--jidoka-surface-radius",
+      "value": "0.25rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-shell-radius",
+      "value": "var(--jidoka-surface-radius)"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-shell-inline",
+      "value": "1rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-shell-bar-block",
+      "value": "0.75rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-shell-main-block",
+      "value": "1.5rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-shell-gap",
+      "value": "0.75rem"
+    },
+    {
+      "group": "size",
+      "name": "--jidoka-tag-height",
+      "value": "1.75rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-space-2",
+      "value": "0.125rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-space-4",
+      "value": "0.25rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-space-6",
+      "value": "0.375rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-space-8",
+      "value": "0.5rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-space-12",
+      "value": "0.75rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-space-16",
+      "value": "1rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-space-24",
+      "value": "1.5rem"
+    },
+    {
+      "group": "space",
+      "name": "--jidoka-space-32",
+      "value": "2rem"
+    },
+    {
+      "group": "motion",
+      "name": "--jidoka-duration-instant",
+      "value": "70ms"
+    },
+    {
+      "group": "motion",
+      "name": "--jidoka-duration-fast",
+      "value": "160ms"
+    },
+    {
+      "group": "motion",
+      "name": "--jidoka-duration-medium",
+      "value": "240ms"
+    },
+    {
+      "group": "motion",
+      "name": "--jidoka-ease-standard",
+      "value": "cubic-bezier(0.2, 0, 0.38, 0.9)"
+    },
+    {
+      "group": "motion",
+      "name": "--jidoka-ease-enter",
+      "value": "cubic-bezier(0, 0, 0.38, 0.9)"
+    },
+    {
+      "group": "motion",
+      "name": "--jidoka-ease-exit",
+      "value": "cubic-bezier(0.2, 0, 1, 0.9)"
+    },
+    {
+      "group": "size",
+      "name": "--jidoka-size-12",
+      "value": "0.75rem"
+    },
+    {
+      "group": "size",
+      "name": "--jidoka-size-16",
+      "value": "1rem"
+    },
+    {
+      "group": "size",
+      "name": "--jidoka-size-20",
+      "value": "1.25rem"
+    },
+    {
+      "group": "size",
+      "name": "--jidoka-size-24",
+      "value": "1.5rem"
+    },
+    {
+      "group": "size",
+      "name": "--jidoka-size-32",
+      "value": "2rem"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-type-caption",
+      "value": "0.6875rem"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-type-display",
+      "value": "1.75rem"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-numeric-features",
+      "value": "\"tnum\" 1"
+    },
+    {
+      "group": "type",
+      "name": "--jidoka-id-features",
+      "value": "\"tnum\" 1, \"ss01\" 1"
+    },
+    {
+      "group": "focus",
+      "name": "--jidoka-focus-width",
+      "value": "2px"
+    },
+    {
+      "group": "focus",
+      "name": "--jidoka-focus-offset",
+      "value": "2px"
+    },
+    {
+      "group": "focus",
+      "name": "--jidoka-focus-inset",
+      "value": "-2px"
+    },
+    {
+      "group": "layout",
+      "name": "--jidoka-bp-sm",
+      "value": "40rem"
+    },
+    {
+      "group": "layout",
+      "name": "--jidoka-bp-md",
+      "value": "48rem"
+    },
+    {
+      "group": "layout",
+      "name": "--jidoka-bp-lg",
+      "value": "64rem"
+    },
+    {
+      "group": "layout",
+      "name": "--jidoka-bp-xl",
+      "value": "80rem"
+    },
+    {
+      "group": "layout",
+      "name": "--jidoka-container-narrow",
+      "value": "30rem"
+    },
+    {
+      "group": "layout",
+      "name": "--jidoka-container-wide",
+      "value": "56rem"
+    }
+  ],
+  "version": 1
+}

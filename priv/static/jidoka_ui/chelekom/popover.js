@@ -1,3 +1,4 @@
+import { ownsEscape, popLayer, pushLayer } from "./escape_stack.js";
 // Popover — headless popover engine (Base UI parity).
 //
 // A `[data-part="trigger"]` button toggles an anchored `[data-part="popup"]` (role=dialog)
@@ -126,6 +127,7 @@ const Popover = {
       this._locked = true;
     }
     document.addEventListener("keydown", this.boundKeydown, true);
+    pushLayer(this);
     window.addEventListener("scroll", this.boundReposition, true);
     window.addEventListener("resize", this.boundReposition);
     this.allowOutside = false;
@@ -159,6 +161,7 @@ const Popover = {
 
   teardown() {
     document.removeEventListener("keydown", this.boundKeydown, true);
+    popLayer(this);
     document.removeEventListener("pointerdown", this.boundOutside, true);
     window.removeEventListener("scroll", this.boundReposition, true);
     window.removeEventListener("resize", this.boundReposition);
@@ -283,7 +286,7 @@ const Popover = {
 
   handleKeydown(e) {
     if (!this.active) return;
-    if (e.key === "Escape" && this.closeOnEscape) {
+    if (e.key === "Escape" && this.closeOnEscape && ownsEscape(this, e)) {
       e.preventDefault();
       this.close();
       return;

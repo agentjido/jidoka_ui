@@ -151,8 +151,9 @@ const Tabs = {
   // ---- keyboard (roving) ----------------------------------------------------
 
   onKey(e, tab) {
-    const next = this.vertical ? "ArrowDown" : "ArrowRight";
-    const prev = this.vertical ? "ArrowUp" : "ArrowLeft";
+    const rtl = !this.vertical && getComputedStyle(this.el).direction === "rtl";
+    const next = this.vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    const prev = this.vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
     const tabs = this.enabledTabs();
     const idx = tabs.indexOf(tab);
     let target = null;

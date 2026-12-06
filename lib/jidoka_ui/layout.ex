@@ -28,6 +28,22 @@ defmodule Jidoka.UI.Layout do
     """
   end
 
+  @doc """
+  Makes its content respond to its own width, not to the viewport.
+
+  Children with `data-jidoka-narrow="hide"` hide when the container is
+  30rem or narrower. Children with `data-jidoka-narrow="only"` show only then.
+  """
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+  slot(:inner_block, required: true)
+
+  def container(assigns) do
+    ~H"""
+    <div class={["jidoka-container", @class]} {@rest}>{render_slot(@inner_block)}</div>
+    """
+  end
+
   @doc "Renders a page title with optional back navigation, description, metadata, and actions."
   attr(:title, :string, required: true)
   attr(:description, :string, default: nil)

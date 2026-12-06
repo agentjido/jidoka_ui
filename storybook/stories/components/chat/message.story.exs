@@ -19,7 +19,8 @@ defmodule JidokaUIStorybook.ChatMessageStory do
       },
       %Variation{
         id: :agent_generated,
-        description: "Agent-written content keeps its label and review state until a person reviews it.",
+        description:
+          "Agent-written content keeps its label and review state until a person reviews it.",
         attributes: %{
           author: "Release agent",
           initials: "RA",

@@ -1,3 +1,4 @@
+import { ownsEscape, popLayer, pushLayer } from "./escape_stack.js";
 // FocusTrap — headless dialog / alert-dialog behavior engine (Base UI parity).
 //
 // Client-driven by default: a `[data-part="trigger"]` opens the dialog, focus is trapped
@@ -125,6 +126,7 @@ const FocusTrap = {
 
   destroyed() {
     document.removeEventListener("keydown", this.boundKeydown, true);
+    popLayer(this);
     document.removeEventListener("pointerdown", this.boundOutside, true);
     this.unlockScroll();
     this.unregister();
@@ -173,6 +175,7 @@ const FocusTrap = {
     this.active = true;
     this.opener = document.activeElement;
     document.addEventListener("keydown", this.boundKeydown, true);
+    pushLayer(this);
     if (this.modal === "true") this.lockScroll();
     // Non-modal dialogs have no backdrop to click — dismiss via a document listener.
     if (this.modal !== "true" && this.closeOnOutside) {
@@ -189,6 +192,7 @@ const FocusTrap = {
     if (!this.active) return;
     this.active = false;
     document.removeEventListener("keydown", this.boundKeydown, true);
+    popLayer(this);
     document.removeEventListener("pointerdown", this.boundOutside, true);
     this.unlockScroll();
     this.unregister();
@@ -255,13 +259,15 @@ const FocusTrap = {
   handleKeydown(e) {
     if (!this.active) return;
 
-    if (e.key === "Escape" && this.closeOnEscape) {
+    if (e.key === "Escape" && this.closeOnEscape && ownsEscape(this, e)) {
       e.preventDefault();
       this.close();
       return;
     }
 
     if (e.key !== "Tab" || !this.trapFocus) return;
+    // Nested dialogs: only the topmost open dialog traps Tab.
+    if (openDialogs.length && openDialogs[openDialogs.length - 1] !== this) return;
 
     const items = this.focusables();
     if (items.length === 0) {

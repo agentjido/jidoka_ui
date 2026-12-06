@@ -390,7 +390,7 @@ const ContextMenu = {
         return;
       case "ArrowUp":
         e.preventDefault();
-        this.setHighlight(menu, items[(idx - 1 + items.length) % items.length] || items[items.length - 1]);
+        this.setHighlight(menu, idx < 0 ? items[items.length - 1] : items[(idx - 1 + items.length) % items.length]);
         return;
       case "Home":
         e.preventDefault();

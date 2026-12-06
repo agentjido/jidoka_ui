@@ -168,10 +168,12 @@ const Slider = {
     if (this.disabled) return;
     const inc = e.shiftKey ? this.largeStep : this.step;
     // Up/Right increase, Down/Left decrease (works for both orientations).
+    // In a horizontal right-to-left slider, the minimum is on the right.
+    const flip = !this.vertical && getComputedStyle(this.el).direction === "rtl" ? -1 : 1;
     const map = {
-      ArrowRight: inc,
+      ArrowRight: inc * flip,
       ArrowUp: inc,
-      ArrowLeft: -inc,
+      ArrowLeft: -inc * flip,
       ArrowDown: -inc,
       PageUp: this.largeStep,
       PageDown: -this.largeStep,
@@ -228,6 +230,10 @@ const Slider = {
     }
 
     this.render();
+    // After a swap, move focus to the thumb that now holds the value, so the next key changes the same value.
+    if (reason === "keyboard" && this.collision === "swap" && this._activeIndex !== i) {
+      this.thumbs[this._activeIndex]?.focus();
+    }
     if (this.onChange) this.pushEventTo(this.el, this.onChange, { value: n === 1 ? this.values[0] : this.values.slice() });
   },
 

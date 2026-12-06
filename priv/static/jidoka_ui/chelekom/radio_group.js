@@ -65,10 +65,13 @@ const RadioGroup = {
     if (!items.length) return;
     const idx = items.indexOf(document.activeElement);
 
+    const rtl = getComputedStyle(this.el).direction === "rtl";
+    const forward = rtl ? "ArrowLeft" : "ArrowRight";
+    const back = rtl ? "ArrowRight" : "ArrowLeft";
     let target = null;
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+    if (e.key === "ArrowDown" || e.key === forward) {
       target = items[(Math.max(idx, 0) + 1) % items.length];
-    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+    } else if (e.key === "ArrowUp" || e.key === back) {
       target = items[(Math.max(idx, 0) - 1 + items.length) % items.length];
     } else if (e.key === "Home") {
       target = items[0];

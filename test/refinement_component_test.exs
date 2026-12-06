@@ -5,7 +5,7 @@ defmodule Jidoka.UI.RefinementComponentTest do
   alias Jidoka.UI
   import Phoenix.LiveViewTest, only: [rendered_to_string: 1]
 
-  @css File.read!(Path.expand("../priv/static/jidoka_ui.css", __DIR__))
+  @css Jidoka.UI.Tokens.Stylesheet.read(Path.expand("../priv/static/jidoka_ui.css", __DIR__))
 
   test "accessibility palettes are accepted and defined in the stylesheet" do
     assigns = %{}

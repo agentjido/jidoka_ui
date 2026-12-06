@@ -4,11 +4,11 @@ defmodule JidokaUIStorybook.BlockRecipesStory do
   alias JidokaUIStorybook.Recipe
 
   def doc,
-    do:
-      "Copy a block: see it live, take its source, and write the host events it sends."
+    do: "Copy a block: see it live, take its source, and write the host events it sends."
 
   def render(assigns) do
-    assigns = assign(assigns, :recipes, Enum.map(Recipe.paths() -- ["blocks/recipes"], &Recipe.build/1))
+    assigns =
+      assign(assigns, :recipes, Enum.map(Recipe.paths() -- ["blocks/recipes"], &Recipe.build/1))
 
     ~H"""
     <div class="jidoka-recipes">

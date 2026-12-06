@@ -9,6 +9,12 @@ defmodule Jidoka.UI.Chart do
   attr(:values, :list, required: true, doc: "Ordered list of {label, numeric_value} tuples.")
   attr(:empty_label, :string, default: "No values")
   attr(:format_value, :any, default: &String.Chars.to_string/1)
+
+  attr(:series, :integer,
+    default: nil,
+    doc: "Optional categorical color, 1 to 8, from the data palette."
+  )
+
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
@@ -19,7 +25,7 @@ defmodule Jidoka.UI.Chart do
     assigns = assign(assigns, range: range, zero: zero)
 
     ~H"""
-    <figure class={["jidoka-bar-chart", @class]} {@rest}>
+    <figure class={["jidoka-bar-chart", @class]} data-series={@series} {@rest}>
       <figcaption>{@title}</figcaption>
       <p :if={@values == []} class="jidoka-summary-text">{@empty_label}</p>
       <ul :if={@values != []}>
@@ -51,6 +57,10 @@ defmodule Jidoka.UI.Chart do
     attr(:label, :string, required: true)
     attr(:value, :any, required: true, doc: "Nonnegative numeric value.")
     attr(:tone, :string, values: ~w(accent info success warning danger neutral))
+
+    attr(:series, :integer,
+      doc: "Categorical color, 1 to 8. Use it instead of a tone for categories."
+    )
   end
 
   def distribution_chart(assigns) do
@@ -65,12 +75,17 @@ defmodule Jidoka.UI.Chart do
           :for={segment <- @segment}
           :if={segment.value > 0}
           data-tone={segment[:tone] || "neutral"}
+          data-series={segment[:series]}
           style={"inline-size: #{100 * segment.value / @total}%"}
         ></span>
       </div>
       <ul>
         <li :for={segment <- @segment}>
-          <span data-tone={segment[:tone] || "neutral"} aria-hidden="true"></span>
+          <span
+            data-tone={segment[:tone] || "neutral"}
+            data-series={segment[:series]}
+            aria-hidden="true"
+          ></span>
           {segment.label} <data value={segment.value}>{@format_value.(segment.value)}</data>
         </li>
       </ul>
@@ -85,6 +100,12 @@ defmodule Jidoka.UI.Chart do
   attr(:value_heading, :string, default: "Value")
   attr(:empty_label, :string, default: "No data points")
   attr(:values_label, :string, default: "View chart data")
+
+  attr(:series, :integer,
+    default: nil,
+    doc: "Optional categorical color, 1 to 8, from the data palette."
+  )
+
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
@@ -92,7 +113,7 @@ defmodule Jidoka.UI.Chart do
     assigns = assign(assigns, :coordinates, coordinates(assigns.points))
 
     ~H"""
-    <figure class={["jidoka-line-chart", @class]} {@rest}>
+    <figure class={["jidoka-line-chart", @class]} data-series={@series} {@rest}>
       <figcaption>{@title}</figcaption>
       <p :if={@coordinates == []} class="jidoka-summary-text">{@empty_label}</p>
       <svg :if={@coordinates != []} viewBox="0 0 300 96" aria-hidden="true">

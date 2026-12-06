@@ -1,3 +1,4 @@
+import { ownsEscape, popLayer, pushLayer } from "./escape_stack.js";
 // Drawer — headless drawer engine (Base UI parity, single-level).
 //
 // A focus-trapped dialog that slides from an edge, PLUS:
@@ -140,6 +141,7 @@ const Drawer = {
 
   destroyed() {
     document.removeEventListener("keydown", this.boundKeydown, true);
+    popLayer(this);
     indent.remove(this.id());
     this.unlockScroll();
     if (this._captured != null && this.popup) {
@@ -201,6 +203,7 @@ const Drawer = {
     this.active = true;
     this.opener = document.activeElement;
     document.addEventListener("keydown", this.boundKeydown, true);
+    pushLayer(this);
     if (this.modal === "true") this.lockScroll();
     if (this.trapFocus) {
       const first = this.focusables()[0] || this.popup;
@@ -214,6 +217,7 @@ const Drawer = {
     if (!this.active) return;
     this.active = false;
     document.removeEventListener("keydown", this.boundKeydown, true);
+    popLayer(this);
     this.unlockScroll();
     if (this.trapFocus && this.opener && this.opener.focus) this.opener.focus();
   },
@@ -249,7 +253,7 @@ const Drawer = {
 
   handleKeydown(e) {
     if (!this.active) return;
-    if (e.key === "Escape" && this.closeOnEscape) {
+    if (e.key === "Escape" && this.closeOnEscape && ownsEscape(this, e)) {
       e.preventDefault();
       this.close();
       return;

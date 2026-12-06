@@ -155,7 +155,7 @@ Hidden and disabled options are skipped.
 
 | Key | Result |
 | --- | --- |
-| Escape | Closes the dialog unless `data-close-on-escape="false"`. |
+| Escape | Closes the dialog unless `data-close-on-escape="false"`. Only the topmost open dialog, drawer, or popover handles Escape. |
 | Tab / Shift+Tab | Keeps focus in the dialog when it is modal. Wraps at the first and last control. |
 
 On open, focus moves to `data-initial-focus`, the first control, or the
@@ -169,7 +169,7 @@ opened the dialog.
 
 | Key | Result |
 | --- | --- |
-| Escape | Closes the drawer, unless an open menu, dialog, or tree select inside the drawer gets the key first. |
+| Escape | Closes the drawer when it is the topmost open dialog, drawer, or popover. A dialog or popover opened over the drawer closes first. |
 | Tab / Shift+Tab | Keeps focus in the drawer when `data-modal` is `true` or `trap-focus`. |
 
 Focus moves into the drawer and back to the opener only when the drawer keeps
@@ -380,11 +380,19 @@ Scroller, and ToastRegion. The segmented control uses native radios.
 
 ## Known gaps
 
-These items are current behavior. They are candidates for fixes.
+All six gaps from the first review are closed. The
+[Keyboard Gaps story](../../storybook/stories/components/keyboard_gaps.story.exs)
+has one fixture for each gap. Run `await JidokaContracts.run("r9-gaps")` on
+that story page to test them.
 
-- ContextMenu: with no highlight, the first ↑ goes to the second-to-last item.
-- FocusTrap: one Escape closes all open nested dialogs.
-- Splitter: a value of 0 is read as 50.
-- Slider with `collision="swap"`: after a swap, a thumb's keys change a different value.
-- Disclosure is the only hook that reads right-to-left direction.
-- JidokaReorder has no keyboard alternative.
+| Gap | Fix | File |
+| --- | --- | --- |
+| ContextMenu: with no highlight, the first ↑ went to the second-to-last item. | The first ↑ goes to the last item. | `priv/static/jidoka_ui/chelekom/context_menu.js` |
+| FocusTrap: one Escape closed all open nested dialogs. | Dialogs, drawers, and popovers share one stack of open layers. Only the topmost layer handles Escape. Only the topmost dialog traps Tab. | `priv/static/jidoka_ui/chelekom/escape_stack.js`, `focus_trap.js`, `drawer.js`, `popover.js` |
+| Splitter: a value of 0 was read as 50. | 0 is a valid value. Only a missing value reads as 50. | `priv/static/jidoka_ui/chelekom/splitter.js` |
+| Slider with `thumb_collision="swap"`: after a swap, a thumb's keys changed a different value. | Focus moves to the thumb that holds the value. | `priv/static/jidoka_ui/chelekom/slider.js` |
+| Disclosure was the only hook that read right-to-left direction. | Tabs, Toolbar, ToggleGroup, Menubar, RadioGroup, and horizontal Slider also reverse ← and → in right-to-left text. | `priv/static/jidoka_ui/chelekom/*.js` |
+| JidokaReorder had no keyboard alternative. | `Collection.reorder_list` always renders Move up and Move down buttons (`on_move` is required). The drag hook is an addition for pointer users. The suite checks the buttons. | `lib/jidoka_ui/collection.ex` |
+
+Visible change for hosts: in right-to-left pages, ← now moves to the next
+item in these widgets.

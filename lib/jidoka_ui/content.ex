@@ -289,4 +289,94 @@ defmodule Jidoka.UI.Content do
     </div>
     """
   end
+
+  @doc """
+  Renders code with line numbers, highlighted lines, an optional diff view,
+  a wrap control, and a copy button.
+
+  In a diff, lines that start with `+` or `-` are marked as added or removed
+  in text, not only in color. `highlight` takes line numbers. `on_wrap`
+  receives `wrap` as `"true"` or `"false"`; without it, the wrap state is fixed.
+  """
+  attr(:id, :string, required: true)
+  attr(:code, :string, required: true)
+  attr(:label, :string, required: true, doc: "Names the code region, such as a file name.")
+  attr(:language, :string, default: nil)
+  attr(:start, :integer, default: 1)
+  attr(:highlight, :list, default: [])
+  attr(:diff, :boolean, default: false)
+  attr(:wrap, :boolean, default: false)
+  attr(:on_wrap, :string, default: nil)
+  attr(:copy, :boolean, default: true)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  def code_view(assigns) do
+    assigns = assign(assigns, :lines, code_lines(assigns))
+
+    ~H"""
+    <figure
+      id={@id}
+      class={["jidoka-code-view", @class]}
+      data-wrap={to_string(@wrap)}
+      data-diff={@diff && "true"}
+      {@rest}
+    >
+      <figcaption class="jidoka-code-view__bar">
+        <span class="jidoka-code-view__label">{@label}</span>
+        <span :if={@language} class="jidoka-caption">{@language}</span>
+        <button
+          :if={@on_wrap}
+          type="button"
+          class="jidoka-button"
+          data-variant="quiet"
+          aria-pressed={to_string(@wrap)}
+          phx-click={@on_wrap}
+          phx-value-wrap={to_string(!@wrap)}
+        >
+          Wrap lines
+        </button>
+        <.copy_button :if={@copy} id={@id <> "-copy"} text={@code} />
+      </figcaption>
+      <div class="jidoka-code-view__scroll" tabindex="0" role="region" aria-label={@label}>
+        <table class="jidoka-code-view__table">
+          <tbody>
+            <tr
+              :for={line <- @lines}
+              data-change={line.change}
+              data-highlight={line.highlight && "true"}
+            >
+              <td class="jidoka-code-view__number" aria-hidden="true">{line.number}</td>
+              <td class="jidoka-code-view__line">
+                <span :if={line.change} class="jidoka-visually-hidden">
+                  {if line.change == "added", do: "Added: ", else: "Removed: "}
+                </span>
+                <span :if={line.highlight} class="jidoka-visually-hidden">Highlighted: </span>
+                <code>{line.text}</code>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    """
+  end
+
+  defp code_lines(%{code: code, start: start, highlight: highlight, diff: diff}) do
+    code
+    |> String.split("\n")
+    |> Enum.with_index(start)
+    |> Enum.map(fn {text, number} ->
+      %{
+        number: number,
+        text: text,
+        highlight: number in highlight,
+        change: diff && line_change(text)
+      }
+    end)
+  end
+
+  defp line_change("+" <> _), do: "added"
+  defp line_change("-" <> _), do: "removed"
+  defp line_change(_), do: nil
 end

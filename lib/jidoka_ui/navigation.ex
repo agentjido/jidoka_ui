@@ -226,4 +226,56 @@ defmodule Jidoka.UI.Navigation do
     />
     """
   end
+
+  @doc """
+  Renders tabs with counters, horizontal overflow, and optional lazy panels.
+
+  With `lazy`, only the active panel renders its content. Send `on_change` to
+  the host and pass the new `value` back. A tab `count` shows a counter with
+  the `count_label` noun for screen readers.
+  """
+  attr(:id, :string, required: true)
+  attr(:value, :string, default: nil)
+  attr(:on_change, :string, default: nil)
+  attr(:lazy, :boolean, default: false)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  slot :tab, required: true do
+    attr(:value, :string, required: true)
+    attr(:label, :string, required: true)
+    attr(:count, :integer)
+    attr(:count_label, :string)
+    attr(:disabled, :boolean)
+  end
+
+  def tabs(assigns) do
+    assigns = assign(assigns, :active, assigns.value || hd(assigns.tab).value)
+
+    ~H"""
+    <Jidoka.UI.Chelekom.Tabs.tabs
+      id={@id}
+      value={@value}
+      on_change={@on_change}
+      class={["jidoka-tabs", @class]}
+      list_class="jidoka-tabs__list"
+      tab_class="jidoka-tabs__tab"
+      panel_class="jidoka-tabs__panel"
+      data-lazy={@lazy && "true"}
+      {@rest}
+    >
+      <:tab :for={tab <- @tab} value={tab.value} disabled={tab[:disabled] || false}>
+        {tab.label}
+        <Jidoka.UI.Badge.counter
+          :if={tab[:count]}
+          count={tab.count}
+          label={tab[:count_label] || "items"}
+        />
+      </:tab>
+      <:panel :for={tab <- @tab} value={tab.value}>
+        {if !@lazy or tab.value == @active, do: render_slot(tab)}
+      </:panel>
+    </Jidoka.UI.Chelekom.Tabs.tabs>
+    """
+  end
 end

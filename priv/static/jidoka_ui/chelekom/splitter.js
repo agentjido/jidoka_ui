@@ -59,7 +59,8 @@ const Splitter = {
 
     this._key = (e) => {
       if (disabled()) return;
-      const now = Number(resizer.getAttribute("aria-valuenow")) || 50;
+      const raw = resizer.getAttribute("aria-valuenow");
+      const now = raw === null || raw === "" || Number.isNaN(Number(raw)) ? 50 : Number(raw);
       const step = e.shiftKey ? 10 : 1;
       const dec = horizontal ? ["ArrowLeft", "ArrowUp"] : ["ArrowUp", "ArrowLeft"];
       const inc = horizontal ? ["ArrowRight", "ArrowDown"] : ["ArrowDown", "ArrowRight"];

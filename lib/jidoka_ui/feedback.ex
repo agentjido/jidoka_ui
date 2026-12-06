@@ -3,18 +3,141 @@ defmodule Jidoka.UI.Feedback do
   use Phoenix.Component
 
   alias Jidoka.UI.Layout
-  alias Jidoka.UI.Chelekom.{Alert, EmptyState, Progress}
+  alias Jidoka.UI.Chelekom.{Alert, EmptyState, Progress, Toast}
 
   @doc "Shows a placeholder shape. Put aria-busy on the loading region and keep its accessible name."
-  attr(:shape, :string, values: ~w(text block circle), default: "text")
+  attr(:shape, :string,
+    values: ~w(text block circle row avatar card message table),
+    default: "text",
+    doc: "Match the component that loads: row, avatar, card, message, or table."
+  )
+
+  attr(:delay, :boolean,
+    default: false,
+    doc: "Wait `--jidoka-skeleton-delay` (300ms) before showing, so fast loads do not flash."
+  )
+
+  attr(:lines, :integer, default: 1, doc: "Line count for the text, card, and message shapes.")
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
   def skeleton(assigns) do
     ~H"""
-    <span class={["jidoka-skeleton", @class]} data-shape={@shape} aria-hidden="true" {@rest}></span>
+    <span
+      class={["jidoka-skeleton", @class]}
+      data-shape={@shape}
+      data-delay={@delay && "true"}
+      style={@lines > 1 && "--jidoka-skeleton-lines: #{@lines}"}
+      aria-hidden="true"
+      {@rest}
+    ></span>
     """
   end
+
+  @doc """
+  Holds toasts. Toasts stack up to `limit`, pause on hover and focus, and close
+  after `duration` ms. Use `urgency="assertive"` only for errors that block work.
+  Each `<:toast>` can have one action button.
+  """
+  attr(:id, :string, required: true)
+  attr(:limit, :integer, default: 3)
+
+  attr(:duration, :integer,
+    default: 6000,
+    doc: "Use 0 for a toast with an action that must stay."
+  )
+
+  attr(:urgency, :string, values: ~w(polite assertive), default: "polite")
+  attr(:close_label, :string, default: "Dismiss")
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  slot :toast do
+    attr(:tone, :string)
+    attr(:title, :string)
+    attr(:action, :string, doc: "Action button text.")
+    attr(:on_action, :string, doc: "Event for the action button.")
+    attr(:value, :string, doc: "Sent as `phx-value-id` with the action.")
+    attr(:duration, :integer)
+  end
+
+  def toast_region(assigns) do
+    ~H"""
+    <Toast.toast
+      id={@id}
+      limit={@limit}
+      duration={@duration}
+      politeness={@urgency}
+      close_label={@close_label}
+      class={["jidoka-toast", @class]}
+      toast_class="jidoka-toast__item"
+      close_class="jidoka-toast__close"
+      {@rest}
+    >
+      <:toast :for={toast <- @toast} duration={toast[:duration] || @duration}>
+        <div class="jidoka-toast__body" data-tone={toast[:tone] || "neutral"}>
+          <strong :if={toast[:title]}>{toast.title}</strong>
+          <span>{render_slot(toast)}</span>
+          <button
+            :if={toast[:action]}
+            type="button"
+            class="jidoka-button"
+            data-variant="secondary"
+            phx-click={toast[:on_action]}
+            phx-value-id={toast[:value]}
+          >
+            {toast.action}
+          </button>
+        </div>
+      </:toast>
+    </Toast.toast>
+    """
+  end
+
+  @doc """
+  Loads more items in a list or stream. `direction="newer"` sits at the top of a
+  stream and states how many new items wait, so the view does not jump.
+  """
+  attr(:id, :string, required: true)
+  attr(:on_load, :string, required: true)
+  attr(:direction, :string, values: ~w(older newer), default: "older")
+  attr(:count, :integer, default: nil, doc: "Items that wait. Newer only.")
+  attr(:loading, :boolean, default: false)
+  attr(:done, :boolean, default: false, doc: "No more items exist.")
+  attr(:noun, :string, default: "items")
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+
+  def load_more(assigns) do
+    ~H"""
+    <div id={@id} class={["jidoka-load-more", @class]} data-direction={@direction} {@rest}>
+      <p :if={@done} class="jidoka-caption">No more {@noun}.</p>
+      <button
+        :if={!@done}
+        type="button"
+        class="jidoka-button"
+        data-variant={if @direction == "newer", do: "primary", else: "secondary"}
+        phx-click={@on_load}
+        phx-value-direction={@direction}
+        disabled={@loading}
+        aria-busy={@loading && "true"}
+      >
+        {load_more_label(@direction, @count, @noun, @loading)}
+      </button>
+      <span role="status" class="jidoka-visually-hidden">
+        {if @loading, do: "Loading #{@noun}"}
+      </span>
+    </div>
+    """
+  end
+
+  defp load_more_label(_direction, _count, noun, true), do: "Loading #{noun}…"
+
+  defp load_more_label("newer", count, noun, _) when is_integer(count),
+    do: "Show #{count} newer #{noun}"
+
+  defp load_more_label("newer", _count, noun, _), do: "Show newer #{noun}"
+  defp load_more_label(_direction, _count, noun, _), do: "Load more #{noun}"
 
   @doc "Shows a compact busy indicator with a visible label."
   attr(:label, :string, required: true)

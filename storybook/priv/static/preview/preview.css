@@ -528,3 +528,16 @@
 .jidoka-key-contract thead th { background: var(--jidoka-well); color: var(--jidoka-muted); font-size: var(--jidoka-type-label); font-weight: 600; }
 .jidoka-key-contract tbody td:first-child { white-space: nowrap; font-weight: 500; }
 .jidoka-key-contract h2 { margin-block: 1.75rem 0.375rem; }
+
+/* Foundation stories. */
+.jidoka-token-grid ul, .jidoka-token-scale, .jidoka-icon-grid { display: grid; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+.jidoka-token-grid li, .jidoka-token-scale li { display: flex; align-items: center; gap: 0.5rem; }
+.jidoka-icon-grid { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.jidoka-icon-grid li { display: flex; align-items: center; gap: 0.5rem; }
+.jidoka-token-swatch { inline-size: 1.25rem; block-size: 1.25rem; border: 1px solid var(--jidoka-control-border); border-radius: var(--jidoka-radius); }
+.jidoka-token-bar { block-size: 0.75rem; background: var(--jidoka-accent); }
+.jidoka-motion-sample { inline-size: 1rem; block-size: 1rem; background: var(--jidoka-accent); transition-property: transform; }
+.jidoka-motion-sample[data-moved] { transform: translateX(8rem); }
+.jidoka-container-demo { display: grid; gap: 1rem; }
+.jidoka-container-demo > .jidoka-container { padding: 0.75rem; border: 1px dashed var(--jidoka-control-border); max-inline-size: 100%; }
+.jidoka-surface-demo { padding: 0.75rem; border: 1px solid var(--jidoka-border); border-radius: var(--jidoka-surface-radius); display: grid; gap: 0.5rem; }
