@@ -4,7 +4,7 @@ defmodule Jidoka.UI.MixProject do
   def project do
     [
       app: :jidoka_ui,
-      version: "0.5.0",
+      version: "0.6.0",
       elixir: "~> 1.18",
       deps: deps()
     ]

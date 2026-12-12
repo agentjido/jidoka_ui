@@ -7,7 +7,7 @@ defmodule Jidoka.UI.CatalogTest do
     for module <- Catalog.modules() do
       {status, owner} = Catalog.status(module)
       assert status in ~w(alpha beta stable deprecated)
-      assert is_binary(owner) and owner != ""
+      assert byte_size(owner) > 0
     end
 
     assert Catalog.status(Jidoka.UI.Run) == {"beta", "Jidoka UI maintainers"}

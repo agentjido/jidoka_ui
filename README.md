@@ -84,7 +84,7 @@ Jidoka UI releases use tags in the public
 Add this entry to `deps/0` in the host project's `mix.exs`.
 
 ~~~elixir
-{:jidoka_ui, github: "agentjido/jidoka_ui", tag: "v0.5.0"}
+{:jidoka_ui, github: "agentjido/jidoka_ui", tag: "v0.6.0"}
 ~~~
 
 Run `mix deps.get` and commit the updated `mix.lock` in the host project.
