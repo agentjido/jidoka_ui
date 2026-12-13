@@ -1,19 +1,19 @@
 # Dynamic UI lifecycle spike
 
-Run the example from the `jido_ui` package:
+Run this command in the `jidoka_ui` package directory.
 
 ```text
 mix run examples/lifecycle.exs
 ```
 
-The example has two Jido Agents:
+The example uses two Jido agents.
 
 - `BuilderAgent` runs the authoring Flow. Its persisted state owns the current
   build, immutable releases, and the active-release pointer.
 - `TeaAgent` owns domain state. A frozen release projects that state into one
-  revisioned Jido UI Region.
+  revisioned Jidoka UI region.
 
-The public `Jido.UI.Builder.Agent` owns proposal validation, repair diagnostics,
+The public `Jidoka.UI.Builder.Agent` owns proposal validation, repair diagnostics,
 freeze, persistence, and activation. Signal Dispatch sends lifecycle events to
 the example process. Signal Router classifies the events as build, release, or
 runtime events.

@@ -1,7 +1,7 @@
 ---
 title: Migration log
 status: current
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-13
 evidence: priv/static/jidoka_ui.css, priv/tokens/source.json, lib/jidoka_ui/catalog.ex, docs/reference/component-index.json
 ---
 
@@ -15,11 +15,14 @@ entry before they update.
 
 ### Combined UI package
 
-The source on `main` now provides `Jido.UI` and `Jidoka.UI`. It requires
-Jido 3.0.0-beta.3 even when a host uses only HEEx. Keep hosts on
-`v0.6.0` until they can change providers. Remove the separate `:jido_ui`
-dependency when you switch. Follow the [migration and rollback steps](../guides/programmable-ui.md#choose-a-provider).
-Existing v1 definitions, releases and snapshots keep their catalog identities.
+The unreleased version requires Jido 3.0.0-beta.3. Remove `:jido_ui`
+and use one `:jidoka_ui` dependency. Existing HEEx component calls stay
+the same. The programmable API moves from `Jido.UI` to `Jidoka.UI`
+without compatibility modules. Use `Jidoka.UI.SurfaceCatalog` for
+schemas and actions. Keep `Jidoka.UI.Catalog` for component status.
+Move LiveView configuration to `:jidoka_ui` and use the new module name.
+Existing v1 definitions, releases and snapshots keep their catalog
+identities. Follow the [migration and rollback steps](../guides/programmable-ui.md#choose-a-provider).
 
 ### Chat and themes
 

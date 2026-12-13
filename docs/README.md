@@ -11,7 +11,7 @@
 
 ## Guides
 
-- [Programmable UI](guides/programmable-ui.md) explains the provider switch, host policy and compound controls.
+- [Programmable UI](guides/programmable-ui.md) explains the single namespace, host migration and authoring policy.
 - [Chat and themes](guides/chat-and-themes.md) covers custom colors, presets and reusable chat blocks.
 - [Implementation and verification](plans/2026-12-12-implementation.md) lists the local checks and open decisions.
 - [Inference Selector integration](guides/inference-selector.md) shows how to

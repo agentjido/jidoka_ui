@@ -2,7 +2,7 @@ defmodule Jidoka.UI.Recipe do
   @moduledoc """
   Short authoring syntax for a stack of approved blocks. The macro emits
   ordinary Spark nodes. JSON uses the same expansion without evaluating code.
-  Keep the full Jido.UI DSL for nested layouts and custom intent names.
+  Keep the full Jidoka.UI DSL for nested layouts and custom intent names.
 
       defmodule MyRoom do
         import Jidoka.UI.Recipe
@@ -84,7 +84,7 @@ defmodule Jidoka.UI.Recipe do
       end
 
     quote do
-      use Jido.UI, name: unquote(doc["block"]), catalog: Jidoka.UI.Blocks
+      use Jidoka.UI, name: unquote(doc["block"]), catalog: Jidoka.UI.Blocks
       def recipe, do: unquote(Macro.escape(doc))
 
       ui do
@@ -186,11 +186,11 @@ defmodule Jidoka.UI.Recipe do
     {id, props} =
       if key in ~w(heading text),
         do: {key, %{"text" => value}},
-        else: {value, %{"data" => Jido.UI.bind(Blocks.path(component))}}
+        else: {value, %{"data" => Jidoka.UI.bind(Blocks.path(component))}}
 
     {id, %{"component" => component, "props" => props, "events" => Map.new(events, &{&1, &1})}}
   end
 
   defp invalid,
-    do: {:error, Jido.UI.Error.new(:invalid_recipe, "Invalid or unavailable recipe part")}
+    do: {:error, Jidoka.UI.Error.new(:invalid_recipe, "Invalid or unavailable recipe part")}
 end

@@ -1,8 +1,8 @@
-defmodule JidoUI.Examples.Lifecycle.Catalog do
+defmodule Jidoka.UI.Examples.Lifecycle.Catalog do
   @moduledoc false
 
-  alias Jido.UI.Catalog
-  alias Jido.UI.Catalog.{Basic, Capability}
+  alias Jidoka.UI.SurfaceCatalog
+  alias Jidoka.UI.SurfaceCatalog.{Basic, Capability}
 
   def catalog do
     basic = Basic.catalog()
@@ -16,6 +16,6 @@ defmodule JidoUI.Examples.Lifecycle.Catalog do
         })
     }
 
-    Catalog.new!(basic.id, basic.components, capabilities)
+    SurfaceCatalog.new!(basic.id, basic.components, capabilities)
   end
 end

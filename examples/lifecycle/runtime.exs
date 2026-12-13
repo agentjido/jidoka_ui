@@ -1,8 +1,8 @@
-defmodule JidoUI.Examples.Lifecycle.AdvanceTea do
+defmodule Jidoka.UI.Examples.Lifecycle.AdvanceTea do
   @moduledoc false
 
   use Jido.Action,
-    name: "jido_ui_lifecycle_advance_tea",
+    name: "jidoka_ui_lifecycle_advance_tea",
     schema:
       Zoi.object(%{
         "surface_id" => Zoi.string(),
@@ -17,7 +17,7 @@ defmodule JidoUI.Examples.Lifecycle.AdvanceTea do
         history: Zoi.list(Zoi.string())
       })
 
-  alias JidoUI.Examples.Lifecycle.Events
+  alias Jidoka.UI.Examples.Lifecycle.Events
 
   @impl true
   def run(input, context) do
@@ -44,11 +44,11 @@ defmodule JidoUI.Examples.Lifecycle.AdvanceTea do
   end
 end
 
-defmodule JidoUI.Examples.Lifecycle.TeaAgent do
+defmodule Jidoka.UI.Examples.Lifecycle.TeaAgent do
   @moduledoc false
 
   use Jido.Agent,
-    name: "jido_ui_lifecycle_tea",
+    name: "jidoka_ui_lifecycle_tea",
     description: "Owns the state shown by one frozen UI release"
 
   state do
@@ -61,16 +61,16 @@ defmodule JidoUI.Examples.Lifecycle.TeaAgent do
   end
 
   routes do
-    signal_source("/examples/jido_ui/lifecycle/tea")
-    route("tea.advance", JidoUI.Examples.Lifecycle.AdvanceTea, as: :advance)
+    signal_source("/examples/jidoka_ui/lifecycle/tea")
+    route("tea.advance", Jidoka.UI.Examples.Lifecycle.AdvanceTea, as: :advance)
   end
 end
 
-defmodule JidoUI.Examples.Lifecycle.RuntimeProjection do
+defmodule Jidoka.UI.Examples.Lifecycle.RuntimeProjection do
   @moduledoc false
 
-  alias Jido.UI.{Interaction, Release, Surface}
-  alias JidoUI.Examples.Lifecycle.Catalog
+  alias Jidoka.UI.{Interaction, Release, Surface}
+  alias Jidoka.UI.Examples.Lifecycle.Catalog
 
   @statuses [
     "Warming the bowl",
@@ -83,13 +83,13 @@ defmodule JidoUI.Examples.Lifecycle.RuntimeProjection do
     definition = Release.definition!(release, catalog: Catalog.catalog())
 
     {:ok, %{projection: projection}} =
-      Jido.Exec.run(Jido.UI.Projection.Flow, %{
+      Jido.Exec.run(Jidoka.UI.Projection.Flow, %{
         definition: definition,
         data: view_model(snapshot.agent)
       })
 
     region =
-      Jido.UI.instantiate!(projection,
+      Jidoka.UI.instantiate!(projection,
         id: "tea-session",
         owner: owner,
         revision: snapshot.agent_revision,
@@ -117,7 +117,7 @@ defmodule JidoUI.Examples.Lifecycle.RuntimeProjection do
   end
 
   def render(surface) do
-    Jido.UI.Renderer.Text.render(surface, catalog: Catalog.catalog())
+    Jidoka.UI.Renderer.Text.render(surface, catalog: Catalog.catalog())
   end
 
   defp view_model(agent) do
@@ -128,19 +128,19 @@ defmodule JidoUI.Examples.Lifecycle.RuntimeProjection do
   end
 end
 
-defmodule JidoUI.Examples.Lifecycle.Example do
+defmodule Jidoka.UI.Examples.Lifecycle.Example do
   @moduledoc false
 
   alias Jido.Agent.Address
   alias Jido.AgentServer
-  alias Jido.UI.Builder
-  alias Jido.UI.Builder.Agent, as: BuilderAgent
-  alias JidoUI.Examples.Lifecycle.{Catalog, Events, RuntimeProjection, TeaAgent}
+  alias Jidoka.UI.Builder
+  alias Jidoka.UI.Builder.Agent, as: BuilderAgent
+  alias Jidoka.UI.Examples.Lifecycle.{Catalog, Events, RuntimeProjection, TeaAgent}
 
-  @instance JidoUI.Examples.Lifecycle.Jido
-  @namespace "examples/jido_ui/lifecycle"
-  @persistence {Jido.Persistence.ETS, table: :jido_ui_lifecycle_example}
-  @observer JidoUI.Examples.Lifecycle.Observer
+  @instance Jidoka.UI.Examples.Lifecycle.Jido
+  @namespace "examples/jidoka_ui/lifecycle"
+  @persistence {Jido.Persistence.ETS, table: :jidoka_ui_lifecycle_example}
+  @observer Jidoka.UI.Examples.Lifecycle.Observer
 
   def run do
     {:ok, _jido} = Jido.start(name: @instance, namespace: @namespace, persistence: @persistence)
@@ -223,7 +223,7 @@ defmodule JidoUI.Examples.Lifecycle.Example do
         )
 
       interaction = RuntimeProjection.interaction(initial_surface)
-      {:ok, owner, signal} = Jido.UI.route(interaction, initial_surface)
+      {:ok, owner, signal} = Jidoka.UI.route(interaction, initial_surface)
 
       :ok =
         Events.dispatch(
@@ -253,7 +253,7 @@ defmodule JidoUI.Examples.Lifecycle.Example do
           dispatch
         )
 
-      stale_interaction_result = Jido.UI.route(interaction, next_surface)
+      stale_interaction_result = Jidoka.UI.route(interaction, next_surface)
       events = Events.drain()
 
       %{
@@ -288,13 +288,13 @@ defmodule JidoUI.Examples.Lifecycle.Example do
         },
         "title" => %{
           "component" => "heading",
-          "props" => %{"text" => Jido.UI.bind("/title"), "level" => 1}
+          "props" => %{"text" => Jidoka.UI.bind("/title"), "level" => 1}
         },
         "status" => %{
           "component" => "notice",
           "props" => %{
             "title" => "Current moment",
-            "text" => Jido.UI.bind("/status"),
+            "text" => Jidoka.UI.bind("/status"),
             "tone" => "positive"
           }
         },

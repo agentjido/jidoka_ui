@@ -1,12 +1,12 @@
 defmodule Jidoka.UI.BlockSet do
   @moduledoc """
   LiveView renderer for `Jidoka.UI.Blocks`. Only the server supplies block
-  data. Handle `jido_ui.action` with `Jido.UI.Interaction.from_params/1`.
+  data. Handle `jido_ui.action` with `Jidoka.UI.Interaction.from_params/1`.
   Handle `jido_ui.selector` with `selector_interaction/2`. In both cases,
   route against the server-held surface, then check current access and input.
   """
   use Phoenix.Component
-  @behaviour Jido.UI.LiveView.ComponentSet
+  @behaviour Jidoka.UI.LiveView.ComponentSet
   alias Jidoka.UI.{
     Blocks,
     Button,
@@ -181,11 +181,11 @@ defmodule Jidoka.UI.BlockSet do
           do: Map.drop(values, ~w(_unused_model_id _unused_source_id)),
           else: values
 
-      Jido.UI.Interaction.from_params(
+      Jidoka.UI.Interaction.from_params(
         Map.merge(params, %{"action_id" => action, "values" => values})
       )
     else
-      _ -> {:error, Jido.UI.Error.new(:unknown_action, "Unavailable selector event")}
+      _ -> {:error, Jidoka.UI.Error.new(:unknown_action, "Unavailable selector event")}
     end
   end
 

@@ -1,6 +1,6 @@
 defmodule JidokaUIStorybook.Demo.ReviewSurface do
   @moduledoc false
-  use Jido.UI, name: "review", catalog: Jido.UI.Catalog.Basic
+  use Jidoka.UI, name: "review", catalog: Jidoka.UI.SurfaceCatalog.Basic
 
   ui do
     root("root")

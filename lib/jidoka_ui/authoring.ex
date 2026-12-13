@@ -3,7 +3,7 @@ defmodule Jidoka.UI.Authoring do
   A server-owned authoring policy. Build it once per trusted catalog and
   allowed operation set. The default permits no components, events or paths.
 
-      Authoring.new!(Jido.UI.Catalog.Basic,
+      Authoring.new!(Jidoka.UI.SurfaceCatalog.Basic,
         components: ~w(stack heading button),
         bindings: %{{"heading", ["text"]} => ["/case/title"]},
         events: %{{"button", "activate"} => "ui.inspect"})
@@ -11,10 +11,9 @@ defmodule Jidoka.UI.Authoring do
   Use `policy.schema` for generation. Use `decode/2` for v1 documents.
   The host supplies a limited projection and checks access on every action.
   """
-  alias Jido.UI.{Builder, Definition, Error}
-  alias Jido.UI.Catalog, as: SurfaceCatalog
+  alias Jidoka.UI.{Builder, Definition, Error, SurfaceCatalog}
 
-  @codec [codec: Jido.UI.Authoring.Codec, catalog: Jido.Catalog.new!([])]
+  @codec [codec: Jidoka.UI.Authoring.Codec, catalog: Jido.Catalog.new!([])]
   @limit 65_536
   @id %{"type" => "string", "pattern" => "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$"}
   @empty %{"type" => "object", "maxProperties" => 0}
@@ -120,9 +119,9 @@ defmodule Jidoka.UI.Authoring do
   end
 
   def validate(policy, value) when is_map(value) and not is_struct(value) do
-    with {:ok, bytes} <- Jido.UI.JSON.encode_canonical(value),
+    with {:ok, bytes} <- Jidoka.UI.JSON.encode_canonical(value),
          true <- byte_size(bytes) <= @limit and JSV.valid?(value, policy.compiled),
-         {:ok, d} <- Jido.UI.define(value, catalog: policy.catalog),
+         {:ok, d} <- Jidoka.UI.define(value, catalog: policy.catalog),
          true <- single_tree?(d) and allowed_events?(policy, d) do
       {:ok, d}
     else

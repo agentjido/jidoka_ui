@@ -17,8 +17,8 @@ See the [upstream source] and the [Apache 2.0 license](LICENSE-CHELEKOM).
 
 ## Jido UI
 
-The portable modules in `lib/jido_ui.ex` and `lib/jido_ui/`, the associated
-tests, and the lifecycle example come from
+The programmable API in `lib/jidoka_ui.ex`, the surface and authoring modules
+in `lib/jidoka_ui/`, the v1 fixtures, tests and lifecycle example derive from
 [Jido UI](https://github.com/agentjido/jido_ui/tree/a52b74078169962818c36450a19af48abebf812b).
 See the [Apache 2.0 notice](LICENSE-JIDO-UI). This package adds authoring
 checks and support for Jidoka UI configuration.

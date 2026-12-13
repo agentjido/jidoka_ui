@@ -1,9 +1,8 @@
 defmodule JidokaUIStorybook.ProgrammableStory do
   use PhoenixStorybook.Story, :example
-  alias Jidoka.UI.{Authoring, Button, ComponentSet, Theme}
+  alias Jidoka.UI.{Authoring, Button, ComponentSet, Interaction, Surface, Theme}
   alias JidokaUIStorybook.Demo.{Appearance, ManualReview, ReviewSurface}
-  alias Jido.UI.{Interaction, Surface}
-  alias Jido.UI.Catalog.Basic
+  alias Jidoka.UI.SurfaceCatalog.Basic
 
   @files (for {key, path} <- [
                 {"HEEx", "lib/demo/manual_review.ex"},
@@ -80,11 +79,11 @@ defmodule JidokaUIStorybook.ProgrammableStory do
       for id <- ~w(manual spark json), into: %{} do
         region =
           s.definition
-          |> Jido.UI.project!(data,
+          |> Jidoka.UI.project!(data,
             metadata: %{"choices" => %{"choices" => s.choices[id]}},
             status: if(busy, do: :busy, else: :ready)
           )
-          |> Jido.UI.instantiate!(id: "review", owner: @owner, revision: s.revision)
+          |> Jidoka.UI.instantiate!(id: "review", owner: @owner, revision: s.revision)
 
         {id, Surface.compose!(id, region, [])}
       end
@@ -178,7 +177,7 @@ defmodule JidokaUIStorybook.ProgrammableStory do
     ~H"""
     <Theme.scope mode={@mode} custom={@custom} density={@density} class="jidoka-lab">
       <header>
-        <p class="lab-kicker">Jido UI · Basic v1</p>
+        <p class="lab-kicker">Jidoka UI · Basic v1</p>
         <h1>One screen, three sources</h1>
         <p>Compare the same eight controls. The host supplies the case and handles Inspect.</p>
       </header>
@@ -218,7 +217,7 @@ defmodule JidokaUIStorybook.ProgrammableStory do
               busy={@busy}
               revision={@revision}
             />
-            <Jido.UI.LiveView.surface
+            <Jidoka.UI.LiveView.surface
               :if={id != "manual"}
               surface={@views[id]}
               components={ComponentSet}

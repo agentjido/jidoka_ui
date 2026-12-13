@@ -1,7 +1,7 @@
 defmodule Jidoka.UI.RecipeTest do
   use ExUnit.Case, async: true
   import Phoenix.LiveViewTest, only: [render_component: 2]
-  alias Jido.UI.{Release, Surface}
+  alias Jidoka.UI.{Release, Surface}
   alias Jidoka.UI.{Authoring, Blocks, BlockSet, Collection, Recipe, Recipes, RecordEditor}
 
   @data "examples/blocks/data.json" |> File.read!() |> Jason.decode!()
@@ -59,7 +59,7 @@ defmodule Jidoka.UI.RecipeTest do
       {:ok, region} = mod.instantiate(projection, owner: owner, revision: 1)
 
       html =
-        render_component(&Jido.UI.LiveView.surface/1,
+        render_component(&Jidoka.UI.LiveView.surface/1,
           surface: Surface.compose!("demo", region, []),
           components: BlockSet
         )

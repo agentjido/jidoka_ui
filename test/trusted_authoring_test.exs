@@ -1,5 +1,5 @@
 defmodule Jidoka.UI.AuthoredExample do
-  use Jido.UI, name: "review", catalog: Jido.UI.Catalog.Basic
+  use Jidoka.UI, name: "review", catalog: Jidoka.UI.SurfaceCatalog.Basic
 
   ui do
     root("view")
@@ -13,8 +13,8 @@ end
 defmodule Jidoka.UI.TrustedAuthoringTest do
   use ExUnit.Case, async: true
   alias Jidoka.UI.{AuthoredExample, Authoring}
-  alias Jido.UI.{Catalog.Basic, Release}
-  @codec [codec: Jido.UI.Authoring.Codec, catalog: Jido.Catalog.new!([])]
+  alias Jidoka.UI.{Release, SurfaceCatalog.Basic}
+  @codec [codec: Jidoka.UI.Authoring.Codec, catalog: Jido.Catalog.new!([])]
 
   setup do
     policy =
@@ -69,8 +69,8 @@ defmodule Jidoka.UI.TrustedAuthoringTest do
           {%{"case" => %{"title" => 5}}, :invalid_component_props}
         ] do
       assert {:error, %{code: ^error}} =
-               Jido.UI.instantiate(Jido.UI.project!(d, data),
-                 owner: JidoUITest.Fixtures.root_owner(),
+               Jidoka.UI.instantiate(Jidoka.UI.project!(d, data),
+                 owner: Jidoka.UITest.Fixtures.root_owner(),
                  revision: 1,
                  catalog: Basic
                )
@@ -79,8 +79,8 @@ defmodule Jidoka.UI.TrustedAuthoringTest do
 
   test "refuse forged capabilities and bindings before freeze", %{policy: p, candidate: c} do
     for altered <- [
-          put_in(c, ["nodes", "title", "props", "text"], Jido.UI.bind("/private")),
-          put_in(c, ["nodes", "button", "props", "label"], Jido.UI.bind("/case/title")),
+          put_in(c, ["nodes", "title", "props", "text"], Jidoka.UI.bind("/private")),
+          put_in(c, ["nodes", "button", "props", "label"], Jidoka.UI.bind("/case/title")),
           put_in(c, ["nodes", "title", "component"], "text"),
           put_in(c, ["nodes", "title", "component"], "unknown"),
           put_in(c, ["nodes", "title", "events"], %{"activate" => "open"}),
@@ -89,7 +89,7 @@ defmodule Jidoka.UI.TrustedAuthoringTest do
           put_in(c, ["intents", "open", "input"], %{"owner" => "other"}),
           put_in(c, ["intents", "open", "capability"], "ui.write"),
           Map.put(c, "catalog", "custom/v1"),
-          Map.put(c, "metadata", %{"credentials" => Jido.UI.bind("/case/title")})
+          Map.put(c, "metadata", %{"credentials" => Jidoka.UI.bind("/case/title")})
         ] do
       assert {:error, _} = Authoring.validate(p, altered), inspect(altered)
       assert {:error, _} = Authoring.freeze(p, altered, application_id: "review", goal: "Review")
@@ -104,7 +104,7 @@ defmodule Jidoka.UI.TrustedAuthoringTest do
     assert {:error, _} = Authoring.validate(Authoring.new!(Basic), c)
 
     refute JSV.valid?(
-             put_in(c, ["nodes", "title", "props", "text"], Jido.UI.bind("/private")),
+             put_in(c, ["nodes", "title", "props", "text"], Jidoka.UI.bind("/private")),
              JSV.build!(p.schema)
            )
   end

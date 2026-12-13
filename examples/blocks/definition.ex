@@ -1,6 +1,6 @@
 defmodule Jidoka.UI.Examples.Workspace do
   @moduledoc "Seven opt-in blocks. The host supplies each displayed value."
-  use Jido.UI, name: "workspace", catalog: Jidoka.UI.Blocks
+  use Jidoka.UI, name: "workspace", catalog: Jidoka.UI.Blocks
 
   ui do
     root("root")

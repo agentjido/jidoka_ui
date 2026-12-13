@@ -1,12 +1,13 @@
 # Jidoka UI
 
-Phoenix components for Jidoka Labs tools. The library uses
-Chelekom-generated components and the Jidoka UI theme. The public Elixir
-component namespace is Jidoka.UI. The Mix dependency is jidoka_ui.
+Use `Jidoka.UI` for Phoenix components, themes, reusable blocks and
+programmable surfaces. The Mix dependency is `:jidoka_ui`. Use HEEx
+directly or build the same controls with Spark DSL and validated JSON.
 
-The unreleased code on `main` also provides Jido.UI and requires Jido 3. See the
-[upgrade and authoring guide](docs/guides/programmable-ui.md) before you
-switch providers. Keep only one provider of the Jido.UI modules.
+The unreleased version on `main` requires Jido 3. The standalone
+`Jido.UI` modules have moved to `Jidoka.UI`. Read the
+[upgrade and authoring guide](docs/guides/programmable-ui.md#choose-a-provider)
+before you change a dependency or open a saved UI.
 
 See the [documentation index](docs/README.md) for project plans and the review queue.
 

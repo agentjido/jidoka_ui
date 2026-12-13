@@ -4,8 +4,7 @@ defmodule Jidoka.UI.Blocks do
   Each block reads a single typed projection. No credentials, operation
   implementations, room IDs or write grants belong in authored documents.
   """
-  alias Jido.UI.Catalog, as: SurfaceCatalog
-  alias Jidoka.UI.Authoring
+  alias Jidoka.UI.{Authoring, SurfaceCatalog}
 
   @events %{
     {"review.scope", "inspect"} => {"ui.inspect", []},

@@ -3,8 +3,8 @@ Code.require_file("../examples/blocks/definition.ex", __DIR__)
 defmodule Jidoka.UI.BlockSetTest do
   use ExUnit.Case, async: true
   import Phoenix.LiveViewTest, only: [render_component: 2]
-  alias Jidoka.UI.{Authoring, Blocks, BlockSet, Examples.Workspace}
-  alias Jido.UI.{Interaction, Surface, Release}
+  alias Jidoka.UI.{Authoring, BlockSet, Blocks, Examples.Workspace}
+  alias Jidoka.UI.{Interaction, Release, Surface}
 
   @data "examples/blocks/data.json" |> File.read!() |> Jason.decode!()
   @doc_json File.read!("examples/blocks/candidate.json")
@@ -12,14 +12,14 @@ defmodule Jidoka.UI.BlockSetTest do
 
   defp region(data) do
     Workspace.definition()
-    |> Jido.UI.project!(data)
-    |> Jido.UI.instantiate(owner: @owner, revision: 3, catalog: Blocks)
+    |> Jidoka.UI.project!(data)
+    |> Jidoka.UI.instantiate(owner: @owner, revision: 3, catalog: Blocks)
   end
 
   defp html(data) do
     {:ok, r} = region(data)
 
-    render_component(&Jido.UI.LiveView.surface/1,
+    render_component(&Jidoka.UI.LiveView.surface/1,
       surface: Surface.compose!("demo", r, []),
       components: BlockSet
     )
@@ -38,14 +38,14 @@ defmodule Jidoka.UI.BlockSetTest do
     refute bytes =~ "Mira"
     refute bytes =~ "Local preview"
     assert {:ok, ^d} = Release.definition(r, catalog: Blocks)
-    refute Blocks.catalog().id == Jido.UI.Catalog.Basic.catalog().id
+    refute Blocks.catalog().id == Jidoka.UI.SurfaceCatalog.Basic.catalog().id
     assert map_size(Blocks.catalog().components) == 15
     doc = Jason.decode!(@doc_json)
 
     for bad <- [
           @data["inference"]["selector"],
-          Jido.UI.bind("/credentials"),
-          Jido.UI.bind("/record/form")
+          Jidoka.UI.bind("/credentials"),
+          Jidoka.UI.bind("/record/form")
         ] do
       assert {:error, _} =
                Authoring.validate(policy, put_in(doc, ["nodes", "picker", "props", "data"], bad))

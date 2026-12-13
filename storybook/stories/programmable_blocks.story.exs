@@ -21,7 +21,7 @@ defmodule JidokaUIStorybook.ProgrammableBlocksStory do
 
     {:ok, doc} =
       Jido.Codec.encode(definition,
-        codec: Jido.UI.Authoring.Codec,
+        codec: Jidoka.UI.Authoring.Codec,
         catalog: Jido.Catalog.new!([])
       )
 

@@ -2,8 +2,7 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
   @moduledoc false
   use Phoenix.Component
 
-  alias Jido.UI.{Interaction, Surface}
-  alias Jidoka.UI.{Blocks, BlockSet, Button, Inference}
+  alias Jidoka.UI.{Blocks, BlockSet, Button, Inference, Interaction, Surface}
   alias JidokaUIStorybook.Demo.{Appearance, ManualBlocks}
 
   @dir Path.expand("../../../examples/blocks", __DIR__)
@@ -63,8 +62,8 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
 
     region =
       s.definition
-      |> Jido.UI.project!(display, status: if(s.denied, do: :complete, else: :ready))
-      |> Jido.UI.instantiate!(owner: @owner, revision: rev, catalog: Blocks)
+      |> Jidoka.UI.project!(display, status: if(s.denied, do: :complete, else: :ready))
+      |> Jidoka.UI.instantiate!(owner: @owner, revision: rev, catalog: Blocks)
 
     room = if s.second_room, do: "notes", else: "preview"
     ids = if s.compare, do: ["manual-" <> room, "spark-" <> room, room], else: [room]
@@ -356,14 +355,14 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
       </section>
       <section id="blocks-spark" class="lab-panel" aria-label="Spark DSL">
         <p class="lab-kicker">Spark DSL</p>
-        <Jido.UI.LiveView.surface surface={@views["spark-" <> @room]} components={BlockSet} />
+        <Jidoka.UI.LiveView.surface surface={@views["spark-" <> @room]} components={BlockSet} />
       </section>
       <section id="blocks-json" class="lab-panel" aria-label="JSON">
         <p class="lab-kicker">JSON</p>
-        <Jido.UI.LiveView.surface surface={@views[@room]} components={BlockSet} />
+        <Jidoka.UI.LiveView.surface surface={@views[@room]} components={BlockSet} />
       </section>
     </div>
-    <Jido.UI.LiveView.surface :if={!@compare} surface={@views[@room]} components={BlockSet} />
+    <Jidoka.UI.LiveView.surface :if={!@compare} surface={@views[@room]} components={BlockSet} />
     <div :if={@probe} class="jidoka-toolbar" role="group" aria-label="Local test result">
       <Button.button
         variant="secondary"

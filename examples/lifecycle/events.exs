@@ -1,4 +1,4 @@
-defmodule JidoUI.Examples.Lifecycle.EventRouter do
+defmodule Jidoka.UI.Examples.Lifecycle.EventRouter do
   @moduledoc false
 
   use Jido.Signal.Router
@@ -11,13 +11,13 @@ defmodule JidoUI.Examples.Lifecycle.EventRouter do
   route("jido.ui.lifecycle.runtime.**", :runtime)
 end
 
-defmodule JidoUI.Examples.Lifecycle.Events do
+defmodule Jidoka.UI.Examples.Lifecycle.Events do
   @moduledoc false
 
   alias Jido.Signal
-  alias JidoUI.Examples.Lifecycle.EventRouter
+  alias Jidoka.UI.Examples.Lifecycle.EventRouter
 
-  @source "/examples/jido_ui/lifecycle"
+  @source "/examples/jidoka_ui/lifecycle"
 
   def directive(stage, data, context) do
     signal = signal(stage, data)

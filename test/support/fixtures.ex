@@ -1,6 +1,6 @@
-defmodule JidoUITest.Fixtures do
-  alias Jido.UI.{Catalog, Child}
-  alias Jido.UI.Catalog.{Basic, Capability}
+defmodule Jidoka.UITest.Fixtures do
+  alias Jidoka.UI.{Child, SurfaceCatalog}
+  alias Jidoka.UI.SurfaceCatalog.{Basic, Capability}
 
   def catalog do
     basic = Basic.catalog()
@@ -20,7 +20,7 @@ defmodule JidoUITest.Fixtures do
       "ui.inspect" => basic.capabilities["ui.inspect"]
     }
 
-    Catalog.new!(basic.id, basic.components, capabilities)
+    SurfaceCatalog.new!(basic.id, basic.components, capabilities)
   end
 
   def root_owner do
@@ -32,7 +32,7 @@ defmodule JidoUITest.Fixtures do
   end
 
   def root_definition do
-    Jido.UI.define!(
+    Jidoka.UI.define!(
       %{
         name: "workspace",
         description: "Root workspace",
@@ -45,7 +45,7 @@ defmodule JidoUITest.Fixtures do
           },
           "title" => %{
             component: "heading",
-            props: %{"text" => Jido.UI.bind("/title"), "level" => 1}
+            props: %{"text" => Jidoka.UI.bind("/title"), "level" => 1}
           },
           "actions" => %{component: "action_bar", children: ["continue"]},
           "continue" => %{
@@ -57,7 +57,7 @@ defmodule JidoUITest.Fixtures do
         intents: %{
           "continue" => %{
             capability: "workspace.continue",
-            input: %{"mode" => Jido.UI.bind("/selection")}
+            input: %{"mode" => Jidoka.UI.bind("/selection")}
           }
         }
       },
@@ -66,7 +66,7 @@ defmodule JidoUITest.Fixtures do
   end
 
   def child_definition do
-    Jido.UI.define!(
+    Jidoka.UI.define!(
       %{
         name: "worker",
         catalog: "jido.ui.basic/v1",
@@ -77,7 +77,7 @@ defmodule JidoUITest.Fixtures do
             component: "notice",
             props: %{
               "title" => "Research agent",
-              "text" => Jido.UI.bind("/status"),
+              "text" => Jidoka.UI.bind("/status"),
               "tone" => "positive"
             }
           },
@@ -96,18 +96,18 @@ defmodule JidoUITest.Fixtures do
   end
 
   def root_projection do
-    Jido.UI.project!(root_definition(), %{
+    Jidoka.UI.project!(root_definition(), %{
       "title" => "Agent workspace",
       "selection" => "local"
     })
   end
 
   def child_projection do
-    Jido.UI.project!(child_definition(), %{"status" => "Ready"})
+    Jidoka.UI.project!(child_definition(), %{"status" => "Ready"})
   end
 
   def root_region do
-    Jido.UI.instantiate!(root_projection(),
+    Jidoka.UI.instantiate!(root_projection(),
       id: "workspace",
       owner: root_owner(),
       revision: 7,
@@ -116,7 +116,7 @@ defmodule JidoUITest.Fixtures do
   end
 
   def child_region do
-    Jido.UI.instantiate!(child_projection(),
+    Jidoka.UI.instantiate!(child_projection(),
       id: "worker",
       owner: child_owner(),
       revision: 3,
@@ -125,11 +125,11 @@ defmodule JidoUITest.Fixtures do
   end
 
   def surface do
-    Jido.UI.Surface.compose!("agent-workspace", root_region(), [child_region()])
+    Jidoka.UI.Surface.compose!("agent-workspace", root_region(), [child_region()])
   end
 
   def projected_definition do
-    Jido.UI.define!(
+    Jidoka.UI.define!(
       %{
         name: "projected",
         catalog: "jido.ui.basic/v1",
@@ -137,7 +137,7 @@ defmodule JidoUITest.Fixtures do
         nodes: %{
           "root" => %{
             component: "text",
-            props: %{"text" => Jido.UI.bind("/label")}
+            props: %{"text" => Jidoka.UI.bind("/label")}
           }
         }
       },
@@ -146,7 +146,7 @@ defmodule JidoUITest.Fixtures do
   end
 end
 
-defmodule JidoUITest.Agent do
+defmodule Jidoka.UITest.Agent do
   use Jido.Agent, name: "ui_test_agent"
 
   state do
@@ -154,12 +154,12 @@ defmodule JidoUITest.Agent do
   end
 end
 
-defmodule JidoUITest.Projector do
-  @behaviour Jido.UI.Agent.Projector
+defmodule Jidoka.UITest.Projector do
+  @behaviour Jidoka.UI.Agent.Projector
 
   @impl true
   def project(agent, _context) do
-    Jido.UI.project(JidoUITest.Fixtures.projected_definition(), %{
+    Jidoka.UI.project(Jidoka.UITest.Fixtures.projected_definition(), %{
       "label" => agent.state.label
     })
   end

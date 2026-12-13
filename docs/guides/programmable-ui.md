@@ -1,30 +1,50 @@
 # Use programmable UI
 
-Unreleased, reviewed 2026-12-12. Use these steps to render the same
+Unreleased, reviewed 2026-12-13. Use these steps to render the same
 controls from HEEx, Spark or an agent proposal.
 
 ## Choose a provider
 
-Use one Mix dependency for both namespaces. This source tree adds Jido
-3.0.0-beta.3, Spark, Zoi and JSV. It changes the dependency graph for all
-hosts, including hosts that only use HEEx. The released v0.6.0 tag predates
-the change. Keep an existing host on that tag until it can use Jido 3.
+Use `:jidoka_ui` for all UI code. The combined package requires Jido
+3.0.0-beta.3, Spark, Zoi and JSV, including for HEEx hosts. The `v0.6.0`
+tag predates this change. Pin a tested revision that includes the new
+namespace. Existing component calls such as `Jidoka.UI.Button.button/1`
+stay the same.
 
-1. Save the host manifests and lock. Inspect direct and transitive references
-   with `mix deps.tree`. Move all dependents of `:jido_ui` together.
-2. In a test copy remove `:jido_ui` and set `:jidoka_ui` to the candidate.
-   Keep the existing assets and hooks. Use one build directory per provider.
-3. Check `Application.get_application(Jido.UI)` and
-   `Application.get_application(Jidoka.UI.Button)`. Both must return
-   `:jidoka_ui` after the applications load.
-4. Move the LiveView configuration to `config :jidoka_ui, Jido.UI.LiveView`.
-   The old `:jido_ui` setting is a fallback while hosts migrate. The package
-   maintainer can remove it after the last supported host changes keys.
-   The original bare renderer remains the default for older surfaces.
-5. Run the [v1 fixture checks](../../test/jido_ui/compatibility_test.exs)
-   and the host tests. To roll back, restore both manifests and the lock,
-   rebuild and run the same checks. Keep the old catalog and stored data.
-   An older host must not activate a snapshot that uses the new catalog.
+1. Save the host revision, configuration and lock file. Use `mix deps.tree`
+   to find direct and indirect dependencies on `:jido_ui`.
+2. Remove `:jido_ui` and change the `:jidoka_ui` dependency in one step.
+   Check that the host supplies a compatible Jido version. Use a fresh build
+   directory to detect references to old modules.
+3. Update aliases, struct matches, DSL calls and renderer configuration.
+   The table gives the exact changes. Build a new trusted context with
+   `Jidoka.UI.Builder.catalog_context!/2` for each catalog.
+4. Run `mix deps.get` and check the lock file. Compile and run the host
+   tests. `Application.get_application(Jidoka.UI.LiveView)` and
+   `Application.get_application(Jidoka.UI.Button)` must both return
+   `:jidoka_ui` after the application loads.
+5. Run the [v1 fixture checks](../../test/programmable/compatibility_test.exs)
+   in this package. Check a real host action, a denied action and a stale
+   revision. Keep data and decisions about access in the host.
+
+| Old Elixir API | Current API |
+| --- | --- |
+| `Jido.UI` and `use Jido.UI` | `Jidoka.UI` and `use Jidoka.UI` |
+| `Jido.UI.Catalog`, `.Basic` and `.Capability` | `Jidoka.UI.SurfaceCatalog`, `.Basic` and `.Capability` |
+| `Jido.UI.Definition` and other `Jido.UI.*` modules | Replace the prefix with `Jidoka.UI.` |
+| `config :jido_ui, Jido.UI.LiveView` | `config :jidoka_ui, Jidoka.UI.LiveView` |
+
+Keep `Jido.Codec`, `Jido.Catalog`, agent addresses and signals in Jido.
+The v1 identifiers `jido.ui.definition`, `jido.ui.release` and
+`jido.ui.snapshot` stay the same. Keep the original catalog IDs and
+digests. Keep LiveView events `jido_ui.action` and `jido_ui.selector`.
+Reopen saved documents through the codec. Rebuild runtime structs from
+those documents when changing versions.
+
+To roll back, restore the host revision, configuration and lock file.
+Rebuild in a clean directory and repeat the checks. Keep records and
+the previous catalog. Only activate snapshots that the restored host
+can open.
 
 ## Render a control
 
@@ -34,12 +54,12 @@ This call requires no agent or surface. For generated views, keep the same
 
 ~~~heex
 <Jidoka.UI.Theme.scope mode="light" palette="plum">
-  <Jido.UI.LiveView.surface surface={@surface} components={Jidoka.UI.ComponentSet} />
+  <Jidoka.UI.LiveView.surface surface={@surface} components={Jidoka.UI.ComponentSet} />
 </Jidoka.UI.Theme.scope>
 ~~~
 
 Use `Jidoka.UI.Catalog` for support status and ownership. Use
-`Jido.UI.Catalog` for schemas and capabilities and `Jido.Catalog` for
+`Jidoka.UI.SurfaceCatalog` for schemas and capabilities and `Jido.Catalog` for
 codec registration. The Basic ID is still `jido.ui.basic/v1`.
 The [comparison](../../storybook/stories/programmable.story.exs) shows
 the [handwritten HEEx](../../storybook/lib/demo/manual_review.ex),
@@ -55,15 +75,15 @@ Build the [policy](../../lib/jidoka_ui/authoring.ex) in server code. The
 default allows no components. Supply only the components, event pairs and
 binding paths for this actor and task. Use `:item` for a list item in the
 property path. Build the policy once and send only `policy.schema` to the
-model. The general `Jido.UI.Builder.output_schema/1` has no host policy.
+model. The general `Jidoka.UI.Builder.output_schema/1` has no host policy.
 
 - Use `Jidoka.UI.Authoring.from_json(policy, json)` for candidate JSON.
   Use `validate(policy, module.definition())` for Spark. Both return the
   same canonical definition. Candidates have a 64 KiB limit, 128 nodes,
   32 intents and one parent per child.
 - Use `freeze(policy, definition, application_id: id, goal: goal)` to
-  validate again and run the Jido UI Builder. Keep the resulting Release
-  and its digest. Group routes with `Jido.UI.Snapshot.freeze/2`.
+  validate again and run the Jidoka UI Builder. Keep the resulting Release
+  and its digest. Group routes with `Jidoka.UI.Snapshot.freeze/2`.
 - Open stored v1 definitions with `decode(policy, document)`. This operation
   uses Jido.Codec, checks the trusted catalog and applies the host policy.
   A successful codec read alone cannot authorize a screen. Existing trusted
@@ -72,7 +92,7 @@ model. The general `Jido.UI.Builder.output_schema/1` has no host policy.
 - Project only the data the actor can see. Bindings resolve at instantiation.
   Supply the committed revision and owner address on the server. Check
   resolved values before rendering. Route the event with
-  `Jido.UI.Interaction.route/2` against the server-held surface. Check the
+  `Jidoka.UI.Interaction.route/2` against the server-held surface. Check the
   owner, current access, current revision, permitted fields and request key
   again before acting. A routed signal is a request. The host decides
   whether to run it.

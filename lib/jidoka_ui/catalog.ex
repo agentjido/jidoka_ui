@@ -87,7 +87,7 @@ defmodule Jidoka.UI.Catalog do
     end
   end
 
-  @doc "Lists the public component modules: `Jidoka.UI.*` modules that define components."
+  @doc "Lists the public component families used by the design system."
   def modules do
     {:ok, modules} = :application.get_key(:jidoka_ui, :modules)
 
@@ -95,6 +95,10 @@ defmodule Jidoka.UI.Catalog do
     |> Enum.filter(&public_component_module?/1)
     |> Enum.sort()
   end
+
+  # The renderer composes a whole surface. Its component set supplies the
+  # individual controls, which already have their own catalog entries.
+  defp public_component_module?(Jidoka.UI.LiveView), do: false
 
   defp public_component_module?(module) do
     name = inspect(module)

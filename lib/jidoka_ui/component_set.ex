@@ -4,16 +4,16 @@ defmodule Jidoka.UI.ComponentSet do
   Use within a Jidoka theme scope. Action targets come from the server.
   """
   use Phoenix.Component
-  @behaviour Jido.UI.LiveView.ComponentSet
+  @behaviour Jidoka.UI.LiveView.ComponentSet
   alias Jidoka.UI.{Button, Data, Feedback, Field, Layout}
 
   @impl true
-  def catalog, do: Jido.UI.Catalog.Basic.catalog()
+  def catalog, do: Jidoka.UI.SurfaceCatalog.Basic.catalog()
 
   @impl true
   def render(%{node: node} = assigns) do
     attrs =
-      Jido.UI.LiveView.Theme.merge(
+      Jidoka.UI.LiveView.Theme.merge(
         assigns.theme,
         node.component,
         assigns,

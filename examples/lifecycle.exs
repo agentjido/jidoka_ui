@@ -4,7 +4,7 @@ for file <- ["catalog.exs", "events.exs", "runtime.exs"] do
   Code.require_file(Path.join(example_dir, file))
 end
 
-result = JidoUI.Examples.Lifecycle.Example.run()
+result = Jidoka.UI.Examples.Lifecycle.Example.run()
 
 IO.puts("""
 
