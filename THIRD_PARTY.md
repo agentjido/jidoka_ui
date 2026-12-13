@@ -14,3 +14,11 @@ Chelekom-generated source and original Jidoka UI code.
 See the [upstream source] and the [Apache 2.0 license](LICENSE-CHELEKOM).
 
 [upstream source]: https://github.com/mishka-group/mishka_chelekom/tree/649a962d15d9de0ebabef4b02f8dceec0367d09f/priv
+
+## Jido UI
+
+The portable modules in `lib/jido_ui.ex` and `lib/jido_ui/`, the associated
+tests, and the lifecycle example come from
+[Jido UI](https://github.com/agentjido/jido_ui/tree/a52b74078169962818c36450a19af48abebf812b).
+See the [Apache 2.0 notice](LICENSE-JIDO-UI). This package adds authoring
+checks and support for Jidoka UI configuration.

@@ -1,0 +1,178 @@
+{
+  "release": {
+    "application_id": "approval",
+    "build_id": "one",
+    "catalog": "example.approval/v1",
+    "catalog_digest": "cf57af81e89f133c1485e2c1bcb9676e6a49f2a53ae156a8fc1590ab6e52ad17",
+    "definition_version": 1,
+    "digest": "75c15e8f475e999307e2e6a99701221e706e942c127aceba9ed261bdbe18da20",
+    "document": {
+      "catalog": "example.approval/v1",
+      "definition_vsn": 1,
+      "description": null,
+      "intents": {
+        "submit": {
+          "capability": "request.approve",
+          "id": "submit",
+          "input": {}
+        }
+      },
+      "metadata": {},
+      "name": "approval",
+      "nodes": {
+        "submit": {
+          "children": [],
+          "component": "button",
+          "events": {
+            "activate": "submit"
+          },
+          "id": "submit",
+          "props": {
+            "label": {
+              "$path": "/label"
+            }
+          }
+        }
+      },
+      "root": "submit",
+      "type": "jido.ui.definition",
+      "vsn": 1
+    },
+    "id": "release-56c88145f52c94d4",
+    "metadata": {},
+    "source": {},
+    "type": "jido.ui.release",
+    "vsn": 1
+  },
+  "catalog": {
+    "capabilities": {
+      "request.approve": {
+        "accepts": [],
+        "event": "request.approved",
+        "id": "request.approve",
+        "input": {},
+        "risk": "normal"
+      }
+    },
+    "components": {
+      "button": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": true,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "variant": {
+            "default": "secondary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "variant"
+        ],
+        "type": "object"
+      }
+    },
+    "id": "example.approval/v1",
+    "type": "jido.ui.catalog",
+    "vsn": 1
+  },
+  "definition": {
+    "catalog": "example.approval/v1",
+    "definition_vsn": 1,
+    "description": null,
+    "intents": {
+      "submit": {
+        "capability": "request.approve",
+        "id": "submit",
+        "input": {}
+      }
+    },
+    "metadata": {},
+    "name": "approval",
+    "nodes": {
+      "submit": {
+        "children": [],
+        "component": "button",
+        "events": {
+          "activate": "submit"
+        },
+        "id": "submit",
+        "props": {
+          "label": {
+            "$path": "/label"
+          }
+        }
+      }
+    },
+    "root": "submit",
+    "type": "jido.ui.definition",
+    "vsn": 1
+  },
+  "snapshot": {
+    "application_id": "approval",
+    "build_id": "one",
+    "catalog": "example.approval/v1",
+    "catalog_digest": "cf57af81e89f133c1485e2c1bcb9676e6a49f2a53ae156a8fc1590ab6e52ad17",
+    "digest": "757b1fc8ef45cb69a4202fde0706f694e1399f9bffbde469a26111b89c6073d2",
+    "id": "snapshot-1ba300b1ac3a51cf",
+    "metadata": {},
+    "routes": {
+      "detail": {
+        "id": "detail",
+        "label": "Detail",
+        "path": "/detail",
+        "release": {
+          "application_id": "approval",
+          "build_id": "one",
+          "catalog": "example.approval/v1",
+          "catalog_digest": "cf57af81e89f133c1485e2c1bcb9676e6a49f2a53ae156a8fc1590ab6e52ad17",
+          "definition_version": 1,
+          "digest": "75c15e8f475e999307e2e6a99701221e706e942c127aceba9ed261bdbe18da20",
+          "document": {
+            "catalog": "example.approval/v1",
+            "definition_vsn": 1,
+            "description": null,
+            "intents": {
+              "submit": {
+                "capability": "request.approve",
+                "id": "submit",
+                "input": {}
+              }
+            },
+            "metadata": {},
+            "name": "approval",
+            "nodes": {
+              "submit": {
+                "children": [],
+                "component": "button",
+                "events": {
+                  "activate": "submit"
+                },
+                "id": "submit",
+                "props": {
+                  "label": {
+                    "$path": "/label"
+                  }
+                }
+              }
+            },
+            "root": "submit",
+            "type": "jido.ui.definition",
+            "vsn": 1
+          },
+          "id": "release-56c88145f52c94d4",
+          "metadata": {},
+          "source": {},
+          "type": "jido.ui.release",
+          "vsn": 1
+        }
+      }
+    },
+    "source": {},
+    "type": "jido.ui.snapshot",
+    "vsn": 1
+  },
+  "digest": "cf57af81e89f133c1485e2c1bcb9676e6a49f2a53ae156a8fc1590ab6e52ad17"
+}

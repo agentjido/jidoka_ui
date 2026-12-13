@@ -1,0 +1,329 @@
+{
+  "release": {
+    "application_id": "basic",
+    "build_id": "one",
+    "catalog": "jido.ui.basic/v1",
+    "catalog_digest": "93d802479b594a933b4fa01080b567a7c8fc56c1d754143f5f7ddd6a5d769d64",
+    "definition_version": 1,
+    "digest": "2520b5cd1d5ddf9c96526ed24c53dc0fbdbd458c8fdb859a49b165acba8baebd",
+    "document": {
+      "catalog": "jido.ui.basic/v1",
+      "definition_vsn": 1,
+      "description": null,
+      "intents": {
+        "submit": {
+          "capability": "ui.inspect",
+          "id": "submit",
+          "input": {}
+        }
+      },
+      "metadata": {},
+      "name": "basic",
+      "nodes": {
+        "submit": {
+          "children": [],
+          "component": "button",
+          "events": {
+            "activate": "submit"
+          },
+          "id": "submit",
+          "props": {
+            "label": {
+              "$path": "/label"
+            }
+          }
+        }
+      },
+      "root": "submit",
+      "type": "jido.ui.definition",
+      "vsn": 1
+    },
+    "id": "release-ca5c698eb36a142e",
+    "metadata": {},
+    "source": {},
+    "type": "jido.ui.release",
+    "vsn": 1
+  },
+  "catalog": {
+    "capabilities": {
+      "ui.inspect": {
+        "accepts": [],
+        "event": "ui.inspect",
+        "id": "ui.inspect",
+        "input": {},
+        "risk": "local"
+      }
+    },
+    "components": {
+      "action_bar": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "button": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": true,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "variant": {
+            "default": "secondary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "variant"
+        ],
+        "type": "object"
+      },
+      "choice_group": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": true,
+        "properties": {
+          "legend": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "legend",
+          "name",
+          "options"
+        ],
+        "type": "object"
+      },
+      "heading": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": true,
+        "properties": {
+          "level": {
+            "default": 2,
+            "maximum": 6,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "level",
+          "text"
+        ],
+        "type": "object"
+      },
+      "key_value": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": true,
+        "properties": {
+          "entries": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "notice": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": true,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tone": {
+            "default": "default",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "tone"
+        ],
+        "type": "object"
+      },
+      "stack": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": true,
+        "properties": {
+          "gap": {
+            "default": "medium",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "gap"
+        ],
+        "type": "object"
+      },
+      "text": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": true,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "tone": {
+            "default": "default",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "tone"
+        ],
+        "type": "object"
+      }
+    },
+    "id": "jido.ui.basic/v1",
+    "type": "jido.ui.catalog",
+    "vsn": 1
+  },
+  "definition": {
+    "catalog": "jido.ui.basic/v1",
+    "definition_vsn": 1,
+    "description": null,
+    "intents": {
+      "submit": {
+        "capability": "ui.inspect",
+        "id": "submit",
+        "input": {}
+      }
+    },
+    "metadata": {},
+    "name": "basic",
+    "nodes": {
+      "submit": {
+        "children": [],
+        "component": "button",
+        "events": {
+          "activate": "submit"
+        },
+        "id": "submit",
+        "props": {
+          "label": {
+            "$path": "/label"
+          }
+        }
+      }
+    },
+    "root": "submit",
+    "type": "jido.ui.definition",
+    "vsn": 1
+  },
+  "snapshot": {
+    "application_id": "basic",
+    "build_id": "one",
+    "catalog": "jido.ui.basic/v1",
+    "catalog_digest": "93d802479b594a933b4fa01080b567a7c8fc56c1d754143f5f7ddd6a5d769d64",
+    "digest": "6adc74a0f020746636573aabf20334f02fa09e749b9f2718a3ba02afc4d36414",
+    "id": "snapshot-208a5451b0c1edb9",
+    "metadata": {},
+    "routes": {
+      "detail": {
+        "id": "detail",
+        "label": "Detail",
+        "path": "/detail",
+        "release": {
+          "application_id": "basic",
+          "build_id": "one",
+          "catalog": "jido.ui.basic/v1",
+          "catalog_digest": "93d802479b594a933b4fa01080b567a7c8fc56c1d754143f5f7ddd6a5d769d64",
+          "definition_version": 1,
+          "digest": "2520b5cd1d5ddf9c96526ed24c53dc0fbdbd458c8fdb859a49b165acba8baebd",
+          "document": {
+            "catalog": "jido.ui.basic/v1",
+            "definition_vsn": 1,
+            "description": null,
+            "intents": {
+              "submit": {
+                "capability": "ui.inspect",
+                "id": "submit",
+                "input": {}
+              }
+            },
+            "metadata": {},
+            "name": "basic",
+            "nodes": {
+              "submit": {
+                "children": [],
+                "component": "button",
+                "events": {
+                  "activate": "submit"
+                },
+                "id": "submit",
+                "props": {
+                  "label": {
+                    "$path": "/label"
+                  }
+                }
+              }
+            },
+            "root": "submit",
+            "type": "jido.ui.definition",
+            "vsn": 1
+          },
+          "id": "release-ca5c698eb36a142e",
+          "metadata": {},
+          "source": {},
+          "type": "jido.ui.release",
+          "vsn": 1
+        }
+      }
+    },
+    "source": {},
+    "type": "jido.ui.snapshot",
+    "vsn": 1
+  },
+  "digest": "93d802479b594a933b4fa01080b567a7c8fc56c1d754143f5f7ddd6a5d769d64"
+}
