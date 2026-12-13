@@ -1,7 +1,7 @@
 ---
 title: Migration log
 status: current
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-12
 evidence: priv/static/jidoka_ui.css, priv/tokens/source.json, lib/jidoka_ui/catalog.ex, docs/reference/component-index.json
 ---
 
@@ -12,6 +12,30 @@ events, and attributes, and each change that a host can see. Hosts read the
 entry before they update.
 
 ## Unreleased
+
+### Combined UI package
+
+The source on `main` now provides `Jido.UI` and `Jidoka.UI`. It requires
+Jido 3.0.0-beta.3 even when a host uses only HEEx. Keep hosts on
+`v0.6.0` until they can change providers. Remove the separate `:jido_ui`
+dependency when you switch. Follow the [migration and rollback steps](../guides/programmable-ui.md#choose-a-provider).
+Existing v1 definitions, releases and snapshots keep their catalog identities.
+
+### Chat and themes
+
+- Existing preset calls remain valid. The new `custom` map overrides
+  five scoped color roles. The new `--jidoka-danger-action-hover` token
+  also participates in the contrast checks. Update CSS and hooks together.
+- `Chat.thread_link` retains click and value. It also accepts patch,
+  href and empty_label. With no action it renders a static count.
+- `Chat.choice_card` and `Theme.editor` are alpha. `Catalog.status/2`
+  reports function exceptions to module status. Unknown modules start
+  at alpha. The index omits private functions and links shared examples.
+- `JidokaChatChoice` restores focus after a choice. The composer ignores
+  input method events before it checks suggestion keys.
+- The selector accepts `summarize_match`. During a scan the button uses
+  `aria-disabled` and drops its click event. Keep the host busy check.
+  See [integration](../guides/inference-selector.md).
 
 ### Visible changes
 

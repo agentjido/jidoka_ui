@@ -1,7 +1,7 @@
 ---
 title: Connect the Inference Selector to a Phoenix app
 status: current
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-12
 ---
 
 # Connect the Inference Selector to a Phoenix app
@@ -11,6 +11,17 @@ select a hosted API, local server, or agent CLI. The Settings story runs the
 full flow with sample data. Its Source tab has the host code. The standalone
 Block story shows the same fields and their recovery states.
 [Settings story](../../storybook/stories/templates/inference.story.exs) · [LiveComponent recipe](../../storybook/lib/demo/inference_picker.ex) · [Block story](../../storybook/stories/blocks/application/inference_selector.story.exs)
+
+## Local candidate
+
+Set `summarize_match={true}` to combine a saved choice with its matching
+effective choice. The default keeps the existing two rows. A fallback or
+a warning keeps the rows separate. Give each embedded picker an accessible
+name and use one page heading. During a scan the button keeps focus and
+has no click event. The host must also reject a repeated scan while busy.
+
+See the [picker tests](../../test/inference_component_test.exs) and
+[host trial results](../plans/2026-12-12-implementation.md).
 
 ## Connect the form
 
@@ -30,8 +41,9 @@ Block story shows the same fields and their recovery states.
    Set `inventory_loaded={false}` until the first scan succeeds. Set an
    optional `:engine_label` or `:test_notice` on a source for a different
    transport label or a notice next to Test.
-5. Set `save_disabled={true}` when the host cannot accept a save. Enforce
-   the same condition in the submit handler.
+5. Set `on_scan={nil}` to omit discovery. Use `test_disabled={true}` to
+   prevent a test and `save_disabled={true}` to prevent a save. Check each
+   permission again in the host event handler.
 
 The Hozen Settings form uses the `inference` name and these events. Keep its
 existing scope checks and model defaults when you connect the selector.

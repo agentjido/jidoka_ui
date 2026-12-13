@@ -1,7 +1,7 @@
 ---
 title: Storybook catalog guide
 status: current
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-12
 ---
 
 # Storybook catalog guide
@@ -11,12 +11,16 @@ Use this guide to place stories in the Jidoka UI catalog.
 ## Table of contents
 
 ```text
+Block Library
+Component Library
 Design System
 Components
 Blocks
   Application
   Marketing
   Shared
+Programmable UI
+Programmable Blocks
 Application UI
   Browse & Inspect
   Review & Approve
@@ -27,16 +31,42 @@ Marketing UI
   Pricing & Contact
   Articles & Release Notes
 All examples
+Block Examples
 Start Here
 ```
 
-**Design System** is the default review page. **Application UI** and
-**Marketing UI** each open a visual index. Their groups organize the page
+## Find a block or component
+
+The [Block Library](http://localhost:4013/storybook/block_library) opens first.
+Search by name or select a group. Use the format filter to find **HEEx only**
+stories or [Spark DSL recipes](programmable-ui.md#compose-a-block).
+For a recipe, **Both** shows the HEEx controls and the Spark DSL together.
+Use **Copy** in either panel. **Compare sources** opens three live previews
+that use the same sample data. Select **Hide preview** to make room for code.
+Use the links below the code to inspect individual components named in
+the HEEx. See [Block Examples](../../storybook/stories/block_examples.story.exs)
+for complete tasks and links to their parts.
+
+In the [Component Library](http://localhost:4013/storybook/component_library),
+search by name, purpose or event. Filter by module or status. Try
+`Chat.message` or `on_follow_change`. Select a variation to update the preview
+and HEEx together. **API** shows attributes, slots and usage guidance.
+When several functions share a story, each function has its own example.
+Use **Open story** to see the full context.
+
+In either list, use the up and down arrow keys to change the selection.
+Home and End select the first and last results. On a narrow screen, use
+the selection menu below the filters. Copy the page URL to share the
+selected item. The link does not include local edits to sample data.
+
+**Application UI** and **Marketing UI** each open a visual index. Their groups organize the page
 examples on the index.
 
 ## Design System
 
-Use one scrolling page with jump links. Put the visual foundations first.
+Use one scrolling page with jump links. Link to the
+[Component Library](../../storybook/stories/component_library.story.exs)
+to inspect a single function. Keep generated primitives in their own section.
 Show typography, spacing, surface levels, object and status colors, icons,
 and keyboard focus. Let the reviewer change color mode, palette, and density
 independently.

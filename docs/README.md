@@ -11,6 +11,9 @@
 
 ## Guides
 
+- [Programmable UI](guides/programmable-ui.md) explains the provider switch, host policy and compound controls.
+- [Chat and themes](guides/chat-and-themes.md) covers custom colors, presets and reusable chat blocks.
+- [Implementation and verification](plans/2026-12-12-implementation.md) lists the local checks and open decisions.
 - [Inference Selector integration](guides/inference-selector.md) shows how to
   connect a picker to app discovery, test requests, and settings storage.
 - [Static prototype guide](guides/static-prototype.md) shows how to start a
@@ -31,6 +34,10 @@
 
 ## Plans
 
-Use the existing paths under `docs/plans/` for planning records.
-
+- [Component roadmap](plans/2026-12-12-component-roadmap.md) gives the
+  milestones and visual checks.
+  [Chat blocks and themes](plans/2026-12-12-chat-and-themes.md) covers
+  23 block candidates, custom palettes and the Jidoka migration.
+  [Agent backlog](plans/2026-12-12-component-backlog.csv) ·
+  [Owner decisions](plans/jidoka-ui-roadmap.csv)
 - [Inference Selector implementation plan](plans/2026-11-25-2122-inference-selector-plan.md)

@@ -2,7 +2,11 @@
 
 Phoenix components for Jidoka Labs tools. The library uses
 Chelekom-generated components and the Jidoka UI theme. The public Elixir
-namespace is Jidoka.UI. The Mix dependency is jidoka_ui.
+component namespace is Jidoka.UI. The Mix dependency is jidoka_ui.
+
+The unreleased code on `main` also provides Jido.UI and requires Jido 3. See the
+[upgrade and authoring guide](docs/guides/programmable-ui.md) before you
+switch providers. Keep only one provider of the Jido.UI modules.
 
 See the [documentation index](docs/README.md) for project plans and the review queue.
 
@@ -25,18 +29,32 @@ mix deps.get
 mix phx.server
 ~~~
 
-The [**Design System**](http://localhost:4013/storybook) opens first. It shows
-visual foundations and one live preview for each component story. Select a
-story under **Components** to see its variations, HEEx, and attributes.
+The [**Block Library**](http://localhost:4013/storybook) opens first.
+Search by name or group. Select **Spark DSL** under **All formats** to find
+recipes. Select **Both** to read HEEx and Spark DSL together. Select
+**Compare sources** to try the HEEx, Spark and JSON previews.
+See [how to use a recipe](docs/guides/programmable-ui.md#compose-a-block).
+
+The [**Component Library**](http://localhost:4013/storybook/component_library)
+shows one function at a time. Search for `Chat.message` or `Button.button`.
+Choose a variation to see its preview and HEEx. Select **API** for attributes
+and slots. Select **Open story** for the full example.
+
+The [**Design System**](http://localhost:4013/storybook/component_review) shows
+visual foundations and one live preview for each component story.
 **Blocks** groups reusable sections for a task. **Application UI** and
 **Marketing UI** show full pages and link to the parts they use. **All examples**
 includes the other recipes and reference screens.
 
 The header has separate controls for color mode and palette. Light, Dark, and
 System apply to the gallery and its previews. The palette menu applies one of
-the seven palettes and includes that choice in the story URL. Use
+the nine palettes and includes that choice in the story URL. Use
 **Preview density** on Design System to compare Default and Compact.
 
+- [Programmable UI](http://localhost:4013/storybook/programmable) compares HEEx, Spark and JSON.
+- [Block Examples](http://localhost:4013/storybook/block_examples) groups tasks by chat, settings and review.
+- [Custom themes and chat](docs/guides/chat-and-themes.md) explains the local
+  editor, two-room example, choice card and conversation search.
 - [Advanced chat](http://localhost:4013/storybook/templates/advanced_chat) shows
   room drafts, prompt shortcuts, queue and steer controls, voice controls,
   and a versioned handoff brief. See the [design comparison](docs/inbox/docs/advanced-chat.md).
@@ -50,7 +68,7 @@ the seven palettes and includes that choice in the story URL. Use
 - [Agent run review](http://localhost:4013/storybook/templates/agent_run_review)
   shows a revisioned approval, permission scope, failure, and stale approval.
 - [Appearance](http://localhost:4013/storybook/templates/appearance) shows the three
-  color modes, seven palettes, and two densities.
+  color modes, nine palettes, and two densities.
 - [Activity](http://localhost:4013/storybook/templates/activity),
   [Settings controls](http://localhost:4013/storybook/templates/settings_controls),
   and [Evidence content](http://localhost:4013/storybook/templates/evidence_content)
@@ -81,7 +99,8 @@ and the [design standards](docs/inbox/docs/design-standards.md).
 
 Jidoka UI releases use tags in the public
 [agentjido/jidoka_ui repository](https://github.com/agentjido/jidoka_ui).
-Add this entry to `deps/0` in the host project's `mix.exs`.
+For the last tagged version, add this entry to `deps/0` in the host
+project's `mix.exs`. This tag predates the combined package and recipes.
 
 ~~~elixir
 {:jidoka_ui, github: "agentjido/jidoka_ui", tag: "v0.6.0"}

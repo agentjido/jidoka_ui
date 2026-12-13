@@ -1,0 +1,41 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  package:
+    uses: agentjido/github-actions/.github/workflows/jido-ci.yml@v5
+    with:
+      test_matrix: '[{"otp":"29","elixir":"1.20"}]'
+      changelog_guard: false
+      validate_hex_package: false
+      docs: false
+      # This library uses token and color checks in the two configurable quality jobs.
+      credo_command: mix jidoka_ui.lint_colors --verbose
+      dialyzer_command: mix jidoka_ui.tokens --check && mix jidoka_ui.contrast
+      test_command: mix test --warnings-as-errors
+  storybook:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: storybook
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: "29"
+          elixir-version: "1.20"
+      - run: mix deps.get --check-locked
+      - run: mix deps.unlock --check-unused
+      - run: mix hex.audit
+      - run: mix format --check-formatted
+      - run: mix compile --warnings-as-errors
+      - run: mix jidoka_ui.index --check
+      - run: mix test --warnings-as-errors
