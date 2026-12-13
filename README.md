@@ -29,22 +29,25 @@ mix deps.get
 mix phx.server
 ~~~
 
-The [**Block Library**](http://localhost:4013/storybook) opens first.
-Search by name or group. Select **Spark DSL** under **All formats** to find
+[**Blocks**](http://localhost:4013/storybook) opens with 22 tasks.
+Search all 82 entries by name or select a group. **Start** shows a short
+HEEx call. **Configuration** and **Events** explain the example. Select **Spark DSL** under **All formats** to find
 recipes. Select **Both** to read HEEx and Spark DSL together. Select
 **Compare sources** to try the HEEx, Spark and JSON previews.
 See [how to use a recipe](docs/guides/programmable-ui.md#compose-a-block).
 
-The [**Component Library**](http://localhost:4013/storybook/component_library)
-shows one function at a time. Search for `Chat.message` or `Button.button`.
+[**Components**](http://localhost:4013/storybook/component_library)
+shows one of 217 public functions at a time. Search for `Chat.message` or `Button.button`.
 Choose a variation to see its preview and HEEx. Select **API** for attributes
 and slots. Select **Open story** for the full example.
 
 The [**Design System**](http://localhost:4013/storybook/component_review) shows
 visual foundations and one live preview for each component story.
-**Blocks** groups reusable sections for a task. **Application UI** and
-**Marketing UI** show full pages and link to the parts they use. **All examples**
-includes the other recipes and reference screens.
+[**Examples**](http://localhost:4013/storybook/block_examples) links to
+application and marketing pages. Quick search includes the original stories.
+
+The two libraries share preview controls for mode, palette and density.
+Select Studio to check a custom palette. Changing mode keeps the selected palette.
 
 The header has separate controls for color mode and palette. Light, Dark, and
 System apply to the gallery and its previews. The palette menu applies one of
@@ -252,9 +255,13 @@ shows keyboard move controls and optional pointer drag. The host owns the order.
    `storybook/stories/templates/` for complete workflows. Include copyable
    HEEx and host event examples. Follow the
    [Storybook catalog guide](docs/guides/storybook-catalog.md).
-3. Keep changes to generated files in scripts/generate. When the Chelekom
-   version changes, regenerate and review the changes to slots, markup, state,
-   and hooks. Create a new Git tag for the update. Keep existing tags fixed.
+3. Keep regeneration steps in [scripts/generate](scripts/generate). The
+   [asset script](scripts/chelekom_assets.exs) applies the
+   [keyboard fixes](scripts/chelekom-hooks.patch) in a temporary directory.
+   Keep the local `escape_stack.js` helper. If the patch fails, compare the
+   changed upstream hooks and update the patch before retrying. Check slots,
+   markup, focus and [keyboard behavior](docs/reference/keyboard-contracts.md)
+   before an upgrade. Keep existing tags fixed.
 
 ~~~sh
 mix deps.get

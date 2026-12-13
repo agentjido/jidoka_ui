@@ -18,7 +18,7 @@
       </a>
     </nav>
     <div class="library-tools">
-      <a href={"/storybook/component_review?theme=#{@palette}"}>Gallery
+      <a href={"/storybook/component_review?theme=#{@palette}"}>Design System
       <Icon.icon name="external" size="12" /></a>
       <a href={"/storybook/block_examples?theme=#{@palette}"}>Examples
       <Icon.icon name="external" size="12" /></a>
@@ -36,7 +36,7 @@
             autocomplete="off"
             value={@filters.q}
             aria-label={if @kind == :components, do: "Find a component", else: "Find a block"}
-            placeholder={if @kind == :components, do: "Find a component", else: "Find a block"}
+            placeholder={if @kind == :components, do: "Find a component", else: "Search all blocks"}
           />
         </div>
         <div class="library-filters">
@@ -45,8 +45,9 @@
             aria-label={if @kind == :components, do: "Module", else: "Category"}
           >
             <option value="" selected={@filters.family == ""}>
-              {if @kind == :components, do: "All modules", else: "All groups"}
+              {if @kind == :components, do: "All modules", else: "Tasks first"}
             </option>
+            <option :if={@kind == :blocks} value="*" selected={@filters.family == "*"}>All entries</option>
             <option
               :for={row <- @families}
               value={row.family}
@@ -113,7 +114,7 @@
           <h1>{if @entry.kind == :component, do: @entry.name, else: @entry.label}</h1>
           <span class="library-status" data-state={@entry.status}>{case @entry.kind do
             :recipe -> "HEEx + Spark DSL"
-            :block -> "HEEx only"
+            :block -> %{task: "HEEx only", pattern: "Pattern · HEEx", control: "Control · HEEx"}[@entry.type]
             :component -> @entry.status
           end}</span>
         </div>
@@ -149,21 +150,13 @@
             </form>
           </div>
           <div>
-            <Button.button variant="filter" phx-click="density" aria-pressed={to_string(@compact)}>Compact</Button.button>
-            <Button.button variant="filter" phx-click="mode" aria-pressed={to_string(@dark)}>
-              {if @entry.kind == :recipe, do: "Studio dark", else: "Dark"}
-            </Button.button>
+            <Appearance.controls settings={@appearance} />
             <Button.button :if={@entry.kind == :recipe} variant="secondary" phx-click="compare">{if @compare,
               do: "Single preview",
               else: "Compare sources"}</Button.button>
           </div>
         </div>
-        <Theme.scope
-          mode={if @dark, do: "dark", else: "light"}
-          palette={@palette}
-          density={if @compact, do: "compact", else: "default"}
-          custom={if @dark && @entry.kind == :recipe, do: Appearance.studio()}
-        >
+        <Appearance.preview settings={@appearance}>
           <div :if={@entry.kind == :recipe} class="library-live" id={"preview-" <> @entry.id}>
             <form
               :if={@entry.id == "record_workbench"}
@@ -189,20 +182,12 @@
           <iframe
             :if={@story && !@story.sample}
             title={@entry.label <> " preview"}
-            src={
-              Library.frame(
-                @entry,
-                @story,
-                @palette,
-                if(@dark, do: "dark", else: "light"),
-                @compact
-              )
-            }
+            src={Library.frame(@entry, @story, @palette, "light", false)}
             id={"frame-"<>String.replace(@entry.id,"/","-")}
             class="library-frame"
             phx-mounted={Phoenix.LiveView.JS.ignore_attributes("style")}
           ></iframe>
-        </Theme.scope>
+        </Appearance.preview>
         <div :if={@entry.kind == :recipe} class="library-states">
           <output>{@notice}<span :if={@saved}> · {@saved}</span></output>
           <div>
@@ -232,6 +217,9 @@
             aria-pressed={to_string(@tab == tab)}
           >{tab}</button>
         </div>
+        <p :if={@tab == "Start"} class="library-hint">Supply your own data and event handlers. HEEx shows the full example.</p>
+        <p :if={@tab == "Events" && @entry.kind == :recipe} class="library-hint">These operations require host approval. Start uses local HEEx event names.</p>
+        <p :if={@tab == "Events" && @entry.kind == :block} class="library-hint">Events in the selected example. Check the full story for other states and form fields.</p>
         <.api :if={@tab == "API"} entry={@entry} />
         <div :if={@tab != "API"} class={["library-snippets", @tab == "Both" && "both"]}>
           <.code_panel
@@ -242,7 +230,7 @@
           />
         </div>
         <%= if @kind == :blocks do %>
-          <% parts = Library.parts(@sources["HEEx"], @component_names) %>
+          <% parts = Library.parts(@sources["HEEx"] <> @sources["Start"], @component_names) %>
           <nav :if={parts != []} class="library-parts" aria-label="Components in this block">
             <strong>Components</strong>
             <a

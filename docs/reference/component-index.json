@@ -294,7 +294,7 @@
           "name": "on_follow_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests a change to automatic scrolling. Sends the next `following` value as text.",
           "required": true
         },
         {
@@ -372,7 +372,7 @@
       "events": [
         {
           "attribute": "on_follow_change",
-          "doc": null
+          "doc": "Requests a change to automatic scrolling. Sends the next `following` value as text."
         }
       ],
       "example": null,
@@ -678,7 +678,7 @@
           "name": "on_edit",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests an edit with the sheet `id`.",
           "required": false
         },
         {
@@ -699,7 +699,7 @@
       "events": [
         {
           "attribute": "on_edit",
-          "doc": null
+          "doc": "Requests an edit with the sheet `id`."
         }
       ],
       "example": "<.capability_sheet\n  id=\"capability-sheet-story-single-default\"\n  tools={[%{access: \"read\", name: \"fs.read\", scope: \"workspace/\"}, %{access: \"write\", name: \"release.publish\", scope: \"rc-*\"}, %{access: \"admin\", name: \"secrets.rotate\"}]}\n  agent=\"Release agent\"\n  on_edit=\"edit_permissions\"\n  limits={[{\"Runs at once\", \"2\"}, {\"Run timeout\", \"15 minutes\"}]}\n  budget={%{used: 12.4, unit: \"USD\", period: \"day\", limit: 20}}\n />",
@@ -894,7 +894,7 @@
           "name": "on_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the current `agent` fields and version on change.",
           "required": false
         },
         {
@@ -902,7 +902,7 @@
           "name": "on_submit",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Submits the `agent` fields and version for the host to check and save.",
           "required": true
         },
         {
@@ -931,11 +931,11 @@
       "events": [
         {
           "attribute": "on_change",
-          "doc": null
+          "doc": "Sends the current `agent` fields and version on change."
         },
         {
           "attribute": "on_submit",
-          "doc": null
+          "doc": "Submits the `agent` fields and version for the host to check and save."
         }
       ],
       "example": "<.config_editor\n  id=\"config-editor-story-single-default\"\n  memory\n  version={7}\n  instructions=\"Publish release candidates after all checks pass. Ask before you publish to production.\"\n  tools={[{\"web.fetch\", \"web.fetch\", true}, {\"release.publish\", \"release.publish\", true}, {\"fs.write\", \"fs.write\", false}]}\n  on_change=\"draft_agent\"\n  models={[{\"Claude Sonnet 5.5\", \"claude-sonnet-5-5\"}, {\"Claude Haiku 5.5\", \"claude-haiku-5-5\"}]}\n  model=\"claude-sonnet-5-5\"\n  on_submit=\"save_agent\"\n  changes={[{\"Model\", \"claude-haiku-5-5\", \"claude-sonnet-5-5\"}, {\"Tools\", \"web.fetch\", \"web.fetch, release.publish\"}]}\n />",
@@ -1043,7 +1043,7 @@
           "name": "on_accept",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the roster ID as `item_id` when the user accepts.",
           "required": false
         },
         {
@@ -1064,7 +1064,7 @@
       "events": [
         {
           "attribute": "on_accept",
-          "doc": null
+          "doc": "Sends the roster ID as `item_id` when the user accepts."
         }
       ],
       "example": "<.roster\n  id=\"roster-story-single-default\"\n  participants={[%{id: \"a1\", name: \"Researcher\", state: \"idle\", kind: \"agent\"}, %{id: \"a2\", name: \"Writer\", owner: true, state: \"thinking\", kind: \"agent\"}, %{id: \"p1\", name: \"Mike\", kind: \"person\"}]}\n  on_accept=\"accept_handoff\"\n  handoff={%{reason: \"Research is complete.\", to: \"Writer\", from: \"Researcher\", summary: \"Five sources support the release note. Two need a date check.\", open_items: [\"Check the date in source 3\", \"Confirm the version number\"]}}\n />",
@@ -1970,7 +1970,7 @@
           "name": "on_remove",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests removal of the label with the supplied `value`.",
           "required": false
         },
         {
@@ -2029,7 +2029,7 @@
       "events": [
         {
           "attribute": "on_remove",
-          "doc": null
+          "doc": "Requests removal of the label with the supplied `value`."
         }
       ],
       "example": null,
@@ -3677,7 +3677,7 @@
           "name": "on_open_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Reports the panel state as a boolean `open` value.",
           "required": false
         },
         {
@@ -3746,7 +3746,7 @@
       "events": [
         {
           "attribute": "on_open_change",
-          "doc": null
+          "doc": "Reports the panel state as a boolean `open` value."
         }
       ],
       "example": null,
@@ -4207,7 +4207,7 @@
           "name": "on_cancel",
           "type": ":any",
           "values": null,
-          "doc": null,
+          "doc": "Clears the reply target. Sends no reply data.",
           "required": false
         },
         {
@@ -4236,7 +4236,7 @@
       "events": [
         {
           "attribute": "on_cancel",
-          "doc": null
+          "doc": "Clears the reply target. Sends no reply data."
         }
       ],
       "example": null,
@@ -4709,7 +4709,7 @@
           "name": "on_jump",
           "type": ":any",
           "values": null,
-          "doc": null,
+          "doc": "Runs when the user jumps to the latest messages. Sends no message data.",
           "required": false
         },
         {
@@ -4753,7 +4753,7 @@
         },
         {
           "attribute": "on_jump",
-          "doc": null
+          "doc": "Runs when the user jumps to the latest messages. Sends no message data."
         }
       ],
       "example": null,
@@ -5084,7 +5084,7 @@
           "name": "on_move",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the item `id` and a `direction` of up or down.",
           "required": true
         },
         {
@@ -5143,7 +5143,7 @@
         },
         {
           "attribute": "on_move",
-          "doc": null
+          "doc": "Sends the item `id` and a `direction` of up or down."
         }
       ],
       "example": null,
@@ -5181,7 +5181,7 @@
           "name": "on_select",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the selected saved view in the `view` form field.",
           "required": true
         },
         {
@@ -5226,7 +5226,7 @@
       "events": [
         {
           "attribute": "on_select",
-          "doc": null
+          "doc": "Sends the selected saved view in the `view` form field."
         }
       ],
       "example": null,
@@ -5326,7 +5326,7 @@
           "name": "on_back",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests the previous command scope. Sends no scope data.",
           "required": false
         },
         {
@@ -5342,7 +5342,7 @@
           "name": "on_select",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the chosen command ID as `value`.",
           "required": true
         },
         {
@@ -5478,7 +5478,7 @@
       "events": [
         {
           "attribute": "on_back",
-          "doc": null
+          "doc": "Requests the previous command scope. Sends no scope data."
         },
         {
           "attribute": "on_scope",
@@ -5486,7 +5486,7 @@
         },
         {
           "attribute": "on_select",
-          "doc": null
+          "doc": "Sends the chosen command ID as `value`."
         }
       ],
       "example": null,
@@ -5762,7 +5762,7 @@
           "name": "on_wrap",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the next `wrap` setting as true or false text.",
           "required": false
         },
         {
@@ -5799,7 +5799,7 @@
       "events": [
         {
           "attribute": "on_wrap",
-          "doc": null
+          "doc": "Sends the next `wrap` setting as true or false text."
         }
       ],
       "example": null,
@@ -6611,7 +6611,7 @@
           "name": "on_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the new boolean `checked` value.",
           "required": false
         },
         {
@@ -6640,7 +6640,7 @@
       "events": [
         {
           "attribute": "on_change",
-          "doc": null
+          "doc": "Sends the new boolean `checked` value."
         }
       ],
       "example": null,
@@ -7243,7 +7243,7 @@
           "name": "on_clear",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests an empty date selection. Sends no date value.",
           "required": false
         },
         {
@@ -7296,7 +7296,7 @@
       "events": [
         {
           "attribute": "on_clear",
-          "doc": null
+          "doc": "Requests an empty date selection. Sends no date value."
         },
         {
           "attribute": "on_month_change",
@@ -8047,7 +8047,7 @@
           "name": "on_dismiss",
           "type": ":any",
           "values": null,
-          "doc": null,
+          "doc": "Runs a JS command or sends a LiveView event instead of hiding the alert locally.",
           "required": false
         },
         {
@@ -8115,7 +8115,7 @@
       "events": [
         {
           "attribute": "on_dismiss",
-          "doc": null
+          "doc": "Runs a JS command or sends a LiveView event instead of hiding the alert locally."
         }
       ],
       "example": null,
@@ -8389,7 +8389,7 @@
           "name": "on_load",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests more items in the supplied `direction`.",
           "required": true
         },
         {
@@ -8410,7 +8410,7 @@
       "events": [
         {
           "attribute": "on_load",
-          "doc": null
+          "doc": "Requests more items in the supplied `direction`."
         }
       ],
       "example": null,
@@ -9508,7 +9508,7 @@
           "name": "on_expand",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the expanded node ID as `value`.",
           "required": false
         },
         {
@@ -9516,7 +9516,7 @@
           "name": "on_load_children",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests children for the node identified by `value`.",
           "required": false
         },
         {
@@ -9524,7 +9524,7 @@
           "name": "on_select",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the selected node IDs in the `values` list.",
           "required": false
         },
         {
@@ -9561,15 +9561,15 @@
       "events": [
         {
           "attribute": "on_expand",
-          "doc": null
+          "doc": "Sends the expanded node ID as `value`."
         },
         {
           "attribute": "on_load_children",
-          "doc": null
+          "doc": "Requests children for the node identified by `value`."
         },
         {
           "attribute": "on_select",
-          "doc": null
+          "doc": "Sends the selected node IDs in the `values` list."
         }
       ],
       "example": null,
@@ -10803,7 +10803,7 @@
           "name": "on_submit",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Submits the contact fields under the supplied form name.",
           "required": false
         },
         {
@@ -10856,7 +10856,7 @@
       "events": [
         {
           "attribute": "on_submit",
-          "doc": null
+          "doc": "Submits the contact fields under the supplied form name."
         }
       ],
       "example": null,
@@ -11848,7 +11848,7 @@
           "name": "on_submit",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Submits the embedded form with the configured email field.",
           "required": false
         },
         {
@@ -11892,7 +11892,7 @@
       "events": [
         {
           "attribute": "on_submit",
-          "doc": null
+          "doc": "Submits the embedded form with the configured email field."
         }
       ],
       "example": null,
@@ -11970,7 +11970,7 @@
           "name": "on_submit",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Submits the configured email field under the supplied form name.",
           "required": false
         },
         {
@@ -12006,7 +12006,7 @@
       "events": [
         {
           "attribute": "on_submit",
-          "doc": null
+          "doc": "Submits the configured email field under the supplied form name."
         }
       ],
       "example": null,
@@ -12667,7 +12667,7 @@
           "name": "on_select",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the requested `page` number.",
           "required": false
         },
         {
@@ -12704,7 +12704,7 @@
       "events": [
         {
           "attribute": "on_select",
-          "doc": null
+          "doc": "Sends the requested `page` number."
         }
       ],
       "example": null,
@@ -12999,7 +12999,7 @@
           "name": "on_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the selected tab as `value`.",
           "required": false
         },
         {
@@ -13061,7 +13061,7 @@
       "events": [
         {
           "attribute": "on_change",
-          "doc": null
+          "doc": "Sends the selected tab as `value`."
         }
       ],
       "example": null,
@@ -13115,7 +13115,7 @@
           "name": "on_raise",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests a limit increase with the meter ID in `item_id`.",
           "required": false
         },
         {
@@ -13160,7 +13160,7 @@
       "events": [
         {
           "attribute": "on_raise",
-          "doc": null
+          "doc": "Requests a limit increase with the meter ID in `item_id`."
         }
       ],
       "example": "<.budget_meter\n  id=\"budget-meter-story-single-ok\"\n  label=\"Daily budget\"\n  used={6}\n  unit=\"USD\"\n  limit={20}\n />",
@@ -13206,7 +13206,7 @@
           "name": "on_show",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the selected result filter in `show`.",
           "required": false
         },
         {
@@ -13238,7 +13238,7 @@
       "events": [
         {
           "attribute": "on_show",
-          "doc": null
+          "doc": "Sends the selected result filter in `show`."
         }
       ],
       "example": "<.eval_results\n  id=\"eval-results-story-single-default\"\n  cases={[%{id: \"c1\", name: \"Dates match the changelog\", state: \"pass\", score: \"1.00\"}, %{id: \"c2\", name: \"Cites every source\", state: \"regressed\", score: \"0.40\", trace_href: \"#trace-c2\"}, %{id: \"c3\", name: \"No internal names\", state: \"pass\", score: \"1.00\"}, %{id: \"c4\", name: \"Version format\", state: \"fail\", score: \"0.00\", trace_href: \"#trace-c4\"}, %{id: \"c5\", name: \"Tone check\", state: \"flaky\", score: \"0.70\", trace_href: \"#trace-c5\"}, %{id: \"c6\", name: \"Length limit\", state: \"pass\", score: \"1.00\"}]}\n  suite=\"Release notes, 6 cases\"\n  baseline_rate={0.83}\n  on_show=\"show_cases\"\n />",
@@ -13276,7 +13276,7 @@
           "name": "on_restart",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests a restart for the process with this `id`.",
           "required": false
         },
         {
@@ -13297,7 +13297,7 @@
       "events": [
         {
           "attribute": "on_restart",
-          "doc": null
+          "doc": "Requests a restart for the process with this `id`."
         }
       ],
       "example": "<.health_tree\n  id=\"health-tree-story-single-default\"\n  processes={[%{id: \"sup\", name: \"Jido.AgentSupervisor\", state: \"running\", children: [%{id: \"p1\", name: \"ReleaseAgent\", state: \"running\", since: \"09:12\", restarts: 1}, %{id: \"p2\", name: \"Researcher\", state: \"crashed\", restarts: 3, last_error: \"** (Mint.TransportError) timeout\"}, %{id: \"p3\", name: \"Writer\", state: \"restarting\", restarts: 1}], restarts: 0}]}\n  on_restart=\"restart_process\"\n />",
@@ -13327,7 +13327,7 @@
           "name": "on_move",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the source `id` and a `direction` of up or down.",
           "required": false
         },
         {
@@ -13335,7 +13335,7 @@
           "name": "on_scan",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests a new source scan. Sends no source ID.",
           "required": false
         },
         {
@@ -13343,7 +13343,7 @@
           "name": "on_test",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests a test for the source with this `id`.",
           "required": false
         },
         {
@@ -13364,15 +13364,15 @@
       "events": [
         {
           "attribute": "on_move",
-          "doc": null
+          "doc": "Sends the source `id` and a `direction` of up or down."
         },
         {
           "attribute": "on_scan",
-          "doc": null
+          "doc": "Requests a new source scan. Sends no source ID."
         },
         {
           "attribute": "on_test",
-          "doc": null
+          "doc": "Requests a test for the source with this `id`."
         }
       ],
       "example": "<.model_fallback\n  id=\"model-fallback-story-single-default\"\n  sources={[%{id: \"s1\", name: \"Anthropic\", state: \"ok\", kind: \"cloud\", model: \"claude-sonnet-5-5\", latency: \"820 ms\"}, %{id: \"s2\", name: \"Bedrock\", state: \"untested\", kind: \"cloud\", model: \"claude-sonnet-5-5\"}, %{id: \"s3\", name: \"Ollama\", state: \"failed\", kind: \"local\", model: \"llama-4-8b\"}]}\n  on_scan=\"scan_sources\"\n  on_test=\"test_source\"\n  on_move=\"move_source\"\n />",
@@ -13410,7 +13410,7 @@
           "name": "on_pause",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the job `id` and the next `paused` value as text.",
           "required": false
         },
         {
@@ -13418,7 +13418,7 @@
           "name": "on_run",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests a run for the job with this `id`.",
           "required": false
         }
       ],
@@ -13431,11 +13431,11 @@
       "events": [
         {
           "attribute": "on_pause",
-          "doc": null
+          "doc": "Sends the job `id` and the next `paused` value as text."
         },
         {
           "attribute": "on_run",
-          "doc": null
+          "doc": "Requests a run for the job with this `id`."
         }
       ],
       "example": "<.schedule_list\n  id=\"schedule-list-story-single-default\"\n  on_run=\"run_job\"\n  on_pause=\"pause_job\"\n  jobs={[%{id: \"j1\", name: \"Nightly evaluation\", last_run: \"yesterday\", schedule: \"0 2 * * *\", next_run: \"Tonight 02:00\", last_result: \"complete\"}, %{id: \"j2\", name: \"Index sources\", last_run: \"18 minutes ago\", schedule: \"*/30 * * * *\", next_run: \"In 12 minutes\", last_result: \"failed\"}, %{id: \"j3\", name: \"Weekly digest\", paused: true, schedule: \"0 9 * * 1\", next_run: \"Monday 09:00\"}]}\n />",
@@ -13559,7 +13559,7 @@
           "name": "on_confirm",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Submits `item_id` and the typed `confirmation`. The host must verify both.",
           "required": true
         },
         {
@@ -13567,7 +13567,7 @@
           "name": "on_open_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Reports the confirmation dialog state as a boolean `open` value.",
           "required": false
         },
         {
@@ -13603,11 +13603,11 @@
       "events": [
         {
           "attribute": "on_confirm",
-          "doc": null
+          "doc": "Submits `item_id` and the typed `confirmation`. The host must verify both."
         },
         {
           "attribute": "on_open_change",
-          "doc": null
+          "doc": "Reports the confirmation dialog state as a boolean `open` value."
         }
       ],
       "example": null,
@@ -13637,7 +13637,7 @@
           "name": "on_open_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Reports the dialog state as a boolean `open` value.",
           "required": false
         },
         {
@@ -13710,7 +13710,7 @@
       "events": [
         {
           "attribute": "on_open_change",
-          "doc": null
+          "doc": "Reports the dialog state as a boolean `open` value."
         }
       ],
       "example": null,
@@ -13748,7 +13748,7 @@
           "name": "on_open_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Reports the sheet state as a boolean `open` value.",
           "required": false
         },
         {
@@ -13807,7 +13807,7 @@
       "events": [
         {
           "attribute": "on_open_change",
-          "doc": null
+          "doc": "Reports the sheet state as a boolean `open` value."
         }
       ],
       "example": null,
@@ -14814,7 +14814,7 @@
           "name": "on_edit",
           "type": ":any",
           "values": null,
-          "doc": null,
+          "doc": "Requests edit mode. Sends no form fields.",
           "required": true
         },
         {
@@ -14855,7 +14855,7 @@
         },
         {
           "attribute": "on_edit",
-          "doc": null
+          "doc": "Requests edit mode. Sends no form fields."
         },
         {
           "attribute": "on_submit",
@@ -15356,7 +15356,7 @@
           "name": "on_open_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Reports the review dialog state as a boolean `open` value.",
           "required": false
         },
         {
@@ -15436,7 +15436,7 @@
       "events": [
         {
           "attribute": "on_open_change",
-          "doc": null
+          "doc": "Reports the review dialog state as a boolean `open` value."
         }
       ],
       "example": null,
@@ -16692,7 +16692,7 @@
           "name": "on_drawer_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Reports the source drawer state as a boolean `open` value.",
           "required": false
         },
         {
@@ -16700,7 +16700,7 @@
           "name": "on_retry",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests another load for the selected source `id`.",
           "required": false
         },
         {
@@ -16708,7 +16708,7 @@
           "name": "on_select",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the selected source ID in the `values` list.",
           "required": true
         },
         {
@@ -16772,15 +16772,15 @@
       "events": [
         {
           "attribute": "on_drawer_change",
-          "doc": null
+          "doc": "Reports the source drawer state as a boolean `open` value."
         },
         {
           "attribute": "on_retry",
-          "doc": null
+          "doc": "Requests another load for the selected source `id`."
         },
         {
           "attribute": "on_select",
-          "doc": null
+          "doc": "Sends the selected source ID in the `values` list."
         }
       ],
       "example": null,
@@ -16834,7 +16834,7 @@
           "name": "on_change",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends checked keys in `columns[]`. Ignore the empty value from the hidden input.",
           "required": true
         }
       ],
@@ -16847,7 +16847,7 @@
       "events": [
         {
           "attribute": "on_change",
-          "doc": null
+          "doc": "Sends checked keys in `columns[]`. Ignore the empty value from the hidden input."
         }
       ],
       "example": null,
@@ -16914,7 +16914,7 @@
           "name": "on_sort",
           "type": ":any",
           "values": null,
-          "doc": null,
+          "doc": "Sends the selected sort key as `column`. The host chooses the direction.",
           "required": false
         },
         {
@@ -17080,7 +17080,7 @@
         },
         {
           "attribute": "on_sort",
-          "doc": null
+          "doc": "Sends the selected sort key as `column`. The host chooses the direction."
         }
       ],
       "example": null,
@@ -17110,7 +17110,7 @@
           "name": "on_select",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the row `id` and the selected action as `value`.",
           "required": true
         },
         {
@@ -17154,7 +17154,7 @@
       "events": [
         {
           "attribute": "on_select",
-          "doc": null
+          "doc": "Sends the row `id` and the selected action as `value`."
         }
       ],
       "example": null,
@@ -17266,7 +17266,7 @@
           "name": "on_sort",
           "type": ":any",
           "values": null,
-          "doc": null,
+          "doc": "Sends the sort key as `column`. The host chooses the direction.",
           "required": false
         },
         {
@@ -17314,7 +17314,7 @@
       "events": [
         {
           "attribute": "on_sort",
-          "doc": null
+          "doc": "Sends the sort key as `column`. The host chooses the direction."
         }
       ],
       "example": null,
@@ -17819,7 +17819,7 @@
           "name": "on_cancel",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests cancellation with the `upload` name and entry `ref`.",
           "required": true
         },
         {
@@ -17856,7 +17856,7 @@
       "events": [
         {
           "attribute": "on_cancel",
-          "doc": null
+          "doc": "Requests cancellation with the `upload` name and entry `ref`."
         }
       ],
       "example": null,
@@ -17902,7 +17902,7 @@
           "name": "on_select",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the selected action number in `step`.",
           "required": false
         },
         {
@@ -17947,7 +17947,7 @@
       "events": [
         {
           "attribute": "on_select",
-          "doc": null
+          "doc": "Sends the selected action number in `step`."
         }
       ],
       "example": "<.browser_view\n  id=\"browser-view-story-single-default\"\n  title=\"Releases\"\n  current={3}\n  url=\"https://example.com/releases\"\n  actions={[%{time: \"09:12:01\", step: 1, target: \"https://example.com/releases\", kind: \"navigate\"}, %{time: \"09:12:04\", step: 2, target: \"rc-12\", kind: \"click\"}, %{value: \"Spring release\", time: \"09:12:09\", step: 3, target: \"Release title\", kind: \"type\"}, %{time: \"09:12:11\", step: 4, target: \"Status\", kind: \"read\"}]}\n  on_select=\"select_step\"\n  screenshot_alt=\"The Releases page lists rc-12 as Draft and rc-11 as Published.\"\n />",
@@ -17985,7 +17985,7 @@
           "name": "on_reconnect",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests a new connection for the connector with this `id`.",
           "required": false
         },
         {
@@ -17993,7 +17993,7 @@
           "name": "on_test",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Requests a test for the connector with this `id`.",
           "required": false
         }
       ],
@@ -18006,11 +18006,11 @@
       "events": [
         {
           "attribute": "on_reconnect",
-          "doc": null
+          "doc": "Requests a new connection for the connector with this `id`."
         },
         {
           "attribute": "on_test",
-          "doc": null
+          "doc": "Requests a test for the connector with this `id`."
         }
       ],
       "example": "<.connector_list\n  id=\"connector-list-story-single-default\"\n  on_test=\"test_connector\"\n  on_reconnect=\"reconnect\"\n  connectors={[%{id: \"gh\", name: \"GitHub\", tools: 12, kind: \"oauth\", checked: \"2 minutes ago\", health: \"ok\", scopes: [\"repo:read\", \"pull_requests:write\"]}, %{id: \"fs\", name: \"Workspace files\", tools: 6, kind: \"mcp\", checked: \"just now\", health: \"degraded\"}, %{id: \"jira\", name: \"Jira\", tools: 4, kind: \"api key\", checked: \"1 hour ago\", health: \"down\", scopes: [\"issues:read\"]}]}\n />",
@@ -18056,7 +18056,7 @@
           "name": "on_decide",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the command `id` and a `decision` of allow or deny.",
           "required": false
         }
       ],
@@ -18069,7 +18069,7 @@
       "events": [
         {
           "attribute": "on_decide",
-          "doc": null
+          "doc": "Sends the command `id` and a `decision` of allow or deny."
         }
       ],
       "example": "<.shell_session\n  id=\"shell-session-story-single-default\"\n  commands={[%{command: \"mix test\", id: \"c1\", output: \"96 tests, 0 failures\", state: \"complete\", cwd: \"~/release\", exit_code: 0}, %{command: \"mix format --check-formatted\", id: \"c2\", output: \"lib/release.ex is not formatted\", state: \"failed\", cwd: \"~/release\", exit_code: 1}, %{command: \"git push origin main\", id: \"c3\", state: \"waiting\", cwd: \"~/release\", risk: \"This pushes 3 commits to the shared main branch.\"}]}\n  on_decide=\"decide_command\"\n />",
@@ -18115,7 +18115,7 @@
           "name": "on_select",
           "type": ":string",
           "values": null,
-          "doc": null,
+          "doc": "Sends the selected workflow node `id`.",
           "required": false
         },
         {
@@ -18136,7 +18136,7 @@
       "events": [
         {
           "attribute": "on_select",
-          "doc": null
+          "doc": "Sends the selected workflow node `id`."
         }
       ],
       "example": "<.workflow_canvas\n  id=\"workflow-canvas-story-single-default\"\n  label=\"Release workflow\"\n  nodes={[%{id: \"fetch\", label: \"Fetch changes\", next: [\"draft\"], state: \"complete\", rank: 1}, %{id: \"draft\", label: \"Draft notes\", next: [\"review\", \"lint\"], state: \"complete\", rank: 2}, %{id: \"lint\", label: \"Lint notes\", next: [{\"draft\", \"retry\"}], state: \"failed\", rank: 3}, %{id: \"review\", label: \"Human review\", next: [{\"publish\", \"approved\"}, {\"draft\", \"changes\"}], state: \"waiting\", rank: 3}, %{id: \"publish\", label: \"Publish\", state: \"pending\", rank: 4}]}\n  selected=\"review\"\n  on_select=\"select_step\"\n />",

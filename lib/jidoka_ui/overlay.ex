@@ -14,7 +14,12 @@ defmodule Jidoka.UI.Overlay do
   attr(:id, :string, required: true)
   attr(:size, :string, values: ~w(small medium large full), default: "medium")
   attr(:open, :boolean, default: false)
-  attr(:on_open_change, :string, default: nil)
+
+  attr(:on_open_change, :string,
+    default: nil,
+    doc: "Reports the dialog state as a boolean `open` value."
+  )
+
   attr(:class, :any, default: nil)
   attr(:rest, :global)
   slot(:trigger)
@@ -51,7 +56,12 @@ defmodule Jidoka.UI.Overlay do
   attr(:id, :string, required: true)
   attr(:width, :string, values: ~w(narrow wide), default: "narrow")
   attr(:open, :boolean, default: false)
-  attr(:on_open_change, :string, default: nil)
+
+  attr(:on_open_change, :string,
+    default: nil,
+    doc: "Reports the sheet state as a boolean `open` value."
+  )
+
   attr(:close_label, :string, default: "Close")
   attr(:class, :any, default: nil)
   attr(:rest, :global)
@@ -104,9 +114,19 @@ defmodule Jidoka.UI.Overlay do
 
   attr(:action, :string, required: true, doc: ~s|The button text, such as "Delete agent".|)
   attr(:effect, :string, required: true, doc: "What happens. Say if it is final.")
-  attr(:on_confirm, :string, required: true)
+
+  attr(:on_confirm, :string,
+    required: true,
+    doc: "Submits `item_id` and the typed `confirmation`. The host must verify both."
+  )
+
   attr(:open, :boolean, default: false)
-  attr(:on_open_change, :string, default: nil)
+
+  attr(:on_open_change, :string,
+    default: nil,
+    doc: "Reports the confirmation dialog state as a boolean `open` value."
+  )
+
   attr(:cancel_label, :string, default: "Cancel")
   attr(:class, :any, default: nil)
   slot(:trigger)

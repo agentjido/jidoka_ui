@@ -20,7 +20,12 @@ defmodule Jidoka.UI.Activity do
   attr(:state, :string, values: ~w(ready loading error), default: "ready")
   attr(:message, :string, default: nil)
   attr(:following, :boolean, default: true)
-  attr(:on_follow_change, :string, required: true)
+
+  attr(:on_follow_change, :string,
+    required: true,
+    doc: "Requests a change to automatic scrolling. Sends the next `following` value as text."
+  )
+
   attr(:target, :any, default: nil)
   attr(:class, :any, default: nil)
   attr(:rest, :global)

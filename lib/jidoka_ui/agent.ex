@@ -123,7 +123,7 @@ defmodule Jidoka.UI.Agent do
   )
 
   attr(:limits, :list, default: [], doc: "`{label, value}` tuples.")
-  attr(:on_edit, :string, default: nil)
+  attr(:on_edit, :string, default: nil, doc: "Requests an edit with the sheet `id`.")
   attr(:class, :any, default: nil)
 
   def capability_sheet(assigns) do
@@ -191,8 +191,17 @@ defmodule Jidoka.UI.Agent do
   attr(:tools, :list, default: [], doc: "`{label, value, enabled}` tuples.")
   attr(:memory, :boolean, default: false)
   attr(:changes, :list, default: [])
-  attr(:on_change, :string, default: nil)
-  attr(:on_submit, :string, required: true)
+
+  attr(:on_change, :string,
+    default: nil,
+    doc: "Sends the current `agent` fields and version on change."
+  )
+
+  attr(:on_submit, :string,
+    required: true,
+    doc: "Submits the `agent` fields and version for the host to check and save."
+  )
+
   attr(:class, :any, default: nil)
 
   def config_editor(assigns) do
@@ -279,7 +288,12 @@ defmodule Jidoka.UI.Agent do
   )
 
   attr(:handoff, :map, default: nil)
-  attr(:on_accept, :string, default: nil)
+
+  attr(:on_accept, :string,
+    default: nil,
+    doc: "Sends the roster ID as `item_id` when the user accepts."
+  )
+
   attr(:class, :any, default: nil)
 
   def roster(assigns) do

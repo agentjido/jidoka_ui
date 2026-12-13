@@ -74,6 +74,18 @@ defmodule JidokaUIStorybook.Recipe do
   defp example(path, story) do
     source = File.read!(Path.expand("../stories/#{path}.story.exs", __DIR__))
 
+    details = example_details(story)
+
+    Map.merge(details, %{
+      kind: :example,
+      code: CodeRenderer.render_code_block(source, :elixir),
+      copy: source
+    })
+  end
+
+  # Read hooks and initial events only for the chosen example. A LiveComponent
+  # can require a connected host, so absence here is not a claim of no events.
+  def example_details(story) do
     html =
       try do
         socket = %Phoenix.LiveView.Socket{
@@ -96,13 +108,7 @@ defmodule JidokaUIStorybook.Recipe do
         _error -> ""
       end
 
-    %{
-      kind: :example,
-      code: CodeRenderer.render_code_block(source, :elixir),
-      copy: source,
-      events: events(html, %{}),
-      hooks: hooks(html)
-    }
+    %{events: events(html, %{}), hooks: hooks(html)}
   end
 
   defp doc_event?(%{name: name, doc: doc}),
@@ -136,6 +142,7 @@ defmodule JidokaUIStorybook.Recipe do
     end
   end
 
+  defp event_name("#" <> _anchor), do: nil
   defp event_name(name), do: name
 
   defp hooks(html) do
@@ -172,7 +179,11 @@ defmodule JidokaUIStorybook.Recipe do
     |> Phoenix.HTML.raw()
   end
 
-  defp title(path),
+  @doc "The same task label in both block browsers."
+  def title("blocks/application/record_workbench"), do: "Bulk Record Actions"
+  def title("blocks/chat/small_room"), do: "Chat with Attachments and Retry"
+
+  def title(path),
     do: path |> Path.basename() |> String.replace("_", " ") |> String.capitalize()
 
   # Story docs come from the package's own @doc text, rendered to HTML by Storybook.

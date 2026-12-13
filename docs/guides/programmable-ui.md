@@ -129,7 +129,7 @@ order. It adds no component type, operation or saved document format.
 | [Small Chat Room](../../lib/jidoka_ui/recipes/small_chat_room.ex) | History and composer | Isolate drafts by room. Check access and deduplicate sends. |
 | [Decision Log](../../lib/jidoka_ui/recipes/decision_log.ex) | Page and form | Supply visible and writable fields. Keep the saved name `decisions` and IDs `list` and `form`. |
 | [Approval Review](../../lib/jidoka_ui/recipes/approval_review.ex) | Scope and evidence | Allow inspection only. Make approval a separate host decision. |
-| [Record Workbench](../../lib/jidoka_ui/recipes/record_workbench.ex) | Heading, page and form | Filter the current page and check that an edited row is still visible. |
+| [Record Editor Workspace](../../lib/jidoka_ui/recipes/record_workbench.ex) | Heading, page and form | Filter the current page and check that an edited row is still visible. |
 | [Inference Settings](../../lib/jidoka_ui/recipes/inference_settings.ex) | Source and model selector | Test and save an allowed pair. Keep keys and test results in the host. |
 
 For an ordinary LiveView, use the HEEx components directly.
@@ -198,12 +198,14 @@ Compact input permits up to 16 KiB and 16 children. Use unique IDs. Reserve
 The seven compound shortcuts use fixed data paths and events. For nested
 layouts, a subset of events or different intent names, use the full DSL.
 
-Open the [Block Library](http://localhost:4013/storybook/block_library).
+Open [Blocks](http://localhost:4013/storybook/block_library).
+Use **Start** for the short HEEx call. It uses local event names. The host
+maps those events to its own permitted actions.
 Select **Spark DSL** in the format filter to list the approved recipes.
 Select **Both** to read and copy the HEEx controls and the Spark definition.
 Stories marked **HEEx only** have no published recipe in this catalog.
 Use **Compare sources** to try the same operation in all three views.
 **HEEx** shows the direct controls. **Configuration** shows their current
-sample data. **Events** lists the requested operations. Try both themes,
-compact spacing, denied actions and a failed send. Changing recipes starts
+sample data. **Events** lists the requested operations. Try light and dark
+with one preset and Studio. Check compact spacing, denied actions and a failed send. Changing recipes starts
 a fresh example and rejects actions from the old view.

@@ -57,7 +57,12 @@ defmodule Jidoka.UI.Badge do
 
   @doc "Shows a label that the user can remove. `on_remove` receives `value`."
   attr(:value, :string, required: true)
-  attr(:on_remove, :string, default: nil)
+
+  attr(:on_remove, :string,
+    default: nil,
+    doc: "Requests removal of the label with the supplied `value`."
+  )
+
   attr(:remove_label, :string, default: nil, doc: ~s|Defaults to "Remove <label text>".|)
   attr(:text, :string, required: true)
   attr(:tone, :string, values: ~w(neutral info success warning danger), default: "neutral")

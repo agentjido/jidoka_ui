@@ -1,12 +1,190 @@
 ---
 title: Jidoka UI component roadmap
-status: proposed
+status: active
 last-reviewed: 2026-12-12
 roadmap-id: jidoka-ui-first-supported-release
-baseline: a8daf71
+baseline: d0bbacf
 ---
 
 # Jidoka UI component roadmap
+
+## Pre-adoption milestone · 12 December 2026
+
+The clean main branch at `d0bbacf9d1ad321975d291f3c145c2ec310d23e3`
+is the comparison point for consistency work. It contains 217 public
+functions, 77 HEEx block examples and five programmable recipes.
+The earlier full visual review covered 215 functions.
+Keep the existing public calls, saved definitions, catalog IDs and host
+permissions during cleanup. This milestone does not change the release.
+
+### Consistency before adoption
+
+| Step | Result | Check | State |
+| --- | --- | --- | --- |
+| C1 | Use shared spacing and independent preview settings | Compare the same controls across themes and densities. | Verified locally |
+| C2 | Explain extension points and events | Check the generated index for all 217 functions. | Verified locally |
+| C3 | Separate overlapping tasks | Find chat, inference and record examples by purpose. Keep existing links. | Verified locally |
+| C4 | Verify the local candidate | Run package and gallery checks. Inspect four views of every function. | Verified locally |
+| C5 | Independent acceptance | Check assistive output, input methods, task clarity and an installed host before adoption. | Pending |
+
+### Local consistency results
+
+On 12 December 2026, the candidate passed 183 package tests, 29 Storybook
+tests and 900 contrast pairs. Formatting, compilation, color lint, token
+output and the [generated index](../reference/component-index.json) passed.
+The baseline for the earlier release plan below remains `a8daf71`.
+
+- Use the [theme matrix](../../storybook/stories/foundations/theme_matrix.story.exs)
+  to compare all nine presets and Studio in both modes and densities. All
+  40 examples had 36 or 32 px reference controls and 40 or 32 px table
+  rows at the default browser font size. The badge in a compact table cell
+  initially added half a pixel. The narrower cell padding corrected it.
+- The main stylesheet now uses existing spacing tokens for 33 single
+  gaps. The library browser uses them for another 13. Both libraries have
+  independent mode, palette and density controls.
+- All 112 event attributes have descriptions. The only index changes
+  were the missing 53 descriptions in both attribute and event entries.
+  185 functions declare both `class` and `rest`. The other 32 have
+  [extension notes](../../storybook/lib/component_registry.ex) under
+  **API**. Attribute coverage does not establish the rendered destination
+  of every attribute.
+- Use the [task guide](../guides/storybook-catalog.md#choose-the-shortest-example)
+  to distinguish the two record workflows and the chat options. The old
+  slash link and the new dotted link each reopened a connected LiveView.
+- The in-app browser measured 217 initial examples at 1280 × 800 with
+  default density and 390 × 844 with compact density, each in light and
+  dark. The 868 views included 26 independent samples for functions with
+  shared stories. All views had content, the requested mode and density,
+  distinct IDs and no page overflow. This check does not cover all states.
+- All five recipes showed the same text across HEEx, Spark DSL and JSON
+  with Studio dark and compact density. The chat retry sent one local
+  message. The inference test failed, recovered and saved in the local
+  example. Record editing kept the draft through a theme change. Escape
+  closed the table menu and returned focus to the trigger.
+
+Before adoption, get an independent review of the reference images and
+task clarity. Test a screen reader, real input method composition, and an
+upgrade with the host CSS, fonts and hooks. Preserve the host event payloads,
+permissions and rollback path. This pass made no package release or host change.
+
+## Simplification milestone
+
+**Verified locally on 12 December 2026.** This work builds on the 44 local
+files from the consistency pass. The public index still contains the same
+217 functions and 112 documented events. The package keeps the v1
+definitions, catalog IDs and host permissions. No host changed.
+
+### Find a task and copy the call
+
+- Use the [four starting points](../guides/storybook-catalog.md#four-starting-points).
+  The sidebar lists Blocks, Components, Examples and Design System.
+  All 331 story paths still resolve. The browser opened an old slash link
+  to a pattern and kept the selection after reload with the dotted link.
+- Blocks opens with 22 tasks. These are five programmable recipes and
+  17 HEEx tasks, including the Inference Selector. The other 60 HEEx
+  stories cover 45 individual controls and 15 patterns. Search or choose
+  **All entries** to see all 82. A story can share its path with a component.
+- **Start** shows the short call. **HEEx** retains the full example.
+  **Configuration** and **Events** explain the example. Only the five
+  approved recipes add Spark DSL and JSON authoring. The
+  [library tests](../../storybook/test/block_library_test.exs) compile all
+  82 short examples and six additional component examples. The local check
+  also opened all 75 named variations in the block stories.
+
+The table compares the first HEEx example with the
+[short call](../../storybook/lib/starters.ex) in bytes. The short calls
+use host assigns in place of fixtures. The host must still supply data,
+IDs and event handlers. The byte counts measure example length only.
+
+| Component | Attributes | Required attributes | First example | Start |
+| --- | ---: | ---: | ---: | ---: |
+| Inference.selector | 25 | 6 | 1,782 | 131 |
+| Auth.password_form | 20 | 3 | 184 | 97 |
+| Field.input | 19 | 0 | 168 | 61 |
+| DatePicker.date_picker | 18 | 5 | 361 | 142 |
+| Command.palette | 17 | 2 | 521 | 138 |
+| Controls.combobox | 17 | 3 | 216 | 90 |
+
+The counts exclude slots. The command palette also requires an action slot.
+Keep the existing inputs. The six short examples use 659 bytes in total.
+The complete examples use 3,232 bytes.
+
+### Reduce duplicate work
+
+- The [library](../../storybook/lib/library.ex) reads the trusted package
+  recipe list. Five recipes use four [manual comparisons](../../storybook/lib/demo/manual_blocks.ex).
+  Each comparison receives the data for its task. Manual HEEx and authored
+  previews share headings, sample data and event policy. They render the
+  controls separately so the comparison can reveal differences.
+- [Field.input](../../lib/jidoka_ui/field.ex) assigns common control
+  attributes once. The hidden checkbox value stays separate. The
+  [contract tests](../../test/component_contract_test.exs) check the
+  controls and their names, descriptions and errors.
+- Keep the [distinct workflows](../guides/storybook-catalog.md#choose-the-shortest-example)
+  for messages, composers, run summaries, confirmations and approvals.
+  Keyboard send, typed confirmation and revision checks have different
+  requirements. Combining them would add options to the common case.
+- The audit found 47 exported hooks. The package names 45 directly and
+  selects Autosize and JidokaReorder conditionally. The generator has 69
+  headless targets plus Badge and Icon. A [local patch](../../scripts/chelekom-hooks.patch)
+  preserves the changes to 12 of the 35 upstream hooks. The
+  [asset generator](../../scripts/chelekom_assets.exs) applies it in a
+  temporary directory before it replaces any hooks. Regeneration in
+  isolation reproduced all 35 scripts, their index and the generated
+  CSS byte for byte. A deliberate patch mismatch left the test output
+  intact. This check did not regenerate the Elixir modules.
+- The package uses shared rules for authentication and overlay surfaces.
+  Unminified CSS changed from 268,377 to 268,362 bytes. JavaScript stayed
+  at 356,082 bytes. The repository gained starter examples, tests and
+  the patch. The main reduction is in the choices and code a user sees.
+
+### Verification and remaining work
+
+Both projects passed formatting and compilation with warnings treated as
+errors. All 185 package tests and 34 Storybook tests passed. The token
+and index checks passed. Color lint found no raw colors outside token
+blocks. All 900 contrast pairs passed.
+
+The Codex in-app browser checked 217 starting examples in Standard light
+and dark at 1280 × 800 with default density and at 390 × 844 with compact
+density. All 868 views had content, correct dimensions, mode and density,
+unique IDs, control height tokens and no horizontal page overflow.
+The browser waited for 764 LiveView connections. The 26 components with
+shared stories used 104 isolated HTML samples. The 31 comparison sheets
+show seven components each. The comparison with the consistency pass
+found three text changes. The event schedule displayed the same time in
+the browser's time zone after connection.
+
+Check inside each preview as well as the page width. The first pass missed
+three defects that the image and keyboard review exposed.
+
+| Example | Repair | Evidence |
+| --- | --- | --- |
+| Layout.container | Stretch the size container in the centered Storybook grid. | The container was zero pixels wide. In the library it now uses 274 px at 320 and 344 px at 390. |
+| Feedback.toast_region | Remove default list padding and margins. | The left edge moved from −24 px to 16 px at 390. Both margins measured 16 px at 320 and 390. |
+| Operations.schedule_list | Add inline scroll padding to the table region. | Tab revealed the full Run now button and focus ring at 320 and 390. Shift+Tab returned to the switch. |
+
+At 390 pixels, End revealed the last tab and Tab revealed the next workflow
+stage. Enter opened the row menu. Escape closed it and returned focus.
+All 22 task headings fit at 320 and 390. All 40 theme examples retained
+the reference heights in both wide and narrow layouts.
+
+The five recipes showed the same text in HEEx, Spark DSL and JSON with
+Studio dark and compact density. The local chat kept a failed draft
+through a theme change and room switch. Retry sent one message. Denial
+removed the review action. Inference recovered after a failed test and
+saved the chosen source. A [test for late results](../../storybook/test/programmable_blocks_test.exs)
+rejects an earlier result even when the user selects the original model
+again. The record editor kept a draft through a theme change. The Decision
+Log saved a changed title. These checks used local data.
+
+**Before adoption**, get an independent review of the images and task
+choices. Check a screen reader and a real input method. Test installation,
+upgrade and rollback in the target hosts with their CSS, fonts, hooks,
+permissions and saved records. This review covers initial examples and
+selected flows. It does not certify every state or an installed host.
+
+## Earlier release plan
 
 **Update for the local candidate.** See the [implementation and checks](2026-12-12-implementation.md)
 and [integration guide](../guides/chat-and-themes.md). The descriptions

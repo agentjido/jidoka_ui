@@ -5,7 +5,7 @@ defmodule JidokaUIStorybook.BlockExamplesStory do
   @groups [
     {"chat", "Chat",
      [
-       {"Small room",
+       {"Chat with Attachments and Retry",
         "Compare two drafts. Attach a sample file, fail a post, retry and stop a reply.",
         "/blocks/chat/small_room",
         [
@@ -55,10 +55,10 @@ defmodule JidokaUIStorybook.BlockExamplesStory do
      ]},
     {"work", "Review and manage work",
      [
-       {"Approval review", "Review a decision and its scope.",
+       {"Approval panel", "Review a decision and its scope.",
         "/blocks/application/approval_panel", []},
        {"Run inspector", "Inspect events and evidence.", "/templates/operations_inspection", []},
-       {"Record workbench", "Filter records and inspect a selection.",
+       {"Bulk Record Actions", "Filter and select records for a bulk action.",
         "/blocks/application/record_workbench", []},
        {"Record editor", "Group fields, validation errors and actions.",
         "/blocks/application/record_editor", []},
@@ -79,8 +79,36 @@ defmodule JidokaUIStorybook.BlockExamplesStory do
 
     ~H"""
     <.page_catalog id="block-library" theme={@theme} groups={@groups}>
+      <:navigation>
+        <.link
+          :for={
+            {title, path} <- [
+              {"Application UI", "/application_ui"},
+              {"Marketing UI", "/marketing_ui"},
+              {"Start here", "/start_here"}
+            ]
+          }
+          patch={story_link("/storybook", path, @theme)}
+        >{title}</.link>
+        <a href="#more-examples">More examples</a>
+      </:navigation>
       <:support>
-        <.link patch={story_link("/storybook", "/blocks/recipes", @theme)}>Open source and host event examples</.link>
+        <div id="more-examples" class="jidoka-stack">
+          <.link patch={story_link("/storybook", "/programmable", @theme)}>Compare basic controls</.link>
+          <.link patch={story_link("/storybook", "/programmable_blocks", @theme)}>Compare the full decision workspace</.link>
+          <.link patch={story_link("/storybook", "/blocks/recipes", @theme)}>Open source and host event examples</.link>
+          <details>
+            <summary>All page examples</summary>
+            <ul>
+              <li
+                :for={entry <- JidokaUIStorybook.Catalog.leaves()}
+                :if={String.starts_with?(entry.path, "/templates/")}
+              >
+                <.link patch={story_link("/storybook", entry.path, @theme)}>{entry.name}</.link>
+              </li>
+            </ul>
+          </details>
+        </div>
       </:support>
     </.page_catalog>
     """

@@ -18,7 +18,12 @@ defmodule Jidoka.UI.DatePicker do
   attr(:disabled_dates, :list, default: [])
   attr(:on_select, :string, required: true, doc: "Receives a date as an ISO string.")
   attr(:on_month_change, :string, required: true, doc: "Receives a month as an ISO date.")
-  attr(:on_clear, :string, default: nil)
+
+  attr(:on_clear, :string,
+    default: nil,
+    doc: "Requests an empty date selection. Sends no date value."
+  )
+
   attr(:format, :string, default: "%Y-%m-%d")
   attr(:placeholder, :string, default: "Choose a date")
   attr(:clear_label, :string, default: "Clear date")

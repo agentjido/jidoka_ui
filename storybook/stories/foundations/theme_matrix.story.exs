@@ -1,9 +1,10 @@
 defmodule JidokaUIStorybook.ThemeMatrixStory do
   use PhoenixStorybook.Story, :example
-  alias Jidoka.UI.{Badge, Button, Feedback, Field, Theme}
+  alias Jidoka.UI.{Badge, Button, Feedback, Field, Table, Theme}
   alias JidokaUIStorybook.Demo.Appearance
 
-  def doc, do: "Compare both densities in light and dark mode. Tab to a control to check focus."
+  def doc,
+    do: "Compare controls, feedback and table rows. Use Tab to inspect focus in each theme."
 
   @impl Phoenix.LiveView
   def render(assigns) do
@@ -26,7 +27,7 @@ defmodule JidokaUIStorybook.ThemeMatrixStory do
     ~H"""
     <main class="jidoka-stack">
       <h1>Theme comparison</h1>
-      <p>Each sample uses the same controls. Studio is a custom copy of Plum.</p>
+      <p>Each sample shows the same states. Studio uses a custom palette based on Plum.</p>
       <div class="jidoka-studio-grid">
         <Theme.scope
           :for={sample <- @samples}
@@ -38,7 +39,6 @@ defmodule JidokaUIStorybook.ThemeMatrixStory do
           class="jidoka-studio-sample jidoka-stack"
         >
           <h2>{sample.name} · {sample.mode} · {sample.density}</h2>
-          <Badge.badge tone="success">Ready</Badge.badge>
           <Field.input
             id={"name-" <> sample.id}
             name={"name-" <> sample.id}
@@ -50,7 +50,33 @@ defmodule JidokaUIStorybook.ThemeMatrixStory do
             <Button.button variant="secondary">Cancel</Button.button>
             <Button.button variant="danger">Remove</Button.button>
           </div>
-          <Button.button variant="filter" aria-pressed="true">Include history</Button.button>
+          <div class="jidoka-actions">
+            <Button.button variant="filter" aria-pressed="true">Include history</Button.button>
+            <Button.button variant="secondary" loading stable>Saving</Button.button>
+            <Button.button variant="quiet" disabled>Undo</Button.button>
+          </div>
+          <Field.input
+            id={"alias-" <> sample.id}
+            name={"alias-" <> sample.id}
+            label="Room alias"
+            value="review"
+            errors={["This alias is in use."]}
+          />
+          <Table.table label="Room summary">
+            <thead>
+              <tr>
+                <th scope="col">Room</th><th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Release review</th>
+                <td>
+                  <Badge.badge tone="success">Ready</Badge.badge>
+                </td>
+              </tr>
+            </tbody>
+          </Table.table>
           <Feedback.alert tone="warning" id={"alert-" <> sample.id} urgency="polite">
             One change needs review.
           </Feedback.alert>

@@ -11,7 +11,7 @@ defmodule Jidoka.UI.Command do
   Enable the optional keyboard shortcut for one palette per page.
   """
   attr(:id, :string, required: true)
-  attr(:on_select, :string, required: true)
+  attr(:on_select, :string, required: true, doc: "Sends the chosen command ID as `value`.")
   attr(:title, :string, default: "Command palette")
   attr(:trigger_label, :string, default: "Search commands")
   attr(:search_label, :string, default: "Search")
@@ -33,7 +33,11 @@ defmodule Jidoka.UI.Command do
     doc: "The label of the open nested command. Shows a Back control that sends `on_back`."
   )
 
-  attr(:on_back, :string, default: nil)
+  attr(:on_back, :string,
+    default: nil,
+    doc: "Requests the previous command scope. Sends no scope data."
+  )
+
   attr(:recent_label, :string, default: "Recent")
   attr(:class, :any, default: nil)
   attr(:rest, :global)

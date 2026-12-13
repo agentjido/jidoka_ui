@@ -99,7 +99,7 @@ defmodule Jidoka.UI.Feedback do
   stream and states how many new items wait, so the view does not jump.
   """
   attr(:id, :string, required: true)
-  attr(:on_load, :string, required: true)
+  attr(:on_load, :string, required: true, doc: "Requests more items in the supplied `direction`.")
   attr(:direction, :string, values: ~w(older newer), default: "older")
   attr(:count, :integer, default: nil, doc: "Items that wait. Newer only.")
   attr(:loading, :boolean, default: false)
@@ -159,7 +159,12 @@ defmodule Jidoka.UI.Feedback do
   attr(:tone, :string, values: ~w(neutral info success warning danger), default: "info")
   attr(:urgency, :string, values: ~w(polite assertive off), default: "off")
   attr(:dismissible, :boolean, default: false)
-  attr(:on_dismiss, :any, default: nil)
+
+  attr(:on_dismiss, :any,
+    default: nil,
+    doc: "Runs a JS command or sends a LiveView event instead of hiding the alert locally."
+  )
+
   attr(:close_label, :string, default: "Dismiss")
   attr(:class, :any, default: nil)
   attr(:rest, :global)

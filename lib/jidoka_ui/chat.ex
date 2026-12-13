@@ -103,7 +103,12 @@ defmodule Jidoka.UI.Chat do
   attr(:label, :string, default: "Conversation messages")
   attr(:initial_position, :string, values: ~w(start end), default: "end")
   attr(:new_count, :integer, default: 0)
-  attr(:on_jump, :any, default: nil)
+
+  attr(:on_jump, :any,
+    default: nil,
+    doc: "Runs when the user jumps to the latest messages. Sends no message data."
+  )
+
   attr(:on_follow_change, :string, default: nil, doc: "LiveView event with a following boolean.")
   attr(:class, :any, default: nil)
   attr(:rest, :global)
@@ -361,7 +366,7 @@ defmodule Jidoka.UI.Chat do
   attr(:label, :string, required: true)
   attr(:preview, :string, default: nil)
   attr(:href, :string, default: nil)
-  attr(:on_cancel, :any, default: nil)
+  attr(:on_cancel, :any, default: nil, doc: "Clears the reply target. Sends no reply data.")
   attr(:cancel_label, :string, default: "Cancel reply")
   attr(:class, :any, default: nil)
   attr(:rest, :global)
@@ -436,7 +441,12 @@ defmodule Jidoka.UI.Chat do
   attr(:description, :string, default: nil)
   attr(:side, :string, values: ~w(right center), default: "right")
   attr(:open, :boolean, default: false)
-  attr(:on_open_change, :string, default: nil)
+
+  attr(:on_open_change, :string,
+    default: nil,
+    doc: "Reports the panel state as a boolean `open` value."
+  )
+
   attr(:target, :string, default: nil)
   attr(:final_focus, :string, default: nil)
   attr(:class, :any, default: nil)

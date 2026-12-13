@@ -11,7 +11,7 @@ defmodule Jidoka.UI.Controls do
   attr(:checked, :boolean, default: false)
   attr(:disabled, :boolean, default: false)
   attr(:readonly, :boolean, default: false)
-  attr(:on_change, :string, default: nil)
+  attr(:on_change, :string, default: nil, doc: "Sends the new boolean `checked` value.")
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 

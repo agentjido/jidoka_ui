@@ -2,6 +2,38 @@ defmodule JidokaUIStorybook.LibraryTest do
   use ExUnit.Case, async: true
   alias JidokaUIStorybook.{ComponentRegistry, Library, Recipe}
 
+  test "the size container fills its track in the centered sample grid" do
+    css = File.read!(Path.expand("../priv/static/preview/library.css", __DIR__))
+    assert css =~ ~r/\.library-sample > \.jidoka-container \{\s*justify-self: stretch;/
+  end
+
+  test "each component with limited extension points explains where to style it" do
+    for row <- ComponentRegistry.entries() do
+      names = Enum.map(row.attributes, & &1["name"])
+      limited = "class" not in names or "rest" not in names
+      assert limited == is_binary(row.extension_note), row.name
+    end
+  end
+
+  test "the reference includes each appearance and distinct control IDs" do
+    html =
+      JidokaUIStorybook.ThemeMatrixStory.render(%{__changed__: %{}})
+      |> Phoenix.LiveViewTest.rendered_to_string()
+
+    for palette <- Jidoka.UI.Theme.palettes() ++ ["studio"],
+        mode <- ~w(light dark),
+        density <- ~w(default compact) do
+      id = Enum.join([palette, mode, density], "-")
+      assert html =~ ~s(id="name-#{id}")
+      assert html =~ ~s(id="alias-#{id}")
+    end
+
+    ids = Regex.scan(~r/\sid="([^"]+)"/, html) |> Enum.map(&List.last/1)
+    assert ids == Enum.uniq(ids)
+    assert html =~ "This alias is in use."
+    assert html =~ "Room summary"
+  end
+
   test "a button preview has an explicit variation in the registry" do
     row = Enum.find(ComponentRegistry.entries(), &(&1.name == "Button.button"))
     assert Library.story(row).variation == "primary"

@@ -724,7 +724,12 @@ defmodule Jidoka.UI.Marketing do
   attr(:email_label, :string, default: "Email address")
   attr(:submit_label, :string, default: "Subscribe")
   attr(:action, :string, default: nil)
-  attr(:on_submit, :string, default: nil)
+
+  attr(:on_submit, :string,
+    default: nil,
+    doc: "Submits the embedded form with the configured email field."
+  )
+
   attr(:class, :any, default: nil)
   attr(:rest, :global)
   slot(:after_form)
@@ -760,7 +765,12 @@ defmodule Jidoka.UI.Marketing do
   attr(:email_label, :string, default: "Email address")
   attr(:submit_label, :string, default: "Subscribe")
   attr(:action, :string, default: nil)
-  attr(:on_submit, :string, default: nil)
+
+  attr(:on_submit, :string,
+    default: nil,
+    doc: "Submits the configured email field under the supplied form name."
+  )
+
   attr(:disabled, :boolean, default: false)
   attr(:busy, :boolean, default: false)
   attr(:class, :any, default: nil)
@@ -810,7 +820,12 @@ defmodule Jidoka.UI.Marketing do
   attr(:description, :string, default: nil)
   attr(:form, Phoenix.HTML.Form, required: true)
   attr(:action, :string, default: nil)
-  attr(:on_submit, :string, default: nil)
+
+  attr(:on_submit, :string,
+    default: nil,
+    doc: "Submits the contact fields under the supplied form name."
+  )
+
   attr(:target, :any, default: nil)
   attr(:success_message, :string, default: nil)
   attr(:error_message, :string, default: nil)

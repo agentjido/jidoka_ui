@@ -19,7 +19,11 @@ defmodule Jidoka.UI.Workspace do
       "Maps with `id`, `command`, `cwd`, `state` (running, complete, failed, waiting), `exit_code`, `output`, `risk`."
   )
 
-  attr(:on_decide, :string, default: nil)
+  attr(:on_decide, :string,
+    default: nil,
+    doc: "Sends the command `id` and a `decision` of allow or deny."
+  )
+
   attr(:class, :any, default: nil)
 
   def shell_session(assigns) do
@@ -94,7 +98,7 @@ defmodule Jidoka.UI.Workspace do
   )
 
   attr(:current, :integer, default: nil)
-  attr(:on_select, :string, default: nil)
+  attr(:on_select, :string, default: nil, doc: "Sends the selected action number in `step`.")
   attr(:class, :any, default: nil)
 
   def browser_view(assigns) do
@@ -170,8 +174,13 @@ defmodule Jidoka.UI.Workspace do
       "Maps with `id`, `name`, `kind` (mcp, oauth, api key), `scopes`, `tools`, `health`, `checked`."
   )
 
-  attr(:on_test, :string, default: nil)
-  attr(:on_reconnect, :string, default: nil)
+  attr(:on_test, :string, default: nil, doc: "Requests a test for the connector with this `id`.")
+
+  attr(:on_reconnect, :string,
+    default: nil,
+    doc: "Requests a new connection for the connector with this `id`."
+  )
+
   attr(:class, :any, default: nil)
 
   def connector_list(assigns) do
@@ -257,7 +266,7 @@ defmodule Jidoka.UI.Workspace do
   attr(:label, :string, required: true)
   attr(:nodes, :list, required: true)
   attr(:selected, :string, default: nil)
-  attr(:on_select, :string, default: nil)
+  attr(:on_select, :string, default: nil, doc: "Sends the selected workflow node `id`.")
   attr(:class, :any, default: nil)
 
   def workflow_canvas(assigns) do

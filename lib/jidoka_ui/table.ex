@@ -54,7 +54,12 @@ defmodule Jidoka.UI.Table do
   attr(:stream_id, :string, default: nil)
   attr(:row_id, :any, default: nil)
   attr(:row_selected, :any, default: nil)
-  attr(:on_sort, :any, default: nil)
+
+  attr(:on_sort, :any,
+    default: nil,
+    doc: "Sends the selected sort key as `column`. The host chooses the direction."
+  )
+
   attr(:target, :any, default: nil)
   attr(:empty, :boolean, default: nil)
   attr(:class, :any, default: nil)
@@ -215,7 +220,12 @@ defmodule Jidoka.UI.Table do
 
   @doc "Renders a column heading with a host-owned sort command."
   attr(:direction, :string, values: [nil, "ascending", "descending"], default: nil)
-  attr(:on_sort, :any, default: nil)
+
+  attr(:on_sort, :any,
+    default: nil,
+    doc: "Sends the sort key as `column`. The host chooses the direction."
+  )
+
   attr(:target, :any, default: nil)
   attr(:sort_key, :any, default: nil)
   attr(:control_id, :string, default: nil)
@@ -282,7 +292,12 @@ defmodule Jidoka.UI.Table do
   attr(:id, :string, required: true)
   attr(:columns, :list, required: true, doc: "`{label, key}` tuples.")
   attr(:hidden, :list, default: [])
-  attr(:on_change, :string, required: true)
+
+  attr(:on_change, :string,
+    required: true,
+    doc: "Sends checked keys in `columns[]`. Ignore the empty value from the hidden input."
+  )
+
   attr(:label, :string, default: "Columns")
   attr(:class, :any, default: nil)
 
@@ -328,7 +343,11 @@ defmodule Jidoka.UI.Table do
   attr(:id, :string, required: true)
   attr(:label, :string, required: true, doc: ~s|Such as "Actions for run 42".|)
   attr(:row_id, :string, required: true)
-  attr(:on_select, :string, required: true)
+
+  attr(:on_select, :string,
+    required: true,
+    doc: "Sends the row `id` and the selected action as `value`."
+  )
 
   slot :item, required: true do
     attr(:value, :string, required: true)

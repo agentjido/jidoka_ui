@@ -1,0 +1,296 @@
+--- a/context_menu.js
++++ b/context_menu.js
+@@ -390,7 +390,7 @@
+         return;
+       case "ArrowUp":
+         e.preventDefault();
+-        this.setHighlight(menu, items[(idx - 1 + items.length) % items.length] || items[items.length - 1]);
++        this.setHighlight(menu, idx < 0 ? items[items.length - 1] : items[(idx - 1 + items.length) % items.length]);
+         return;
+       case "Home":
+         e.preventDefault();
+--- a/drawer.js
++++ b/drawer.js
+@@ -1,3 +1,4 @@
++import { ownsEscape, popLayer, pushLayer } from "./escape_stack.js";
+ // Drawer — headless drawer engine (Base UI parity, single-level).
+ //
+ // A focus-trapped dialog that slides from an edge, PLUS:
+@@ -140,6 +141,7 @@
+
+   destroyed() {
+     document.removeEventListener("keydown", this.boundKeydown, true);
++    popLayer(this);
+     indent.remove(this.id());
+     this.unlockScroll();
+     if (this._captured != null && this.popup) {
+@@ -201,6 +203,7 @@
+     this.active = true;
+     this.opener = document.activeElement;
+     document.addEventListener("keydown", this.boundKeydown, true);
++    pushLayer(this);
+     if (this.modal === "true") this.lockScroll();
+     if (this.trapFocus) {
+       const first = this.focusables()[0] || this.popup;
+@@ -214,6 +217,7 @@
+     if (!this.active) return;
+     this.active = false;
+     document.removeEventListener("keydown", this.boundKeydown, true);
++    popLayer(this);
+     this.unlockScroll();
+     if (this.trapFocus && this.opener && this.opener.focus) this.opener.focus();
+   },
+@@ -249,7 +253,7 @@
+
+   handleKeydown(e) {
+     if (!this.active) return;
+-    if (e.key === "Escape" && this.closeOnEscape) {
++    if (e.key === "Escape" && this.closeOnEscape && ownsEscape(this, e)) {
+       e.preventDefault();
+       this.close();
+       return;
+--- a/focus_trap.js
++++ b/focus_trap.js
+@@ -1,3 +1,4 @@
++import { ownsEscape, popLayer, pushLayer } from "./escape_stack.js";
+ // FocusTrap — headless dialog / alert-dialog behavior engine (Base UI parity).
+ //
+ // Client-driven by default: a `[data-part="trigger"]` opens the dialog, focus is trapped
+@@ -107,9 +108,11 @@
+       this.backdrop.addEventListener("click", this.boundClose);
+     }
+
+-    this.el.querySelectorAll("[data-close]").forEach((b) =>
+-      b.addEventListener("click", this.boundClose),
+-    );
++    this.el.querySelectorAll("[data-close]").forEach((b) => {
++      if (b.closest('[data-part="popup"]') === this.popup) {
++        b.addEventListener("click", this.boundClose);
++      }
++    });
+
+     this.active = false;
+     if (this.el.hasAttribute("data-open")) this.activate();
+@@ -123,6 +126,7 @@
+
+   destroyed() {
+     document.removeEventListener("keydown", this.boundKeydown, true);
++    popLayer(this);
+     document.removeEventListener("pointerdown", this.boundOutside, true);
+     this.unlockScroll();
+     this.unregister();
+@@ -171,6 +175,7 @@
+     this.active = true;
+     this.opener = document.activeElement;
+     document.addEventListener("keydown", this.boundKeydown, true);
++    pushLayer(this);
+     if (this.modal === "true") this.lockScroll();
+     // Non-modal dialogs have no backdrop to click — dismiss via a document listener.
+     if (this.modal !== "true" && this.closeOnOutside) {
+@@ -187,6 +192,7 @@
+     if (!this.active) return;
+     this.active = false;
+     document.removeEventListener("keydown", this.boundKeydown, true);
++    popLayer(this);
+     document.removeEventListener("pointerdown", this.boundOutside, true);
+     this.unlockScroll();
+     this.unregister();
+@@ -253,13 +259,15 @@
+   handleKeydown(e) {
+     if (!this.active) return;
+
+-    if (e.key === "Escape" && this.closeOnEscape) {
++    if (e.key === "Escape" && this.closeOnEscape && ownsEscape(this, e)) {
+       e.preventDefault();
+       this.close();
+       return;
+     }
+
+     if (e.key !== "Tab" || !this.trapFocus) return;
++    // Nested dialogs: only the topmost open dialog traps Tab.
++    if (openDialogs.length && openDialogs[openDialogs.length - 1] !== this) return;
+
+     const items = this.focusables();
+     if (items.length === 0) {
+--- a/menubar.js
++++ b/menubar.js
+@@ -160,8 +160,9 @@
+   // ---- keyboard -------------------------------------------------------------
+
+   onTriggerKey(e, i) {
+-    const next = this.vertical ? "ArrowDown" : "ArrowRight";
+-    const prev = this.vertical ? "ArrowUp" : "ArrowLeft";
++    const rtl = !this.vertical && getComputedStyle(this.el).direction === "rtl";
++    const next = this.vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
++    const prev = this.vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+     const openKey = this.vertical ? "ArrowRight" : "ArrowDown";
+
+     if (e.key === next) {
+@@ -233,7 +234,8 @@
+     } else if (!this.vertical && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+       // hop to the adjacent top-level menu from inside a popup
+       e.preventDefault();
+-      this.step(i, e.key === "ArrowRight" ? +1 : -1);
++      const rtl = getComputedStyle(this.el).direction === "rtl";
++      this.step(i, (e.key === "ArrowRight") !== rtl ? +1 : -1);
+     }
+   },
+
+--- a/popover.js
++++ b/popover.js
+@@ -1,3 +1,4 @@
++import { ownsEscape, popLayer, pushLayer } from "./escape_stack.js";
+ // Popover — headless popover engine (Base UI parity).
+ //
+ // A `[data-part="trigger"]` button toggles an anchored `[data-part="popup"]` (role=dialog)
+@@ -126,6 +127,7 @@
+       this._locked = true;
+     }
+     document.addEventListener("keydown", this.boundKeydown, true);
++    pushLayer(this);
+     window.addEventListener("scroll", this.boundReposition, true);
+     window.addEventListener("resize", this.boundReposition);
+     this.allowOutside = false;
+@@ -159,6 +161,7 @@
+
+   teardown() {
+     document.removeEventListener("keydown", this.boundKeydown, true);
++    popLayer(this);
+     document.removeEventListener("pointerdown", this.boundOutside, true);
+     window.removeEventListener("scroll", this.boundReposition, true);
+     window.removeEventListener("resize", this.boundReposition);
+@@ -283,7 +286,7 @@
+
+   handleKeydown(e) {
+     if (!this.active) return;
+-    if (e.key === "Escape" && this.closeOnEscape) {
++    if (e.key === "Escape" && this.closeOnEscape && ownsEscape(this, e)) {
+       e.preventDefault();
+       this.close();
+       return;
+--- a/radio_group.js
++++ b/radio_group.js
+@@ -65,10 +65,13 @@
+     if (!items.length) return;
+     const idx = items.indexOf(document.activeElement);
+
++    const rtl = getComputedStyle(this.el).direction === "rtl";
++    const forward = rtl ? "ArrowLeft" : "ArrowRight";
++    const back = rtl ? "ArrowRight" : "ArrowLeft";
+     let target = null;
+-    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
++    if (e.key === "ArrowDown" || e.key === forward) {
+       target = items[(Math.max(idx, 0) + 1) % items.length];
+-    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
++    } else if (e.key === "ArrowUp" || e.key === back) {
+       target = items[(Math.max(idx, 0) - 1 + items.length) % items.length];
+     } else if (e.key === "Home") {
+       target = items[0];
+--- a/slider.js
++++ b/slider.js
+@@ -168,10 +168,12 @@
+     if (this.disabled) return;
+     const inc = e.shiftKey ? this.largeStep : this.step;
+     // Up/Right increase, Down/Left decrease (works for both orientations).
++    // In a horizontal right-to-left slider, the minimum is on the right.
++    const flip = !this.vertical && getComputedStyle(this.el).direction === "rtl" ? -1 : 1;
+     const map = {
+-      ArrowRight: inc,
++      ArrowRight: inc * flip,
+       ArrowUp: inc,
+-      ArrowLeft: -inc,
++      ArrowLeft: -inc * flip,
+       ArrowDown: -inc,
+       PageUp: this.largeStep,
+       PageDown: -this.largeStep,
+@@ -228,6 +230,10 @@
+     }
+
+     this.render();
++    // After a swap, move focus to the thumb that now holds the value, so the next key changes the same value.
++    if (reason === "keyboard" && this.collision === "swap" && this._activeIndex !== i) {
++      this.thumbs[this._activeIndex]?.focus();
++    }
+     if (this.onChange) this.pushEventTo(this.el, this.onChange, { value: n === 1 ? this.values[0] : this.values.slice() });
+   },
+
+--- a/splitter.js
++++ b/splitter.js
+@@ -59,7 +59,8 @@
+
+     this._key = (e) => {
+       if (disabled()) return;
+-      const now = Number(resizer.getAttribute("aria-valuenow")) || 50;
++      const raw = resizer.getAttribute("aria-valuenow");
++      const now = raw === null || raw === "" || Number.isNaN(Number(raw)) ? 50 : Number(raw);
+       const step = e.shiftKey ? 10 : 1;
+       const dec = horizontal ? ["ArrowLeft", "ArrowUp"] : ["ArrowUp", "ArrowLeft"];
+       const inc = horizontal ? ["ArrowRight", "ArrowDown"] : ["ArrowDown", "ArrowRight"];
+--- a/tabs.js
++++ b/tabs.js
+@@ -151,8 +151,9 @@
+   // ---- keyboard (roving) ----------------------------------------------------
+
+   onKey(e, tab) {
+-    const next = this.vertical ? "ArrowDown" : "ArrowRight";
+-    const prev = this.vertical ? "ArrowUp" : "ArrowLeft";
++    const rtl = !this.vertical && getComputedStyle(this.el).direction === "rtl";
++    const next = this.vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
++    const prev = this.vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+     const tabs = this.enabledTabs();
+     const idx = tabs.indexOf(tab);
+     let target = null;
+--- a/toggle_group.js
++++ b/toggle_group.js
+@@ -129,8 +129,9 @@
+     const items = this.enabledItems();
+     const idx = items.indexOf(e.target.closest('[data-part="item"]'));
+     if (idx < 0) return;
+-    const next = this.vertical ? "ArrowDown" : "ArrowRight";
+-    const prev = this.vertical ? "ArrowUp" : "ArrowLeft";
++    const rtl = !this.vertical && getComputedStyle(this.el).direction === "rtl";
++    const next = this.vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
++    const prev = this.vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+     let target = null;
+     if (e.key === next) {
+       target = items[this.loop ? (idx + 1) % items.length : Math.min(items.length - 1, idx + 1)];
+--- a/toolbar.js
++++ b/toolbar.js
+@@ -74,8 +74,9 @@
+     const cur = items.indexOf(target);
+     if (cur < 0) return;
+
+-    const next = this.vertical ? "ArrowDown" : "ArrowRight";
+-    const prev = this.vertical ? "ArrowUp" : "ArrowLeft";
++    const rtl = !this.vertical && getComputedStyle(this.el).direction === "rtl";
++    const next = this.vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
++    const prev = this.vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+
+     // a text input keeps its own cursor movement; only navigate at the boundaries
+     if (target.matches('[data-part="input"]') && (e.key === next || e.key === prev)) {
+--- a/tree.js
++++ b/tree.js
+@@ -63,6 +63,16 @@
+     this.el.addEventListener("keydown", this.onKeyDown);
+     this.el.addEventListener("focusout", this.onFocusOut);
+
++    // Other hooks (such as JidokaTypeahead) ask the tree to move focus, so the
++    // tree keeps its roving tab stop and focus ring in step.
++    this.onFocusItem = (e) => {
++      const item = e.target.closest(SELECT.item);
++      if (!item || !this.el.contains(item)) return;
++      e.preventDefault();
++      this.focus(item);
++    };
++    this.el.addEventListener("jidoka:focus-item", this.onFocusItem);
++
+     if (this.opts.clearOnOutsideClick) {
+       document.addEventListener("click", this.onOutside);
+     }
+@@ -113,5 +123,6 @@
+     this.el.removeEventListener("click", this.onClick);
+     this.el.removeEventListener("keydown", this.onKeyDown);
+     this.el.removeEventListener("focusout", this.onFocusOut);
++    this.el.removeEventListener("jidoka:focus-item", this.onFocusItem);
+     document.removeEventListener("click", this.onOutside);
+   },

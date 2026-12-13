@@ -102,7 +102,12 @@ defmodule Jidoka.UI.Operations do
   attr(:warn_at, :float, default: 0.8)
   attr(:effect, :string, default: "The agent stops at the limit.")
   attr(:resets, :string, default: nil, doc: ~s|Such as "at 00:00 UTC".|)
-  attr(:on_raise, :string, default: nil)
+
+  attr(:on_raise, :string,
+    default: nil,
+    doc: "Requests a limit increase with the meter ID in `item_id`."
+  )
+
   attr(:class, :any, default: nil)
 
   def budget_meter(assigns) do
@@ -169,7 +174,12 @@ defmodule Jidoka.UI.Operations do
   attr(:id, :string, required: true)
   attr(:label, :string, default: "Supervision tree")
   attr(:processes, :list, required: true)
-  attr(:on_restart, :string, default: nil)
+
+  attr(:on_restart, :string,
+    default: nil,
+    doc: "Requests a restart for the process with this `id`."
+  )
+
   attr(:class, :any, default: nil)
 
   def health_tree(assigns) do
@@ -269,8 +279,12 @@ defmodule Jidoka.UI.Operations do
       "Maps with `id`, `name`, `schedule`, `next_run`, `last_result` (complete, failed, none), `last_run`, `paused`."
   )
 
-  attr(:on_pause, :string, default: nil)
-  attr(:on_run, :string, default: nil)
+  attr(:on_pause, :string,
+    default: nil,
+    doc: "Sends the job `id` and the next `paused` value as text."
+  )
+
+  attr(:on_run, :string, default: nil, doc: "Requests a run for the job with this `id`.")
   attr(:class, :any, default: nil)
 
   def schedule_list(assigns) do
@@ -363,7 +377,7 @@ defmodule Jidoka.UI.Operations do
   )
 
   attr(:show, :string, values: ~w(all failing), default: "all")
-  attr(:on_show, :string, default: nil)
+  attr(:on_show, :string, default: nil, doc: "Sends the selected result filter in `show`.")
   attr(:class, :any, default: nil)
 
   def eval_results(assigns) do
@@ -488,9 +502,13 @@ defmodule Jidoka.UI.Operations do
       "Maps with `id`, `name`, `model`, `kind` (cloud or local), `state` (ok, failed, untested, testing), `latency`."
   )
 
-  attr(:on_move, :string, default: nil)
-  attr(:on_test, :string, default: nil)
-  attr(:on_scan, :string, default: nil)
+  attr(:on_move, :string,
+    default: nil,
+    doc: "Sends the source `id` and a `direction` of up or down."
+  )
+
+  attr(:on_test, :string, default: nil, doc: "Requests a test for the source with this `id`.")
+  attr(:on_scan, :string, default: nil, doc: "Requests a new source scan. Sends no source ID.")
   attr(:class, :any, default: nil)
 
   def model_fallback(assigns) do

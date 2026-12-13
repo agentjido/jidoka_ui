@@ -17,11 +17,36 @@ if Enum.uniq_by(scripts, & &1.module) != scripts do
   raise "Chelekom declares conflicting assets for the same hook"
 end
 
-File.mkdir_p!("#{static}/chelekom")
+# Prepare all upstream scripts first. An incompatible keyboard patch must
+# fail before any working hook can be replaced. escape_stack.js is local.
+stage =
+  Path.join(System.tmp_dir!(), "jidoka-hooks-" <> Base.encode16(:crypto.strong_rand_bytes(12)))
+
+File.mkdir!(stage)
+
+try do
+  for %{type: "file", file: file} <- scripts do
+    File.cp!("#{upstream}/assets/js/#{file}", Path.join(stage, file))
+  end
+
+  patch = Path.join(__DIR__, "chelekom-hooks.patch")
+
+  case System.cmd("git", ["apply", patch], cd: stage, stderr_to_stdout: true) do
+    {_, 0} -> :ok
+    {message, _} -> raise "Review the Chelekom keyboard changes before regeneration. #{message}"
+  end
+
+  File.mkdir_p!("#{static}/chelekom")
+
+  for %{type: "file", file: file} <- scripts do
+    File.cp!(Path.join(stage, file), "#{static}/chelekom/#{file}")
+  end
+after
+  File.rm_rf!(stage)
+end
 
 imports =
   for %{module: module, type: "file", file: file} <- scripts do
-    File.cp!("#{upstream}/assets/js/#{file}", "#{static}/chelekom/#{file}")
     ~s(import #{module} from "./chelekom/#{file}";\n)
   end
 

@@ -9,6 +9,7 @@ defmodule JidokaUIStorybook.PageCatalog do
   attr :theme, :any, required: true
   attr :groups, :list, required: true
   slot :support
+  slot :navigation
 
   def page_catalog(assigns) do
     ~H"""
@@ -19,6 +20,7 @@ defmodule JidokaUIStorybook.PageCatalog do
       phx-hook="ComponentReview"
     >
       <nav class="jidoka-component-review__jump" aria-label="Page groups">
+        {render_slot(@navigation)}
         <a :for={{group_id, name, _pages} <- @groups} href={"##{group_id}"}>{name}</a>
       </nav>
 

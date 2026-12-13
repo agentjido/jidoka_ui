@@ -84,7 +84,12 @@ defmodule Jidoka.UI.Review do
   attr(:description, :string, required: true)
   attr(:open, :boolean, default: false)
   attr(:disabled, :boolean, default: false)
-  attr(:on_open_change, :string, default: nil)
+
+  attr(:on_open_change, :string,
+    default: nil,
+    doc: "Reports the review dialog state as a boolean `open` value."
+  )
+
   attr(:target, :string, default: nil)
   attr(:trigger_attrs, :map, default: %{}, doc: "ID and HTML attributes for the trigger button.")
   attr(:trigger_class, :any, default: nil)

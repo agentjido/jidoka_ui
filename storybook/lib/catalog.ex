@@ -19,7 +19,15 @@ defmodule JidokaUIStorybook.Catalog do
       end),
     compilation_mode: :eager
 
-  defoverridable leaves: 0
+  defoverridable leaves: 0, content_tree: 0
+
+  # Only the sidebar uses this list. Global search and all existing story
+  # routes still use the full collection, including the original folders.
+  @impl PhoenixStorybook.BackendBehaviour
+  def content_tree do
+    for path <- ~w(/block_library /component_library /block_examples /component_review),
+        do: find_entry_by_path(path)
+  end
 
   @impl PhoenixStorybook.BackendBehaviour
   def leaves do

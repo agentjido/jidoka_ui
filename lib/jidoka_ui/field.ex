@@ -248,14 +248,6 @@ defmodule Jidoka.UI.Field do
       |> assign_new(:control_id, fn -> assigns.id || assigns.name end)
 
     assigns =
-      assigns
-      |> assign_new(:leading, fn -> [] end)
-      |> assign_new(:trailing, fn -> [] end)
-      |> assign_new(:optional, fn -> false end)
-      |> assign_new(:counter, fn -> false end)
-      |> assign_new(:loading, fn -> false end)
-
-    assigns =
       assign(assigns,
         described_by: described_by(assigns),
         adorned: assigns.leading != [] or assigns.trailing != [] or assigns.loading
@@ -315,32 +307,25 @@ defmodule Jidoka.UI.Field do
   end
 
   defp control(assigns) do
+    base = if assigns.type in ["radio", "checkbox"], do: "jidoka-choice", else: "jidoka-input"
+
+    assigns =
+      assign(assigns, :control_attrs,
+        id: assigns.control_id,
+        name: assigns.name,
+        class: [base, assigns.control_class],
+        disabled: assigns.disabled,
+        required: assigns.required,
+        "aria-invalid": assigns.errors != [] && "true",
+        "aria-describedby": assigns.described_by
+      )
+
     ~H"""
-    <select
-      :if={@type == "select"}
-      id={@control_id}
-      name={@name}
-      class={["jidoka-input", @control_class]}
-      disabled={@disabled}
-      required={@required}
-      aria-invalid={@errors != [] && "true"}
-      aria-describedby={@described_by}
-      {@rest}
-    >
+    <select :if={@type == "select"} {@control_attrs} {@rest}>
       <option :if={@prompt} value="">{@prompt}</option>
       {Phoenix.HTML.Form.options_for_select(@options, @value)}
     </select>
-    <textarea
-      :if={@type == "textarea"}
-      id={@control_id}
-      name={@name}
-      class={["jidoka-input", @control_class]}
-      disabled={@disabled}
-      required={@required}
-      aria-invalid={@errors != [] && "true"}
-      aria-describedby={@described_by}
-      {@rest}
-    >{Phoenix.HTML.Form.normalize_value("textarea", @value)}</textarea>
+    <textarea :if={@type == "textarea"} {@control_attrs} {@rest}>{Phoenix.HTML.Form.normalize_value("textarea", @value)}</textarea>
     <input
       :if={@type == "checkbox"}
       type="hidden"
@@ -351,19 +336,10 @@ defmodule Jidoka.UI.Field do
     />
     <input
       :if={@type not in ["select", "textarea"]}
-      id={@control_id}
       type={@type}
-      name={@name}
       value={control_value(@type, @value)}
       checked={checked?(@type, @checked, @value)}
-      class={[
-        if(@type in ["radio", "checkbox"], do: "jidoka-choice", else: "jidoka-input"),
-        @control_class
-      ]}
-      disabled={@disabled}
-      required={@required}
-      aria-invalid={@errors != [] && "true"}
-      aria-describedby={@described_by}
+      {@control_attrs}
       {@rest}
     />
     """

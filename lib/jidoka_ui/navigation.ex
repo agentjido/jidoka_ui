@@ -197,7 +197,7 @@ defmodule Jidoka.UI.Navigation do
   attr(:label, :string, default: "Pagination")
   attr(:page, :integer, required: true)
   attr(:total, :integer, required: true)
-  attr(:on_select, :string, default: nil)
+  attr(:on_select, :string, default: nil, doc: "Sends the requested `page` number.")
   attr(:href, :any, default: nil)
   attr(:edges, :boolean, default: false)
   attr(:disabled, :boolean, default: false)
@@ -236,7 +236,7 @@ defmodule Jidoka.UI.Navigation do
   """
   attr(:id, :string, required: true)
   attr(:value, :string, default: nil)
-  attr(:on_change, :string, default: nil)
+  attr(:on_change, :string, default: nil, doc: "Sends the selected tab as `value`.")
   attr(:lazy, :boolean, default: false)
   attr(:class, :any, default: nil)
   attr(:rest, :global)

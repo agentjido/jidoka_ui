@@ -317,6 +317,7 @@
   .chelekom-loading-overlay:not([data-visible]) { display: none; }
 
   .chelekom-toast__viewport {
+    margin: 0; padding: 0; list-style: none;
     position: fixed; z-index: calc(var(--jidoka-modal-layer) + 1);
     inset-inline-end: 1rem; inset-block-end: 1rem;
     inline-size: min(23rem, calc(100vw - 2rem)); block-size: var(--toast-frontmost-height, 0px);

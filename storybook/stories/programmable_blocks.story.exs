@@ -1,6 +1,6 @@
 defmodule JidokaUIStorybook.ProgrammableBlocksStory do
   use PhoenixStorybook.Story, :example
-  alias Jidoka.UI.{Authoring, Blocks, Button, Theme}
+  alias Jidoka.UI.{Authoring, Blocks, Button}
   alias JidokaUIStorybook.Demo.{Appearance, BlockPreview}
 
   @dir Path.expand("../../examples/blocks", __DIR__)
@@ -14,7 +14,7 @@ defmodule JidokaUIStorybook.ProgrammableBlocksStory do
       "Try seven compound controls. Data and actions are local fixtures. No posts leave this page."
 
   @impl true
-  def mount(_, _, socket) do
+  def mount(_, session, socket) do
     policy = Blocks.policy!(Map.keys(Blocks.catalog().components), Map.keys(Blocks.events()))
     {:ok, definition} = Authoring.from_json(policy, @candidate)
     {:ok, ^definition} = Authoring.validate(policy, Jidoka.UI.Examples.Workspace.definition())
@@ -30,6 +30,7 @@ defmodule JidokaUIStorybook.ProgrammableBlocksStory do
     {:ok,
      socket
      |> assign(
+       appearance: Appearance.initial(to_string(session["theme"] || "standard")),
        heex: @heex,
        document: Jason.encode!(doc, pretty: true),
        json: @candidate,
@@ -45,12 +46,7 @@ defmodule JidokaUIStorybook.ProgrammableBlocksStory do
   @impl true
   def render(assigns) do
     ~H"""
-    <Theme.scope
-      mode={if @dark, do: "dark", else: "light"}
-      density={if @compact, do: "compact", else: "default"}
-      custom={if @dark, do: Appearance.studio()}
-      class="jidoka-lab"
-    >
+    <Appearance.preview settings={@appearance} class="jidoka-lab">
       <header>
         <p class="lab-kicker">Jidoka UI · Blocks v1</p>
         <h1>Decision workspace</h1>
@@ -60,12 +56,7 @@ defmodule JidokaUIStorybook.ProgrammableBlocksStory do
         <Button.button variant="secondary" phx-click="compare">{if @compare,
           do: "Single preview",
           else: "Compare sources"}</Button.button>
-        <Button.button variant="secondary" phx-click="density">{if @compact,
-          do: "Default spacing",
-          else: "Compact spacing"}</Button.button>
-        <Button.button variant="secondary" phx-click="mode">{if @dark,
-          do: "Standard light",
-          else: "Studio dark"}</Button.button>
+        <Appearance.controls settings={@appearance} />
         <Button.button variant="secondary" phx-click="permission">{if @denied,
           do: "Allow actions",
           else: "Deny actions"}</Button.button>
@@ -95,7 +86,7 @@ defmodule JidokaUIStorybook.ProgrammableBlocksStory do
       }>
         <summary>{name}</summary><pre><code>{source}</code></pre>
       </details>
-    </Theme.scope>
+    </Appearance.preview>
     """
   end
 end

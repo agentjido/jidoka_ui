@@ -28,6 +28,20 @@ defmodule Jidoka.UI.FoundationTest do
     assert own =~ ~s(@import "./jidoka_ui/tokens.css";)
   end
 
+  test "use shared spacing for single gaps that match the scale" do
+    scale =
+      for %{"name" => "--jidoka-space-" <> _, "value" => value} <- Source.load()["tokens"],
+          do: value
+
+    for path <- ~w(priv/static/jidoka_ui.css storybook/priv/static/preview/library.css) do
+      css = File.read!(Path.join(@root, path))
+
+      for [_, gap] <- Regex.scan(~r/(?:^|[;{])\s*gap:\s*([^;}]*)/m, css) do
+        refute String.trim(gap) in scale, "Use the spacing token for #{gap} in #{path}"
+      end
+    end
+  end
+
   test "F2–F6: scale, motion, size, type, and focus tokens exist" do
     for step <- [2, 4, 6, 8, 12, 16, 24, 32], do: assert(@css =~ "--jidoka-space-#{step}:")
 
@@ -49,6 +63,10 @@ defmodule Jidoka.UI.FoundationTest do
   test "R7 fix: table cells include padding in the row height" do
     assert @css =~
              ~r/\.jidoka-table :is\(th, td\) \{\s*box-sizing: border-box;\s*block-size: var\(--jidoka-row-height\);/
+  end
+
+  test "the toast viewport keeps both margins without a host CSS reset" do
+    assert @css =~ ~r/\.chelekom-toast__viewport \{\s*margin: 0; padding: 0;/
   end
 
   test "F7: the container responds to its own width" do

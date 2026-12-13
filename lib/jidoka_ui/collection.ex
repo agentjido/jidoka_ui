@@ -64,7 +64,11 @@ defmodule Jidoka.UI.Collection do
   @doc "Reorders a list with move controls and optional pointer drag. The host owns the order."
   attr(:id, :string, required: true)
   attr(:label, :string, required: true)
-  attr(:on_move, :string, required: true)
+
+  attr(:on_move, :string,
+    required: true,
+    doc: "Sends the item `id` and a `direction` of up or down."
+  )
 
   attr(:on_drop, :string,
     default: nil,
@@ -174,7 +178,12 @@ defmodule Jidoka.UI.Collection do
   attr(:value, :string, default: nil)
   attr(:label, :string, default: "Saved view")
   attr(:prompt, :string, default: "Custom filters")
-  attr(:on_select, :string, required: true)
+
+  attr(:on_select, :string,
+    required: true,
+    doc: "Sends the selected saved view in the `view` form field."
+  )
+
   attr(:target, :any, default: nil)
   attr(:class, :any, default: nil)
 

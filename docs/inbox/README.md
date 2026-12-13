@@ -12,6 +12,8 @@ reviewed material is in its final location.
 
 | Source | Destination | Intake date | Status |
 | --- | --- | --- | --- |
+| Simplification review of the local consistency build | [Milestone](../plans/2026-12-12-component-roadmap.md#simplification-milestone) and [four starting points](../guides/storybook-catalog.md#four-starting-points) | 2026-12-12 | placed |
+| Main at `d0bbacf` and the consistency scope | [Pre-adoption milestone](../plans/2026-12-12-component-roadmap.md) | 2026-12-12 | placed |
 | Jido UI at `a52b740`, v1 fixtures and local candidate | [Programmable UI](../guides/programmable-ui.md) | 2026-12-12 | placed |
 | Component and host trials on 2026-12-12 | [Chat and themes guide](../guides/chat-and-themes.md) and [verification](../plans/2026-12-12-implementation.md) | 2026-12-12 | placed |
 | Jidoka chat at `ec0a4a6` and UI themes at `a8daf71` | [Chat blocks and themes](../plans/2026-12-12-chat-and-themes.md) and [updated assignments](../plans/2026-12-12-component-backlog.csv) | 2026-12-12 | placed |

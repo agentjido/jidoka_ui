@@ -89,18 +89,51 @@ defmodule JidokaUIStorybook.ProgrammableBlocksTest do
     assert act(denied, "send", %{"text" => "no"}).assigns.data == s.assigns.data
   end
 
+  test "a late completion cannot finish a newer test of the same model", %{s: s} do
+    pick = %{"source_id" => "remote", "model_id" => "large"}
+    s = s |> act("change", pick) |> act("test", pick)
+    old = s.assigns.probe.id
+
+    s =
+      s
+      |> act("change", %{"source_id" => "local", "model_id" => "small"})
+      |> act("change", pick)
+      |> act("test", pick)
+
+    current = s.assigns.probe
+    assert current.id != old
+    {:noreply, next} = Story.handle_event("finish", %{"request" => old, "result" => "ok"}, s)
+    assert next.assigns.probe == current
+    assert next.assigns.data == s.assigns.data
+    {:noreply, denied} = Story.handle_event("permission", %{}, next)
+
+    {:noreply, late} =
+      Story.handle_event("finish", %{"request" => current.id, "result" => "ok"}, denied)
+
+    assert is_nil(late.assigns.probe)
+    assert late.assigns.data == s.assigns.data
+  end
+
   test "a failed or late test cannot replace the saved source", %{s: s} do
     pick = %{"source_id" => "local", "model_id" => "small"}
     remote = %{"source_id" => "remote", "model_id" => "large"}
-    s = s |> act("save", pick) |> act("test", pick) |> act("change", remote)
-    {:noreply, s} = Story.handle_event("finish", %{"result" => "ok"}, s)
+    s = s |> act("save", pick) |> act("test", pick)
+    old = s.assigns.probe.id
+    s = act(s, "change", remote)
+    {:noreply, s} = Story.handle_event("finish", %{"result" => "ok", "request" => old}, s)
     assert s.assigns.notice =~ "Ignored"
     s = act(s, "test", remote)
-    {:noreply, s} = Story.handle_event("finish", %{"result" => "error"}, s)
+
+    {:noreply, s} =
+      Story.handle_event("finish", %{"request" => s.assigns.probe.id, "result" => "error"}, s)
+
     assert s.assigns.saved == "local"
     assert s.assigns.notice =~ "failed"
     s = act(s, "test", remote)
-    {:noreply, s} = Story.handle_event("finish", %{"result" => "ok"}, s)
+
+    {:noreply, s} =
+      Story.handle_event("finish", %{"request" => s.assigns.probe.id, "result" => "ok"}, s)
+
     assert List.last(s.assigns.data["inference"]["selector"]["sources"])["status"] == "ready"
   end
 end

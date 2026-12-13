@@ -306,7 +306,12 @@ defmodule Jidoka.UI.Content do
   attr(:highlight, :list, default: [])
   attr(:diff, :boolean, default: false)
   attr(:wrap, :boolean, default: false)
-  attr(:on_wrap, :string, default: nil)
+
+  attr(:on_wrap, :string,
+    default: nil,
+    doc: "Sends the next `wrap` setting as true or false text."
+  )
+
   attr(:copy, :boolean, default: true)
   attr(:class, :any, default: nil)
   attr(:rest, :global)

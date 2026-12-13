@@ -22,10 +22,24 @@ defmodule Jidoka.UI.Sources do
   attr(:inspector_title, :string, default: "Source details")
   attr(:state, :string, values: ~w(ready loading error), default: "ready")
   attr(:message, :string, default: nil)
-  attr(:on_select, :string, required: true)
-  attr(:on_retry, :string, default: nil)
+
+  attr(:on_select, :string,
+    required: true,
+    doc: "Sends the selected source ID in the `values` list."
+  )
+
+  attr(:on_retry, :string,
+    default: nil,
+    doc: "Requests another load for the selected source `id`."
+  )
+
   attr(:drawer_open, :boolean, default: false)
-  attr(:on_drawer_change, :string, default: nil)
+
+  attr(:on_drawer_change, :string,
+    default: nil,
+    doc: "Reports the source drawer state as a boolean `open` value."
+  )
+
   attr(:target, :string, default: nil)
   attr(:class, :any, default: nil)
   attr(:rest, :global)

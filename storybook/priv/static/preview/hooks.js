@@ -1,6 +1,14 @@
 import { hooks } from "/ui/jidoka_ui/hooks.js";
 import { AdvancedChatPlayback, AdvancedChatSuggestions } from "./advanced-chat.js";
 
+// Phoenix Storybook passes the fragment to querySelector before mounting
+// our hook. Convert saved HEEx paths to valid selectors before that step.
+if (location.pathname.endsWith("/block_library") && location.hash.startsWith("#blocks/")) {
+  const link = new URL(location.href);
+  link.hash = link.hash.replaceAll("/", ".");
+  history.replaceState(history.state, "", link);
+}
+
 const previewParams = new URLSearchParams(location.search);
 
 if (previewParams.get("component_review") === "preview") {
@@ -14,6 +22,29 @@ if (previewParams.get("component_review") === "preview") {
     new ResizeObserver(([entry]) => {
       frame.style.setProperty("--story-height", Math.ceil(entry.contentRect.height) + "px");
     }).observe(story);
+
+    // Keep the live story and its draft mounted when preview settings change.
+    const scope = frame.closest(".jidoka-theme");
+    if (scope) {
+      let custom = [];
+      const applySettings = () => {
+        const next = Array.from(scope.style).filter(name => name.startsWith("--jidoka-"));
+        for (const node of document.querySelectorAll(".psb-sandbox.jidoka-ui")) {
+          const { jidokaTheme, jidokaPalette, jidokaDensity } = scope.dataset;
+          node.dataset.jidokaPalette = jidokaPalette;
+          node.dataset.jidokaDensity = jidokaDensity;
+          node.style.colorScheme = jidokaTheme === "system" ? "light dark" : jidokaTheme;
+          // Theme.scope has already validated the Studio overrides.
+          for (const name of custom) node.style.removeProperty(name);
+          for (const name of next) node.style.setProperty(name, scope.style.getPropertyValue(name));
+        }
+        custom = next;
+      };
+      const observer = new MutationObserver(applySettings);
+      observer.observe(scope, { attributes: true });
+      window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+      applySettings();
+    }
   }
   if (previewParams.get("density") === "compact") {
     const useCompactDensity = () => {
@@ -146,8 +177,9 @@ const LibraryBrowser = {
       }
     }, options);
     const openLink = () => {
-      const id = location.hash.slice(1);
-      if (id && id !== this.el.dataset.current) this.pushEvent("recipe", { id });
+      const key = location.hash.slice(1);
+      const id = key.startsWith("blocks.") ? key.replaceAll(".", "/") : key;
+      if (id && id !== this.el.dataset.current) this.pushEvent("open-link", { id });
     };
     window.addEventListener("hashchange", openLink, options);
     this.current = this.el.dataset.current;
@@ -160,7 +192,7 @@ const LibraryBrowser = {
       this.current = this.el.dataset.current;
       this.el.closest("#psb-live-container")?.scrollTo({ top: 0 });
       const url = new URL(location.href);
-      url.hash = this.current;
+      url.hash = this.current.replaceAll("/", ".");
       history.replaceState(history.state, "", url);
     }
   },

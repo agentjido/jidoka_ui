@@ -8,44 +8,41 @@ last-reviewed: 2026-12-12
 
 Use this guide to place stories in the Jidoka UI catalog.
 
-## Table of contents
+## Four starting points
 
-```text
-Block Library
-Component Library
-Design System
-Components
-Blocks
-  Application
-  Marketing
-  Shared
-Programmable UI
-Programmable Blocks
-Application UI
-  Browse & Inspect
-  Review & Approve
-  Chat & Operations
-  Settings & Access
-Marketing UI
-  Landing Pages
-  Pricing & Contact
-  Articles & Release Notes
-All examples
-Block Examples
-Start Here
-```
+| Section | Use it to |
+| --- | --- |
+| [Blocks](http://localhost:4013/storybook/block_library) | Choose a task and copy the smallest useful example. |
+| [Components](http://localhost:4013/storybook/component_library) | Find a public function, its inputs and its variants. |
+| [Examples](http://localhost:4013/storybook/block_examples) | Try complete application and marketing pages. Open **More examples** for the programmable workspace and page list. |
+| [Design System](http://localhost:4013/storybook/component_review) | Compare foundations, themes, focus and component states. |
+
+Quick search still includes all 331 stories. The sidebar uses four links.
+Older links to pages, variations, the source gallery and the programmable
+comparisons still work.
 
 ## Find a block or component
 
-The [Block Library](http://localhost:4013/storybook/block_library) opens first.
-Search by name or select a group. Use the format filter to find **HEEx only**
-stories or [Spark DSL recipes](programmable-ui.md#compose-a-block).
-For a recipe, **Both** shows the HEEx controls and the Spark DSL together.
-Use **Copy** in either panel. **Compare sources** opens three live previews
-that use the same sample data. Select **Hide preview** to make room for code.
-Use the links below the code to inspect individual components named in
-the HEEx. See [Block Examples](../../storybook/stories/block_examples.story.exs)
-for complete tasks and links to their parts.
+**Blocks** opens with 22 tasks. These include the five approved recipes,
+16 HEEx examples and the Inference Selector. Type a query to search all
+82 entries, or select **All entries**. Select **Patterns** to see the 15
+control demonstrations. The other 45 individual controls link back to
+the same stories used in **Components**. The format filter can also show
+only HEEx stories or [Spark DSL recipes](programmable-ui.md#compose-a-block).
+
+1. Open **Start** for direct HEEx. Supply the named assigns, handlers and
+   unique IDs. This example leaves out the demo LiveView and its fixtures.
+2. Open **HEEx** for the preview markup. Select **LiveView** where available
+   to see aliases, setup and state changes. Use **Configuration** and
+   **Events** to see the selected inputs, hooks and actions. Initial event
+   samples can omit later states. Check the complete handler before use.
+3. For a recipe, **Both** shows the manual HEEx controls beside the Spark
+   DSL. **Compare sources** adds three interactive previews. **JSON** and
+   **Schema** show the compact proposal and its allowed structure. The
+   **Events** list gives the operations requested by the recipe. A direct
+   HEEx example can use local handler names. The host authorizes each action.
+4. Select **Hide preview** to make room for code. Select a component link
+   below the code to inspect the public API.
 
 In the [Component Library](http://localhost:4013/storybook/component_library),
 search by name, purpose or event. Filter by module or status. Try
@@ -54,6 +51,12 @@ and HEEx together. **API** shows attributes, slots and usage guidance.
 When several functions share a story, each function has its own example.
 Use **Open story** to see the full context.
 
+Use **Preview mode**, **Preview palette** and **Preview density** independently.
+System follows the browser. Studio applies the custom palette in either mode.
+For a visual reference, compare the same controls in the
+[theme matrix](../../storybook/stories/foundations/theme_matrix.story.exs).
+The nine presets and Studio each have four examples.
+
 In either list, use the up and down arrow keys to change the selection.
 Home and End select the first and last results. On a narrow screen, use
 the selection menu below the filters. Copy the page URL to share the
@@ -61,6 +64,43 @@ selected item. The link does not include local edits to sample data.
 
 **Application UI** and **Marketing UI** each open a visual index. Their groups organize the page
 examples on the index.
+
+### Maintain an example
+
+Keep the original story path. The [library](../../storybook/lib/library.ex)
+classifies the story from its folder and Storybook type. Add a task override
+only when a single control covers a complete task. Use the declared attributes
+and variation to build its short call. For a multi-control example add a
+[short HEEx example](../../storybook/lib/starters.ex) and retain the live
+story. The [tests](../../storybook/test/block_library_test.exs) compile
+the short calls and check the routes. Review the task counts when adding
+an entry.
+
+Register a built-in layout in the [package recipe list](../../lib/jidoka_ui/recipes.ex).
+The library reads its trusted definition. It uses the projection group
+to select one of the four manual examples. A new layout can reuse an
+example if it has the same controls, order, events and binding paths.
+A different composition needs its own comparison. Inspect the manual
+controls beside both generated views. Never infer permission from a
+proposal or pass a proposed module name to the loader.
+
+### Choose the shortest example
+
+| Task | Start here | When to use the other example |
+| --- | --- | --- |
+| Display a message | `Content.message` for attributed text with sources | Use `Chat.message` in a conversation with row IDs and reply state. |
+| Enter text | `Content.composer` for a simple field and actions | Use `Chat.composer` for keyboard send, suggestions or dictation. |
+| Show a run | `Activity.run_summary` for progress | Use `Review.run_summary` for a run linked to a review. |
+| Confirm an action | `Review.confirmation_dialog` for a review prompt | Use `Overlay.confirm_dialog` when the user must type the target. |
+| Inspect a request | `Review.approval_panel` for a specific revision | Use `Oversight.approval_request` for an agent permission. The host must check access and freshness. |
+| Post a message | **Small Chat Room** for history and a draft | Use **Chat with Attachments and Retry** to try two independent rooms. |
+| Change model settings | **Inference Settings** for an approved source and model | Use **Inference selector** for host discovery and the full HEEx interface. |
+| Edit one record | **Record Editor Workspace** for a list and field form | Use **Bulk Record Actions** for selection across filtered rows. |
+| Restore a saved decision | **Decision Log** for the existing snapshot | Preserve `decisions`, `list` and `form` when restoring a saved view. |
+
+The recipe names and story paths still work in saved links. For example,
+`#record_workbench` selects the editor and `#blocks.application.record_workbench`
+selects bulk actions. Storybook also accepts the earlier link with slashes. See [the recipe contracts](programmable-ui.md#compose-a-block).
 
 ## Design System
 
@@ -114,14 +154,14 @@ interactive block, document the data and events the host supplies. Include
 loading, empty, error, or recovery states when they affect how an app uses the
 block. The host owns routes, access checks, external calls, and persistence.
 
-**The Inference Selector belongs under Blocks → Application.** It combines
+**The Inference Selector is an application block.** Find it under **Blocks → Inference**. Its source path stays under `blocks/application`. It combines
 source and model selection, reasoning options, and connection feedback. The
 combobox and other reusable controls have their own component stories. The
 selector has one story for its variants and host contract. The full Inference
 Settings page links to that block.
 
 [Inference Selector](../../storybook/stories/blocks/application/inference_selector.story.exs) ·
-[Record workbench](../../storybook/stories/blocks/application/record_workbench.story.exs) ·
+[Bulk Record Actions](../../storybook/stories/blocks/application/record_workbench.story.exs) ·
 [Source Browser](../../storybook/stories/blocks/application/source_browser.story.exs) ·
 [Approval Panel](../../storybook/stories/blocks/application/approval_panel.story.exs) ·
 [Product hero with preview](../../storybook/stories/blocks/marketing/product_hero.story.exs) ·
@@ -184,7 +224,7 @@ to show changes without leaving the example.
 | --- | --- |
 | Saved view picker | Pass the allowed view labels and IDs. Select sends `view` with the ID. Resolve it to the stored filters. |
 | Source Browser | Pass tree nodes and the selected source. Select sends `values` with the source ID in a list. Retry sends `id` with the source ID. The optional drawer event sends `open` as a Boolean. |
-| Record Workbench | Pass totals and provide record and action slots. The Cases example sends `id` from a row. Its bulk action reads the host's current selection instead of accepting posted IDs. |
+| Bulk Record Actions | Pass totals and provide record and action slots. The Cases example sends `id` from a row. Its bulk action reads the host's current selection instead of accepting posted IDs. |
 
 The host chooses whether selection can span pages. When a filter excludes a
 record, remove its ID from the selection and close its evidence. Apply each
@@ -415,13 +455,13 @@ the request. The Storybook example validates sample input and shows feedback.
 
 1. Use **Components** when a developer needs one reusable element and its API.
 2. Use **Blocks** when a developer needs a reusable section for one task.
-3. Use **Application UI** or **Marketing UI** when a developer needs a complete
+3. Under **Examples**, use **Application UI** or **Marketing UI** when a developer needs a complete
    screen or page as a starting point.
 4. Use **Design System** to compare foundations and preview the library on one
    page.
 
 Give each story one home. Link to it from the review page, a block, or a page
-index. [All examples](../../storybook/stories/templates/.index.exs) lists the
+index. [All page examples](../../storybook/stories/block_examples.story.exs) lists the
 page stories and supporting examples. The URLs under `/storybook/templates/`
 still open each story directly. [Start Here](../../storybook/stories/start_here.story.exs)
 groups examples by task.

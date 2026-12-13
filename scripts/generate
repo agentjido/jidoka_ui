@@ -100,11 +100,6 @@ mix mishka.ui.gen.component badge --module Jidoka.UI.Chelekom.Badge \
 # Component IDs are the whitespace-free literals in the calls above.
 elixir scripts/chelekom_assets.exs $components
 
-# A nested popover's close button belongs to its own popup.
-perl -0pi -e '
-  s/    this\.el\.querySelectorAll\("\[data-close\]"\)\.forEach\(\(b\) =>\n      b\.addEventListener\("click", this\.boundClose\),\n    \);/    this.el.querySelectorAll("[data-close]").forEach((b) => {\n      if (b.closest(\x27[data-part="popup"]\x27) === this.popup) {\n        b.addEventListener("click", this.boundClose);\n      }\n    });/ or die "Dialog close binding moved";
-' priv/static/jidoka_ui/chelekom/focus_trap.js
-
 # Expose host IDs and accessible names on the generated trigger buttons.
 for component in popover alert_dialog; do
   perl -0pi -e '

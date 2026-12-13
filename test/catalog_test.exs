@@ -26,6 +26,17 @@ defmodule Jidoka.UI.CatalogTest do
     end
   end
 
+  test "public event attributes describe the interaction for the host" do
+    for module <- Catalog.modules(),
+        {name, component} <- module.__components__(),
+        function_exported?(module, name, 1),
+        attr <- component.attrs,
+        String.starts_with?(to_string(attr.name), "on_") do
+      assert is_binary(attr.doc) and String.trim(attr.doc) != "",
+             "Describe #{inspect(module)}.#{name} #{attr.name}"
+    end
+  end
+
   test "T8: the component index lists every public component" do
     index = "docs/reference/component-index.json" |> File.read!() |> Jason.decode!()
     entries = Enum.map(index["components"], & &1["name"])

@@ -34,8 +34,10 @@
 
 ## Plans
 
-- [Component roadmap](plans/2026-12-12-component-roadmap.md) gives the
-  milestones and visual checks.
+- [Component roadmap](plans/2026-12-12-component-roadmap.md) records the
+  [pre-adoption milestone](plans/2026-12-12-component-roadmap.md#pre-adoption-milestone--12-december-2026) and
+  [local verification](plans/2026-12-12-component-roadmap.md#local-consistency-results).
+  See the [simplification milestone](plans/2026-12-12-component-roadmap.md#simplification-milestone) for the API review, browser repairs and final checks.
   [Chat blocks and themes](plans/2026-12-12-chat-and-themes.md) covers
   23 block candidates, custom palettes and the Jidoka migration.
   [Agent backlog](plans/2026-12-12-component-backlog.csv) ·

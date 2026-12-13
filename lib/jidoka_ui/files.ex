@@ -31,9 +31,18 @@ defmodule Jidoka.UI.Files do
   attr(:selected, :string, default: nil)
   attr(:expanded, :any, default: [])
   attr(:selected_path, :list, default: [])
-  attr(:on_select, :string, default: nil)
-  attr(:on_load_children, :string, default: nil)
-  attr(:on_expand, :string, default: nil)
+
+  attr(:on_select, :string,
+    default: nil,
+    doc: "Sends the selected node IDs in the `values` list."
+  )
+
+  attr(:on_load_children, :string,
+    default: nil,
+    doc: "Requests children for the node identified by `value`."
+  )
+
+  attr(:on_expand, :string, default: nil, doc: "Sends the expanded node ID as `value`.")
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 

@@ -5,7 +5,7 @@ defmodule JidokaUIStorybook.Components.ComboboxAsyncStory do
 
   def doc,
     do:
-      "C5. Multi-select with tokens, grouped options, a creatable option, and an async loading row. The host sends options after `on_query` and clears `loading`."
+      "C5. Multi-select with tokens, grouped options, a creatable option, and an async loading row. The host supplies options and clears `loading` when they arrive."
 
   @impl Phoenix.LiveView
   def handle_event(_event, _params, socket), do: {:noreply, socket}

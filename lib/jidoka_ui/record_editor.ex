@@ -190,7 +190,7 @@ defmodule Jidoka.UI.RecordEditor do
   attr(:value, :string, default: nil)
   attr(:form, Phoenix.HTML.Form, required: true, doc: "A form with a value field.")
   attr(:editing, :boolean, default: false)
-  attr(:on_edit, :any, required: true)
+  attr(:on_edit, :any, required: true, doc: "Requests edit mode. Sends no form fields.")
   attr(:on_submit, :any, required: true, doc: "Form submit event. It sends the form params.")
   attr(:on_cancel, :any, required: true, doc: "Event sent by Cancel or Close. It has no values.")
   attr(:class, :any, default: nil)

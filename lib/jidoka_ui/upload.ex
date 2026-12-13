@@ -13,7 +13,12 @@ defmodule Jidoka.UI.Upload do
   attr(:upload, Phoenix.LiveView.UploadConfig, required: true)
   attr(:label, :string, default: "Choose files")
   attr(:description, :string, default: nil)
-  attr(:on_cancel, :string, required: true)
+
+  attr(:on_cancel, :string,
+    required: true,
+    doc: "Requests cancellation with the `upload` name and entry `ref`."
+  )
+
   attr(:target, :any, default: nil)
   attr(:drop?, :boolean, default: true)
   attr(:disabled, :boolean, default: false)

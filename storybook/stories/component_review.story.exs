@@ -52,6 +52,27 @@ defmodule JidokaUIStorybook.ComponentReviewStory do
           patch={NavigationHelpers.path_to_story("/storybook", "/component_library", theme: @theme)}
         >Component library</.link>
         <a href="#review-foundations">Foundations</a>
+        <.link
+          :for={
+            {label, path} <- [
+              {"Themes", "/foundations/theme_matrix"},
+              {"Edit a theme", "/blocks/application/appearance_editor"},
+              {"Appearance", "/templates/appearance"}
+            ]
+          }
+          patch={NavigationHelpers.path_to_story("/storybook", path, theme: @theme)}
+        >{label}</.link>
+        <details>
+          <summary>All foundations</summary>
+          <ul>
+            <li
+              :for={entry <- Catalog.leaves()}
+              :if={String.starts_with?(entry.path, "/foundations/")}
+            >
+              <.link patch={NavigationHelpers.path_to_story("/storybook", entry.path, theme: @theme)}>{entry.name}</.link>
+            </li>
+          </ul>
+        </details>
         <a :for={{id, name, _stories} <- @sections} href={"##{id}"}>{name}</a>
       </nav>
 

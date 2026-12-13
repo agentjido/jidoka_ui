@@ -2,34 +2,36 @@ defmodule JidokaUIStorybook.LibraryBrowser do
   @moduledoc false
   use Phoenix.Component
 
-  alias Jidoka.UI.{Authoring, Blocks, Button, Content, Icon, Recipe, Theme}
+  alias Jidoka.UI.{Authoring, Blocks, Button, Content, Icon, Recipe}
   alias JidokaUIStorybook.Demo.{Appearance, BlockPreview, ManualBlocks, Samples}
-  alias JidokaUIStorybook.Library
+  alias JidokaUIStorybook.{ComponentRegistry, Library, Starters}
   alias PhoenixStorybook.Rendering.CodeRenderer
 
-  @recipe_tabs ["HEEx", "Spark DSL", "Both", "JSON", "Schema", "Configuration", "Events"]
+  @recipe_tabs ["Start", "HEEx", "Spark DSL", "Both", "JSON", "Schema", "Configuration", "Events"]
   @empty %{q: "", family: "", status: ""}
 
   def start(socket, kind, session) do
-    rows = Library.entries(kind)
-    first = Enum.find(rows, hd(rows), &(&1.id == "Button.button"))
+    components = ComponentRegistry.entries()
+    rows = Library.entries(kind, components)
+    palette = to_string(session["theme"] || "standard")
+    results = Library.filter(rows, @empty)
+    first = Enum.find(results, hd(results), &(&1.id == "Button.button"))
 
     socket =
       assign(socket,
         kind: kind,
-        palette: to_string(session["theme"] || "standard"),
+        palette: palette,
+        appearance: Appearance.initial(palette),
         rows: rows,
-        component_names: if(kind == :blocks, do: Library.component_names()),
-        results: rows,
+        component_names: if(kind == :blocks, do: Library.component_names(components)),
+        results: results,
         filters: @empty,
         recipes: Library.recipes(),
         families: Enum.uniq_by(rows, & &1.family),
         statuses: Enum.uniq_by(rows, & &1.status),
-        dark: false,
-        compact: false,
         compare: false,
         hide_preview: false,
-        tab: "Both",
+        tab: "Start",
         notice: nil
       )
 
@@ -42,9 +44,23 @@ defmodule JidokaUIStorybook.LibraryBrowser do
 
   defp select_story(socket, entry, variation) do
     story = Library.story(entry, variation)
-    sources = %{"HEEx" => story.heex}
+
+    {starter, details, tabs} =
+      case entry.kind do
+        :component ->
+          {Starters.component(entry.name), %{}, ["HEEx", "API"]}
+
+        :block ->
+          {starter, config, events} = block_details(entry, story)
+
+          {starter, %{"Configuration" => config, "Events" => events},
+           ["HEEx", "Configuration", "Events"]}
+      end
+
+    sources = Map.put(details, "HEEx", story.heex)
     sources = if story[:host], do: Map.put(sources, "LiveView", story.host), else: sources
-    tabs = if entry.kind == :component, do: ["HEEx", "API"], else: ["HEEx"]
+    sources = if starter, do: Map.put(sources, "Start", String.trim(starter)), else: sources
+    tabs = if starter, do: ["Start" | tabs], else: tabs
     tabs = if story[:host], do: tabs ++ ["LiveView"], else: tabs
 
     assign(socket,
@@ -56,6 +72,75 @@ defmodule JidokaUIStorybook.LibraryBrowser do
       compare: false,
       notice: nil
     )
+  end
+
+  defp block_details(_, %{control: control, selected: variation}) do
+    start = Starters.control(control, variation)
+
+    config =
+      for a <- control.attrs, a.required or Map.has_key?(variation.attributes, a.name) do
+        value = Map.get(variation.attributes, a.name, :generated_id)
+
+        "#{a.name}  ·  #{if a.required, do: "required", else: "optional"}\n#{inspect(value, pretty: true, limit: :infinity)}"
+      end
+
+    events =
+      for a <- control.attrs, String.starts_with?(to_string(a.name), "on_") do
+        "#{a.name}  ·  #{variation.attributes[a.name] || "not set"}\n#{a.doc}"
+      end
+
+    slots = for slot <- control.slots, slot.required, do: "Required slot  ·  #{slot.name}"
+    {start, Enum.join(config ++ slots, "\n\n"), event_text(events)}
+  end
+
+  defp block_details(entry, story) do
+    start = Starters.example(Path.basename(entry.id))
+    details = JidokaUIStorybook.Recipe.example_details(story.module)
+    inputs = Regex.scan(~r/@[a-z][a-z_0-9]*/, start) |> List.flatten() |> Enum.uniq()
+
+    config =
+      Enum.join(
+        [
+          entry.description,
+          "Host assigns for Start",
+          list(inputs),
+          "Hooks in the initial preview",
+          list(details.hooks)
+        ],
+        "\n"
+      )
+
+    events =
+      for e <- details.events do
+        keys = if e.values == [], do: "", else: "  ·  " <> Enum.join(e.values, ", ")
+        "#{e.name}  ·  #{e.trigger}#{keys}"
+      end
+
+    extras =
+      case entry.id do
+        "blocks/marketing/contact" ->
+          ["send-contact  ·  contact[name], contact[email], contact[message]"]
+
+        "blocks/shared/upload_queue" ->
+          ["cancel  ·  upload, ref"]
+
+        _ ->
+          []
+      end
+
+    {start, config, event_text(events ++ extras)}
+  end
+
+  defp list([]), do: "None"
+  defp list(values), do: Enum.join(values, ", ")
+
+  defp event_text([]),
+    do: "No event is listed for this preview. Check the full story for other states."
+
+  defp event_text(events), do: Enum.join(events, "\n\n")
+
+  defp current_tab(%{assigns: %{tab: "HEEx", tabs: tabs}}, ["Start" | _]) do
+    if "Start" in tabs, do: "HEEx", else: "Start"
   end
 
   defp current_tab(%{assigns: %{tab: current}}, tabs) do
@@ -72,9 +157,6 @@ defmodule JidokaUIStorybook.LibraryBrowser do
     {:ok, ^definition} = Authoring.validate(policy, definition)
     {:ok, ^definition} = Recipe.from_json(policy, json)
 
-    groups =
-      for n <- nodes, String.contains?(n.component, "."), do: hd(String.split(n.component, "."))
-
     operations =
       for key <- Enum.sort(events) do
         {cap, inputs} = Blocks.events()[key]
@@ -87,16 +169,16 @@ defmodule JidokaUIStorybook.LibraryBrowser do
       tabs: @recipe_tabs,
       tab: current_tab(socket, @recipe_tabs),
       story: nil,
-      groups: groups,
       sources: %{
+        "Start" => String.trim(Starters.recipe(entry.group)),
         "Spark DSL" => entry.source,
         "JSON" => json,
-        "HEEx" => ManualBlocks.source(entry.id),
+        "HEEx" => ManualBlocks.source(entry.group),
         "Schema" => Jason.encode!(Recipe.schema(policy), pretty: true),
         "Events" => Enum.join(operations, "\n")
       }
     )
-    |> BlockPreview.start(definition)
+    |> BlockPreview.start(definition, entry.group)
   end
 
   def handle_event("search", params, socket) do
@@ -120,6 +202,23 @@ defmodule JidokaUIStorybook.LibraryBrowser do
 
   def handle_event("toggle_preview", _, socket),
     do: {:noreply, update(socket, :hide_preview, &(!&1))}
+
+  # A saved link can select a pattern outside the initial task list.
+  def handle_event("open-link", %{"id" => id}, socket) do
+    case Enum.find(socket.assigns.rows, &(&1.id == id)) do
+      nil ->
+        {:noreply, socket}
+
+      entry ->
+        filters =
+          if entry[:type] in [:control, :pattern],
+            do: %{@empty | family: entry.family},
+            else: @empty
+
+        results = Library.filter(socket.assigns.rows, filters)
+        {:noreply, socket |> assign(filters: filters, results: results) |> select(entry)}
+    end
+  end
 
   def handle_event("recipe", %{"id" => id}, socket) do
     case Enum.find(socket.assigns.results, &(&1.id == id)) do
@@ -145,16 +244,15 @@ defmodule JidokaUIStorybook.LibraryBrowser do
   def handle_event(event, params, %{assigns: %{entry: %{kind: :recipe}}} = socket),
     do: BlockPreview.handle_event(event, params, socket)
 
-  def handle_event(event, params, socket) when event in ~w(mode density),
-    do: BlockPreview.handle_event(event, params, socket)
+  def handle_event("appearance", params, socket), do: Appearance.change(params, socket)
 
   def handle_event(event, _, %{assigns: %{story: %{sample: true}}} = socket),
     do: {:noreply, assign(socket, :notice, "Local event · " <> event)}
 
   def handle_event(_, _, socket), do: {:noreply, socket}
 
-  defp source(s, "Configuration"),
-    do: s.display |> Map.take(s.groups) |> Jason.encode!(pretty: true)
+  defp source(%{entry: %{kind: :recipe}} = s, "Configuration"),
+    do: s.display |> Map.take([s.entry.group]) |> Jason.encode!(pretty: true)
 
   defp source(s, tab), do: s.sources[tab]
 
@@ -162,7 +260,9 @@ defmodule JidokaUIStorybook.LibraryBrowser do
 
   defp highlighted(text, "Spark DSL"), do: CodeRenderer.render_code_block(text, :elixir)
   defp highlighted(text, "LiveView"), do: CodeRenderer.render_code_block(text, :elixir)
-  defp highlighted(text, "HEEx"), do: CodeRenderer.render_code_block(text, :heex)
+
+  defp highlighted(text, tab) when tab in ["HEEx", "Start"],
+    do: CodeRenderer.render_code_block(text, :heex)
 
   defp highlighted(text, _) do
     assigns = %{text: text}
@@ -188,8 +288,15 @@ defmodule JidokaUIStorybook.LibraryBrowser do
     <div class="library-api">
       <p :if={@entry.description != summary(@entry.description)}>{@entry.description}</p>
       <p>{@entry.guidance}</p>
+      <p :if={@entry.extension_note}>{@entry.extension_note}</p>
       <div
-        :for={{label, rows} <- [{"Attributes", @entry.attributes}, {"Slots", @entry.slots}]}
+        :for={
+          {label, rows} <- [
+            {"Required attributes", Enum.filter(@entry.attributes, & &1["required"])},
+            {"Optional attributes", Enum.reject(@entry.attributes, & &1["required"])},
+            {"Slots", @entry.slots}
+          ]
+        }
         :if={rows != []}
       >
         <h3>{label}</h3>

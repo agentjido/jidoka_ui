@@ -6,7 +6,7 @@
   background: var(--jidoka-work-plane);
   font-size: 0.875rem;
   --rail: 15rem;
-  --rail-height: max(15rem, calc(100dvh - 16rem));
+  --rail-height: max(15rem, calc(100dvh - 13rem));
 }
 .library :is(.library-list, .library-count, .library-tabs) button {
   appearance: none;
@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--jidoka-space-8);
 }
 .library :is(.library-bar, .library-toolbar, .library-title, .library-states, .library-code-head, .library-count) {
   justify-content: space-between;
@@ -30,12 +30,16 @@
   padding-inline: 1rem;
   border-bottom: var(--jidoka-rule);
 }
+/* The Storybook sidebar already shows these links at desktop widths. */
+@media (min-width: 64rem) {
+  #psb-main .library .library-bar { display: none; }
+}
 .library .library-bar nav { gap: 1.375rem; }
-.library .library-tools { gap: 1rem; }
+.library .library-tools { gap: var(--jidoka-space-16); }
 .library :is(.library-bar, .library-title) a {
   color: var(--jidoka-muted);
   display: inline-flex;
-  gap: 0.375rem;
+  gap: var(--jidoka-space-6);
   align-items: center;
   font-size: 0.8125rem;
   text-decoration: none;
@@ -64,7 +68,7 @@
   position: sticky;
   top: 0;
   box-sizing: border-box;
-  min-height: calc(100dvh - 8.75rem);
+  min-height: calc(100dvh - 5.5rem);
   padding-block: 0.75rem;
   border-inline-end: var(--jidoka-rule);
   background: var(--jidoka-canvas);
@@ -72,7 +76,7 @@
 .library :is(#library-search, .library-mobile, .library-count) { margin: 0 0.75rem; }
 .library .library-count { height: 2rem; font-size: 0.75rem; color: var(--jidoka-muted); }
 .library .library-count button { color: var(--jidoka-accent-ink); cursor: pointer; }
-.library .library-query, .library .library-filters { display: flex; gap: 0.375rem; }
+.library .library-query, .library .library-filters { display: flex; gap: var(--jidoka-space-6); }
 .library .library-query, .library select {
   min-width: 0;
   max-width: 100%;
@@ -112,7 +116,7 @@
   align-items: center;
   width: 100%;
   text-align: start;
-  gap: 0.25rem;
+  gap: var(--jidoka-space-4);
   justify-content: space-between;
   padding: 0.35rem 0.625rem;
   box-sizing: border-box;
@@ -157,7 +161,7 @@
   padding: 1rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
+  gap: var(--jidoka-space-12);
   container-type: inline-size;
 }
 .library .library-title h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.025em; line-height: 1.3; font-weight: 650; overflow-wrap: anywhere; }
@@ -172,19 +176,23 @@
   padding: 0.375rem 0.75rem;
   font-size: 0.8125rem;
   color: var(--jidoka-muted);
-  gap: 0.25rem;
+  gap: var(--jidoka-space-4);
 }
 .library .library-toolbar { border-bottom: var(--jidoka-rule); }
 .library .library-toolbar strong { color: var(--jidoka-text); }
 .library .library-states { border-top: var(--jidoka-rule); }
-.library .library-toolbar > div, .library .library-states > div { gap: 0.25rem; }
+.library .library-toolbar > div, .library .library-states > div { gap: var(--jidoka-space-4); }
 .library :is(.library-title, .library-toolbar, .library-states, .library-code-head) .jidoka-button {
   font-size: 0.78rem;
   padding: 0.25rem 0.5rem;
   min-block-size: 1.875rem;
 }
+/* Intrinsic widths keep the three settings on one line when space permits. */
+.jidoka-ui .preview-settings { max-inline-size: 100%; gap: var(--jidoka-space-4); }
+.jidoka-ui .preview-settings select { inline-size: auto; max-inline-size: 100%; }
+.library .preview-settings select { padding-inline-end: 1.75rem; }
 .library .library-toolbar form { max-width: 100%; min-width: 0; }
-.library .library-toolbar select { max-width: min(12rem, 100%); margin-left: 0.25rem; }
+.library .library-toolbar select { max-width: min(12rem, 100%); margin: 0; }
 .library .library-preview {
   min-width: 0;
   border-radius: var(--jidoka-surface-radius);
@@ -195,6 +203,8 @@
   padding: 1rem;
 }
 .library .library-sample { display: grid; align-content: center; min-height: 11rem; grid-template-columns: minmax(0,1fr); justify-items: center; }
+/* An inline-size container cannot measure its children to set its own width. */
+.library-sample > .jidoka-container { justify-self: stretch; }
 .library .library-live > form.library-query { margin-bottom: 0.75rem; }
 .library .library-frame {
   display: block;
@@ -221,6 +231,7 @@
   .library.is-comparing .lab-compare { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .library .library-source { min-width: 0; }
+.library .library-hint { margin: 0.75rem 0 0; color: var(--jidoka-muted); font-size: 0.8125rem; }
 .library .library-parts {
   display: flex;
   flex-wrap: wrap;
@@ -236,7 +247,7 @@
   text-underline-offset: 0.2em;
   overflow-wrap: anywhere;
 }
-.library .library-tabs[role] { gap: 1rem; row-gap: 0.125rem; border-bottom: var(--jidoka-rule); }
+.library .library-tabs[role] { gap: var(--jidoka-space-16); row-gap: 0.125rem; border-bottom: var(--jidoka-rule); }
 .library .library-tabs button {
   cursor: pointer;
   font-size: 0.82rem;
@@ -245,7 +256,7 @@
   padding-block: 0.4rem;
   border-bottom: 2px solid transparent;
 }
-.library .library-snippets { display: grid; grid-template-columns: minmax(0,1fr); gap: 0.75rem; }
+.library .library-snippets { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--jidoka-space-12); }
 .library .library-code { min-width: 0; }
 .library .library-code-head { padding-inline: 0; }
 .library .library-code-body {
@@ -268,7 +279,7 @@
 .library .library-api :is(p,h3) { margin-block: 0.875rem; }
 .library .library-api dl > div { padding: 0.5rem 0; border-top: var(--jidoka-rule); }
 .library .library-api :is(dd,dt span) { color: var(--jidoka-muted); font-weight: 400; margin: 0; }
-.library .library-empty { padding-block: 4rem; display: grid; gap: 1rem; justify-items: center; }
+.library .library-empty { padding-block: 4rem; display: grid; gap: var(--jidoka-space-16); justify-items: center; }
 @container (min-width: 36rem) {
   .library .library-snippets.both { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
@@ -279,14 +290,18 @@
   .library .library-mobile { display: block; }
   .library .library-mobile select { width: 100%; font-weight: 600; }
   .library .library-bar .library-tools { display: none; }
-  .library .library-bar nav { gap: 0.5rem; justify-content: space-between; width: 100%; }
+  /* The Storybook sidebar already shows these links at desktop widths. */
+@media (min-width: 64rem) {
+  #psb-main .library .library-bar { display: none; }
+}
+.library .library-bar nav { gap: var(--jidoka-space-8); justify-content: space-between; width: 100%; }
   .library .library-bar nav a { font-size: 0.8125rem; }
   .library .library-bar nav .jidoka-icon { display: none; }
   .library .library-detail { padding: 0.75rem; }
   .library .library-toolbar > div, .library .library-states > div { flex-wrap: wrap; max-width: 100%; }
-  .library .library-toolbar select { max-width: min(10rem,100%); margin-left: 0; }
+  .library .library-toolbar select { max-width: min(10rem,100%); }
   .library .library-live, .library .library-sample { padding: 0.625rem; }
   .library .library-title h1 { font-size: 1.125rem; }
-  .library .library-title { gap: 0.125rem; }
+  .library .library-title { gap: var(--jidoka-space-2); }
   .library .library-title > div:last-child { margin-left: auto; }
 }

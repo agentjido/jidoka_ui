@@ -160,6 +160,54 @@ defmodule Jidoka.UI.ComponentContractTest do
     assert html =~ ~s(id="filters_query-errors")
   end
 
+  test "the native controls share field attributes and keep the checkbox fallback separate" do
+    for type <- ~w(text textarea select radio checkbox) do
+      assigns = %{type: type}
+
+      html =
+        rendered_to_string(~H"""
+        <UI.Field.input
+          id="value"
+          name="value"
+          type={@type}
+          label="Value"
+          description="Check this field"
+          errors={["Try again"]}
+          control_class={["extra", nil]}
+          disabled
+          required
+          form="editor"
+          phx-blur="validate"
+          data-field="one"
+        />
+        """)
+
+      [control] = Regex.run(~r/<(?:input|textarea|select)\b[^>]*id="value"[^>]*>/, html)
+      base = if type in ["radio", "checkbox"], do: "jidoka-choice", else: "jidoka-input"
+
+      for attr <- [
+            ~s(name="value"),
+            ~s(class="#{base} extra"),
+            "disabled",
+            "required",
+            ~s(aria-invalid="true"),
+            ~s(aria-describedby="value-help value-errors"),
+            ~s(form="editor"),
+            ~s(phx-blur="validate"),
+            ~s(data-field="one")
+          ] do
+        assert control =~ attr
+      end
+
+      if type == "checkbox" do
+        [hidden] = Regex.run(~r/<input[^>]*type="hidden"[^>]*>/, html)
+        assert hidden =~ ~s(value="false")
+        assert hidden =~ ~s(form="editor")
+        refute hidden =~ "phx-blur"
+      end
+    end
+  end
+
   test "the combobox prepares help and error relationships for its interactive input" do
     assigns = %{}
 

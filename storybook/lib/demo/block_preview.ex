@@ -4,24 +4,23 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
 
   alias Jido.UI.{Interaction, Surface}
   alias Jidoka.UI.{Blocks, BlockSet, Button, Inference}
-  alias JidokaUIStorybook.Demo.ManualBlocks
+  alias JidokaUIStorybook.Demo.{Appearance, ManualBlocks}
 
   @dir Path.expand("../../../examples/blocks", __DIR__)
   @external_resource Path.join(@dir, "data.json")
   @sample File.read!(Path.join(@dir, "data.json")) |> Jason.decode!()
   @owner Jido.Agent.Address.new!(namespace: "storybook/ui", id: "operator")
 
-  def start(socket, definition) do
+  def start(socket, definition, group \\ "workspace") do
     socket
     |> assign(
       definition: definition,
+      manual_group: group,
       data: sample(definition.name),
       revision: Map.get(socket.assigns, :revision, 0),
       query: "",
       notice: "Local example",
       denied: false,
-      dark: Map.get(socket.assigns, :dark, false),
-      compact: Map.get(socket.assigns, :compact, false),
       compare: Map.get(socket.assigns, :compare, false),
       fail: false,
       second_room: false,
@@ -98,7 +97,7 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
   def handle_event("compare", _, socket),
     do: {:noreply, socket |> update(:compare, &(!&1)) |> project()}
 
-  def handle_event("density", _, socket), do: {:noreply, update(socket, :compact, &(!&1))}
+  def handle_event("appearance", params, socket), do: Appearance.change(params, socket)
 
   def handle_event("permission", _, socket),
     do: {:noreply, socket |> update(:denied, &(!&1)) |> assign(:probe, nil) |> project()}
@@ -119,33 +118,30 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
      |> project()}
   end
 
-  def handle_event("finish", %{"result" => result}, socket) when result in ["ok", "error"] do
-    s = socket.assigns
-    data = s.data["inference"]["selector"]
-    key = {data["source_id"], data["model_id"]}
+  def handle_event(
+        "finish",
+        %{"request" => id, "result" => result},
+        %{assigns: %{denied: false, probe: %{id: id, source: source}}} = socket
+      )
+      when result in ["ok", "error"] do
     socket = assign(socket, :probe, nil)
 
-    cond do
-      s.denied or s.probe != key ->
-        {:noreply, assign(socket, :notice, "Ignored an old test result.")}
-
-      result == "error" ->
-        {:noreply, project(assign(socket, :notice, "Test failed. Saved selection unchanged."))}
-
-      true ->
-        data =
-          update_in(data, ["sources"], fn sources ->
-            Enum.map(sources, fn item ->
-              if item["id"] == elem(key, 0), do: Map.put(item, "status", "ready"), else: item
-            end)
+    if result == "error" do
+      {:noreply, project(assign(socket, :notice, "Test failed. Saved selection unchanged."))}
+    else
+      data =
+        update_in(socket.assigns.data, ["inference", "selector", "sources"], fn sources ->
+          Enum.map(sources, fn item ->
+            if item["id"] == source, do: Map.put(item, "status", "ready"), else: item
           end)
+        end)
 
-        {:ok, next} = put_data(socket, ["inference", "selector"], data, "Local test passed.")
-        {:noreply, project(next)}
+      {:noreply, project(assign(socket, data: data, notice: "Local test passed."))}
     end
   end
 
-  def handle_event("mode", _, socket), do: {:noreply, update(socket, :dark, &(!&1))}
+  def handle_event("finish", _, socket),
+    do: {:noreply, assign(socket, :notice, "Ignored an old test result.")}
 
   def handle_event("failure", _, socket),
     do: {:noreply, assign(socket, fail: true, notice: "The next send will fail.")}
@@ -304,11 +300,11 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
     source = Enum.find(sources, &(&1.id == values["source_id"]))
 
     cond do
-      operation == "change" and source != nil ->
+      operation == "change" and source != nil and source.models != [] ->
         model = Enum.find(source.models, &(&1.id == values["model_id"])) || hd(source.models)
 
         put_data(
-          socket,
+          assign(socket, :probe, nil),
           ["inference", "selector"],
           %{data | "source_id" => source.id, "model_id" => model.id},
           "Draft changed."
@@ -321,7 +317,7 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
             else:
               {:ok,
                assign(socket,
-                 probe: {pick.source_id, pick.model_id},
+                 probe: %{id: to_string(socket.assigns.revision), source: pick.source_id},
                  notice: "Test started. Choose a local result."
                )}
         end
@@ -350,6 +346,9 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
         <ManualBlocks.panel
           data={@display}
           name={@definition.name}
+          group={@manual_group}
+          heading={@definition.nodes["heading"] && @definition.nodes["heading"].props["text"]}
+          text={@definition.nodes["text"] && @definition.nodes["text"].props["text"]}
           room={@room}
           revision={@revision}
           denied={@denied}
@@ -366,8 +365,18 @@ defmodule JidokaUIStorybook.Demo.BlockPreview do
     </div>
     <Jido.UI.LiveView.surface :if={!@compare} surface={@views[@room]} components={BlockSet} />
     <div :if={@probe} class="jidoka-toolbar" role="group" aria-label="Local test result">
-      <Button.button variant="secondary" phx-click="finish" phx-value-result="ok">Pass test</Button.button>
-      <Button.button variant="secondary" phx-click="finish" phx-value-result="error">Fail test</Button.button>
+      <Button.button
+        variant="secondary"
+        phx-click="finish"
+        phx-value-request={@probe.id}
+        phx-value-result="ok"
+      >Pass test</Button.button>
+      <Button.button
+        variant="secondary"
+        phx-click="finish"
+        phx-value-request={@probe.id}
+        phx-value-result="error"
+      >Fail test</Button.button>
     </div>
     """
   end
