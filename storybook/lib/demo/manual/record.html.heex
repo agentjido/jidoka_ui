@@ -1,0 +1,14 @@
+<Collection.record_page
+  id={@prefix <> "-list"}
+  page={@page}
+  on_edit={@on_edit}
+  on_previous={@on_previous}
+  on_next={@on_next}
+/>
+<RecordEditor.field_form
+  id={@prefix <> "-record"}
+  name="values[fields]"
+  label={@editor["label"]}
+  fields={@editor["fields"]}
+  on_submit={@on_submit}
+/>

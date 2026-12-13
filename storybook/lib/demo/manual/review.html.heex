@@ -1,0 +1,15 @@
+<div class="jidoka-stack">
+  <Review.permission_scope
+    target={@scope["target"]}
+    permission={@scope["permission"]}
+    source={@scope["source"]}
+    effect={@scope["effect"]}
+  />
+  <Layout.toolbar :if={!@denied}>
+    <Button.button variant="secondary" phx-click={@on_inspect}>Inspect</Button.button>
+  </Layout.toolbar>
+</div>
+<Review.evidence_panel title={@evidence["title"]} id={@prefix <> "-evidence"}>
+  <p>{@evidence["text"]}</p>
+  <small>{@evidence["freshness"]}</small>
+</Review.evidence_panel>

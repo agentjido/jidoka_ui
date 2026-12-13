@@ -1,0 +1,257 @@
+<div
+  id={"library-#{@kind}"}
+  phx-hook="LibraryBrowser"
+  data-current={@entry.id}
+  data-jidoka-palette={@palette}
+  class={["jidoka-ui", "jidoka-lab", "library", @compare && "is-comparing"]}
+>
+  <header class="library-bar">
+    <nav aria-label="Library">
+      <a
+        :for={{kind, label} <- [components: "Components", blocks: "Blocks"]}
+        aria-current={if @kind == kind, do: "page"}
+        href={"/storybook/#{if kind == :components, do: "component", else: "block"}_library?theme=#{@palette}"}
+      >
+        <Icon.icon name={if kind == :components, do: "artifact", else: "workflow"} />
+        {label}
+        <span :if={@kind == kind}>{length(@rows)}</span>
+      </a>
+    </nav>
+    <div class="library-tools">
+      <a href={"/storybook/component_review?theme=#{@palette}"}>Gallery
+      <Icon.icon name="external" size="12" /></a>
+      <a href={"/storybook/block_examples?theme=#{@palette}"}>Examples
+      <Icon.icon name="external" size="12" /></a>
+    </div>
+  </header>
+  <div class="library-layout">
+    <aside class="library-finder" aria-label="Library filters">
+      <form phx-change="search" phx-submit="search" id="library-search" role="search">
+        <div class="library-query">
+          <Icon.icon name="search" />
+          <input
+            type="search"
+            name="q"
+            id="find-item"
+            autocomplete="off"
+            value={@filters.q}
+            aria-label={if @kind == :components, do: "Find a component", else: "Find a block"}
+            placeholder={if @kind == :components, do: "Find a component", else: "Find a block"}
+          />
+        </div>
+        <div class="library-filters">
+          <select
+            name="family"
+            aria-label={if @kind == :components, do: "Module", else: "Category"}
+          >
+            <option value="" selected={@filters.family == ""}>
+              {if @kind == :components, do: "All modules", else: "All groups"}
+            </option>
+            <option
+              :for={row <- @families}
+              value={row.family}
+              selected={@filters.family == row.family}
+            >
+              {row.family}
+            </option>
+          </select>
+          <select name="status" aria-label={if @kind == :components, do: "Status", else: "Format"}>
+            <option value="" selected={@filters.status == ""}>
+              {if @kind == :components, do: "Any status", else: "All formats"}
+            </option>
+            <option
+              :for={row <- @statuses}
+              value={row.status}
+              selected={@filters.status == row.status}
+            >
+              {if row.status == "HEEx", do: "HEEx only", else: row.status}
+            </option>
+          </select>
+        </div>
+      </form>
+      <div class="library-count">
+        <span role="status">{length(@results)} of {length(@rows)} {@kind}</span>
+        <button :if={@filters != %{q: "", family: "", status: ""}} type="button" phx-click="clear">Reset</button>
+      </div>
+      <div class="library-list" id="library-items" aria-label="Results" role="group">
+        <section :for={group <- Enum.chunk_by(@results, & &1.family)}>
+          <h3>{hd(group).family}<span>{length(group)}</span></h3>
+          <button
+            :for={row <- group}
+            type="button"
+            phx-click="recipe"
+            phx-value-id={row.id}
+            aria-current={if row.id == @entry.id, do: "true"}
+            tabindex={if row.id == @entry.id, do: 0, else: -1}
+            title={if row.kind == :component, do: row.name, else: row.label}
+            aria-label={if row.kind == :component, do: row.label <> " · " <> row.family}
+          >
+            <span>{row.label}</span>
+            <span :if={row.kind == :recipe} class="library-dsl">DSL</span>
+          </button>
+        </section>
+      </div>
+      <form :if={@results != []} phx-change="recipe" class="library-mobile">
+        <select name="id" aria-label="Selected item">
+          <optgroup :for={group <- Enum.chunk_by(@results, & &1.family)} label={hd(group).family}>
+            <option :for={row <- group} value={row.id} selected={row.id == @entry.id}>
+              {row.label}
+            </option>
+          </optgroup>
+        </select>
+      </form>
+    </aside>
+
+    <div :if={@results == []} class="library-empty">
+      <Icon.icon name="search" size="24" />
+      <h2>No matching {@kind}</h2>
+      <Button.button variant="secondary" phx-click="clear">Clear filters</Button.button>
+    </div>
+    <div :if={@results != []} class="library-detail">
+      <div class="library-title">
+        <div>
+          <h1>{if @entry.kind == :component, do: @entry.name, else: @entry.label}</h1>
+          <span class="library-status" data-state={@entry.status}>{case @entry.kind do
+            :recipe -> "HEEx + Spark DSL"
+            :block -> "HEEx only"
+            :component -> @entry.status
+          end}</span>
+        </div>
+        <div>
+          <Button.button
+            variant="quiet"
+            phx-click="toggle_preview"
+            aria-expanded={to_string(!@hide_preview)}
+            aria-controls="library-preview"
+          >
+            {if @hide_preview, do: "Show preview", else: "Hide preview"}
+          </Button.button>
+          <a :if={@entry.path} href={"/storybook#{@entry.path}?theme=#{@palette}"}>Open story
+          <Icon.icon name="external" size="12" /></a>
+        </div>
+      </div>
+      <p :if={@entry.description != ""} class="library-summary">{summary(@entry.description)}</p>
+      <section
+        id="library-preview"
+        class="library-preview"
+        aria-label="Live preview"
+        hidden={@hide_preview}
+      >
+        <div class="library-toolbar">
+          <div>
+            <strong>Preview</strong>
+            <form :if={@story && length(@story.variations) > 1} phx-change="variation">
+              <select name="id" aria-label="Variation">
+                <option :for={v <- @story.variations} value={v} selected={@story.variation == v}>
+                  {Phoenix.Naming.humanize(v)}
+                </option>
+              </select>
+            </form>
+          </div>
+          <div>
+            <Button.button variant="filter" phx-click="density" aria-pressed={to_string(@compact)}>Compact</Button.button>
+            <Button.button variant="filter" phx-click="mode" aria-pressed={to_string(@dark)}>
+              {if @entry.kind == :recipe, do: "Studio dark", else: "Dark"}
+            </Button.button>
+            <Button.button :if={@entry.kind == :recipe} variant="secondary" phx-click="compare">{if @compare,
+              do: "Single preview",
+              else: "Compare sources"}</Button.button>
+          </div>
+        </div>
+        <Theme.scope
+          mode={if @dark, do: "dark", else: "light"}
+          palette={@palette}
+          density={if @compact, do: "compact", else: "default"}
+          custom={if @dark && @entry.kind == :recipe, do: Appearance.studio()}
+        >
+          <div :if={@entry.kind == :recipe} class="library-live" id={"preview-" <> @entry.id}>
+            <form
+              :if={@entry.id == "record_workbench"}
+              class="library-query"
+              phx-change="filter"
+              phx-submit="filter"
+            >
+              <Icon.icon name="filter" />
+              <input
+                name="query"
+                type="search"
+                maxlength="256"
+                aria-label="Filter this page"
+                placeholder="Filter this page"
+                value={@query}
+              />
+            </form>
+            {BlockPreview.panels(assigns)}
+          </div>
+          <div :if={@story && @story.sample} id={"sample-" <> @entry.id} class="library-sample">
+            {Samples.render(@entry.id, assigns)}
+          </div>
+          <iframe
+            :if={@story && !@story.sample}
+            title={@entry.label <> " preview"}
+            src={
+              Library.frame(
+                @entry,
+                @story,
+                @palette,
+                if(@dark, do: "dark", else: "light"),
+                @compact
+              )
+            }
+            id={"frame-"<>String.replace(@entry.id,"/","-")}
+            class="library-frame"
+            phx-mounted={Phoenix.LiveView.JS.ignore_attributes("style")}
+          ></iframe>
+        </Theme.scope>
+        <div :if={@entry.kind == :recipe} class="library-states">
+          <output>{@notice}<span :if={@saved}> · {@saved}</span></output>
+          <div>
+            <Button.button variant="quiet" phx-click="permission">{if @denied,
+              do: "Allow actions",
+              else: "Deny actions"}</Button.button>
+            <Button.button
+              :if={@entry.id == "small_chat_room"}
+              variant="quiet"
+              phx-click="failure"
+            >Fail next send</Button.button>
+            <Button.button :if={@entry.id == "small_chat_room"} variant="quiet" phx-click="room">{if @second_room,
+              do: "Open discussion",
+              else: "Open notes"}</Button.button>
+          </div>
+        </div>
+        <output :if={@story && @story.sample && @notice} class="library-states">{@notice}</output>
+      </section>
+
+      <section class="library-source" aria-label="Source">
+        <div class="library-tabs" role="group" aria-label="Source view">
+          <button
+            :for={tab <- @tabs}
+            type="button"
+            phx-click="source"
+            phx-value-view={tab}
+            aria-pressed={to_string(@tab == tab)}
+          >{tab}</button>
+        </div>
+        <.api :if={@tab == "API"} entry={@entry} />
+        <div :if={@tab != "API"} class={["library-snippets", @tab == "Both" && "both"]}>
+          <.code_panel
+            :for={tab <- if @tab == "Both", do: ["HEEx", "Spark DSL"], else: [@tab]}
+            title={tab}
+            key={String.replace(@entry.id <> "-" <> tab, ~r/[^a-zA-Z0-9_-]/, "-")}
+            text={source(assigns, tab)}
+          />
+        </div>
+        <%= if @kind == :blocks do %>
+          <% parts = Library.parts(@sources["HEEx"], @component_names) %>
+          <nav :if={parts != []} class="library-parts" aria-label="Components in this block">
+            <strong>Components</strong>
+            <a
+              :for={part <- parts}
+              href={"/storybook/component_library?theme=#{@palette}##{part}"}
+            >{part}</a>
+          </nav>
+        <% end %>
+      </section>
+    </div>
+  </div>
+</div>

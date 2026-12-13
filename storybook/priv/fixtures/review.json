@@ -1,0 +1,16 @@
+{
+  "name": "review",
+  "catalog": "jido.ui.basic/v1",
+  "root": "root",
+  "nodes": {
+    "root": {"component": "stack", "children": ["title", "note", "facts", "choices", "notice", "actions"]},
+    "title": {"component": "heading", "props": {"text": {"$path": "/title"}, "level": 2}},
+    "note": {"component": "text", "props": {"text": "Check the evidence before you continue.", "tone": "muted"}},
+    "facts": {"component": "key_value", "props": {"entries": [{"label": "Owner", "value": "Mira"}, {"label": "Case", "value": "D-42"}]}},
+    "choices": {"component": "choice_group", "props": {"legend": "Show", "name": "scope", "options": [{"label": "Summary", "value": "summary"}, {"label": "Full report", "value": "all"}]}},
+    "notice": {"component": "notice", "props": {"text": {"$path": "/message"}, "tone": {"$path": "/tone"}}},
+    "actions": {"component": "action_bar", "children": ["inspect"]},
+    "inspect": {"component": "button", "props": {"label": "Inspect", "variant": "primary"}, "events": {"activate": "inspect"}}
+  },
+  "intents": {"inspect": {"capability": "ui.inspect"}}
+}

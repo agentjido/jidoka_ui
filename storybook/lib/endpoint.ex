@@ -13,20 +13,20 @@ defmodule JidokaUIStorybook.Endpoint do
   plug Plug.RequestId
   plug Plug.Session, @session_options
   plug :redirect_legacy_theme
-  plug :redirect_query_to_design_system
+  plug :redirect_query_to_blocks
   plug JidokaUIStorybook.Router
 
-  defp redirect_query_to_design_system(
+  defp redirect_query_to_blocks(
          %{path_info: ["storybook"], method: method, query_string: query} = conn,
          _opts
        )
        when method in ["GET", "HEAD"] and query != "" do
     conn
-    |> JidokaUIStorybook.StoryRedirect.call("/storybook/component_review")
+    |> JidokaUIStorybook.StoryRedirect.call("/storybook/block_library")
     |> halt()
   end
 
-  defp redirect_query_to_design_system(conn, _opts), do: conn
+  defp redirect_query_to_blocks(conn, _opts), do: conn
 
   defp redirect_legacy_theme(%{path_info: ["storybook" | _], method: method} = conn, _opts)
        when method in ["GET", "HEAD"] do

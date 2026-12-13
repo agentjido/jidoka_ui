@@ -5,6 +5,16 @@ const previewParams = new URLSearchParams(location.search);
 
 if (previewParams.get("component_review") === "preview") {
   document.body.classList.add("jidoka-component-review-preview");
+  const frame = window.frameElement;
+  const story = document.querySelector("[data-phx-main]");
+  if (frame?.classList.contains("library-frame") && story) {
+    document.body.classList.add("library-story");
+    // Follow the rendered example, including menus and interactive stories.
+    // The parent caps the height so the code remains in reach.
+    new ResizeObserver(([entry]) => {
+      frame.style.setProperty("--story-height", Math.ceil(entry.contentRect.height) + "px");
+    }).observe(story);
+  }
   if (previewParams.get("density") === "compact") {
     const useCompactDensity = () => {
       for (const sandbox of document.querySelectorAll(".psb-sandbox.jidoka-ui")) {
@@ -21,7 +31,7 @@ if (previewParams.get("component_review") === "preview") {
 
 const ComponentReview = {
   mounted() {
-    this.main = document.getElementById("psb-main");
+    this.main = document.getElementById("psb-main") || document.documentElement;
     this.density = "default";
     this.visibleFrames = new WeakSet();
     this.frameObserver = new IntersectionObserver((entries) => {
@@ -77,6 +87,95 @@ const ComponentReview = {
   },
 };
 
+// This example stores a single theme in the browser. Applications choose their own store.
+const ThemeStorage = {
+  mounted() {
+    const key = "jidoka-ui:appearance:v1";
+    this.load = () => {
+      try {
+        this.pushEvent("load", {json: localStorage.getItem(key), state: "loaded"});
+      } catch {
+        this.pushEvent("storage-error", {});
+      }
+    };
+    this.change = (event) => {
+      if (event.key === key || event.key === null) this.load();
+    };
+    window.addEventListener("storage", this.change);
+    this.handleEvent("save-palette", ({json, revision}) => {
+      try {
+        const current = localStorage.getItem(key);
+        if (current !== revision) {
+          this.pushEvent("load", {json: current, state: "conflict"});
+          return;
+        }
+        localStorage.setItem(key, json);
+        this.pushEvent("load", {json, state: "saved"});
+      } catch {
+        this.pushEvent("storage-error", {});
+      }
+    });
+    this.load();
+  },
+  reconnected() { this.load(); },
+  destroyed() { window.removeEventListener("storage", this.change); },
+};
+
+// Both libraries use one keyboard stop in the list. The current selection
+// also has a link that survives a refresh or a palette change.
+const LibraryBrowser = {
+  mounted() {
+    this.controller = new AbortController();
+    const options = { signal: this.controller.signal };
+    this.items = this.el.querySelector("#library-items");
+    this.items.addEventListener("keydown", event => {
+      const rows = Array.from(this.items.querySelectorAll("button"));
+      const index = rows.indexOf(event.target);
+      if (index < 0) return;
+      const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: rows.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const row = rows[Math.max(0, Math.min(next, rows.length - 1))];
+      row.focus({ preventScroll: true });
+      row.click();
+    }, options);
+    this.el.querySelector("#find-item").addEventListener("keydown", event => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        this.items.querySelector("[aria-current]")?.focus();
+      }
+    }, options);
+    const openLink = () => {
+      const id = location.hash.slice(1);
+      if (id && id !== this.el.dataset.current) this.pushEvent("recipe", { id });
+    };
+    window.addEventListener("hashchange", openLink, options);
+    this.current = this.el.dataset.current;
+    openLink();
+    this.reveal();
+  },
+  updated() {
+    this.reveal();
+    if (this.current !== this.el.dataset.current) {
+      this.current = this.el.dataset.current;
+      this.el.closest("#psb-live-container")?.scrollTo({ top: 0 });
+      const url = new URL(location.href);
+      url.hash = this.current;
+      history.replaceState(history.state, "", url);
+    }
+  },
+  reveal() {
+    const current = this.items.querySelector("[aria-current]");
+    if (!current || !this.items.clientHeight) return;
+    const rail = this.items.getBoundingClientRect();
+    const row = current.getBoundingClientRect();
+    if (row.top < rail.top + 26 || row.bottom > rail.bottom) {
+      this.items.scrollTop += row.top - rail.top - 30;
+    }
+  },
+  destroyed() { this.controller.abort(); },
+};
+
 window.storybook = {
-  Hooks: { ...hooks, AdvancedChatPlayback, AdvancedChatSuggestions, ComponentReview },
+  Hooks: { ...hooks, LibraryBrowser, ThemeStorage, AdvancedChatPlayback, AdvancedChatSuggestions, ComponentReview },
 };

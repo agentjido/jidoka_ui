@@ -35,3 +35,9 @@
 :root:not([data-psb-color-mode]):has(.jidoka-storybook-dark) {
   color-scheme: dark;
 }
+
+/* Each library supplies its own title, source controls and scrolling list. */
+#psb-live-container:has(.library) { padding: 0; }
+#psb-story-live:has(.library) { height: auto; }
+#psb-story-live:has(.library) > :first-child:not(.psb-sandbox) { display: none; }
+#psb-story-live > .psb-sandbox:has(> .library) { margin: 0; padding: 0; }

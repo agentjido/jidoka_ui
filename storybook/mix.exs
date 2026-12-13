@@ -6,6 +6,7 @@ defmodule JidokaUIStorybook.MixProject do
       app: :jidoka_ui_storybook,
       version: "0.1.0-dev",
       elixir: "~> 1.20",
+      elixirc_paths: ["lib", Path.expand("../examples/blocks", __DIR__)],
       deps: [
         {:jidoka_ui, path: ".."},
         {:phoenix, "~> 1.8.0"},

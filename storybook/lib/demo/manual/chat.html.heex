@@ -1,0 +1,34 @@
+<Chat.transcript id={@prefix <> "-messages"} label={@history["label"]}>
+  <:history :if={!@denied && @history["older"]}>
+    <Button.button
+      variant="quiet"
+      phx-click={@on_history}
+    >Earlier messages</Button.button>
+  </:history>
+  <p :if={@history["messages"] == []}>No messages yet.</p>
+  <Chat.message
+    :for={m <- @history["messages"]}
+    id={@prefix <> "-msg-" <> m["id"]}
+    author={m["author"]}
+    role={m["role"]}
+    text={m["text"]}
+  />
+</Chat.transcript>
+<form id={@prefix <> "-send"} phx-submit={@on_send}>
+  <Feedback.alert
+    :if={@composer["error"]}
+    id={@prefix <> "-error"}
+    urgency="assertive"
+    tone="danger"
+  >
+    {@composer["error"]}
+  </Feedback.alert>
+  <Chat.composer
+    id={@prefix <> "-message"}
+    label={@composer["label"]}
+    field={@message[:text]}
+    disabled={@denied}
+  >
+    <:actions><Button.button type="submit" disabled={@denied}>Send</Button.button></:actions>
+  </Chat.composer>
+</form>

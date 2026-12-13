@@ -17,6 +17,30 @@
   const text = (el) => (el?.textContent || "").trim();
 
   const suites = {
+    "sheet-theme": {
+      story: "/storybook/iframe/blocks/components/dialog_sheet?theme=standard&color_mode=dark",
+      rows: {
+        "A nested example inherits the dark host.": async () => {
+          const wrapper = document.querySelector("#run-inspector").closest(".jidoka-ui");
+          if (getComputedStyle(wrapper).colorScheme !== "dark")
+            throw new Error("the example lost the dark theme");
+        },
+        "A closed sheet has no layout box before opening or after Escape.": async () => {
+          const sheet = document.querySelector("#run-inspector");
+          const trigger = sheet.querySelector('[data-part="trigger"]');
+          const popup = sheet.querySelector(".jidoka-sheet__popup");
+          if (popup.getClientRects().length) throw new Error("closed sheet covers the page");
+          trigger.focus();
+          trigger.click();
+          await tick(80);
+          if (!popup.getClientRects().length) throw new Error("sheet did not open");
+          await press(document.activeElement, "Escape");
+          await tick(80);
+          if (popup.getClientRects().length || document.activeElement !== trigger)
+            throw new Error("sheet stayed visible or focus did not return");
+        }
+      }
+    },
     tabs: {
       story: "/storybook/iframe/components/chelekom/tabs",
       rows: {

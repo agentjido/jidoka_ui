@@ -1,0 +1,13 @@
+<fieldset class="jidoka-node-choices" disabled={@denied}>
+  <Inference.selector
+    id={@prefix <> "-picker"}
+    form={@picker}
+    sources={@sources}
+    show_heading={false}
+    on_scan={nil}
+    test_disabled={@denied}
+    save_disabled={@denied}
+    on_change={@on_change}
+    on_submit={@on_select}
+  />
+</fieldset>

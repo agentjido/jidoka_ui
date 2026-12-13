@@ -13,23 +13,16 @@ defmodule JidokaUIStorybook.Catalog do
     css_path: "/preview/preview.css",
     js_path: "/preview/hooks.js",
     js_script_type: "module",
-    themes: [
-      standard: [name: "Standard"],
-      ocean: [name: "Ocean"],
-      forest: [name: "Forest"],
-      amethyst: [name: "Amethyst"],
-      ember: [name: "Ember"],
-      rosewood: [name: "Rosewood"],
-      plum: [name: "Plum"],
-      "high-contrast": [name: "High contrast"],
-      colorblind: [name: "Colorblind"]
-    ],
+    themes:
+      Enum.map(Jidoka.UI.Theme.palettes(), fn name ->
+        {String.to_atom(name), [name: name |> String.replace("-", " ") |> String.capitalize()]}
+      end),
     compilation_mode: :eager
 
   defoverridable leaves: 0
 
   @impl PhoenixStorybook.BackendBehaviour
   def leaves do
-    Enum.sort_by(super(), &(&1.path != "/component_review"))
+    Enum.sort_by(super(), &(&1.path != "/block_library"))
   end
 end

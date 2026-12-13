@@ -1,5 +1,6 @@
 @import url("/ui/jidoka_ui.css");
 @import url("/preview/advanced-chat.css");
+@import url("/preview/library.css");
 
 .preview-note {
   min-block-size: 5rem;
@@ -541,3 +542,53 @@
 .jidoka-container-demo { display: grid; gap: 1rem; }
 .jidoka-container-demo > .jidoka-container { padding: 0.75rem; border: 1px dashed var(--jidoka-control-border); max-inline-size: 100%; }
 .jidoka-surface-demo { padding: 0.75rem; border: 1px solid var(--jidoka-border); border-radius: var(--jidoka-surface-radius); display: grid; gap: 0.5rem; }
+
+.jidoka-studio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  gap: var(--jidoka-space);
+  align-items: start;
+}
+.jidoka-studio-grid > * { min-width: 0; }
+.jidoka-studio-sample {
+  border: var(--jidoka-rule);
+  border-radius: var(--jidoka-surface-radius);
+  padding: var(--jidoka-space);
+}
+.jidoka-ui .jidoka-room-example { block-size: clamp(27rem, 65dvh, 43rem); }
+.jidoka-ui .jidoka-room-example .jidoka-chat-header { flex-wrap: wrap; }
+.jidoka-ui .jidoka-room-example .jidoka-chat-header__title { min-inline-size: min(10rem, 100%); }
+
+.jidoka-ui.jidoka-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  background: var(--jidoka-canvas);
+  color: var(--jidoka-text);
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+}
+.jidoka-lab header > * { margin: 0; }
+.jidoka-lab header h1 { font-size: 1.5rem; font-weight: 650; line-height: 1.3; margin-block: 0.25rem; }
+.jidoka-lab .lab-compare {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+}
+.jidoka-lab .lab-panel {
+  padding: var(--jidoka-panel-padding);
+  background: var(--jidoka-surface);
+  border: var(--jidoka-rule);
+  border-radius: var(--jidoka-surface-radius);
+  min-width: 0;
+}
+.jidoka-lab .lab-kicker {
+  font-weight: 650;
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--jidoka-accent-ink);
+}
+.jidoka-lab .lab-panel > .lab-kicker { border-bottom: var(--jidoka-rule); padding-block-end: 0.75rem; margin-block: 0 1rem; }
+.jidoka-lab details { border-block-start: var(--jidoka-rule); padding-block-start: 0.75rem; }
+.jidoka-lab summary { cursor: pointer; font-weight: 600; }
+.jidoka-lab pre { max-height: 26rem; overflow: auto; font-size: 0.8125rem; }

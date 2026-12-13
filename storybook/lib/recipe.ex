@@ -36,17 +36,22 @@ defmodule JidokaUIStorybook.Recipe do
     end
   end
 
+  @doc "The same HEEx as the selected Storybook variation, without highlighting."
+  def heex(story, variation) do
+    Catalog
+    |> RenderingContext.build(story, variation, %{}, format: false)
+    |> CodeRenderer.render()
+    |> to_html()
+    |> unescape()
+    |> String.trim()
+  end
+
   defp component(story) do
     variation = story.variations() |> Enum.find(&match?(%Variation{}, &1))
     context = RenderingContext.build(Catalog, story, variation, %{})
     html = context |> ComponentRenderer.render() |> to_html()
 
-    plain =
-      Catalog
-      |> RenderingContext.build(story, variation, %{}, format: false)
-      |> CodeRenderer.render()
-      |> to_html()
-      |> unescape()
+    plain = heex(story, variation)
 
     info = Function.info(story.function())
     attrs = info[:module].__components__()[info[:name]].attrs
@@ -71,7 +76,10 @@ defmodule JidokaUIStorybook.Recipe do
 
     html =
       try do
-        socket = %Phoenix.LiveView.Socket{assigns: %{__changed__: %{}, flash: %{}}}
+        socket = %Phoenix.LiveView.Socket{
+          assigns: %{__changed__: %{}, flash: %{}},
+          private: %{live_temp: %{}, lifecycle: %Phoenix.LiveView.Lifecycle{}}
+        }
 
         assigns =
           if function_exported?(story, :mount, 3) do

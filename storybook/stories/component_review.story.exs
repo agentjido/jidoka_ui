@@ -47,6 +47,10 @@ defmodule JidokaUIStorybook.ComponentReviewStory do
         <p>Use the Storybook toolbar to change color mode and palette.</p>
       </div>
       <nav class="jidoka-component-review__jump" aria-label="Design System sections">
+        <.link
+          id="export-registry"
+          patch={NavigationHelpers.path_to_story("/storybook", "/component_library", theme: @theme)}
+        >Component library</.link>
         <a href="#review-foundations">Foundations</a>
         <a :for={{id, name, _stories} <- @sections} href={"##{id}"}>{name}</a>
       </nav>
