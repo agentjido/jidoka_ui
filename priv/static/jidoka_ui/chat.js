@@ -170,8 +170,8 @@ class ChatEditor {
   }
 
   keydown(event) {
-    if (this.suggestions?.keydown(event) || event.defaultPrevented) return;
-    if (event.key !== "Enter" || event.isComposing || event.keyCode === 229) return;
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+    if (this.suggestions?.keydown(event) || event.key !== "Enter") return;
     if (event.shiftKey || event.altKey) return;
 
     const modifier = event.metaKey || event.ctrlKey;

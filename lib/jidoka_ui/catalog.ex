@@ -2,7 +2,7 @@ defmodule Jidoka.UI.Catalog do
   @moduledoc """
   Component status labels and owners (T3).
 
-  Each public component module has one status:
+  Each public component module has a default status. New components can have a more restrictive status during review.
 
   - `alpha`: the API can change in any release. Do not use it in a host yet.
   - `beta`: the API is complete and tested. It can change in a minor release,
@@ -15,6 +15,37 @@ defmodule Jidoka.UI.Catalog do
   """
 
   @default_owner "Jidoka UI maintainers"
+
+  @stable [
+    Jidoka.UI.Activity,
+    Jidoka.UI.Auth,
+    Jidoka.UI.Badge,
+    Jidoka.UI.Billing,
+    Jidoka.UI.Button,
+    Jidoka.UI.Chart,
+    Jidoka.UI.Chat,
+    Jidoka.UI.Collection,
+    Jidoka.UI.Command,
+    Jidoka.UI.Content,
+    Jidoka.UI.Controls,
+    Jidoka.UI.Data,
+    Jidoka.UI.DatePicker,
+    Jidoka.UI.Directory,
+    Jidoka.UI.Discussion,
+    Jidoka.UI.Feedback,
+    Jidoka.UI.Field,
+    Jidoka.UI.Inference,
+    Jidoka.UI.Layout,
+    Jidoka.UI.Marketing,
+    Jidoka.UI.Navigation,
+    Jidoka.UI.RecordDetail,
+    Jidoka.UI.RecordEditor,
+    Jidoka.UI.Review,
+    Jidoka.UI.Sources,
+    Jidoka.UI.Table,
+    Jidoka.UI.Theme,
+    Jidoka.UI.Upload
+  ]
 
   @beta [
     Jidoka.UI.Agent,
@@ -36,9 +67,17 @@ defmodule Jidoka.UI.Catalog do
     cond do
       List.keymember?(@successors, module, 0) -> {"deprecated", @default_owner}
       module in @beta -> {"beta", @default_owner}
-      true -> {"stable", @default_owner}
+      module in @stable -> {"stable", @default_owner}
+      true -> {"alpha", @default_owner}
     end
   end
+
+  @doc "Returns the component status, including new functions under review."
+  def status(Jidoka.UI.Chat, :choice_card), do: {"alpha", @default_owner}
+  def status(Jidoka.UI.Theme, :editor), do: {"alpha", @default_owner}
+  def status(Jidoka.UI.Collection, :record_page), do: {"beta", @default_owner}
+  def status(Jidoka.UI.RecordEditor, :field_form), do: {"beta", @default_owner}
+  def status(module, _function), do: status(module)
 
   @doc "Returns the successor of a deprecated module, or nil."
   def successor(module) do

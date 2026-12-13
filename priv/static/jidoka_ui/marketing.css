@@ -121,7 +121,7 @@
     border: var(--jidoka-rule);
     border-radius: var(--jidoka-surface-radius);
     background: var(--jidoka-floating);
-    box-shadow: 0 0.75rem 2rem hsl(218 32% 11% / 16%);
+    box-shadow: var(--jidoka-elevation-overlay);
   }
 
   .jidoka-site-header__menu .jidoka-site-links { display: block; }

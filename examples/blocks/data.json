@@ -1,0 +1,25 @@
+{
+  "review": {
+    "scope": {"target":"Team notes","permission":"Read","effect":"Show the attached summary."},
+    "evidence": {"title":"Meeting notes","text":"The team selected a local preview.","freshness":"Reviewed today"}
+  },
+  "record": {
+    "list": {"label":"Decisions","rows":[{"id":"one","title":"Choose a pilot","detail":"Open"}],"previous":false,"next":true},
+    "form": {"label":"New decision","mode":"create","fields":[
+      {"key":"title","type":"text","label":"Title","required":true,"value":""},
+      {"key":"status","type":"enum","label":"Status","required":true,"options":["open","decided"],"value":"open"},
+      {"key":"due_date","type":"date","label":"Due date","required":false,"value":""}
+    ]}
+  },
+  "chat": {
+    "transcript":{"label":"Discussion","messages":[{"id":"welcome","author":"Mira","text":"Which idea should we try first?","role":"person"}],"older":true},
+    "composer":{"label":"Message","draft":""}
+  },
+  "inference": {"selector":{
+    "sources":[
+      {"id":"local","label":"Local preview","kind":"local","status":"ready","models":[{"id":"small","label":"Small"}]},
+      {"id":"remote","label":"Shared preview","kind":"api","status":"unverified","models":[{"id":"large","label":"Large"}]}
+    ],
+    "source_id":"local","model_id":"small"
+  }}
+}

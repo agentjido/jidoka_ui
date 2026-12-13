@@ -7,9 +7,6 @@ defmodule JidokaUIStorybook.Components.CodeViewStory do
     do:
       "C14. Line numbers, highlighted lines, a diff view with text marks, a wrap control, and copy. `on_wrap` receives `wrap`."
 
-  @impl Phoenix.LiveView
-  def handle_event(_event, _params, socket), do: {:noreply, socket}
-
   @code """
   def publish(rc) do
     rc
@@ -26,7 +23,12 @@ defmodule JidokaUIStorybook.Components.CodeViewStory do
   """
 
   @impl Phoenix.LiveView
-  def mount(_params, _session, socket), do: {:ok, assign(socket, code: @code, diff: @diff)}
+  def mount(_params, _session, socket),
+    do: {:ok, assign(socket, code: @code, diff: @diff, wrap: false)}
+
+  @impl Phoenix.LiveView
+  def handle_event("set_wrap", %{"wrap" => wrap}, socket),
+    do: {:noreply, assign(socket, wrap: wrap == "true")}
 
   @impl Phoenix.LiveView
   def render(assigns) do
@@ -38,6 +40,7 @@ defmodule JidokaUIStorybook.Components.CodeViewStory do
         language="Elixir"
         start={12}
         highlight={[14]}
+        wrap={@wrap}
         on_wrap="set_wrap"
         code={@code}
       />

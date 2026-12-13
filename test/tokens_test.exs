@@ -7,7 +7,7 @@ defmodule Jidoka.UI.TokensTest do
 
   # Ratchets from the score log. Lower them when a step removes a failure.
   @max_contrast_failures 0
-  @max_raw_colors 5
+  @max_raw_colors 0
 
   setup_all do
     tokens = @css_path |> Stylesheet.read() |> Stylesheet.tokens()

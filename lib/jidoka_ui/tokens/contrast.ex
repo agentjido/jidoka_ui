@@ -25,6 +25,7 @@ defmodule Jidoka.UI.Tokens.Contrast do
         {:text, "--jidoka-on-accent", "--jidoka-accent"},
         {:text, "--jidoka-on-accent", "--jidoka-accent-hover"},
         {:text, "--jidoka-on-accent", "--jidoka-danger-action"},
+        {:text, "--jidoka-on-accent", "--jidoka-danger-action-hover"},
         {:text, "--jidoka-on-header", "--jidoka-header"},
         {:text, "--jidoka-on-header-muted", "--jidoka-header"},
         {:text, "--jidoka-text", "--jidoka-hover-surface"},
@@ -50,7 +51,6 @@ defmodule Jidoka.UI.Tokens.Contrast do
       extra_pairs()
   end
 
-  # Tokens added by later foundation steps join the check when they exist.
   defp extra_pairs do
     for(
       fg <- ~w(--jidoka-surface-1 --jidoka-surface-2 --jidoka-surface-3 --jidoka-surface-4),
@@ -67,15 +67,28 @@ defmodule Jidoka.UI.Tokens.Contrast do
 
   @doc "Checks every pair. Returns a list of result maps."
   def check(tokens \\ Stylesheet.tokens()) do
-    for palette <- Stylesheet.palettes(),
-        mode <- [:light, :dark],
-        {kind, fg, bg} <- pairs(),
-        Map.has_key?(tokens[palette], fg) and Map.has_key?(tokens[palette], bg) do
+    builtins = Stylesheet.palettes()
+
+    Enum.flat_map(builtins ++ Enum.sort(Map.keys(tokens) -- builtins), fn palette ->
+      check_palette(palette, Map.fetch!(tokens, palette))
+    end)
+  end
+
+  @doc "Checks a resolved palette against its base profile, including all required roles."
+  def check_palette(palette, vars, profile \\ nil) do
+    tokens = %{palette => vars}
+    pairs = pairs()
+
+    for {_, fg, bg} <- pairs, name <- [fg, bg], not Map.has_key?(vars, name) do
+      raise ArgumentError, "Palette #{palette} lacks #{name}"
+    end
+
+    for mode <- [:light, :dark], {kind, fg, bg} <- pairs do
       plane = Stylesheet.resolve(tokens, palette, "--jidoka-work-plane", mode)
       back = tokens |> Stylesheet.resolve(palette, bg, mode) |> Color.over(plane)
       fore = tokens |> Stylesheet.resolve(palette, fg, mode) |> Color.over(back)
       ratio = Color.contrast(fore, back)
-      need = required(kind, palette)
+      need = required(kind, profile || palette)
 
       %{
         palette: palette,

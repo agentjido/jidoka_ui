@@ -178,7 +178,28 @@ const NestedDrawer = {
   },
 };
 
+// Only the card that held focus can restore it after a host update.
+const JidokaChatChoice = {
+  beforeUpdate() {
+    const current = document.activeElement;
+    if (this.el.contains(current) && current.hasAttribute("phx-value-option")) {
+      this.choice = current;
+    } else if (current !== document.body) {
+      this.choice = null;
+    }
+  },
+  updated() {
+    if (!this.choice || this.el.getAttribute("aria-busy") === "true") return;
+    if (document.activeElement === document.body) {
+      const result = this.el.querySelector(".jidoka-chat-selected");
+      (result || (this.el.contains(this.choice) && this.choice) || null)?.focus();
+    }
+    this.choice = null;
+  },
+};
+
 export const hooks = {
+  JidokaChatChoice,
   ...chelekomHooks,
   ContextMenu: KeyboardContextMenu,
   Drawer: NestedDrawer,

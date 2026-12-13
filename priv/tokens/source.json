@@ -1345,6 +1345,11 @@
       }
     },
     {
+      "expr": "color-mix(in srgb, var(--jidoka-danger-action), black 18%)",
+      "group": "status",
+      "name": "--jidoka-danger-action-hover"
+    },
+    {
       "expr": "var(--jidoka-canvas)",
       "group": "surface",
       "name": "--jidoka-surface-1"

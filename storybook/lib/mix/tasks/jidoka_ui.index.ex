@@ -48,12 +48,14 @@ defmodule Mix.Tasks.JidokaUi.Index do
   @doc false
   def build do
     recipes = recipes()
+    previews = previews()
 
     components =
       for module <- Catalog.modules(),
           {name, component} <- Enum.sort_by(module.__components__(), &elem(&1, 0)),
+          function_exported?(module, name, 1),
           not hidden?(module, name) do
-        {status, owner} = Catalog.status(module)
+        {status, owner} = Catalog.status(module, name)
         recipe = recipes[{inspect(module), name}]
 
         %{
@@ -70,7 +72,7 @@ defmodule Mix.Tasks.JidokaUi.Index do
             |> Enum.filter(&String.starts_with?(to_string(&1.name), "on_"))
             |> Enum.map(&%{attribute: to_string(&1.name), doc: &1.doc}),
           example: recipe && recipe.copy,
-          story: recipe && recipe.path
+          story: if(recipe, do: recipe.path, else: previews[{inspect(module), to_string(name)}])
         }
       end
 
@@ -80,6 +82,35 @@ defmodule Mix.Tasks.JidokaUi.Index do
       count: length(components),
       components: components
     }
+  end
+
+  # Prefer a dedicated story to a shared scene. Check every target in the package tests.
+  defp previews do
+    root = Path.expand("../../../stories", __DIR__)
+
+    for area <- ["components", "blocks"],
+        file <- Path.wildcard(Path.join(root, "#{area}/**/*.story.exs")),
+        not String.contains?(file, "/chelekom/"),
+        path = file |> Path.relative_to(root) |> String.replace_suffix(".story.exs", ""),
+        {:ok, story} = JidokaUIStorybook.Catalog.load_story(path),
+        {module, fun} <- targets(story, file),
+        reduce: %{} do
+      acc ->
+        if story.storybook_type() == :component,
+          do: Map.put(acc, {module, fun}, path),
+          else: Map.put_new(acc, {module, fun}, path)
+    end
+  end
+
+  defp targets(story, file) do
+    if story.storybook_type() == :component do
+      info = Function.info(story.function())
+      [{inspect(info[:module]), to_string(info[:name])}]
+    else
+      for [_, mod, fun] <-
+            Regex.scan(~r/<(?:Jidoka\.UI\.|UI\.)?([A-Z]\w*)\.(\w+)(?=[\s>])/, File.read!(file)),
+          do: {"Jidoka.UI." <> mod, fun}
+    end
   end
 
   defp recipes do

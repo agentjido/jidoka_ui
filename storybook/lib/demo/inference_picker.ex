@@ -9,6 +9,7 @@ defmodule JidokaUIStorybook.Demo.InferencePicker do
   def mount(socket) do
     {:ok,
      assign(socket,
+       show_heading: true,
        sources: Demo.sources(),
        draft: Demo.draft(),
        draft_revision: 0,
@@ -128,6 +129,8 @@ defmodule JidokaUIStorybook.Demo.InferencePicker do
       <Inference.selector
         id={@id}
         title={@title}
+        show_heading={@show_heading}
+        aria-label={@title}
         form={to_form(@draft, as: @form_name, id: @id)}
         sources={@sources}
         saved={@saved}
@@ -137,6 +140,7 @@ defmodule JidokaUIStorybook.Demo.InferencePicker do
         error={@error}
         test_result={@test_result}
         search_sources
+        summarize_match
         editable_while_testing
         target={@myself}
         on_scan="scan-sources"

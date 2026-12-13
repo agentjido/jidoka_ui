@@ -150,6 +150,7 @@ defmodule Jidoka.UI.Button do
           class="jidoka-menu__item"
           phx-click={@on_select}
           phx-value-value={item.value}
+          {%{value: item.value}}
         >
           {render_slot(item)}
         </Jidoka.UI.Chelekom.Menu.menu_item>

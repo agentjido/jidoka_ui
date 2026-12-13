@@ -3,8 +3,43 @@ defmodule Jidoka.UI.RecordEditor do
 
   use Phoenix.Component
 
-  alias Jidoka.UI.{Button, Field, Navigation}
+  alias Jidoka.UI.{Button, Field, Layout, Navigation}
   alias Phoenix.LiveView.JS
+
+  @doc """
+  Renders host-defined text, enum and date fields with inline errors.
+
+  Pass string-keyed field maps with key, label, type, value, required,
+  optional options and error. Leave on_submit unset for a read-only form.
+  """
+  attr(:id, :string, required: true)
+  attr(:label, :string, required: true)
+  attr(:fields, :list, required: true)
+  attr(:name, :string, default: "record")
+  attr(:on_submit, :any, default: nil, doc: "Submit the fields under the form name.")
+
+  def field_form(assigns) do
+    ~H"""
+    <form id={@id} class="jidoka-stack" phx-submit={@on_submit}>
+      <Field.group label={@label} disabled={!@on_submit}>
+        <Field.input
+          :for={field <- @fields}
+          id={"#{@id}-field-#{field["key"]}"}
+          name={"#{@name}[#{field["key"]}]"}
+          label={field["label"]}
+          type={if field["type"] == "enum", do: "select", else: field["type"]}
+          options={field["options"] || []}
+          value={field["value"]}
+          required={field["required"]}
+          errors={List.wrap(field["error"])}
+        />
+      </Field.group>
+      <Layout.toolbar>
+        <Button.button type="submit" disabled={!@on_submit}>Save record</Button.button>
+      </Layout.toolbar>
+    </form>
+    """
+  end
 
   @doc """
   Renders a record editor with the same form contract in a page, drawer, or dialog.

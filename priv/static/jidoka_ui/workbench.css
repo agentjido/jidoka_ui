@@ -522,7 +522,7 @@
     border: var(--jidoka-rule);
     border-radius: var(--jidoka-surface-radius);
     background: var(--jidoka-floating);
-    box-shadow: 0 1rem 2.5rem hsl(218 30% 10% / 22%);
+    box-shadow: var(--jidoka-elevation-overlay);
     color: var(--jidoka-text);
   }
   .jidoka-command__panel[data-open] { display: grid; }
@@ -611,7 +611,7 @@
     border: var(--jidoka-rule);
     border-radius: var(--jidoka-surface-radius);
     background: var(--jidoka-floating);
-    box-shadow: 0 0.5rem 1.25rem hsl(218 30% 10% / 16%);
+    box-shadow: var(--jidoka-elevation-overlay);
     color: var(--jidoka-text);
   }
   .chelekom-navigation_menu__content, .chelekom-menubar__popup { padding: 0.5rem; }
@@ -870,7 +870,7 @@
     border: var(--jidoka-rule);
     border-radius: var(--jidoka-radius);
     background: var(--jidoka-floating);
-    box-shadow: 0 0.5rem 1rem hsl(218 30% 10% / 18%);
+    box-shadow: var(--jidoka-elevation-overlay);
     color: var(--jidoka-text);
   }
   .chelekom-autocomplete :is(ul, li) { list-style: none; }

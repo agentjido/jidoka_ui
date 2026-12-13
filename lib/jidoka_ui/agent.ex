@@ -6,7 +6,7 @@ defmodule Jidoka.UI.Agent do
   """
   use Phoenix.Component
 
-  alias Jidoka.UI.Icon
+  alias Jidoka.UI.{Icon, Table}
 
   @states %{
     "idle" => "Idle",
@@ -142,7 +142,7 @@ defmodule Jidoka.UI.Agent do
           Edit permissions
         </button>
       </header>
-      <table class="jidoka-table" aria-label={"Tools for #{@agent}"}>
+      <Table.table label={"Tools for #{@agent}"} surface="inline">
         <thead>
           <tr>
             <th scope="col">Tool</th><th scope="col">Scope</th><th scope="col">Access</th>
@@ -157,7 +157,7 @@ defmodule Jidoka.UI.Agent do
             </td>
           </tr>
         </tbody>
-      </table>
+      </Table.table>
       <dl :if={@budget || @limits != []} class="jidoka-capability-sheet__limits">
         <div :if={@budget}>
           <dt>Budget</dt>
@@ -231,7 +231,7 @@ defmodule Jidoka.UI.Agent do
       </label>
       <section class="jidoka-agent-config__diff" aria-labelledby={@id <> "-diff"}>
         <h4 id={@id <> "-diff"}>{diff_title(@changes, @version)}</h4>
-        <table :if={@changes != []} class="jidoka-table">
+        <Table.table :if={@changes != []} label={diff_title(@changes, @version)} surface="inline">
           <thead>
             <tr>
               <th scope="col">Field</th><th scope="col">Version {@version}</th><th scope="col">
@@ -250,7 +250,7 @@ defmodule Jidoka.UI.Agent do
               </td>
             </tr>
           </tbody>
-        </table>
+        </Table.table>
       </section>
       <div class="jidoka-agent-config__actions">
         <button type="submit" class="jidoka-button" disabled={@changes == []}>

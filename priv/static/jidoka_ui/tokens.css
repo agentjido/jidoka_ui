@@ -33,6 +33,7 @@
   --jidoka-object-thread: light-dark(#6b39d0, #a283ec);
   --jidoka-object-evidence: light-dark(#237665, #4bceab);
   --jidoka-danger-action: #991e1e;
+  --jidoka-danger-action-hover: #7d1919;
   --jidoka-surface-1: light-dark(#f3f5f7, #191c1b);
   --jidoka-surface-2: light-dark(#ffffff, #222624);
   --jidoka-surface-3: light-dark(#f4f4f5, #2c302e);
@@ -402,6 +403,7 @@
   --jidoka-warning: light-dark(#6b4000, #ffd33d);
   --jidoka-danger: light-dark(#a1111f, #ffaba8);
   --jidoka-danger-action: light-dark(#a1111f, #ffaba8);
+  --jidoka-danger-action-hover: light-dark(#840e19, #d18c8a);
   --jidoka-surface-1: light-dark(#ffffff, #000000);
   --jidoka-surface-2: light-dark(#ffffff, #0a0c0e);
   --jidoka-surface-3: light-dark(#f3f3f3, #16181a);
@@ -422,6 +424,7 @@
   --jidoka-success: light-dark(#0a5ec2, #79b8ff);
   --jidoka-danger: light-dark(#a94600, #ffa657);
   --jidoka-danger-action: #a94600;
+  --jidoka-danger-action-hover: #8b3900;
   --jidoka-data-div-1: light-dark(#a94600, #ffa657);
   --jidoka-data-div-2: light-dark(#d4a380, #91663e);
 }

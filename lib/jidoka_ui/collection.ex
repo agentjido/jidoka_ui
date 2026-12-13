@@ -2,7 +2,64 @@ defmodule Jidoka.UI.Collection do
   @moduledoc "Filters and selection controls for collections owned by the host."
   use Phoenix.Component
 
-  alias Jidoka.UI.{Button, Field, Layout}
+  alias Jidoka.UI.{Button, Field, Layout, Table}
+
+  @doc """
+  Shows a page of records with optional edit and paging controls.
+
+  Pass a string-keyed page with label, rows, previous and next. Each row
+  has an id, title and optional detail. The host selects the visible rows.
+  """
+  attr(:id, :string, required: true)
+  attr(:page, :map, required: true)
+
+  attr(:on_edit, :any,
+    default: nil,
+    doc: "Event with id, or a function from row ID to a JS command."
+  )
+
+  attr(:on_previous, :any, default: nil, doc: "Request the previous page.")
+  attr(:on_next, :any, default: nil, doc: "Request the next page.")
+
+  def record_page(assigns) do
+    ~H"""
+    <div class="jidoka-stack" id={@id}>
+      <Table.data_table
+        label={@page["label"]}
+        rows={@page["rows"]}
+        row_id={fn row -> @id <> "-row-" <> row["id"] end}
+      >
+        <:col :let={{_, row}} label="Title" row_header>{row["title"]}</:col>
+        <:col :let={{_, row}} label="Details">{row["detail"]}</:col>
+        <:action :let={{_, row}} :if={@on_edit} label="Action">
+          <Button.button
+            variant="quiet"
+            aria-label={"Edit " <> row["title"]}
+            phx-click={if is_function(@on_edit, 1), do: @on_edit.(row["id"]), else: @on_edit}
+            phx-value-id={unless is_function(@on_edit, 1), do: row["id"]}
+          >Edit</Button.button>
+        </:action>
+        <:empty_state>
+          <p role="status">No records yet.</p>
+        </:empty_state>
+      </Table.data_table>
+      <Layout.toolbar :if={@on_previous || @on_next} aria-label="Pages" role="group">
+        <Button.button
+          :if={@on_previous}
+          variant="secondary"
+          disabled={!@page["previous"]}
+          phx-click={@on_previous}
+        >Previous</Button.button>
+        <Button.button
+          :if={@on_next}
+          variant="secondary"
+          disabled={!@page["next"]}
+          phx-click={@on_next}
+        >Next</Button.button>
+      </Layout.toolbar>
+    </div>
+    """
+  end
 
   @doc "Reorders a list with move controls and optional pointer drag. The host owns the order."
   attr(:id, :string, required: true)

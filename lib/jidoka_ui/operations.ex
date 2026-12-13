@@ -4,7 +4,7 @@ defmodule Jidoka.UI.Operations do
   """
   use Phoenix.Component
 
-  alias Jidoka.UI.{Chart, Data}
+  alias Jidoka.UI.{Chart, Data, Table}
 
   @doc """
   O1. Shows tokens, cost, latency, and errors for each agent or model. Totals
@@ -421,7 +421,7 @@ defmodule Jidoka.UI.Operations do
           {label}
         </button>
       </div>
-      <table class="jidoka-table" aria-label={"Cases in #{@suite}"}>
+      <Table.table label={"Cases in #{@suite}"} surface="inline">
         <thead>
           <tr>
             <th scope="col">Case</th><th scope="col">Result</th><th scope="col" data-type="number">
@@ -446,7 +446,7 @@ defmodule Jidoka.UI.Operations do
             </td>
           </tr>
         </tbody>
-      </table>
+      </Table.table>
     </section>
     """
   end

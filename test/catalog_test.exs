@@ -6,10 +6,13 @@ defmodule Jidoka.UI.CatalogTest do
   test "T3: every public module has a status and an owner" do
     for module <- Catalog.modules() do
       {status, owner} = Catalog.status(module)
-      assert status in ~w(alpha beta stable deprecated)
+      assert status in ~w(beta stable deprecated)
       assert byte_size(owner) > 0
     end
 
+    assert Catalog.status(Jidoka.UI.NewExample) == {"alpha", "Jidoka UI maintainers"}
+    assert Catalog.status(Jidoka.UI.Chat, :choice_card) == {"alpha", "Jidoka UI maintainers"}
+    assert Catalog.status(Jidoka.UI.Theme, :editor) == {"alpha", "Jidoka UI maintainers"}
     assert Catalog.status(Jidoka.UI.Run) == {"beta", "Jidoka UI maintainers"}
     assert Catalog.status(Jidoka.UI.Button) == {"stable", "Jidoka UI maintainers"}
   end
@@ -25,13 +28,24 @@ defmodule Jidoka.UI.CatalogTest do
 
   test "T8: the component index lists every public component" do
     index = "docs/reference/component-index.json" |> File.read!() |> Jason.decode!()
-    names = MapSet.new(index["components"], & &1["name"])
+    entries = Enum.map(index["components"], & &1["name"])
 
-    for module <- Catalog.modules(), {fun, _} <- module.__components__() do
-      name = "#{module |> inspect() |> String.replace_prefix("Jidoka.UI.", "")}.#{fun}"
-      {:docs_v1, _, _, _, _, _, docs} = Code.fetch_docs(module)
-      hidden = Enum.any?(docs, &match?({{:function, ^fun, 1}, _, _, :hidden, _}, &1))
-      assert hidden or MapSet.member?(names, name), "#{name} is missing from the index"
+    expected =
+      for module <- Catalog.modules(),
+          {:docs_v1, _, _, _, _, _, docs} = Code.fetch_docs(module),
+          {fun, 1} <- module.__info__(:functions),
+          Map.has_key?(module.__components__(), fun),
+          not Enum.any?(docs, &match?({{:function, ^fun, 1}, _, _, :hidden, _}, &1)),
+          do: "#{module |> inspect() |> String.replace_prefix("Jidoka.UI.", "")}.#{fun}"
+
+    assert index["count"] == length(entries)
+    assert entries == Enum.uniq(entries)
+    assert entries -- expected == []
+    assert expected -- entries == []
+
+    for %{"name" => name, "story" => path} <- index["components"] do
+      assert is_binary(path) and File.regular?("storybook/stories/#{path}.story.exs"),
+             "Missing Storybook preview for #{name}"
     end
 
     tool_call = Enum.find(index["components"], &(&1["name"] == "Run.tool_call"))

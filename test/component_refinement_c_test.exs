@@ -29,7 +29,12 @@ defmodule Jidoka.UI.ComponentRefinementCTest do
     assert html =~ ~s(<span id="b-tip" role="tooltip" class="jidoka-tooltip">)
 
     assert [_] =
-             tags(html, [~s(phx-click="opt"), ~s(phx-value-value="canary"), ~s(role="menuitem")])
+             tags(html, [
+               ~s(phx-click="opt"),
+               ~s(phx-value-value="canary"),
+               ~s( value="canary"),
+               ~s(role="menuitem")
+             ])
 
     assert [_] = tags(html, [~s(data-stable="true"), ~s(aria-busy="true")])
     assert @css =~ ~s[.jidoka-icon-button-wrap:is(:hover, :focus-within) > .jidoka-tooltip]
@@ -48,7 +53,13 @@ defmodule Jidoka.UI.ComponentRefinementCTest do
     assert html =~ ~s(data-weight="solid")
     assert html =~ ~s(<span aria-hidden="true">99+</span>)
     assert html =~ "140 errors"
-    assert [_] = tags(html, [~s(aria-label="Remove env: prod"), ~s(phx-value-value="prod")])
+
+    assert [_] =
+             tags(html, [
+               ~s(aria-label="Remove env: prod"),
+               ~s(phx-value-value="prod"),
+               ~s( value="prod")
+             ])
   end
 
   test "C3 and C4: optional mark, summary focus, adorned input, counter in the description" do
@@ -135,7 +146,10 @@ defmodule Jidoka.UI.ComponentRefinementCTest do
     assert html =~ ~s(<td colspan="3">)
     assert html =~ "Detail r2"
     refute html =~ "Detail r1"
-    assert [_] = tags(html, [~s(phx-value-id="r1"), ~s(phx-value-value="retry")])
+
+    assert [_] =
+             tags(html, [~s(phx-value-id="r1"), ~s(phx-value-value="retry"), ~s( value="retry")])
+
     assert [_] = tags(html, [~s(type="checkbox"), ~s(value="a"), "checked"])
     assert [] = tags(html, [~s(type="checkbox"), ~s(value="b"), "checked"])
   end

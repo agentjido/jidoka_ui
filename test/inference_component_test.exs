@@ -71,6 +71,10 @@ defmodule Jidoka.UI.InferenceComponentTest do
 
     scanning = render(params, %{saved: saved, busy: :scan})
     assert scanning =~ "Looking for sources"
+    [button] = Regex.run(~r/<button[^>]+id="example-scan"[^>]*>/, scanning)
+    assert button =~ ~s(aria-disabled="true")
+    refute button =~ "phx-click"
+    refute button =~ ~r/\sdisabled\b/
     assert scanning =~ ~r/<fieldset\b[^>]*\bdisabled\b/
 
     empty = render(params, %{sources: [], saved: saved})
@@ -84,6 +88,19 @@ defmodule Jidoka.UI.InferenceComponentTest do
     assert failed =~ "Source scan failed"
     assert failed =~ "Scan again to retry."
     assert failed =~ ~s(id="example-form")
+  end
+
+  test "the opt-in summary keeps the host value visible and separates a fallback" do
+    saved = %{source_id: "local", model_id: "local-model"}
+    opts = %{saved: saved, effective: saved, summarize: true}
+    html = render(%{}, opts)
+    assert html =~ "Saved and effective source"
+    assert html =~ "local-model"
+    assert html =~ ~s(id="example-effective")
+    fallback = render(%{}, %{opts | effective: %{source_id: "hosted"}})
+    assert fallback =~ "Effective source"
+    assert fallback =~ "Saved source"
+    assert render(%{}, %{opts | summarize: false}) =~ "Effective source"
   end
 
   test "search mode submits the same source field and exposes unavailable options as disabled" do
@@ -226,6 +243,7 @@ defmodule Jidoka.UI.InferenceComponentTest do
       busy: nil,
       saved: nil,
       effective: nil,
+      summarize: false,
       editable_while_testing: false,
       scan_error: nil,
       search_sources: false
@@ -245,6 +263,7 @@ defmodule Jidoka.UI.InferenceComponentTest do
       busy={@busy}
       saved={@saved}
       effective={@effective}
+      summarize_match={@summarize}
       editable_while_testing={@editable_while_testing}
       scan_error={@scan_error}
       on_scan="scan"

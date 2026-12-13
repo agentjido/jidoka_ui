@@ -1,0 +1,133 @@
+{
+  "name": "workspace",
+  "catalog": "jidoka.ui.blocks/v1",
+  "root": "root",
+  "nodes": {
+    "root": {
+      "component": "stack",
+      "children": [
+        "scope",
+        "evidence",
+        "list",
+        "form",
+        "messages",
+        "draft",
+        "picker"
+      ]
+    },
+    "scope": {
+      "component": "review.scope",
+      "props": {
+        "data": {
+          "$path": "/review/scope"
+        }
+      },
+      "events": {
+        "inspect": "inspect"
+      }
+    },
+    "evidence": {
+      "component": "review.evidence",
+      "props": {
+        "data": {
+          "$path": "/review/evidence"
+        }
+      }
+    },
+    "list": {
+      "component": "record.list",
+      "props": {
+        "data": {
+          "$path": "/record/list"
+        }
+      },
+      "events": {
+        "next": "next",
+        "previous": "previous",
+        "edit": "edit"
+      }
+    },
+    "form": {
+      "component": "record.form",
+      "props": {
+        "data": {
+          "$path": "/record/form"
+        }
+      },
+      "events": {
+        "create": "create",
+        "update": "update"
+      }
+    },
+    "messages": {
+      "component": "chat.transcript",
+      "props": {
+        "data": {
+          "$path": "/chat/transcript"
+        }
+      },
+      "events": {
+        "history": "older"
+      }
+    },
+    "draft": {
+      "component": "chat.composer",
+      "props": {
+        "data": {
+          "$path": "/chat/composer"
+        }
+      },
+      "events": {
+        "send": "send"
+      }
+    },
+    "picker": {
+      "component": "inference.selector",
+      "props": {
+        "data": {
+          "$path": "/inference/selector"
+        }
+      },
+      "events": {
+        "change": "change",
+        "test": "test",
+        "save": "save"
+      }
+    }
+  },
+  "intents": {
+    "inspect": {
+      "capability": "ui.inspect"
+    },
+    "next": {
+      "capability": "records.next"
+    },
+    "previous": {
+      "capability": "records.previous"
+    },
+    "edit": {
+      "capability": "records.edit"
+    },
+    "create": {
+      "capability": "records.create"
+    },
+    "update": {
+      "capability": "records.update"
+    },
+    "older": {
+      "capability": "chat.history"
+    },
+    "send": {
+      "capability": "chat.send"
+    },
+    "change": {
+      "capability": "inference.change"
+    },
+    "test": {
+      "capability": "inference.test"
+    },
+    "save": {
+      "capability": "inference.save"
+    }
+  }
+}

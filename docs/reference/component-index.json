@@ -1,5 +1,5 @@
 {
-  "count": 228,
+  "count": 217,
   "components": [
     {
       "attributes": [
@@ -60,7 +60,7 @@
       "events": [],
       "example": null,
       "purpose": "Gives an agent its own identity and an optional operational status. ## Attributes",
-      "story": null
+      "story": "components/activity/agent_identity"
     },
     {
       "attributes": [
@@ -147,7 +147,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows one agent's identity, current status, and host-supplied actions in a record list. ## Attributes",
-      "story": null
+      "story": "components/activity/agent_status_row"
     },
     {
       "attributes": [
@@ -245,7 +245,7 @@
       "events": [],
       "example": null,
       "purpose": "Describes one event and its time. Use it inside a timeline.",
-      "story": null
+      "story": "components/activity/audit_event"
     },
     {
       "attributes": [
@@ -377,7 +377,7 @@
       ],
       "example": null,
       "purpose": "Displays the most recent supplied log rows. Supply them in oldest-first order with a unique `id`, a DateTime `at`, and escaped `text`. The viewer filters up to `max_rows` rows and highlights the query in matching text. The follow control sends `following` as a string, `\"true\"` or `\"false\"`. The host owns retrieval, retention, and the state of the search form.",
-      "story": null
+      "story": "components/review/release_review"
     },
     {
       "attributes": [
@@ -485,7 +485,7 @@
       "events": [],
       "example": null,
       "purpose": "Summarizes a run with optional progress, detail, and actions. ## Attributes",
-      "story": null
+      "story": "components/activity/run_summary"
     },
     {
       "attributes": [
@@ -546,7 +546,7 @@
       "events": [],
       "example": null,
       "purpose": "Lists each stage and its state. Set current only on the active stage. ## Attributes",
-      "story": null
+      "story": "components/activity/stage_progress"
     },
     {
       "attributes": [
@@ -591,7 +591,7 @@
       "events": [],
       "example": null,
       "purpose": "Lists activity events in the order the caller supplies. ## Attributes",
-      "story": null
+      "story": "components/activity/timeline"
     },
     {
       "attributes": [
@@ -629,7 +629,7 @@
       "events": [],
       "example": null,
       "purpose": "Separates timeline events by day or by another period. ## Attributes",
-      "story": null
+      "story": "components/review/release_review"
     },
     {
       "attributes": [
@@ -702,7 +702,7 @@
           "doc": null
         }
       ],
-      "example": "<.capability_sheet\n  id=\"capability-sheet-story-single-default\"\n  tools={[%{access: \"read\", name: \"fs.read\", scope: \"workspace/\"}, %{access: \"write\", name: \"release.publish\", scope: \"rc-*\"}, %{access: \"admin\", name: \"secrets.rotate\"}]}\n  agent=\"Release agent\"\n  budget={%{used: 12.4, unit: \"USD\", period: \"day\", limit: 20}}\n  on_edit=\"edit_permissions\"\n  limits={[{\"Runs at once\", \"2\"}, {\"Run timeout\", \"15 minutes\"}]}\n />",
+      "example": "<.capability_sheet\n  id=\"capability-sheet-story-single-default\"\n  tools={[%{access: \"read\", name: \"fs.read\", scope: \"workspace/\"}, %{access: \"write\", name: \"release.publish\", scope: \"rc-*\"}, %{access: \"admin\", name: \"secrets.rotate\"}]}\n  agent=\"Release agent\"\n  on_edit=\"edit_permissions\"\n  limits={[{\"Runs at once\", \"2\"}, {\"Run timeout\", \"15 minutes\"}]}\n  budget={%{used: 12.4, unit: \"USD\", period: \"day\", limit: 20}}\n />",
       "purpose": "A3. Lists what an agent may do: each tool with its scope and access, the budget, and other limits. Write access and admin access have a text mark.",
       "story": "blocks/agentic/agents/capability_sheet"
     },
@@ -827,7 +827,7 @@
       ],
       "status": "beta",
       "events": [],
-      "example": "<.card\n  id=\"agent-card-story-single-default\"\n  name=\"Release agent\"\n  owner=\"Platform team\"\n  state=\"tool\"\n  tools={[\"web.fetch\", \"release.publish\", \"fs.read\"]}\n  role=\"Publishes signed release candidates\"\n  model=\"claude-sonnet-5-5\"\n  last_run=\"Run 42, 3 minutes ago\"\n  navigate=\"#\"\n  state_detail=\"web.fetch\"\n />",
+      "example": "<.card\n  id=\"agent-card-story-single-default\"\n  name=\"Release agent\"\n  owner=\"Platform team\"\n  state=\"tool\"\n  tools={[\"web.fetch\", \"release.publish\", \"fs.read\"]}\n  role=\"Publishes signed release candidates\"\n  model=\"claude-sonnet-5-5\"\n  navigate=\"#\"\n  last_run=\"Run 42, 3 minutes ago\"\n  state_detail=\"web.fetch\"\n />",
       "purpose": "A1. Summarizes an agent: name, role, model, tools, state, owner, and last run. Give `href` or `navigate` to make the name a link.",
       "story": "blocks/agentic/agents/agent_card"
     },
@@ -938,7 +938,7 @@
           "doc": null
         }
       ],
-      "example": "<.config_editor\n  id=\"config-editor-story-single-default\"\n  memory\n  version={7}\n  instructions=\"Publish release candidates after all checks pass. Ask before you publish to production.\"\n  tools={[{\"web.fetch\", \"web.fetch\", true}, {\"release.publish\", \"release.publish\", true}, {\"fs.write\", \"fs.write\", false}]}\n  models={[{\"Claude Sonnet 5.5\", \"claude-sonnet-5-5\"}, {\"Claude Haiku 5.5\", \"claude-haiku-5-5\"}]}\n  model=\"claude-sonnet-5-5\"\n  changes={[{\"Model\", \"claude-haiku-5-5\", \"claude-sonnet-5-5\"}, {\"Tools\", \"web.fetch\", \"web.fetch, release.publish\"}]}\n  on_change=\"draft_agent\"\n  on_submit=\"save_agent\"\n />",
+      "example": "<.config_editor\n  id=\"config-editor-story-single-default\"\n  memory\n  version={7}\n  instructions=\"Publish release candidates after all checks pass. Ask before you publish to production.\"\n  tools={[{\"web.fetch\", \"web.fetch\", true}, {\"release.publish\", \"release.publish\", true}, {\"fs.write\", \"fs.write\", false}]}\n  on_change=\"draft_agent\"\n  models={[{\"Claude Sonnet 5.5\", \"claude-sonnet-5-5\"}, {\"Claude Haiku 5.5\", \"claude-haiku-5-5\"}]}\n  model=\"claude-sonnet-5-5\"\n  on_submit=\"save_agent\"\n  changes={[{\"Model\", \"claude-haiku-5-5\", \"claude-sonnet-5-5\"}, {\"Tools\", \"web.fetch\", \"web.fetch, release.publish\"}]}\n />",
       "purpose": "A4. Edits an agent definition: instructions, model, tools, and memory. `changes` lists `{field, before, after}` against the saved `version`. The form sends `on_change` and `on_submit` with `agent[...]` params.",
       "story": "blocks/agentic/agents/config_editor"
     },
@@ -1162,7 +1162,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders an authentication form with a primary action and optional form-level error. ## Attributes",
-      "story": null
+      "story": "components/authentication/action_form"
     },
     {
       "attributes": [
@@ -1287,7 +1287,7 @@
       "events": [],
       "example": null,
       "purpose": "Accepts a one-time code or a recovery code from the host's verification flow. ## Attributes",
-      "story": null
+      "story": "components/authentication/code_form"
     },
     {
       "attributes": [
@@ -1393,7 +1393,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders the POST step for a magic sign-in link or confirmation link, or a sign-out form. ## Attributes",
-      "story": null
+      "story": "components/authentication/confirmation_form"
     },
     {
       "attributes": [
@@ -1579,69 +1579,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders password sign-in, registration, reset completion, or password change fields. ## Attributes",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "autocomplete",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "description",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": false
-        },
-        {
-          "default": null,
-          "name": "field",
-          "type": "{:struct, Phoenix.HTML.FormField}",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "label",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "minlength",
-          "type": ":integer",
-          "values": null,
-          "doc": null,
-          "required": false
-        },
-        {
-          "default": false,
-          "name": "reveal?",
-          "type": ":boolean",
-          "values": null,
-          "doc": null,
-          "required": false
-        }
-      ],
-      "function": "password_input",
-      "module": "Jidoka.UI.Auth",
-      "name": "Auth.password_input",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "components/authentication/password_form"
     },
     {
       "attributes": [
@@ -1697,7 +1635,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups links to OAuth or single sign-on providers. ## Attributes",
-      "story": null
+      "story": "components/authentication/providers"
     },
     {
       "attributes": [
@@ -1798,7 +1736,7 @@
       "events": [],
       "example": null,
       "purpose": "Requests an email or one-time code using the strategy's identity field. ## Attributes",
-      "story": null
+      "story": "components/authentication/request_form"
     },
     {
       "attributes": [
@@ -1877,7 +1815,7 @@
       "events": [],
       "example": null,
       "purpose": "Places one authentication step on a centered surface. ## Attributes",
-      "story": null
+      "story": "components/authentication/screen"
     },
     {
       "attributes": [
@@ -1948,7 +1886,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays a short status or category label. ## Attributes",
-      "story": null
+      "story": "components/feedback/badge"
     },
     {
       "attributes": [
@@ -2015,7 +1953,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a count next to a label, such as open approvals on a tab. The text alternative states the full meaning.",
-      "story": null
+      "story": "blocks/components/badge_variants"
     },
     {
       "attributes": [
@@ -2096,7 +2034,7 @@
       ],
       "example": null,
       "purpose": "Shows a label that the user can remove. `on_remove` receives `value`. ## Attributes",
-      "story": null
+      "story": "blocks/components/badge_variants"
     },
     {
       "attributes": [
@@ -2199,7 +2137,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows one account, invoice, or credit. Pass amounts and masked references as display text. ## Attributes",
-      "story": null
+      "story": "components/billing/summary"
     },
     {
       "attributes": [
@@ -2299,7 +2237,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders a native action button. Use the filter variant with aria-pressed for filter controls. ## Attributes",
-      "story": null
+      "story": "components/actions/button"
     },
     {
       "attributes": [
@@ -2344,7 +2282,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups related actions under an accessible label. Each button keeps its own keyboard stop. ## Attributes",
-      "story": null
+      "story": "components/actions/button_group"
     },
     {
       "attributes": [
@@ -2450,7 +2388,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders an icon-only button. The visible tooltip is also the accessible name, so the name and the hint never differ.",
-      "story": null
+      "story": "blocks/components/button_hierarchy"
     },
     {
       "attributes": [
@@ -2566,7 +2504,7 @@
       ],
       "example": null,
       "purpose": "Renders a split button: one main action and a menu of related actions. Each `<:item>` pushes `on_select` with its `value`.",
-      "story": null
+      "story": "blocks/components/button_hierarchy"
     },
     {
       "attributes": [
@@ -2636,7 +2574,7 @@
       "events": [],
       "example": null,
       "purpose": "Compares labeled values on a common scale. Bars for negative values extend to the left. ## Attributes",
-      "story": null
+      "story": "components/content/bar_chart"
     },
     {
       "attributes": [
@@ -2710,7 +2648,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows how nonnegative values divide a whole. The legend lists every value in text. ## Attributes",
-      "story": null
+      "story": "components/content/distribution_chart"
     },
     {
       "attributes": [
@@ -2796,7 +2734,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a trend and provides the underlying values in a disclosure. ## Attributes",
-      "story": null
+      "story": "components/content/line_chart"
     },
     {
       "attributes": [
@@ -2931,7 +2869,7 @@
       "events": [],
       "example": null,
       "purpose": "Places message or composer actions in a keyboard-operable Chelekom menu. ## Attributes",
-      "story": null
+      "story": "components/chat/action_menu"
     },
     {
       "attributes": [
@@ -2968,7 +2906,148 @@
       "events": [],
       "example": null,
       "purpose": "Announces an agent or room activity update. Use it for typing and response state. ## Attributes",
-      "story": null
+      "story": "components/chat/activity_status"
+    },
+    {
+      "attributes": [
+        {
+          "default": false,
+          "name": "can_respond",
+          "type": ":boolean",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "class",
+          "type": ":any",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "error",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": [],
+          "name": "facts",
+          "type": ":list",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "id",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": true
+        },
+        {
+          "default": "decision",
+          "name": "kind",
+          "type": ":string",
+          "values": [
+            "decision",
+            "result"
+          ],
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "message_id",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "on_response",
+          "type": ":any",
+          "values": null,
+          "doc": "Receives message and option IDs.",
+          "required": false
+        },
+        {
+          "default": [],
+          "name": "options",
+          "type": ":list",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "pending",
+          "type": ":boolean",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "rest",
+          "type": ":global",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "selected",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "target",
+          "type": ":any",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "title",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": true
+        }
+      ],
+      "function": "choice_card",
+      "module": "Jidoka.UI.Chat",
+      "name": "Chat.choice_card",
+      "owner": "Jidoka UI maintainers",
+      "slots": [
+        {
+          "attributes": [],
+          "name": "inner_block",
+          "doc": null,
+          "required": false
+        }
+      ],
+      "status": "alpha",
+      "events": [
+        {
+          "attribute": "on_response",
+          "doc": "Receives message and option IDs."
+        }
+      ],
+      "example": null,
+      "purpose": "A question or read-only summary. Supply {label, value} pairs for facts and {label, id} pairs for options. Only an unanswered decision can send an event. The host authorizes the response and supplies the confirmed selection.",
+      "story": "blocks/chat/choice_card"
     },
     {
       "attributes": [
@@ -3022,7 +3101,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays escaped source code, its language, and a copy control. ## Attributes",
-      "story": null
+      "story": "components/chat/code_sample"
     },
     {
       "attributes": [
@@ -3157,7 +3236,7 @@
       "events": [],
       "example": null,
       "purpose": "Places a growing message field and controls inside a host form. Mark the submit button with `data-chat-send` to enable Enter to send. Shift+Enter inserts a newline. Set enter_to_send to false for applications that use the native textarea keys. Cmd+Enter or Ctrl+Enter always sends.",
-      "story": null
+      "story": "components/chat/composer"
     },
     {
       "attributes": [
@@ -3221,59 +3300,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows the scope and selected sources for the next message. The host checks access before use. ## Attributes",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "dictation",
-          "type": ":map",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "id",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "dictation_controls",
-      "module": "Jidoka.UI.Chat",
-      "name": "Chat.dictation_controls",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "name",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "dictation_icon",
-      "module": "Jidoka.UI.Chat",
-      "name": "Chat.dictation_icon",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "blocks/application/chat_context"
     },
     {
       "attributes": [
@@ -3346,7 +3373,7 @@
       "events": [],
       "example": null,
       "purpose": "Discloses analysis, sources, or agent and tool work beneath a message. ## Attributes",
-      "story": null
+      "story": "components/chat/disclosure"
     },
     {
       "attributes": [
@@ -3392,7 +3419,7 @@
       "events": [],
       "example": null,
       "purpose": "Marks a date or the start of unread messages. ## Attributes",
-      "story": null
+      "story": "components/chat/divider"
     },
     {
       "attributes": [
@@ -3453,29 +3480,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows selected files, images, or mentions and optional remove controls. ## Attributes",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "item",
-          "type": ":map",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "menu_action",
-      "module": "Jidoka.UI.Chat",
-      "name": "Chat.menu_action",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "components/chat/draft_items"
     },
     {
       "attributes": [
@@ -3631,7 +3636,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows an agent, participant, or outgoing message with optional controls and supporting content. ## Attributes",
-      "story": null
+      "story": "components/chat/message"
     },
     {
       "attributes": [
@@ -3746,7 +3751,7 @@
       ],
       "example": null,
       "purpose": "Shows a conversation thread, workspace, or attachment in a modal panel. ## Attributes",
-      "story": null
+      "story": "components/chat/panel"
     },
     {
       "attributes": [
@@ -3837,7 +3842,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows room members and optional room actions in an anchored popover. ## Attributes",
-      "story": null
+      "story": "components/chat/participants"
     },
     {
       "attributes": [
@@ -3935,7 +3940,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows an attachment or a link preview with an optional image. ## Attributes",
-      "story": null
+      "story": "components/chat/preview_card"
     },
     {
       "attributes": [
@@ -3988,7 +3993,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a queued follow-up and provides controls to edit, send, or remove it. ## Attributes",
-      "story": null
+      "story": "components/chat/queue"
     },
     {
       "attributes": [
@@ -4064,7 +4069,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows reaction counts and the current participant's selection. ## Attributes",
-      "story": null
+      "story": "components/chat/reactions"
     },
     {
       "attributes": [
@@ -4108,7 +4113,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays an outgoing message receipt. Place a retry action next to the failed message. ## Attributes",
-      "story": null
+      "story": "components/chat/receipt"
     },
     {
       "attributes": [
@@ -4161,7 +4166,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows recovery actions next to an interrupted response. Render the partial text and original sources in the message. ## Attributes",
-      "story": null
+      "story": "blocks/application/chat_context"
     },
     {
       "attributes": [
@@ -4236,7 +4241,7 @@
       ],
       "example": null,
       "purpose": "Identifies a reply, quoted message, or draft being edited. ## Attributes",
-      "story": null
+      "story": "components/chat/reply_context"
     },
     {
       "attributes": [
@@ -4327,7 +4332,7 @@
       "events": [],
       "example": null,
       "purpose": "Presents an agent result, permission request, or decision with host actions. ## Attributes",
-      "story": null
+      "story": "components/chat/request_card"
     },
     {
       "attributes": [
@@ -4364,61 +4369,7 @@
       "events": [],
       "example": null,
       "purpose": "Adds the design system typography for formatted message content. ## Attributes",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "describedby",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": false
-        },
-        {
-          "default": null,
-          "name": "field",
-          "type": "{:struct, Phoenix.HTML.FormField}",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "id",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "label",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "placeholder",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "rich_field",
-      "module": "Jidoka.UI.Chat",
-      "name": "Chat.rich_field",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "components/chat/rich_content"
     },
     {
       "attributes": [
@@ -4475,7 +4426,7 @@
       "events": [],
       "example": null,
       "purpose": "Places a room header and composer around a scrollable conversation. ## Attributes",
-      "story": null
+      "story": "components/chat/room"
     },
     {
       "attributes": [
@@ -4546,7 +4497,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays the room identity and its controls. Set `title_level` to h1 when the room is the page subject. ## Attributes",
-      "story": null
+      "story": "components/chat/room_header"
     },
     {
       "attributes": [
@@ -4612,37 +4563,7 @@
       "events": [],
       "example": null,
       "purpose": "Lists agent or tool actions with explicit states. ## Attributes",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "groups",
-          "type": ":list",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "id",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "suggestion_list",
-      "module": "Jidoka.UI.Chat",
-      "name": "Chat.suggestion_list",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "components/chat/steps"
     },
     {
       "attributes": [
@@ -4660,7 +4581,7 @@
           "type": ":any",
           "values": null,
           "doc": null,
-          "required": true
+          "required": false
         },
         {
           "default": null,
@@ -4673,6 +4594,30 @@
         {
           "default": null,
           "name": "description",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": "0 replies",
+          "name": "empty_label",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "href",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "patch",
           "type": ":string",
           "values": null,
           "doc": null,
@@ -4703,8 +4648,8 @@
       "status": "stable",
       "events": [],
       "example": null,
-      "purpose": "Opens a thread and displays the number of replies. ## Attributes",
-      "story": null
+      "purpose": "Shows a thread count as a native link, a host action or a static label. ## Attributes",
+      "story": "components/chat/thread_link"
     },
     {
       "attributes": [
@@ -4813,7 +4758,7 @@
       ],
       "example": null,
       "purpose": "Displays a chronological transcript. Use stable IDs on message rows so the viewport can preserve the reading position when the host prepends history. Put a LiveView stream container inside the default slot when needed. To show a new turn after an explicit send, push `\"jidoka:chat:follow\"` with a payload that contains this transcript's `id`.",
-      "story": null
+      "story": "components/chat/transcript"
     },
     {
       "attributes": [
@@ -4874,7 +4819,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups bulk actions. Keep it mounted so changes in the selection can be announced. ## Attributes",
-      "story": null
+      "story": "components/collections/bulk_action_bar"
     },
     {
       "attributes": [
@@ -4936,7 +4881,74 @@
       "events": [],
       "example": null,
       "purpose": "Groups filters and optional clear or submit actions. Wrap it in the host form. ## Attributes",
-      "story": null
+      "story": "components/collections/filter_bar"
+    },
+    {
+      "attributes": [
+        {
+          "default": null,
+          "name": "id",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "on_edit",
+          "type": ":any",
+          "values": null,
+          "doc": "Event with id, or a function from row ID to a JS command.",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "on_next",
+          "type": ":any",
+          "values": null,
+          "doc": "Request the next page.",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "on_previous",
+          "type": ":any",
+          "values": null,
+          "doc": "Request the previous page.",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "page",
+          "type": ":map",
+          "values": null,
+          "doc": null,
+          "required": true
+        }
+      ],
+      "function": "record_page",
+      "module": "Jidoka.UI.Collection",
+      "name": "Collection.record_page",
+      "owner": "Jidoka UI maintainers",
+      "slots": [],
+      "status": "beta",
+      "events": [
+        {
+          "attribute": "on_edit",
+          "doc": "Event with id, or a function from row ID to a JS command."
+        },
+        {
+          "attribute": "on_next",
+          "doc": "Request the next page."
+        },
+        {
+          "attribute": "on_previous",
+          "doc": "Request the previous page."
+        }
+      ],
+      "example": "<.record_page\n  id=\"record-page-story-single-browse\"\n  on_edit=\"edit\"\n  on_next=\"next\"\n  on_previous=\"previous\"\n  page={%{\"label\" => \"Decisions\", \"next\" => true, \"previous\" => false, \"rows\" => [%{\"detail\" => \"Open\", \"id\" => \"first\", \"title\" => \"Select a supplier\"}]}}\n />",
+      "purpose": "Shows a page of records with optional edit and paging controls.",
+      "story": "blocks/application/record_page"
     },
     {
       "attributes": [
@@ -5015,7 +5027,7 @@
       "events": [],
       "example": null,
       "purpose": "Composes controls, results, and bulk actions. The host owns filters and selected record IDs. ## Attributes",
-      "story": null
+      "story": "blocks/application/record_workbench"
     },
     {
       "attributes": [
@@ -5136,7 +5148,7 @@
       ],
       "example": null,
       "purpose": "Reorders a list with move controls and optional pointer drag. The host owns the order. ## Attributes",
-      "story": null
+      "story": "components/collections/reorder_list"
     },
     {
       "attributes": [
@@ -5219,7 +5231,7 @@
       ],
       "example": null,
       "purpose": "Selects a saved view. The host receives the view ID as `view` and applies its filters. ## Attributes",
-      "story": null
+      "story": "blocks/application/record_workbench"
     },
     {
       "attributes": [
@@ -5273,7 +5285,7 @@
       "events": [],
       "example": null,
       "purpose": "Announces the selection count, with an optional count for the current page. ## Attributes",
-      "story": null
+      "story": "components/collections/selection_summary"
     },
     {
       "attributes": [
@@ -5479,7 +5491,7 @@
       ],
       "example": null,
       "purpose": "Opens a searchable list of actions. The LiveView receives the chosen command ID as %{\"value\" => id} on the on_select event. The host decides which commands to offer and run. Enable the optional keyboard shortcut for one palette per page.",
-      "story": null
+      "story": "components/actions/command_palette"
     },
     {
       "attributes": [
@@ -5525,7 +5537,7 @@
       "events": [],
       "example": null,
       "purpose": "Marks content that an agent wrote. Keep it next to the author or the field until a person reviews the content.",
-      "story": null
+      "story": "components/content/ai_label"
     },
     {
       "attributes": [
@@ -5586,7 +5598,7 @@
       "events": [],
       "example": null,
       "purpose": "Lists attached files with an optional link, size or state, and action. ## Attributes",
-      "story": null
+      "story": "components/content/attachments"
     },
     {
       "attributes": [
@@ -5639,7 +5651,7 @@
       "events": [],
       "example": null,
       "purpose": "Links a claim to a source with contextual link text.",
-      "story": null
+      "story": "components/content/citation"
     },
     {
       "attributes": [
@@ -5677,7 +5689,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders escaped code or log text with horizontal scrolling. ## Attributes",
-      "story": null
+      "story": "components/content/code_block"
     },
     {
       "attributes": [
@@ -5792,7 +5804,7 @@
       ],
       "example": null,
       "purpose": "Renders code with line numbers, highlighted lines, an optional diff view, a wrap control, and a copy button.",
-      "story": null
+      "story": "blocks/components/code_view"
     },
     {
       "attributes": [
@@ -5853,7 +5865,7 @@
       "events": [],
       "example": null,
       "purpose": "Places the message field and actions inside a host form. ## Attributes",
-      "story": null
+      "story": "components/content/composer"
     },
     {
       "attributes": [
@@ -5931,7 +5943,7 @@
       "events": [],
       "example": null,
       "purpose": "Copies caller-supplied text or a field's current value and announces the result. ## Attributes",
-      "story": null
+      "story": "components/actions/copy_button"
     },
     {
       "attributes": [
@@ -6033,7 +6045,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders a native file picker or the input for a host LiveView upload. ## Attributes",
-      "story": null
+      "story": "components/forms/file_input"
     },
     {
       "attributes": [
@@ -6070,7 +6082,7 @@
       "events": [],
       "example": null,
       "purpose": "Marks a keyboard key or shortcut. Use one key element per key if needed. ## Attributes",
-      "story": null
+      "story": "components/content/kbd"
     },
     {
       "attributes": [
@@ -6136,7 +6148,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders a timestamp with a UTC fallback. The hook can format it in the viewer's timezone. ## Attributes",
-      "story": null
+      "story": "components/content/local_time"
     },
     {
       "attributes": [
@@ -6209,7 +6221,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays a message with optional citations and attachments. ## Attributes",
-      "story": null
+      "story": "components/content/message"
     },
     {
       "attributes": [
@@ -6282,7 +6294,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows the review state of agent-made content and how the agent made it.",
-      "story": null
+      "story": "components/content/provenance"
     },
     {
       "attributes": [
@@ -6464,7 +6476,7 @@
       ],
       "example": null,
       "purpose": "Selects one or more values from a local list. Pass a list as the value for multiple selections. The host owns the submitted value and option IDs.",
-      "story": null
+      "story": "components/forms/combobox"
     },
     {
       "attributes": [
@@ -6542,7 +6554,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays mutually exclusive choices as connected native radios. ## Attributes",
-      "story": null
+      "story": "components/forms/segmented_control"
     },
     {
       "attributes": [
@@ -6633,7 +6645,7 @@
       ],
       "example": null,
       "purpose": "Renders an on/off setting that can submit a form value. ## Attributes",
-      "story": null
+      "story": "components/forms/switch"
     },
     {
       "attributes": [
@@ -6700,7 +6712,7 @@
       "events": [],
       "example": null,
       "purpose": "Lists form errors with optional links that move the user to each field. ## Attributes",
-      "story": null
+      "story": "components/forms/validation_summary"
     },
     {
       "attributes": [
@@ -6746,7 +6758,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays initials. Set a label when adjacent text does not name the user. ## Attributes",
-      "story": null
+      "story": "components/content/avatar"
     },
     {
       "attributes": [
@@ -6802,7 +6814,7 @@
       "events": [],
       "example": null,
       "purpose": "Lists the people or agents represented by a group of avatars. ## Attributes",
-      "story": null
+      "story": "components/activity/avatar_group"
     },
     {
       "attributes": [
@@ -6845,7 +6857,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders named values as a definition list. ## Attributes",
-      "story": null
+      "story": "components/collections/facts"
     },
     {
       "attributes": [
@@ -6934,7 +6946,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays a summary metric, optionally linked to its source view. Global attributes apply to the anchor when the metric is linked. Use the compact presentation to put the value beside its label.",
-      "story": null
+      "story": "components/collections/metric"
     },
     {
       "attributes": [
@@ -6979,7 +6991,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups metrics in one surface with thin dividers and responsive columns. ## Attributes",
-      "story": null
+      "story": "components/collections/metric_group"
     },
     {
       "attributes": [
@@ -7034,7 +7046,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays a record title, metadata, and optional trailing controls inside a row or table cell. ## Attributes",
-      "story": null
+      "story": "components/collections/record_identity"
     },
     {
       "attributes": [
@@ -7071,7 +7083,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups record rows. Put the stream ID and update attribute on this wrapper. ## Attributes",
-      "story": null
+      "story": "components/collections/record_list"
     },
     {
       "attributes": [
@@ -7126,7 +7138,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays a record title, metadata, and actions. ## Attributes",
-      "story": null
+      "story": "components/collections/record_row"
     },
     {
       "attributes": [
@@ -7297,7 +7309,7 @@
       ],
       "example": null,
       "purpose": "Selects a single calendar date. The host assigns the selected Date and displayed month after receiving calendar events. The input submits an ISO date or an empty string.",
-      "story": null
+      "story": "components/forms/date_picker"
     },
     {
       "attributes": [
@@ -7413,45 +7425,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a tool, its capabilities, and the actions the host makes available. ## Attributes",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "actions",
-          "type": ":list",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "comments",
-          "type": ":list",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "id",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "comments",
-      "module": "Jidoka.UI.Discussion",
-      "name": "Discussion.comments",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "components/directory/tool_card"
     },
     {
       "attributes": [
@@ -7529,7 +7503,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders comments in reading order, with nested replies. Supply maps with `id`, `author`, and `body`, plus optional `at` and `replies` fields. IDs must be unique in each thread. The actions slot receives the comment map.",
-      "story": null
+      "story": "components/discussion/thread"
     },
     {
       "attributes": [
@@ -7891,7 +7865,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows how fresh a fact is: verified, stale, unknown, or incomplete. Each state has its own shape and word.",
-      "story": null
+      "story": "components/review/release_review"
     },
     {
       "attributes": [
@@ -8146,7 +8120,7 @@
       ],
       "example": null,
       "purpose": "Shows an inline notice or a dismissible flash message. ## Attributes",
-      "story": null
+      "story": "components/feedback/alert"
     },
     {
       "attributes": [
@@ -8309,7 +8283,7 @@
       "events": [],
       "example": null,
       "purpose": "Explains why a collection is empty and gives a next step.",
-      "story": null
+      "story": "components/feedback/empty_state"
     },
     {
       "attributes": [
@@ -8347,7 +8321,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a compact busy indicator with a visible label. ## Attributes",
-      "story": null
+      "story": "components/feedback/inline_loading"
     },
     {
       "attributes": [
@@ -8441,7 +8415,7 @@
       ],
       "example": null,
       "purpose": "Loads more items in a list or stream. `direction=\"newer\"` sits at the top of a stream and states how many new items wait, so the view does not jump.",
-      "story": null
+      "story": "blocks/components/load_newer"
     },
     {
       "attributes": [
@@ -8511,7 +8485,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows measured or indeterminate task progress. ## Attributes",
-      "story": null
+      "story": "components/feedback/progress"
     },
     {
       "attributes": [
@@ -8574,7 +8548,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a placeholder shape. Put aria-busy on the loading region and keep its accessible name. ## Attributes",
-      "story": null
+      "story": "components/feedback/skeleton"
     },
     {
       "attributes": [
@@ -8630,7 +8604,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows an explicit operational state with a label and a color cue. ## Attributes",
-      "story": null
+      "story": "components/feedback/status_indicator"
     },
     {
       "attributes": [
@@ -8741,7 +8715,7 @@
       "events": [],
       "example": null,
       "purpose": "Holds toasts. Toasts stack up to `limit`, pause on hover and focus, and close after `duration` ms. Use `urgency=\"assertive\"` only for errors that block work. Each `<:toast>` can have one action button.",
-      "story": null
+      "story": "blocks/components/toast_actions"
     },
     {
       "attributes": [
@@ -8821,7 +8795,7 @@
       "events": [],
       "example": null,
       "purpose": "Keeps feedback in the work area during loading, empty, error, and ready states. ## Attributes",
-      "story": null
+      "story": "components/feedback/workspace_state"
     },
     {
       "attributes": [
@@ -8867,7 +8841,7 @@
       "events": [],
       "example": null,
       "purpose": "Clears a text field by ID and returns focus to it. A change event still reaches the host form. ## Attributes",
-      "story": null
+      "story": "components/forms/clear_button"
     },
     {
       "attributes": [
@@ -9001,7 +8975,7 @@
       "events": [],
       "example": null,
       "purpose": "Posts two ISO dates as name[start] and name[end]. Validate their order in the host. ## Attributes",
-      "story": null
+      "story": "components/forms/date_range"
     },
     {
       "attributes": [
@@ -9046,7 +9020,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups form fields that share a label. ## Attributes",
-      "story": null
+      "story": "components/forms/field_group"
     },
     {
       "attributes": [
@@ -9225,7 +9199,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders a field from explicit values or a Phoenix form field. ## Attributes",
-      "story": null
+      "story": "components/forms/input"
     },
     {
       "attributes": [
@@ -9274,7 +9248,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups a single labeled control with extra text or actions. The caller names the control. ## Attributes",
-      "story": null
+      "story": "components/forms/clear_button"
     },
     {
       "attributes": [
@@ -9399,7 +9373,7 @@
       "events": [],
       "example": null,
       "purpose": "Selects a language in a native field. Supply BCP 47 tags and translated option labels. ## Attributes",
-      "story": null
+      "story": "components/forms/locale_select"
     },
     {
       "attributes": [
@@ -9485,7 +9459,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a password field with a local reveal control. The host receives the usual form value. ## Attributes",
-      "story": null
+      "story": "components/forms/password_input"
     },
     {
       "attributes": [
@@ -9600,7 +9574,7 @@
       ],
       "example": null,
       "purpose": "Renders a file tree.",
-      "story": null
+      "story": "blocks/components/file_tree"
     },
     {
       "attributes": [
@@ -9690,59 +9664,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders one icon. An icon without a `label` is decorative and hidden from assistive technology. Give a `label` when the icon is the only content.",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "id",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "result",
-          "type": ":map",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "probe_feedback",
-      "module": "Jidoka.UI.Inference",
-      "name": "Inference.probe_feedback",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "status",
-          "type": ":atom",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "readiness",
-      "module": "Jidoka.UI.Inference",
-      "name": "Inference.readiness",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "blocks/components/input_adornments"
     },
     {
       "attributes": [
@@ -9845,7 +9767,7 @@
           "name": "on_scan",
           "type": ":any",
           "values": null,
-          "doc": "Event sent by Scan sources. It has no values.",
+          "doc": "Scan event with no values. Pass nil to hide Scan.",
           "required": true
         },
         {
@@ -9913,11 +9835,27 @@
           "required": true
         },
         {
+          "default": false,
+          "name": "summarize_match",
+          "type": ":boolean",
+          "values": null,
+          "doc": "Combine matching saved and effective settings.",
+          "required": false
+        },
+        {
           "default": null,
           "name": "target",
           "type": ":any",
           "values": null,
           "doc": null,
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "test_disabled",
+          "type": ":boolean",
+          "values": null,
+          "doc": "The host does not permit a test.",
           "required": false
         },
         {
@@ -9961,14 +9899,14 @@
         },
         {
           "attribute": "on_scan",
-          "doc": "Event sent by Scan sources. It has no values."
+          "doc": "Scan event with no values. Pass nil to hide Scan."
         },
         {
           "attribute": "on_submit",
           "doc": "Form submit event. It sends the form params."
         }
       ],
-      "example": "<.selector\n  id=\"inference-selector-story-single-choose-source\"\n  sources={[%{id: \"api:openai\", label: \"OpenAI\", status: :ready, kind: :api, detail: \"Credentials are configured. Requests go to OpenAI.\", models: [%{id: \"gpt-5.4-mini\", label: \"GPT-5.4 mini\", efforts: [{\"Low\", \"low\"}, {\"Medium\", \"medium\"}, {\"High\", \"high\"}]}, %{id: \"gpt-5.4\", label: \"GPT-5.4\", efforts: [{\"Low\", \"low\"}, {\"Medium\", \"medium\"}, {\"High\", \"high\"}]}]}, %{id: \"api:google\", label: \"Google Gemini\", status: :unavailable, kind: :api, detail: \"Set the API credentials in this app's configuration.\"}, %{id: \"local:ollama\", label: \"Ollama\", status: :ready, kind: :local, detail: \"The local server lists two models.\", models: [%{id: \"qwen3:8b\", label: \"Qwen3 8B\"}, %{id: \"gemma3:4b\", label: \"Gemma 3 4B\"}]}, %{id: \"local:lmstudio\", label: \"LM Studio\", status: :unavailable, kind: :local, detail: \"Start the local server and load a model.\"}, %{id: \"harness:codex\", label: \"Codex CLI\", status: :unverified, kind: :harness, detail: \"The CLI and ACP adapter are installed. Test to check access.\", allow_custom_model?: true, allow_default_model?: true}, %{id: \"harness:claude\", label: \"Claude Code\", status: :ready, kind: :harness, detail: \"Runs use the installed CLI and ACP adapter.\", models: [%{id: \"sonnet\", label: \"Sonnet\"}, %{id: \"opus\", label: \"Opus\"}], allow_custom_model?: true, allow_default_model?: true}, %{id: \"local:shared\", label: \"Shared inference server for evaluation and regression checks\", status: :ready, kind: :local, models: [%{id: \"evaluation/model-with-a-long-release-identifier\", label: \"Evaluation model\"}]}]}\n  form={Phoenix.Component.to_form(%{}, as: :inference_choice)}\n  on_change=\"change\"\n  on_submit=\"submit\"\n  on_scan=\"scan\"\n  search_sources\n  on_clear=\"clear\"\n />",
+      "example": "<.selector\n  id=\"inference-selector-story-single-choose-source\"\n  sources={[%{id: \"api:openai\", label: \"OpenAI\", status: :ready, kind: :api, detail: \"Credentials are configured. Requests go to OpenAI.\", models: [%{id: \"gpt-5.4-mini\", label: \"GPT-5.4 mini\", efforts: [{\"Low\", \"low\"}, {\"Medium\", \"medium\"}, {\"High\", \"high\"}]}, %{id: \"gpt-5.4\", label: \"GPT-5.4\", efforts: [{\"Low\", \"low\"}, {\"Medium\", \"medium\"}, {\"High\", \"high\"}]}]}, %{id: \"api:google\", label: \"Google Gemini\", status: :unavailable, kind: :api, detail: \"Set the API credentials in this app's configuration.\"}, %{id: \"local:ollama\", label: \"Ollama\", status: :ready, kind: :local, detail: \"The local server lists two models.\", models: [%{id: \"qwen3:8b\", label: \"Qwen3 8B\"}, %{id: \"gemma3:4b\", label: \"Gemma 3 4B\"}]}, %{id: \"local:lmstudio\", label: \"LM Studio\", status: :unavailable, kind: :local, detail: \"Start the local server and load a model.\"}, %{id: \"harness:codex\", label: \"Codex CLI\", status: :unverified, kind: :harness, detail: \"The CLI and ACP adapter are installed. Test to check access.\", allow_custom_model?: true, allow_default_model?: true}, %{id: \"harness:claude\", label: \"Claude Code\", status: :ready, kind: :harness, detail: \"Runs use the installed CLI and ACP adapter.\", models: [%{id: \"sonnet\", label: \"Sonnet\"}, %{id: \"opus\", label: \"Opus\"}], allow_custom_model?: true, allow_default_model?: true}, %{id: \"local:shared\", label: \"Shared inference server for evaluation and regression checks\", status: :ready, kind: :local, models: [%{id: \"evaluation/model-with-a-long-release-identifier\", label: \"Evaluation model\"}]}]}\n  form={Phoenix.Component.to_form(%{}, as: :inference_choice)}\n  on_change=\"change\"\n  on_submit=\"submit\"\n  on_scan=\"scan\"\n  on_clear=\"clear\"\n  search_sources\n />",
       "purpose": "Shows discovery, a draft selection, test feedback, and the saved selection.",
       "story": "blocks/application/inference_selector"
     },
@@ -10007,7 +9945,7 @@
       "events": [],
       "example": null,
       "purpose": "Makes its content respond to its own width, not to the viewport.",
-      "story": null
+      "story": "components/review/release_review"
     },
     {
       "attributes": [
@@ -10072,7 +10010,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders a page title with optional back navigation, description, metadata, and actions. ## Attributes",
-      "story": null
+      "story": "components/layout/page_header"
     },
     {
       "attributes": [
@@ -10151,7 +10089,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups related content. Use the inline surface for sections separated by page spacing. ## Attributes",
-      "story": null
+      "story": "components/layout/panel"
     },
     {
       "attributes": [
@@ -10223,7 +10161,7 @@
       "events": [],
       "example": null,
       "purpose": "Wraps an application page with a header and optional footer. ## Attributes",
-      "story": null
+      "story": "components/layout/shell"
     },
     {
       "attributes": [
@@ -10274,7 +10212,7 @@
       "events": [],
       "example": null,
       "purpose": "Places a secondary rail next to the main work area. ## Attributes",
-      "story": null
+      "story": "components/layout/split"
     },
     {
       "attributes": [
@@ -10311,7 +10249,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups related filters or actions and lets them wrap. ## Attributes",
-      "story": null
+      "story": "components/layout/toolbar"
     },
     {
       "attributes": [
@@ -10360,7 +10298,7 @@
       "events": [],
       "example": null,
       "purpose": "Places navigation and an optional secondary rail around a work area. The navigation slot is hidden at narrow widths. Give users a second way to reach the same routes, such as a drawer in the shell header.",
-      "story": null
+      "story": "components/layout/workspace"
     },
     {
       "attributes": [
@@ -10416,7 +10354,7 @@
       "events": [],
       "example": null,
       "purpose": "Puts a short announcement above the main site content. ## Attributes",
-      "story": null
+      "story": "components/marketing/announcement"
     },
     {
       "attributes": [
@@ -10517,7 +10455,7 @@
       "events": [],
       "example": null,
       "purpose": "Links to articles, guides, or release notes. The host supplies URLs and editorial content. ## Attributes",
-      "story": null
+      "story": "components/marketing/article_grid"
     },
     {
       "attributes": [
@@ -10594,45 +10532,7 @@
       "events": [],
       "example": null,
       "purpose": "Introduces an article with a title, summary, author, and publication date. ## Attributes",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "author",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": false
-        },
-        {
-          "default": null,
-          "name": "date_label",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": false
-        },
-        {
-          "default": null,
-          "name": "published_on",
-          "type": "{:struct, Date}",
-          "values": null,
-          "doc": null,
-          "required": false
-        }
-      ],
-      "function": "article_identity",
-      "module": "Jidoka.UI.Marketing",
-      "name": "Marketing.article_identity",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "components/marketing/article_header"
     },
     {
       "attributes": [
@@ -10721,7 +10621,7 @@
       "events": [],
       "example": null,
       "purpose": "Links to the previous article, the next article, or both. ## Attributes",
-      "story": null
+      "story": "components/marketing/article_navigation"
     },
     {
       "attributes": [
@@ -10774,7 +10674,7 @@
       "events": [],
       "example": null,
       "purpose": "Highlights a single next step. Pass links, buttons, or a short form. ## Attributes",
-      "story": null
+      "story": "components/marketing/call_to_action"
     },
     {
       "attributes": [
@@ -10846,7 +10746,7 @@
       "events": [],
       "example": null,
       "purpose": "Compares options in an accessible table. Pass one cell per column in each row. ## Attributes",
-      "story": null
+      "story": "components/marketing/comparison"
     },
     {
       "attributes": [
@@ -10961,7 +10861,7 @@
       ],
       "example": null,
       "purpose": "Collects a name, email address, and message. Supply a POST action or LiveView submit event and a Phoenix form with the fields `name`, `email`, and `message`. The host validates and delivers the message. Set `success_message` after the host accepts it. Return field errors on the form.",
-      "story": null
+      "story": "components/marketing/contact_forms"
     },
     {
       "attributes": [
@@ -11043,7 +10943,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows scheduled sessions in the order supplied. Each time includes its zone. ## Attributes",
-      "story": null
+      "story": "components/marketing/event_schedule"
     },
     {
       "attributes": [
@@ -11127,7 +11027,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders answers as native disclosures, an accordion, or a grid. Supply a unique `accordion_id` for accordion mode. ## Attributes",
-      "story": null
+      "story": "components/marketing/faq"
     },
     {
       "attributes": [
@@ -11196,7 +11096,7 @@
       "events": [],
       "example": null,
       "purpose": "Lists features with optional symbols, body copy, and links. ## Attributes",
-      "story": null
+      "story": "components/marketing/feature_grid"
     },
     {
       "attributes": [
@@ -11266,7 +11166,7 @@
       "events": [],
       "example": null,
       "purpose": "Places copy and media next to each other. Reading order stays the same on narrow screens. ## Attributes",
-      "story": null
+      "story": "components/marketing/feature_split"
     },
     {
       "attributes": [
@@ -11337,7 +11237,7 @@
       "events": [],
       "example": null,
       "purpose": "Introduces a page with one main heading and optional product media. ## Attributes",
-      "story": null
+      "story": "components/marketing/hero"
     },
     {
       "attributes": [
@@ -11398,7 +11298,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows named partners or integrations. A logo image is optional. ## Attributes",
-      "story": null
+      "story": "components/marketing/logo_cloud"
     },
     {
       "attributes": [
@@ -11443,7 +11343,7 @@
       "events": [],
       "example": null,
       "purpose": "Frames a screenshot, video, or live preview, with an optional caption. ## Attributes",
-      "story": null
+      "story": "components/marketing/media_frame"
     },
     {
       "attributes": [
@@ -11534,7 +11434,7 @@
       "events": [],
       "example": null,
       "purpose": "Lists people with a role, an image or initials, and optional details. ## Attributes",
-      "story": null
+      "story": "components/marketing/people"
     },
     {
       "attributes": [
@@ -11625,7 +11525,7 @@
       "events": [],
       "example": null,
       "purpose": "Lays out pricing plans. Use the slot content for plan details and actions. ## Attributes",
-      "story": null
+      "story": "components/marketing/pricing"
     },
     {
       "attributes": [
@@ -11662,7 +11562,7 @@
       "events": [],
       "example": null,
       "purpose": "Sets readable widths, type, and spacing for rich text. ## Attributes",
-      "story": null
+      "story": "components/marketing/prose"
     },
     {
       "attributes": [
@@ -11729,7 +11629,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a public error or maintenance message with a next action and optional illustration. ## Attributes",
-      "story": null
+      "story": "components/marketing/recovery"
     },
     {
       "attributes": [
@@ -11808,7 +11708,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays release entries in the supplied order. Entry content can include lists and links. ## Attributes",
-      "story": null
+      "story": "components/marketing/release_notes"
     },
     {
       "attributes": [
@@ -11883,37 +11783,7 @@
       "events": [],
       "example": null,
       "purpose": "Sets a section's width and surface. Provide a heading or an accessible name. ## Attributes",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "description",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": false
-        },
-        {
-          "default": null,
-          "name": "title",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": false
-        }
-      ],
-      "function": "section_heading",
-      "module": "Jidoka.UI.Marketing",
-      "name": "Marketing.section_heading",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "components/marketing/section"
     },
     {
       "attributes": [
@@ -12027,7 +11897,7 @@
       ],
       "example": null,
       "purpose": "Renders an email signup. The host supplies a POST action or a LiveView submit event. ## Attributes",
-      "story": null
+      "story": "components/marketing/signup"
     },
     {
       "attributes": [
@@ -12141,7 +12011,7 @@
       ],
       "example": null,
       "purpose": "Puts the signup form in a host section, such as a hero or a footer. ## Attributes",
-      "story": null
+      "story": "components/marketing/contact_forms"
     },
     {
       "attributes": [
@@ -12207,7 +12077,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders site identity, groups of footer links, and optional legal content. ## Attributes",
-      "story": null
+      "story": "components/marketing/site_footer"
     },
     {
       "attributes": [
@@ -12329,37 +12199,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders the brand, site links, and an optional action. Narrow layouts use a native disclosure. ## Attributes",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "items",
-          "type": ":list",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "label",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "site_links",
-      "module": "Jidoka.UI.Marketing",
-      "name": "Marketing.site_links",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "stable",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "components/marketing/site_header"
     },
     {
       "attributes": [
@@ -12418,7 +12258,7 @@
       "events": [],
       "example": null,
       "purpose": "Highlights one feature or resource with a static accent treatment. ## Attributes",
-      "story": null
+      "story": "components/marketing/spotlight_card"
     },
     {
       "attributes": [
@@ -12474,7 +12314,7 @@
       "events": [],
       "example": null,
       "purpose": "Uses a description list to pair each measure with its value. ## Attributes",
-      "story": null
+      "story": "components/marketing/stats"
     },
     {
       "attributes": [
@@ -12543,7 +12383,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a quote and its attribution. ## Attributes",
-      "story": null
+      "story": "components/marketing/testimonial"
     },
     {
       "attributes": [
@@ -12629,7 +12469,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows more information or actions with a native keyboard-operable summary. ## Attributes",
-      "story": null
+      "story": "components/navigation/disclosure"
     },
     {
       "attributes": [
@@ -12712,7 +12552,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders a navigation link with an optional button appearance. ## Attributes",
-      "story": null
+      "story": "components/navigation/link"
     },
     {
       "attributes": [
@@ -12770,7 +12610,7 @@
       "events": [],
       "example": null,
       "purpose": "Names a navigation group. Use a distinct label for each group on a page. ## Attributes",
-      "story": null
+      "story": "components/navigation/nav"
     },
     {
       "attributes": [
@@ -12869,7 +12709,7 @@
       ],
       "example": null,
       "purpose": "Paginates a host collection using links or a LiveView event with a page number. ## Attributes",
-      "story": null
+      "story": "components/navigation/pagination"
     },
     {
       "attributes": [
@@ -12956,7 +12796,7 @@
       "events": [],
       "example": null,
       "purpose": "Opens a named, anchored panel. The browser keeps it open during LiveView updates. ## Attributes",
-      "story": null
+      "story": "components/navigation/popover"
     },
     {
       "attributes": [
@@ -13028,7 +12868,7 @@
       "events": [],
       "example": null,
       "purpose": "Links to sections on the same page. The hook marks the current section as the reader scrolls. ## Attributes",
-      "story": null
+      "story": "components/navigation/section_nav"
     },
     {
       "attributes": [
@@ -13126,7 +12966,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders grouped sidebar links. Provide items in display order and group related items together. ## Attributes",
-      "story": null
+      "story": "components/navigation/sidebar"
     },
     {
       "attributes": [
@@ -13226,7 +13066,7 @@
       ],
       "example": null,
       "purpose": "Renders tabs with counters, horizontal overflow, and optional lazy panels.",
-      "story": null
+      "story": "blocks/components/tabs_overflow"
     },
     {
       "attributes": [
@@ -13404,57 +13244,6 @@
       "example": "<.eval_results\n  id=\"eval-results-story-single-default\"\n  cases={[%{id: \"c1\", name: \"Dates match the changelog\", state: \"pass\", score: \"1.00\"}, %{id: \"c2\", name: \"Cites every source\", state: \"regressed\", score: \"0.40\", trace_href: \"#trace-c2\"}, %{id: \"c3\", name: \"No internal names\", state: \"pass\", score: \"1.00\"}, %{id: \"c4\", name: \"Version format\", state: \"fail\", score: \"0.00\", trace_href: \"#trace-c4\"}, %{id: \"c5\", name: \"Tone check\", state: \"flaky\", score: \"0.70\", trace_href: \"#trace-c5\"}, %{id: \"c6\", name: \"Length limit\", state: \"pass\", score: \"1.00\"}]}\n  suite=\"Release notes, 6 cases\"\n  baseline_rate={0.83}\n  on_show=\"show_cases\"\n />",
       "purpose": "O5. Shows evaluation results: the pass rate, the change from the baseline, regressions, and a link to the trace of each failed case.",
       "story": "blocks/agentic/operations/eval_results"
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "level",
-          "type": ":integer",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "on_restart",
-          "type": ":string",
-          "values": null,
-          "doc": null,
-          "required": false
-        },
-        {
-          "default": null,
-          "name": "process",
-          "type": ":map",
-          "values": null,
-          "doc": null,
-          "required": true
-        },
-        {
-          "default": null,
-          "name": "states",
-          "type": ":map",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "health_node",
-      "module": "Jidoka.UI.Operations",
-      "name": "Operations.health_node",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "beta",
-      "events": [
-        {
-          "attribute": "on_restart",
-          "doc": null
-        }
-      ],
-      "example": null,
-      "purpose": null,
-      "story": null
     },
     {
       "attributes": [
@@ -13759,6 +13548,14 @@
         },
         {
           "default": null,
+          "name": "item_id",
+          "type": ":string",
+          "values": null,
+          "doc": "The record ID that `on_confirm` receives as `item_id`. Defaults to `target`.",
+          "required": false
+        },
+        {
+          "default": null,
           "name": "on_confirm",
           "type": ":string",
           "values": null,
@@ -13814,8 +13611,8 @@
         }
       ],
       "example": null,
-      "purpose": "Asks the user to type the target name before a destructive action. The browser blocks the submit until the text matches. `on_confirm` receives `item_id` and `confirmation`.",
-      "story": null
+      "purpose": "Asks the user to type the target name before a destructive action. `on_confirm` receives `item_id` and `confirmation`.",
+      "story": "blocks/components/dialog_sheet"
     },
     {
       "attributes": [
@@ -13918,7 +13715,7 @@
       ],
       "example": null,
       "purpose": "Renders a modal dialog in one of four sizes. Put actions in `<:footer>`. A button with `data-close` closes the dialog.",
-      "story": null
+      "story": "blocks/components/dialog_sheet"
     },
     {
       "attributes": [
@@ -14015,7 +13812,7 @@
       ],
       "example": null,
       "purpose": "Renders a full-height side sheet for an inspector. It is a modal dialog that slides from the inline end. Keep the page behind it visible.",
-      "story": null
+      "story": "components/keyboard_gaps"
     },
     {
       "attributes": [
@@ -14079,7 +13876,7 @@
       "events": [],
       "example": null,
       "purpose": "Lists the keyboard shortcuts. Pressing `?` outside a text field opens it. Each `<:group>` holds `<:shortcut keys={[\"Ctrl\", \"K\"]}>` rows.",
-      "story": null
+      "story": "blocks/components/shortcut_help"
     },
     {
       "attributes": [
@@ -14413,7 +14210,7 @@
           "doc": "Event for Discard. Sent with `%{\"id\" => id}`."
         }
       ],
-      "example": "<.draft_review\n  id=\"draft-review-story-single-edited\"\n  title=\"Reply to the release thread\"\n  destination=\"#release on the team chat\"\n  original=\"Release rc-12 is ready.\"\n  draft=\"Release rc-12 is ready. Signatures pass with key B.\"\n  agent=\"Notes writer\"\n  on_change=\"edit_draft\"\n  on_approve=\"approve_draft\"\n  on_discard=\"discard_draft\"\n />",
+      "example": "<.draft_review\n  id=\"draft-review-story-single-edited\"\n  title=\"Reply to the release thread\"\n  destination=\"#release on the team chat\"\n  original=\"Release rc-12 is ready.\"\n  on_change=\"edit_draft\"\n  draft=\"Release rc-12 is ready. Signatures pass with key B.\"\n  agent=\"Notes writer\"\n  on_approve=\"approve_draft\"\n  on_discard=\"discard_draft\"\n />",
       "purpose": "The agent drafts and the person edits, then approves. The draft is an editable field. A changed draft says \"Edited by you\" so the agent and the audit log can tell.",
       "story": "blocks/agentic/oversight/draft_review"
     },
@@ -14907,6 +14704,65 @@
       "attributes": [
         {
           "default": null,
+          "name": "fields",
+          "type": ":list",
+          "values": null,
+          "doc": null,
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "id",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "label",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": true
+        },
+        {
+          "default": "record",
+          "name": "name",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "on_submit",
+          "type": ":any",
+          "values": null,
+          "doc": "Submit the fields under the form name.",
+          "required": false
+        }
+      ],
+      "function": "field_form",
+      "module": "Jidoka.UI.RecordEditor",
+      "name": "RecordEditor.field_form",
+      "owner": "Jidoka UI maintainers",
+      "slots": [],
+      "status": "beta",
+      "events": [
+        {
+          "attribute": "on_submit",
+          "doc": "Submit the fields under the form name."
+        }
+      ],
+      "example": "<.field_form\n  id=\"field-form-story-single-create\"\n  label=\"New decision\"\n  fields={[%{\"key\" => \"title\", \"label\" => \"Title\", \"required\" => true, \"type\" => \"text\", \"value\" => \"\"}]}\n  on_submit=\"create\"\n />",
+      "purpose": "Renders host-defined text, enum and date fields with inline errors.",
+      "story": "blocks/application/field_form"
+    },
+    {
+      "attributes": [
+        {
+          "default": null,
           "name": "class",
           "type": ":any",
           "values": null,
@@ -15008,7 +14864,7 @@
       ],
       "example": null,
       "purpose": "Shows a host-owned editable value. The host handles the edit, submit, and cancel events. ## Attributes",
-      "story": null
+      "story": "components/forms/inline_edit"
     },
     {
       "attributes": [
@@ -15202,7 +15058,7 @@
       "events": [],
       "example": null,
       "purpose": "Groups review actions and explains why an action is pending or disabled. ## Attributes",
-      "story": null
+      "story": "components/review/action_bar"
     },
     {
       "attributes": [
@@ -15376,7 +15232,7 @@
           "doc": "Event pushed when the dialog opens or closes, with `%{\"open\" => boolean}`. The host sets `open`."
         }
       ],
-      "example": "<.approval_panel\n  id=\"approval-panel-story-single-ready\"\n  action={%{id: \"publish-checklist\", target: \"Release checklist\", revision: 3, effect: \"Publish one checklist to the release desk.\", permission: \"release.publish\"}}\n  title=\"Release approval\"\n  on_open_change=\"dialog\"\n  dialog_title=\"Publish checklist?\"\n  on_confirm=\"approve\"\n>\n  <:evidence><p>The checklist includes two verified artifacts.</p></:evidence>\n</.approval_panel>",
+      "example": "<.approval_panel\n  id=\"approval-panel-story-single-ready\"\n  action={%{id: \"publish-checklist\", target: \"Release checklist\", revision: 3, effect: \"Publish one checklist to the release desk.\", permission: \"release.publish\"}}\n  title=\"Release approval\"\n  on_open_change=\"dialog\"\n  on_confirm=\"approve\"\n  dialog_title=\"Publish checklist?\"\n>\n  <:evidence><p>The checklist includes two verified artifacts.</p></:evidence>\n</.approval_panel>",
       "purpose": "Shows evidence, the action scope, and a confirmation for one reviewed revision.",
       "story": "blocks/application/approval_panel"
     },
@@ -15459,7 +15315,7 @@
       "events": [],
       "example": null,
       "purpose": "Inspects a host-supplied artifact. Pass `name` and optional `type`, `size`, `href`, `text`, `revision`, `description`, and `comparison`. Supply only a link the current viewer can use. The host loads the file and grants access.",
-      "story": null
+      "story": "components/review/release_review"
     },
     {
       "attributes": [
@@ -15585,7 +15441,7 @@
       ],
       "example": null,
       "purpose": "Requests an explicit decision with Chelekom focus trapping. Put a cancel control with `data-close` before the confirm control so Cancel receives focus. For a controlled dialog, handle the optional event with an `open` boolean.",
-      "story": null
+      "story": "components/review/confirmation_dialog"
     },
     {
       "attributes": [
@@ -15623,7 +15479,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows an escaped read-only text diff that the host supplies. ## Attributes",
-      "story": null
+      "story": "components/review/release_review"
     },
     {
       "attributes": [
@@ -15691,7 +15547,7 @@
       "events": [],
       "example": null,
       "purpose": "Displays evidence and optional links. Use a work plane when inspection is the main task. ## Attributes",
-      "story": null
+      "story": "components/review/evidence_panel"
     },
     {
       "attributes": [
@@ -15785,7 +15641,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows the exact scope of a proposed action before approval. ## Attributes",
-      "story": null
+      "story": "components/review/permission_scope"
     },
     {
       "attributes": [
@@ -15831,7 +15687,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a revision description and an optional read-only comparison. ## Attributes",
-      "story": null
+      "story": "components/review/release_review"
     },
     {
       "attributes": [
@@ -15911,7 +15767,7 @@
       "events": [],
       "example": null,
       "purpose": "Summarizes a run with a host-supplied state, identifier, and start time. ## Attributes",
-      "story": null
+      "story": "components/review/release_review"
     },
     {
       "attributes": [
@@ -15972,7 +15828,7 @@
       "events": [],
       "example": null,
       "purpose": "Shows a tool call in a record list. Pass the status, time, and optional duration. ## Attributes",
-      "story": null
+      "story": "components/review/release_review"
     },
     {
       "attributes": [
@@ -16739,28 +16595,6 @@
       "attributes": [
         {
           "default": null,
-          "name": "nodes",
-          "type": ":list",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "tree_nodes",
-      "module": "Jidoka.UI.Run",
-      "name": "Run.tree_nodes",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "beta",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
           "name": "class",
           "type": ":any",
           "values": null,
@@ -16951,7 +16785,7 @@
       ],
       "example": null,
       "purpose": "Shows a source tree beside an inspector. On narrow layouts, the same details appear in a drawer. Pass tree nodes with `label` and `value` and supply the selected source with `id`, `label`, and optional `kind` and `path`.",
-      "story": null
+      "story": "blocks/application/source_browser"
     },
     {
       "attributes": [
@@ -17017,8 +16851,8 @@
         }
       ],
       "example": null,
-      "purpose": "Lets users show and hide table columns. The form sends `on_change` with `columns`, the list of visible keys. Pass the hidden keys to `data_table`.",
-      "story": null
+      "purpose": "Lets users show and hide table columns. The form sends `on_change` with `columns`, the list of visible keys. Pass the hidden keys to `data_table`. Use `hidden_columns/2` to turn the params into the hidden keys.",
+      "story": "blocks/components/data_table_tools"
     },
     {
       "attributes": [
@@ -17222,7 +17056,7 @@
         {
           "attributes": [],
           "name": "expansion",
-          "doc": "Detail content for an expanded row. Receives `{dom_id, record}`.",
+          "doc": "Detail content for an expanded row. Receives `{dom_id, record}`. Needs `row_id` and a list of rows, not a stream.",
           "required": false
         },
         {
@@ -17251,7 +17085,7 @@
       ],
       "example": null,
       "purpose": "Renders a table from rows and column slots. The host handles table events.",
-      "story": null
+      "story": "blocks/components/data_table_tools"
     },
     {
       "attributes": [
@@ -17325,7 +17159,7 @@
       ],
       "example": null,
       "purpose": "Shows an inline menu of row actions. Each `<:item>` sends `on_select` with the row `id` and the item `value`. Name the row in `label`.",
-      "story": null
+      "story": "blocks/components/data_table_tools"
     },
     {
       "attributes": [
@@ -17395,7 +17229,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders a select-row or select-visible checkbox. The host sets its state. ## Attributes",
-      "story": null
+      "story": "components/collections/selection_checkbox"
     },
     {
       "attributes": [
@@ -17485,7 +17319,7 @@
       ],
       "example": null,
       "purpose": "Renders a column heading with a host-owned sort command. ## Attributes",
-      "story": null
+      "story": "components/collections/sort_header"
     },
     {
       "attributes": [
@@ -17554,7 +17388,101 @@
       "events": [],
       "example": null,
       "purpose": "Styles a table and lets it scroll in a narrow container.",
-      "story": null
+      "story": "components/collections/table"
+    },
+    {
+      "attributes": [
+        {
+          "default": null,
+          "name": "class",
+          "type": ":any",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "draft",
+          "type": ":map",
+          "values": null,
+          "doc": null,
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "error",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "id",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "on_change",
+          "type": ":any",
+          "values": null,
+          "doc": "Preview the theme fields.",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "on_save",
+          "type": ":any",
+          "values": null,
+          "doc": "Revalidate and store the theme fields.",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "rest",
+          "type": ":global",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "target",
+          "type": ":any",
+          "values": null,
+          "doc": null,
+          "required": false
+        }
+      ],
+      "function": "editor",
+      "module": "Jidoka.UI.Theme",
+      "name": "Theme.editor",
+      "owner": "Jidoka UI maintainers",
+      "slots": [
+        {
+          "attributes": [],
+          "name": "actions",
+          "doc": null,
+          "required": false
+        }
+      ],
+      "status": "alpha",
+      "events": [
+        {
+          "attribute": "on_change",
+          "doc": "Preview the theme fields."
+        },
+        {
+          "attribute": "on_save",
+          "doc": "Revalidate and store the theme fields."
+        }
+      ],
+      "example": null,
+      "purpose": "Shows a copy of a preset with editable light and dark colors. The host owns the draft, last valid preview and saved value. Pass the submitted fields to edit/2.",
+      "story": "blocks/application/appearance_editor"
     },
     {
       "attributes": [
@@ -17644,7 +17572,7 @@
       "events": [],
       "example": null,
       "purpose": "Renders the three color modes as native radios. The host applies the selected mode. ## Attributes",
-      "story": null
+      "story": "components/layout/mode_switch"
     },
     {
       "attributes": [
@@ -17654,6 +17582,14 @@
           "type": ":any",
           "values": null,
           "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "custom",
+          "type": ":map",
+          "values": null,
+          "doc": "A validated custom theme. Invalid data falls back to palette.",
           "required": false
         },
         {
@@ -17722,7 +17658,7 @@
       "events": [],
       "example": null,
       "purpose": "Applies independent appearance settings. System mode follows the browser. ## Attributes",
-      "story": null
+      "story": "components/layout/theme_scope"
     },
     {
       "attributes": [
@@ -17925,29 +17861,7 @@
       ],
       "example": null,
       "purpose": "Renders the file picker and queue for a Phoenix LiveView upload. Place it inside the host's upload form. Cancel sends the entry ref and the configured upload name. Set `drop?` to false for a compact picker.",
-      "story": null
-    },
-    {
-      "attributes": [
-        {
-          "default": null,
-          "name": "action",
-          "type": ":map",
-          "values": null,
-          "doc": null,
-          "required": true
-        }
-      ],
-      "function": "action_text",
-      "module": "Jidoka.UI.Workspace",
-      "name": "Workspace.action_text",
-      "owner": "Jidoka UI maintainers",
-      "slots": [],
-      "status": "beta",
-      "events": [],
-      "example": null,
-      "purpose": null,
-      "story": null
+      "story": "blocks/shared/upload_queue"
     },
     {
       "attributes": [

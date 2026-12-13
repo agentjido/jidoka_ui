@@ -53,7 +53,8 @@ defmodule Jidoka.UI.Inference do
   attr(:show_heading, :boolean, default: true, doc: "Show the heading inside the selector.")
   attr(:inventory_loaded, :boolean, default: true, doc: "The first scan returned an inventory.")
   attr(:save_disabled, :boolean, default: false, doc: "The host cannot accept a save.")
-  attr(:on_scan, :any, required: true, doc: "Event sent by Scan sources. It has no values.")
+  attr(:test_disabled, :boolean, default: false, doc: "The host does not permit a test.")
+  attr(:on_scan, :any, required: true, doc: "Scan event with no values. Pass nil to hide Scan.")
   attr(:on_change, :any, required: true, doc: "Form change event. It sends the form params.")
   attr(:on_submit, :any, required: true, doc: "Form submit event. It sends the form params.")
   attr(:on_clear, :any, default: nil, doc: "Event sent by Clear selection. It has no values.")
@@ -70,6 +71,12 @@ defmodule Jidoka.UI.Inference do
   attr(:error, :string, default: nil)
   attr(:saved, :map, default: nil)
   attr(:effective, :map, default: nil)
+
+  attr(:summarize_match, :boolean,
+    default: false,
+    doc: "Combine matching saved and effective settings."
+  )
+
   attr(:test_result, :map, default: nil)
   attr(:class, :any, default: nil)
   attr(:rest, :global)
@@ -111,6 +118,9 @@ defmodule Jidoka.UI.Inference do
         saved_source: saved_source,
         saved_warning: saved_warning,
         effective_source: effective_source,
+        combined:
+          assigns.summarize_match and is_nil(saved_warning) and
+            same_choice?(assigns.saved, assigns.effective),
         valid?: match?({:ok, _}, selection),
         dirty?: saved_warning != nil || !saved?(selection, assigns.saved),
         selection_message: selection_message(selection)
@@ -129,12 +139,14 @@ defmodule Jidoka.UI.Inference do
             </p>
           </div>
           <Button.button
+            :if={@on_scan}
             id={@id <> "-scan"}
             variant="secondary"
-            phx-click={@on_scan}
+            phx-click={is_nil(@busy) && @on_scan}
             phx-target={@target}
-            disabled={@busy != nil}
-            loading={@busy == :scan}
+            aria-disabled={@busy == :scan && "true"}
+            aria-describedby={@id <> "-scan-status"}
+            disabled={@busy not in [nil, :scan]}
           >
             {if @busy == :scan, do: "Scanning…", else: "Scan sources"}
           </Button.button>
@@ -260,7 +272,7 @@ defmodule Jidoka.UI.Inference do
                 name="intent"
                 value="test"
                 variant="secondary"
-                disabled={!@valid? || @busy != nil}
+                disabled={@test_disabled || !@valid? || @busy != nil}
                 loading={@busy == :test}
               >
                 {if @busy == :test, do: "Testing…", else: "Test source"}
@@ -283,9 +295,9 @@ defmodule Jidoka.UI.Inference do
 
         <.probe_feedback :if={@test_result} id={@id <> "-test-result"} result={@test_result} />
 
-        <div :if={@saved} class="jidoka-inference__saved">
+        <div :if={@saved} id={@combined && @id <> "-effective"} class="jidoka-inference__saved">
           <div>
-            <strong>Saved source</strong>
+            <strong>{if @combined, do: "Saved and effective source", else: "Saved source"}</strong>
             <p>
               {(@saved_source && @saved_source.label) || @saved[:source_label] || @saved.source_id}
               <span aria-hidden="true">·</span>
@@ -307,7 +319,7 @@ defmodule Jidoka.UI.Inference do
           </Button.button>
         </div>
 
-        <div :if={@effective} id={@id <> "-effective"} class="jidoka-inference__saved">
+        <div :if={@effective && !@combined} id={@id <> "-effective"} class="jidoka-inference__saved">
           <div>
             <strong>Effective source</strong>
             <p>
@@ -508,6 +520,14 @@ defmodule Jidoka.UI.Inference do
 
   defp selectable?(%{status: status}), do: status in [:ready, :unverified]
   defp selectable?(_), do: false
+
+  defp same_choice?(%{source_id: id} = saved, %{source_id: id} = effective) when is_binary(id) do
+    saved[:model_id] == effective[:model_id] and
+      saved[:reasoning_effort] == effective[:reasoning_effort] and
+      (is_nil(effective[:source_label]) or effective[:source_label] == saved[:source_label])
+  end
+
+  defp same_choice?(_, _), do: false
 
   defp saved?({:ok, selection}, %{source_id: id} = saved) do
     selection == %{

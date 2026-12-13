@@ -2,6 +2,138 @@ defmodule Jidoka.UI.Theme do
   @moduledoc "Color mode, palette, and density for a scoped part of an application."
   use Phoenix.Component
 
+  alias Jidoka.UI.Theme.Palette
+
+  @palettes Jidoka.UI.Tokens.Stylesheet.palettes()
+
+  @doc "Returns preset names in display order."
+  def palettes, do: @palettes
+
+  @doc "Validates a version 1 custom theme map or JSON document, including both modes."
+  defdelegate validate(document), to: Palette
+
+  @doc "Lists the editable color roles."
+  defdelegate roles(), to: Palette
+
+  @doc "Returns editable preset colors for a mode."
+  defdelegate colors(base, mode), to: Palette
+
+  @doc "Returns scoped CSS declarations for a validated host stylesheet."
+  def declarations(document) do
+    with {:ok, doc} <- validate(document), do: {:ok, Palette.declarations(doc)}
+  end
+
+  @doc """
+  Applies the editor's `theme` fields to a draft. Changing base starts a new copy.
+  Returns the draft even when a color needs correction. Use validate/1 before saving.
+  """
+  def edit(%{"base" => previous}, %{"base" => base, "id" => id} = params)
+      when base in @palettes and is_binary(id) and byte_size(id) <= 48 do
+    doc = %{"version" => 1, "base" => base, "id" => id}
+
+    Enum.reduce_while(~w(light dark), {:ok, doc}, fn mode, {:ok, doc} ->
+      preset = colors(base, mode)
+      fields = if previous == base, do: params[mode], else: %{}
+
+      if is_map(fields) and
+           Enum.all?(Map.take(fields, roles()), fn {_, v} ->
+             is_binary(v) and byte_size(v) <= 7 and Regex.match?(~r/\A#[a-fA-F0-9]{6}\z/, v)
+           end) do
+        overrides =
+          fields
+          |> Map.take(roles())
+          |> Map.reject(fn {k, v} ->
+            String.downcase(v) == String.downcase(preset[k])
+          end)
+
+        {:cont, {:ok, Map.put(doc, mode, overrides)}}
+      else
+        {:halt, {:error, "Check the colors for #{mode} mode."}}
+      end
+    end)
+  end
+
+  def edit(_, _), do: {:error, "Choose a preset and enter a name of up to 48 characters."}
+
+  @doc """
+  Shows a copy of a preset with editable light and dark colors. The host owns the
+  draft, last valid preview and saved value. Pass the submitted fields to edit/2.
+  """
+  attr(:id, :string, required: true)
+  attr(:draft, :map, required: true)
+  attr(:on_change, :any, required: true, doc: "Preview the theme fields.")
+  attr(:on_save, :any, required: true, doc: "Revalidate and store the theme fields.")
+  attr(:error, :string, default: nil)
+  attr(:target, :any, default: nil)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+  slot(:actions)
+
+  def editor(assigns) do
+    assigns =
+      assign(assigns,
+        presets: Enum.map(@palettes, &{String.capitalize(String.replace(&1, "-", " ")), &1}),
+        labels: [
+          {"accent", "Accent"},
+          {"accent-hover", "Hover"},
+          {"on-accent", "Button text"},
+          {"accent-ink", "Link text"},
+          {"focus", "Focus ring"}
+        ]
+      )
+
+    ~H"""
+    <form
+      id={@id}
+      phx-change={@on_change}
+      phx-submit={@on_save}
+      phx-target={@target}
+      class={["jidoka-theme-editor jidoka-stack", @class]}
+      {@rest}
+    >
+      <div class="jidoka-theme-editor__fields">
+        <Jidoka.UI.Field.input
+          type="select"
+          id={@id <> "-base"}
+          label="Base palette"
+          name="theme[base]"
+          value={@draft["base"]}
+          options={@presets}
+          description="Changing the preset resets both color sets."
+        />
+        <Jidoka.UI.Field.input
+          id={@id <> "-name"}
+          label="Theme ID"
+          name="theme[id]"
+          value={@draft["id"]}
+          maxlength={48}
+          required
+          description="Use lowercase letters, digits and hyphens."
+        />
+      </div>
+      <fieldset :for={mode <- ~w(light dark)}>
+        <legend>{String.capitalize(mode)} mode</legend>
+        <div class="jidoka-theme-editor__fields">
+          <label :for={{key, label} <- @labels} for={"#{@id}-#{mode}-#{key}"}>
+            {label}
+            <input
+              id={"#{@id}-#{mode}-#{key}"}
+              type="color"
+              name={"theme[#{mode}][#{key}]"}
+              value={@draft[mode][key] || colors(@draft["base"], mode)[key]}
+            />
+          </label>
+        </div>
+      </fieldset>
+      <p :if={@error} id={@id <> "-error"} role="alert" class="jidoka-field__errors">{@error}</p>
+      <div class="jidoka-actions">
+        <Jidoka.UI.Button.button type="submit" variant="primary" disabled={@error != nil}>Save theme</Jidoka.UI.Button.button>
+        {render_slot(@actions)}
+      </div>
+    </form>
+    """
+  end
+
   @doc "Renders the three color modes as native radios. The host applies the selected mode."
   attr(:id, :string, required: true)
   attr(:name, :string, default: "mode")
@@ -31,8 +163,13 @@ defmodule Jidoka.UI.Theme do
   attr(:mode, :string, values: ~w(system light dark), default: "system")
 
   attr(:palette, :string,
-    values: ~w(standard ocean forest amethyst ember rosewood plum high-contrast colorblind),
+    values: @palettes,
     default: "standard"
+  )
+
+  attr(:custom, :map,
+    default: nil,
+    doc: "A validated custom theme. Invalid data falls back to palette."
   )
 
   attr(:density, :string, values: ~w(default compact), default: "default")
@@ -41,8 +178,11 @@ defmodule Jidoka.UI.Theme do
   slot(:inner_block, required: true)
 
   def scope(assigns) do
+    assigns = scope_settings(assigns)
+
     ~H"""
     <div
+      data-jidoka-custom={@custom_id}
       class={["jidoka-ui", "jidoka-theme", @class]}
       data-jidoka-theme={@mode}
       data-jidoka-palette={@palette}
@@ -52,5 +192,19 @@ defmodule Jidoka.UI.Theme do
       {render_slot(@inner_block)}
     </div>
     """
+  end
+
+  defp scope_settings(assigns) do
+    default = if assigns.palette in @palettes, do: assigns.palette, else: "standard"
+
+    case assigns.custom && validate(assigns.custom) do
+      {:ok, doc} ->
+        css = Palette.declarations(doc)
+        rest = Map.update(assigns.rest, :style, css, fn style -> [style || "", ";", css] end)
+        assign(assigns, palette: doc["base"], custom_id: doc["id"], rest: rest)
+
+      _ ->
+        assign(assigns, palette: default, custom_id: nil)
+    end
   end
 end

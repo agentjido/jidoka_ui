@@ -81,6 +81,7 @@ defmodule JidokaUIStorybook.InferenceStory do
             id="inference-secondary"
             form_name="secondary_inference"
             title="Secondary inference"
+            show_heading={false}
           />
         </:panel>
         <:panel value="limits">

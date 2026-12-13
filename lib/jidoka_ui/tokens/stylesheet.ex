@@ -9,7 +9,13 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
 
   alias Jidoka.UI.Tokens.Color
 
-  @palettes ~w(standard ocean forest amethyst ember rosewood plum high-contrast colorblind)
+  @external_resource Path.expand("../../../priv/tokens/source.json", __DIR__)
+  @palettes @external_resource |> File.read!() |> Jason.decode!() |> Map.fetch!("palettes")
+  unless @palettes == Enum.uniq(@palettes) and "standard" in @palettes and
+           Enum.all?(@palettes, &Regex.match?(~r/\A[a-z]+(?:-[a-z]+)*\z/, &1)) do
+    raise ArgumentError, "Expected unique palette names including standard"
+  end
+
   @surface_palettes ~w(standard colorblind)
 
   @doc "The palette names, in Theme scope order."

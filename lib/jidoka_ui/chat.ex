@@ -387,26 +387,46 @@ defmodule Jidoka.UI.Chat do
     """
   end
 
-  @doc "Opens a thread and displays the number of replies."
+  @doc "Shows a thread count as a native link, a host action or a static label."
   attr(:count, :integer, required: true)
   attr(:description, :string, default: nil)
-  attr(:click, :any, required: true)
+  attr(:click, :any, default: nil)
+  attr(:patch, :string, default: nil)
+  attr(:href, :string, default: nil)
+  attr(:empty_label, :string, default: "0 replies")
   attr(:value, :string, default: nil)
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
   def thread_link(assigns) do
+    text =
+      case assigns.count do
+        0 -> assigns.empty_label
+        1 -> "1 reply"
+        count -> "#{count} replies"
+      end
+
+    assigns = assign(assigns, text: text, classes: ["jidoka-chat-thread-link", assigns.class])
+
     ~H"""
-    <Button.button
-      variant="quiet"
-      class={["jidoka-chat-thread-link", @class]}
-      phx-click={@click}
-      phx-value-id={@value}
-      {@rest}
-    >
-      {if @count == 1, do: "1 reply", else: "#{@count} replies"}
-      <small :if={@description}>· {@description}</small>
-    </Button.button>
+    <%= cond do %>
+      <% @patch || @href -> %>
+        <Navigation.link patch={@patch} href={@href} variant="quiet" class={@classes} {@rest}>
+          {@text}<small :if={@description}> · {@description}</small>
+        </Navigation.link>
+      <% @click -> %>
+        <Button.button
+          variant="quiet"
+          class={@classes}
+          phx-click={@click}
+          phx-value-id={@value}
+          {@rest}
+        >
+          {@text}<small :if={@description}> · {@description}</small>
+        </Button.button>
+      <% true -> %>
+        <span class={@classes} {@rest}>{@text}<small :if={@description}> · {@description}</small></span>
+    <% end %>
     """
   end
 
@@ -604,6 +624,82 @@ defmodule Jidoka.UI.Chat do
       <div :if={@actions != []} class="jidoka-chat-actions">{render_slot(@actions)}</div>
       <div :if={@feedback != []} role="status">{render_slot(@feedback)}</div>
     </Card.card>
+    """
+  end
+
+  @doc """
+  A question or read-only summary. Supply {label, value} pairs for facts and
+  {label, id} pairs for options. Only an unanswered decision can send an event.
+  The host authorizes the response and supplies the confirmed selection.
+  """
+  attr(:id, :string, required: true)
+  attr(:title, :string, required: true)
+  attr(:message_id, :string, required: true)
+  attr(:kind, :string, values: ~w(decision result), default: "decision")
+  attr(:facts, :list, default: [])
+  attr(:options, :list, default: [])
+  attr(:can_respond, :boolean, default: false)
+  attr(:on_response, :any, default: nil, doc: "Receives message and option IDs.")
+  attr(:target, :any, default: nil)
+  attr(:selected, :string, default: nil)
+  attr(:pending, :boolean, default: false)
+  attr(:error, :string, default: nil)
+  attr(:class, :any, default: nil)
+  attr(:rest, :global)
+  slot(:inner_block)
+
+  def choice_card(assigns) do
+    status =
+      cond do
+        assigns.kind == "result" -> nil
+        assigns.selected -> "Answered"
+        assigns.pending -> "Sending"
+        true -> "Decision"
+      end
+
+    open = assigns.kind == "decision" and is_nil(assigns.selected)
+    assigns = assign(assigns, status: status, open: open)
+
+    ~H"""
+    <.request_card
+      id={@id}
+      class={@class}
+      title={@title}
+      kind={@kind}
+      status={@status}
+      tone={if @open, do: "info", else: "neutral"}
+      phx-hook="JidokaChatChoice"
+      aria-busy={to_string(@pending)}
+      {@rest}
+    >
+      {render_slot(@inner_block)}
+      <Data.facts :if={@facts != []} data-request-facts>
+        <:item :for={{label, value} <- @facts} label={label}>{value}</:item>
+      </Data.facts>
+      <:actions :if={@open && @can_respond && @on_response && @options != []}>
+        <div role="group" aria-label="Reply options" class="jidoka-chat-actions">
+          <Button.button
+            :for={{label, id} <- @options}
+            variant="secondary"
+            disabled={@pending}
+            phx-click={@on_response}
+            phx-target={@target}
+            phx-value-message={@message_id}
+            phx-value-option={id}
+          >
+            {label}
+          </Button.button>
+        </div>
+      </:actions>
+      <:feedback :if={@selected || @error || @pending}>
+        <span :if={@selected} id={@id <> "-selected"} class="jidoka-chat-selected" tabindex="-1">
+          <Feedback.status_indicator state="complete" label="Selected" />
+          <strong>{@selected}</strong>
+        </span>
+        <span :if={@pending && !@selected}>Sending reply…</span>
+        <span :if={@error && !@selected} class="jidoka-field__errors">{@error}</span>
+      </:feedback>
+    </.request_card>
     """
   end
 

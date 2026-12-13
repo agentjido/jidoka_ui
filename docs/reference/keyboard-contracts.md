@@ -1,7 +1,7 @@
 ---
 title: Keyboard contracts
 status: current
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-12
 evidence: priv/static/jidoka_ui/hooks.js, priv/static/jidoka_ui/chelekom/*.js, priv/static/jidoka_ui/components.js, priv/static/jidoka_ui/chat.js
 ---
 
@@ -361,6 +361,19 @@ hook `Otp`. Roving `tabindex`.
 | ↓ / ↑ in suggestions | Next or previous suggestion. Wraps. |
 | Enter or Tab in suggestions | Inserts the suggestion. |
 | Escape in suggestions | Closes the suggestions. |
+
+## Chat choices and inference
+
+See [Choice card](../../storybook/stories/blocks/chat/choice_card.story.exs),
+[Conversations](../../storybook/stories/blocks/chat/conversations.story.exs)
+and [Inference](../../storybook/stories/templates/inference.story.exs).
+
+| Key | Result |
+| --- | --- |
+| Enter on a choice | The host gets one response. After failure, `JidokaChatChoice` restores the button. After success, it focuses the confirmed label in the same card. Keep focus elsewhere if the user moved it. |
+| Escape in a thread | The panel closes and focus returns to the opener. |
+| Enter on Scan sources | Focus stays on the scan action during the request and on failure. Tab moves to the next enabled control. |
+| Enter during input method composition | The rich composer leaves the event to the input method. It does not select a suggestion or submit. |
 
 ## Command palette
 

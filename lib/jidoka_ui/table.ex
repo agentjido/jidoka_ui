@@ -357,6 +357,7 @@ defmodule Jidoka.UI.Table do
         phx-click={@on_select}
         phx-value-id={@row_id}
         phx-value-value={item.value}
+        {%{value: item.value}}
       >
         {render_slot(item)}
       </Jidoka.UI.Chelekom.Menu.menu_item>

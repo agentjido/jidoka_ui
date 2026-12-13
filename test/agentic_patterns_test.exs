@@ -54,6 +54,7 @@ defmodule Jidoka.UI.AgenticPatternsTest do
         """)
 
       assert html =~ "What A may do"
+      assert [_] = tags(html, [~s(role="region"), ~s(tabindex="0"), ~s(aria-label="Tools for A")])
       assert html =~ ~s(data-access="admin">Admin)
       assert html =~ "3 of 10 USD each day"
       assert html =~ "5 minutes"
@@ -77,6 +78,14 @@ defmodule Jidoka.UI.AgenticPatternsTest do
         """)
 
       assert html =~ "1 change from version 7"
+
+      assert [_] =
+               tags(html, [
+                 ~s(role="region"),
+                 ~s(tabindex="0"),
+                 ~s(aria-label="1 change from version 7")
+               ])
+
       assert html =~ "Save as version 8"
       assert [_] = tags(html, [~s(value="m2"), "selected"])
       assert [_] = tags(html, [~s(type="checkbox"), ~s(value="a"), "checked"])
@@ -214,6 +223,7 @@ defmodule Jidoka.UI.AgenticPatternsTest do
 
       assert html =~ "50%"
       assert html =~ "Down 25 points from the baseline"
+      assert [_] = tags(html, [~s(role="region"), ~s(tabindex="0"), ~s(aria-label="Cases in S")])
       refute html =~ ">One<"
       assert html =~ ~s(href="#t2")
       assert [_] = tags(html, [~s(aria-pressed="true"), ~s(phx-value-show="failing")])

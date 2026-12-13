@@ -75,6 +75,7 @@ defmodule Jidoka.UI.Badge do
         aria-label={@remove_label || "Remove #{@text}"}
         phx-click={@on_remove}
         phx-value-value={@value}
+        value={@value}
       >
         <Jidoka.UI.Icon.icon name="close" size="12" />
       </button>
