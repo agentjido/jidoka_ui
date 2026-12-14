@@ -2,6 +2,45 @@ defmodule JidokaUIStorybook.LibraryTest do
   use ExUnit.Case, async: true
   alias JidokaUIStorybook.{ComponentRegistry, Library, Recipe}
 
+  test "the overview compares one palette in both modes and keeps controls in sync" do
+    alias JidokaUIStorybook.OverviewStory, as: Story
+    {:ok, socket} = Story.mount(%{}, %{"theme" => :paper}, %Phoenix.LiveView.Socket{})
+    html = fn s -> Story.render(s.assigns) |> Phoenix.LiveViewTest.rendered_to_string() end
+    page = html.(socket)
+    assert length(Regex.scan(~r/data-jidoka-palette="paper"/, page)) == 2
+
+    for mode <- ~w(light dark) do
+      assert page =~ ~s(data-jidoka-theme="#{mode}")
+      assert page =~ ~s(id="alias-#{mode}")
+    end
+
+    ids = Regex.scan(~r/\sid="([^"]+)"/, page) |> Enum.map(&List.last/1)
+    assert ids == Enum.uniq(ids)
+    assert page =~ "Already in use"
+    assert length(Regex.scan(~r/aria-pressed="true"/, page)) == 2
+    assert length(Regex.scan(~r/aria-pressed="false"/, page)) == 4
+    {:noreply, ready} = Story.handle_event("filter", %{"status" => "Ready"}, socket)
+    assert html.(ready) =~ "Atlas"
+    refute html.(ready) =~ "C02"
+    {:noreply, all} = Story.handle_event("select-visible", %{}, ready)
+    assert html.(all) =~ "Clear visible"
+    assert html.(all) =~ "3 selected"
+    {:noreply, cleared} = Story.handle_event("select-visible", %{}, all)
+    assert cleared.assigns.selected == ["C02"]
+
+    {:noreply, edited} =
+      Story.handle_event(
+        "change",
+        %{"alias" => "river", "mode" => "Manual", "search" => "Atlas"},
+        ready
+      )
+
+    refute html.(edited) =~ "Already in use"
+    refute html.(edited) =~ "Grove"
+    {:noreply, reset} = Story.handle_event("reset", %{}, edited)
+    assert html.(reset) == page
+  end
+
   test "the size container fills its track in the centered sample grid" do
     css = File.read!(Path.expand("../priv/static/preview/library.css", __DIR__))
     assert css =~ ~r/\.library-sample > \.jidoka-container \{\s*justify-self: stretch;/

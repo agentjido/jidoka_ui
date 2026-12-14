@@ -5,8 +5,12 @@ defmodule Jidoka.UI.Theme do
   alias Jidoka.UI.Theme.Palette
 
   @palettes Jidoka.UI.Tokens.Stylesheet.palettes()
+  @default_palette hd(@palettes)
 
-  @doc "Returns preset names in display order."
+  @doc "Returns the preset used by an unconfigured scope."
+  def default_palette, do: @default_palette
+
+  @doc "Returns preset names in display order, with the default first."
   def palettes, do: @palettes
 
   @doc "Validates a version 1 custom theme map or JSON document, including both modes."
@@ -164,7 +168,7 @@ defmodule Jidoka.UI.Theme do
 
   attr(:palette, :string,
     values: @palettes,
-    default: "standard"
+    default: @default_palette
   )
 
   attr(:custom, :map,
@@ -195,7 +199,7 @@ defmodule Jidoka.UI.Theme do
   end
 
   defp scope_settings(assigns) do
-    default = if assigns.palette in @palettes, do: assigns.palette, else: "standard"
+    default = if assigns.palette in @palettes, do: assigns.palette, else: @default_palette
 
     case assigns.custom && validate(assigns.custom) do
       {:ok, doc} ->

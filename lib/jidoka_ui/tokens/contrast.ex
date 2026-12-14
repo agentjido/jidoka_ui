@@ -29,6 +29,8 @@ defmodule Jidoka.UI.Tokens.Contrast do
         {:text, "--jidoka-on-header", "--jidoka-header"},
         {:text, "--jidoka-on-header-muted", "--jidoka-header"},
         {:text, "--jidoka-text", "--jidoka-hover-surface"},
+        {:text, "--jidoka-text", "--jidoka-selected-surface"},
+        {:text, "--jidoka-muted", "--jidoka-selected-surface"},
         {:text, "--jidoka-accent-ink", "--jidoka-selected-surface"}
       ] ++
       for(

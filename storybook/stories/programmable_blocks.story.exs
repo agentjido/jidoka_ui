@@ -30,7 +30,8 @@ defmodule JidokaUIStorybook.ProgrammableBlocksStory do
     {:ok,
      socket
      |> assign(
-       appearance: Appearance.initial(to_string(session["theme"] || "standard")),
+       appearance:
+         Appearance.initial(to_string(session["theme"] || Jidoka.UI.Theme.default_palette())),
        heex: @heex,
        document: Jason.encode!(doc, pretty: true),
        json: @candidate,

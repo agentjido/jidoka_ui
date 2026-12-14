@@ -7,12 +7,53 @@ defmodule Jidoka.UI.ThemeTest do
 
   test "every shipped palette has a unique name and a complete contrast report" do
     names = Source.load()["palettes"]
-    assert length(names) == 9
+
+    assert names ==
+             ~w(mineral slate paper standard ocean forest amethyst ember rosewood plum high-contrast colorblind)
+
     assert names == Enum.uniq(names)
     assert names == Stylesheet.palettes()
     assert length(Contrast.check()) == 2 * length(names) * length(Contrast.pairs())
     broken = update_in(Stylesheet.tokens(), ["plum"], &Map.delete(&1, "--jidoka-focus"))
     assert_raise ArgumentError, ~r/plum.*focus/, fn -> Contrast.check(broken) end
+  end
+
+  test "the default scope and unconfigured CSS use Mineral, with Standard still available" do
+    assigns = %{}
+
+    html =
+      rendered_to_string(~H"""
+      <Theme.scope>Automatic</Theme.scope>
+      <Theme.scope palette="standard">Original</Theme.scope>
+      """)
+
+    assert html =~ ~s(data-jidoka-palette="mineral")
+    assert html =~ ~s(data-jidoka-palette="standard")
+    assert Theme.colors("standard", "light")["accent"] == "#0856af"
+    assert Theme.colors("mineral", "light")["accent"] == "#285f53"
+    assert Theme.colors("mineral", "dark")["accent"] == "#91d3b8"
+
+    css = File.read!(Source.paths().css)
+    [base | _] = Stylesheet.rules(css)
+    {selector, declarations} = base
+    assert Stylesheet.classify(selector) == :base
+    tokens = Map.new(Stylesheet.declarations(declarations))
+    assert tokens["--jidoka-accent"] == "light-dark(#285f53, #91d3b8)"
+    assert tokens["--jidoka-control-height"] == "1.875rem"
+    assert tokens["--jidoka-radius"] == "0.375rem"
+    assert tokens["--jidoka-row-height"] == "2.125rem"
+  end
+
+  test "each generated CSS palette matches the exported color values in both modes" do
+    css = Stylesheet.tokens()
+    exported = Source.paths().json |> File.read!() |> Jason.decode!()
+
+    for {palette, modes} <- exported["palettes"],
+        {mode, values} <- modes,
+        {name, expected} <- values do
+      actual = Stylesheet.resolve(css, palette, name, String.to_existing_atom(mode))
+      assert Jidoka.UI.Tokens.Color.to_hex(actual) == expected, "#{palette} #{mode} #{name}"
+    end
   end
 
   @studio %{

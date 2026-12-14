@@ -44,16 +44,21 @@ Color mode, palette, and density are independent. Use
 
 - Use `system`, `light`, or `dark` for color mode. System mode follows the
   browser preference. The stylesheet uses native CSS color schemes.
-- Use `standard`, `ocean`, `forest`, `amethyst`, `ember`, `rosewood`, or `plum` for the
-  palette. Standard uses charcoal surfaces in dark mode and a blue accent.
-  The other palettes change the neutral hue, accent color, and focus color.
+- Mineral is the default. Slate has blue accents. Paper has warm surfaces.
+  The original presets remain available as `standard`, `ocean`, `forest`,
+  `amethyst`, `ember`, `rosewood`, and `plum`.
+- Use regular 13px type for controls and names. Use 12px for field labels
+  and status text. Use 14px for paragraphs and section headings. Use weight
+  500 for key actions and headings. Use a shape and a word for status.
+  Reserve filled badges for urgent states.
 - Use `high-contrast` or `colorblind` as accessibility palettes. High contrast
   gives 7:1 text, 3:1 edges, and 3px focus rings in both modes. Colorblind
   keeps the standard surfaces and changes success to blue and danger to
   orange. Let the user select these palettes in the host settings.
 - Use `default` or `compact` for density. Compact reduces padding and the
-  height of controls and table rows. Table rows are 2.5rem by default and
-  2rem in compact density. Set `density` on a table to `compact`,
+  height of controls and table rows. The default control height is 1.875rem.
+  Compact controls use 1.75rem. Default rows use 2.125rem. Compact rows use
+  2rem. Content can increase the row height. Set `density` on a table to `compact`,
   `default`, or `relaxed` (3rem) to override the theme.
 - Use semantic tokens to add a brand variation. Set overrides on the theme
   wrapper or in a host stylesheet loaded after Jidoka UI. Put dialog roots

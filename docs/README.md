@@ -18,8 +18,8 @@
   connect a picker to app discovery, test requests, and settings storage.
 - [Static prototype guide](guides/static-prototype.md) shows how to start a
   clickable app mockup with HTML, Jidoka UI's CSS, and browser JavaScript.
-- [Storybook catalog guide](guides/storybook-catalog.md) lists the catalog
-  sections and explains where to put each story.
+- [Storybook catalog guide](guides/storybook-catalog.md) covers the Mineral overview,
+  the two libraries and the theme matrix.
 
 ## Reference
 

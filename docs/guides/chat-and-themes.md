@@ -1,7 +1,7 @@
 ---
 title: Add a theme and a conversation
 status: unreleased
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-13
 ---
 
 # Add a theme and a conversation
@@ -22,7 +22,9 @@ name, purpose or event. Select **Open story** for the complete example.
 
 ## Choose a theme
 
-A preset needs only its name. The package default is Standard.
+A preset needs only its name. The default is Mineral. Use `Theme.default_palette/0`
+to get its name. Slate and Paper share the same controls. Use `palette="standard"`
+to keep the previous blue colors. See the [upgrade notes](../reference/migration-log.md#mineral-defaults).
 Mode and density are independent. System mode follows the browser.
 
 ~~~heex
@@ -48,7 +50,7 @@ alias Jidoka.UI.Theme
 Assign the result to `@studio` and use
 `<Jidoka.UI.Theme.scope palette="plum" custom={@studio}>…</Jidoka.UI.Theme.scope>`.
 An invalid custom value falls back to the specified preset. A missing or
-invalid preset falls back to Standard. Each scope sets its own values.
+invalid preset falls back to Mineral. Each scope sets its own values.
 
 - Supply both mode objects. Each inherits omitted colors from the base.
   Editable roles are `accent`, `accent-hover`, `on-accent`, `accent-ink`

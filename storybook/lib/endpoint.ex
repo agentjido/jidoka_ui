@@ -13,20 +13,20 @@ defmodule JidokaUIStorybook.Endpoint do
   plug Plug.RequestId
   plug Plug.Session, @session_options
   plug :redirect_legacy_theme
-  plug :redirect_query_to_blocks
+  plug :redirect_query_to_overview
   plug JidokaUIStorybook.Router
 
-  defp redirect_query_to_blocks(
+  defp redirect_query_to_overview(
          %{path_info: ["storybook"], method: method, query_string: query} = conn,
          _opts
        )
        when method in ["GET", "HEAD"] and query != "" do
     conn
-    |> JidokaUIStorybook.StoryRedirect.call("/storybook/block_library")
+    |> JidokaUIStorybook.StoryRedirect.call("/storybook/overview")
     |> halt()
   end
 
-  defp redirect_query_to_blocks(conn, _opts), do: conn
+  defp redirect_query_to_overview(conn, _opts), do: conn
 
   defp redirect_legacy_theme(%{path_info: ["storybook" | _], method: method} = conn, _opts)
        when method in ["GET", "HEAD"] do
@@ -34,7 +34,7 @@ defmodule JidokaUIStorybook.Endpoint do
 
     case conn.query_params["theme"] do
       mode when mode in ["light", "dark", "system"] ->
-        query = Map.put(conn.query_params, "theme", "standard")
+        query = Map.put(conn.query_params, "theme", Jidoka.UI.Theme.default_palette())
 
         query =
           case conn.path_info do

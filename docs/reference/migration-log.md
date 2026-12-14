@@ -13,6 +13,25 @@ entry before they update.
 
 ## Unreleased
 
+### Mineral defaults
+
+- An unconfigured scope now uses Mineral. To keep the old colors, set
+  `palette="standard"` on `Theme.scope` or `data-jidoka-palette="standard"`
+  on the wrapper. Existing named presets retain their color values. Use
+  `Theme.default_palette/0` for the default and `Theme.palettes/0` for the list.
+- Mineral, Slate and Paper add three reserved IDs. Before upgrading, rename
+  any custom copy called `mineral`, `slate`, or `paper` and update references to it.
+  Keep its base and overrides. Check the copy with `Theme.validate/1`.
+- Default controls use 30px, compact controls use 28px and control corners
+  use 6px at a 16px root size. The new `--jidoka-row-height` token sets
+  the default row height to 34px. Compact and relaxed rows remain 32px and
+  48px. Check fixed-height layouts, focus rings and any virtual scroll sizes.
+- Subtle badges use a shape and text. Choose `weight="outline"` for a
+  boundary or `weight="solid"` for emphasis. Update the package and its
+  generated CSS together. Existing component names and events stay the same.
+- Storybook starts at [Overview](../../storybook/stories/overview.story.exs).
+  Link directly to `/storybook/block_library` to open Blocks.
+
 ### Combined UI package
 
 The unreleased version requires Jido 3.0.0-beta.3. Remove `:jido_ui`

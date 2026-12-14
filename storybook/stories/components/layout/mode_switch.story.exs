@@ -7,7 +7,12 @@ defmodule JidokaUIStorybook.Layout.ModeSwitchStory do
 
   @impl Phoenix.LiveView
   def mount(_, session, socket),
-    do: {:ok, assign(socket, mode: "system", palette: session["theme"] || "standard")}
+    do:
+      {:ok,
+       assign(socket,
+         mode: "system",
+         palette: to_string(session["theme"] || UI.Theme.default_palette())
+       )}
 
   @impl Phoenix.LiveView
   def handle_event("set-mode", %{"mode" => mode}, socket) when mode in ~w(system light dark) do

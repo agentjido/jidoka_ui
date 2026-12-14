@@ -25,12 +25,12 @@ defmodule JidokaUIStorybook.Catalog do
   # routes still use the full collection, including the original folders.
   @impl PhoenixStorybook.BackendBehaviour
   def content_tree do
-    for path <- ~w(/block_library /component_library /block_examples /component_review),
+    for path <- ~w(/overview /block_library /component_library /block_examples /component_review),
         do: find_entry_by_path(path)
   end
 
   @impl PhoenixStorybook.BackendBehaviour
   def leaves do
-    Enum.sort_by(super(), &(&1.path != "/block_library"))
+    Enum.sort_by(super(), &(&1.path != "/overview"))
   end
 end

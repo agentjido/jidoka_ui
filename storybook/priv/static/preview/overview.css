@@ -1,0 +1,69 @@
+/* The overview uses the package controls directly. Only the specimen layout lives here. */
+.overview {
+  container: overview / inline-size;
+  color: var(--jidoka-text);
+  background: var(--jidoka-work-plane);
+  font-size: var(--jidoka-type-control);
+}
+
+.overview :is(header, nav, .overview-line) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jidoka-space-8);
+  justify-content: space-between;
+}
+.overview header { padding: 0.625rem 1.25rem; border-bottom: var(--jidoka-rule); }
+.overview nav { gap: var(--jidoka-space-16); }
+.overview nav a { color: var(--jidoka-muted); text-decoration: none; }
+.overview nav a[aria-current] { color: var(--jidoka-accent-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 0.375rem; }
+.overview nav a:hover { color: var(--jidoka-accent-ink); text-decoration: underline; }
+.overview h1 { font: 400 1.5rem/1.15 Georgia, serif; letter-spacing: -0.035em; margin: 0; }
+.overview h1::before {
+  content: "";
+  display: inline-block;
+  width: 0.25rem;
+  height: 1rem;
+  margin-inline-end: 0.625rem;
+  border-top: 0.25rem solid var(--jidoka-warning);
+  background: linear-gradient(transparent 0.125rem, var(--jidoka-accent-ink) 0.125rem);
+}
+.overview-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.overview .overview-panel {
+  container: sample / inline-size;
+  padding: 1rem clamp(1rem, 2.3cqi, 2rem);
+  background: var(--jidoka-work-plane);
+  color: var(--jidoka-text);
+}
+.overview h2, .overview h3 {
+  font: 500 var(--jidoka-type-section)/1.35 var(--jidoka-font);
+  margin: 0;
+}
+.overview h2 { display: flex; justify-content: space-between; align-items: baseline; }
+.overview h3 { margin: 1rem 0 0.5rem; }
+.overview h2 span, .overview-meta, .overview td:nth-child(4), .overview small {
+  font: 400 var(--jidoka-type-label)/1.5 var(--jidoka-font);
+  color: var(--jidoka-muted);
+}
+.overview .overview-line { margin-block: 0.5rem; }
+.overview .overview-meta { border-top: var(--jidoka-rule); padding-top: 0.5rem; margin-top: 0; }
+.overview .jidoka-table :is(td, th):is(:first-child, :last-child) { width: 2rem; padding-inline: 0.125rem; }
+.overview .jidoka-table-scroll { min-block-size: calc(6 * var(--jidoka-row-height) + 1.75rem); }
+.overview .jidoka-table th code { color: var(--jidoka-muted); font: 400 var(--jidoka-type-meta) var(--jidoka-mono); margin-inline-end: 0.5rem; }
+.overview small { display: none; }
+.overview-fields { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: var(--jidoka-space-12); align-items: start; }
+.overview output { display: block; overflow-wrap: anywhere; color: var(--jidoka-success); }
+.overview .jidoka-progress { flex: 1 1 7rem; }
+
+@container overview (max-width: 56rem) {
+  .overview-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@container sample (max-width: 26rem) {
+  .overview .jidoka-table-scroll { min-block-size: calc(6 * var(--jidoka-touch-target) + 1.75rem); }
+  .overview-fields { grid-template-columns: 1fr 1fr; }
+  .overview-fields > :first-child { grid-column: 1 / -1; }
+  .overview .jidoka-table :is(td, th):nth-child(4) { display: none; }
+  .overview .jidoka-table :is(td, th) { padding-inline: 0.25rem; }
+  .overview small { display: block; }
+  .overview .jidoka-table tbody th { height: var(--jidoka-touch-target); }
+}

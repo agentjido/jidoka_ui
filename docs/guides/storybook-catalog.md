@@ -1,23 +1,29 @@
 ---
 title: Storybook catalog guide
 status: current
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-13
 ---
 
 # Storybook catalog guide
 
 Use this guide to place stories in the Jidoka UI catalog.
 
-## Four starting points
+## Five starting points
 
 | Section | Use it to |
 | --- | --- |
+| [Overview](http://localhost:4013/storybook/overview) | Compare the same live components in light and dark modes. |
 | [Blocks](http://localhost:4013/storybook/block_library) | Choose a task and copy the smallest useful example. |
 | [Components](http://localhost:4013/storybook/component_library) | Find a public function, its inputs and its variants. |
 | [Examples](http://localhost:4013/storybook/block_examples) | Try complete application and marketing pages. Open **More examples** for the programmable workspace and page list. |
 | [Design System](http://localhost:4013/storybook/component_review) | Compare foundations, themes, focus and component states. |
 
-Quick search still includes all 331 stories. The sidebar uses four links.
+[Overview](../../storybook/stories/overview.story.exs) starts with Mineral.
+Use the palette links to try Slate and Paper. Each comparison starts with
+new sample data. Select **All themes** to check each palette and density.
+Use the same field IDs with a unique mode suffix for side-by-side samples.
+
+Quick search includes all 332 stories. The sidebar uses five links.
 Older links to pages, variations, the source gallery and the programmable
 comparisons still work.
 
@@ -55,7 +61,7 @@ Use **Preview mode**, **Preview palette** and **Preview density** independently.
 System follows the browser. Studio applies the custom palette in either mode.
 For a visual reference, compare the same controls in the
 [theme matrix](../../storybook/stories/foundations/theme_matrix.story.exs).
-The nine presets and Studio each have four examples.
+The 12 presets and Studio each have four examples.
 
 In either list, use the up and down arrow keys to change the selection.
 Home and End select the first and last results. On a narrow screen, use

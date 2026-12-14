@@ -9,7 +9,7 @@ defmodule JidokaUIStorybook.ComponentReviewStory do
 
   def doc, do: "Review visual foundations and one live preview of each component."
 
-  @types ~w(Page Overlay Section Body Label Meta)
+  @types ~w(Page Overlay Section Body Control Label Meta)
   @surfaces ["Canvas", "Work plane", "Well", "Floating"]
   @object_colors ~w(Agent Artifact Thread Evidence)
   @spacing ~w(0.25 0.5 0.75 1 1.5)

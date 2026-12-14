@@ -9,7 +9,9 @@ defmodule Jidoka.UI.Tokens.Source do
     * `priv/static/jidoka_ui/tokens.json`, literal values for each palette and mode
     * `docs/reference/design-tokens.html`, the design system token page
 
-  The source has two lists. `color` entries give a literal light and dark
+  The first palette supplies the CSS and Theme.scope defaults. Standard
+  remains the fallback for color roles shared by several presets.
+  The source has two token lists. `color` entries give a literal light and dark
   value for each palette, or an `expr` that the generator evaluates for
   each palette. `tokens` entries are other values, such as sizes, motion,
   and masks, written as they are.
@@ -166,8 +168,7 @@ defmodule Jidoka.UI.Tokens.Source do
           %{"expr" => expr} ->
             exprs = Map.get(entry, "palettes", %{})
             expr = Map.get(exprs, palette, expr)
-            vars = Map.new(acc, fn {k, v} -> {k, v} end)
-            {:ok, color} = expr |> Stylesheet.substitute(vars) |> Color.eval(mode)
+            {:ok, color} = expr |> Stylesheet.substitute(acc) |> Color.eval(mode)
             Color.to_hex(color)
         end
 
@@ -178,19 +179,20 @@ defmodule Jidoka.UI.Tokens.Source do
   @doc "Writes the CSS custom properties."
   def to_css(source) do
     resolved = resolve(source)
-    standard = resolved["standard"]
+    [default | alternatives] = source["palettes"]
+    defaults = Map.fetch!(resolved, default)
     names = Enum.map(source["color"], & &1["name"])
 
     base =
-      Enum.map(names, &decl(&1, standard)) ++
+      Enum.map(names, &decl(&1, defaults)) ++
         Enum.map(source["tokens"], &"  #{&1["name"]}: #{&1["value"]};")
 
     palettes =
-      for palette <- source["palettes"], palette != "standard" do
+      for palette <- alternatives do
         values = resolved[palette]
 
         diff =
-          for name <- names, pair(values, name) != pair(standard, name), do: decl(name, values)
+          for name <- names, pair(values, name) != pair(defaults, name), do: decl(name, values)
 
         ":root.jidoka-palette-#{palette}, .jidoka-ui[data-jidoka-palette=\"#{palette}\"] {\n" <>
           Enum.join(diff, "\n") <> "\n}\n"

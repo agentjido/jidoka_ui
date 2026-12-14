@@ -12,6 +12,7 @@ reviewed material is in its final location.
 
 | Source | Destination | Intake date | Status |
 | --- | --- | --- | --- |
+| Approved Mineral defaults | [Migration log](../reference/migration-log.md#mineral-defaults) and [Storybook guide](../guides/storybook-catalog.md) | 2026-12-13 | placed |
 | Single namespace and v1 contracts | [Upgrade steps](../guides/programmable-ui.md#choose-a-provider) and [migration log](../reference/migration-log.md#combined-ui-package) | 2026-12-13 | placed |
 | Simplification review of the local consistency build | [Milestone](../plans/2026-12-12-component-roadmap.md#simplification-milestone) and [four starting points](../guides/storybook-catalog.md#four-starting-points) | 2026-12-12 | placed |
 | Main at `d0bbacf` and the consistency scope | [Pre-adoption milestone](../plans/2026-12-12-component-roadmap.md) | 2026-12-12 | placed |

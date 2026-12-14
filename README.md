@@ -30,7 +30,13 @@ mix deps.get
 mix phx.server
 ~~~
 
-[**Blocks**](http://localhost:4013/storybook) opens with 22 tasks.
+[**Overview**](http://localhost:4013/storybook) opens with the Mineral palette.
+Compare live controls in light and dark modes. Filter the rows, select records,
+and enter an unused alias to enable **Save example**. Both panels share the
+sample data. **Reset** restores it. Choose **Slate**, **Paper**, or **All themes**
+to compare other palettes.
+
+[**Blocks**](http://localhost:4013/storybook/block_library) opens with 22 tasks.
 Search all 82 entries by name or select a group. **Start** shows a short
 HEEx call. **Configuration** and **Events** explain the example. Select **Spark DSL** under **All formats** to find
 recipes. Select **Both** to read HEEx and Spark DSL together. Select
@@ -52,7 +58,7 @@ Select Studio to check a custom palette. Changing mode keeps the selected palett
 
 The header has separate controls for color mode and palette. Light, Dark, and
 System apply to the gallery and its previews. The palette menu applies one of
-the nine palettes and includes that choice in the story URL. Use
+the 12 palettes and includes that choice in the story URL. Use
 **Preview density** on Design System to compare Default and Compact.
 
 - [Programmable UI](http://localhost:4013/storybook/programmable) compares HEEx, Spark and JSON.
@@ -72,7 +78,7 @@ the nine palettes and includes that choice in the story URL. Use
 - [Agent run review](http://localhost:4013/storybook/templates/agent_run_review)
   shows a revisioned approval, permission scope, failure, and stale approval.
 - [Appearance](http://localhost:4013/storybook/templates/appearance) shows the three
-  color modes, nine palettes, and two densities.
+  color modes, 12 palettes, and two densities.
 - [Activity](http://localhost:4013/storybook/templates/activity),
   [Settings controls](http://localhost:4013/storybook/templates/settings_controls),
   and [Evidence content](http://localhost:4013/storybook/templates/evidence_content)
@@ -144,10 +150,12 @@ plug Plug.Static,
 ~~~
 
 Alias `Jidoka.UI` as `UI` in your Phoenix module and wrap the area that uses
-the components in `UI.Theme.scope`.
+the components in `UI.Theme.scope`. The defaults are Mineral, system color
+mode, and default density. Use `palette="standard"` to retain the previous
+blue palette. See the [migration log](docs/reference/migration-log.md#mineral-defaults).
 
 ~~~heex
-<UI.Theme.scope mode="system" palette="standard" density="compact">
+<UI.Theme.scope>
   <UI.Button.button variant="secondary" phx-click="review">Review</UI.Button.button>
   <UI.Badge.badge tone="warning">Needs review</UI.Badge.badge>
 </UI.Theme.scope>

@@ -7,7 +7,7 @@ defmodule Jidoka.UI.Table do
   @doc """
   Styles a table and lets it scroll in a narrow container.
 
-  `density` sets the row height: `compact` (2rem), `default` (2.5rem), or
+  `density` sets the row height: `compact` (2rem), `default` (2.125rem), or
   `relaxed` (3rem). Without it, the theme density applies. Put
   `data-type="number"` on numeric cells to align them at the end with
   tabular figures.

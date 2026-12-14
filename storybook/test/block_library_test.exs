@@ -16,10 +16,11 @@ defmodule JidokaUIStorybook.BlockLibraryTest do
   defp select(socket, id), do: event(socket, "recipe", %{"id" => id})
   defp html(socket), do: Story.render(socket.assigns) |> Phoenix.LiveViewTest.rendered_to_string()
 
-  test "four destinations keep every original story resolvable" do
+  test "five destinations keep every original story resolvable" do
     alias JidokaUIStorybook.Catalog
 
     assert Enum.map(Catalog.content_tree(), & &1.name) == [
+             "Overview",
              "Blocks",
              "Components",
              "Examples",
@@ -140,20 +141,20 @@ defmodule JidokaUIStorybook.BlockLibraryTest do
     room = event(s, "room")
     code = event(room, "toggle_preview")
     assert code.assigns.hide_preview
-    assert html(code) =~ "component_library?theme=standard#Chat.composer"
-    assert html(code) =~ "component_library?theme=standard#Chat.message"
+    assert html(code) =~ "component_library?theme=mineral#Chat.composer"
+    assert html(code) =~ "component_library?theme=mineral#Chat.message"
     assert html(code) =~ "Show preview"
     assert event(code, "toggle_preview").assigns.views == room.assigns.views
     picker = select(code, "blocks/application/inference_selector")
     assert picker.assigns.hide_preview
-    assert html(picker) =~ "component_library?theme=standard#Inference.selector"
+    assert html(picker) =~ "component_library?theme=mineral#Inference.selector"
     refute html(picker) =~ "#Chat.message"
   end
 
-  test "the library opens first and each recipe has a comparison and matching sources", %{
+  test "the overview opens first and each recipe has a comparison and matching sources", %{
     socket: s
   } do
-    assert hd(JidokaUIStorybook.Catalog.leaves()).path == "/block_library"
+    assert hd(JidokaUIStorybook.Catalog.leaves()).path == "/overview"
     assert Enum.map(s.assigns.recipes, & &1.module) == Recipes.all()
     s = event(s, "compare")
 

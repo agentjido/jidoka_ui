@@ -17616,10 +17616,13 @@
           "required": false
         },
         {
-          "default": "standard",
+          "default": "mineral",
           "name": "palette",
           "type": ":string",
           "values": [
+            "mineral",
+            "slate",
+            "paper",
             "standard",
             "ocean",
             "forest",

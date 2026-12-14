@@ -36,8 +36,8 @@
   color-scheme: dark;
 }
 
-/* Each library supplies its own title, source controls and scrolling list. */
-#psb-live-container:has(.library) { padding: 0; }
-#psb-story-live:has(.library) { height: auto; }
-#psb-story-live:has(.library) > :first-child:not(.psb-sandbox) { display: none; }
-#psb-story-live > .psb-sandbox:has(> .library) { margin: 0; padding: 0; }
+/* The overview and libraries provide their own title and spacing. */
+#psb-live-container:has(.library, .overview) { padding: 0; }
+#psb-story-live:has(.library, .overview) { height: auto; }
+#psb-story-live:has(.library, .overview) > :first-child:not(.psb-sandbox) { display: none; }
+#psb-story-live > .psb-sandbox:has(> .library, > .overview) { margin: 0; padding: 0; }

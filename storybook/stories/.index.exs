@@ -1,6 +1,7 @@
 defmodule JidokaUIStorybook.RootIndex do
   use PhoenixStorybook.Index
 
+  def entry("overview"), do: [name: "Overview", index: -4]
   def entry("component_library"), do: [name: "Components", index: -2]
   def entry("component_review"), do: [name: "Design System", index: 0]
   def entry("block_library"), do: [name: "Blocks", index: -3]

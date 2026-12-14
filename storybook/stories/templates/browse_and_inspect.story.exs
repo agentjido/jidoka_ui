@@ -66,7 +66,12 @@ defmodule JidokaUIStorybook.BrowseAndInspectStory do
        range: {nil, nil},
        drawer_open: false,
        form:
-         to_form(%{"palette" => "standard", "mode" => "light", "density" => "compact"},
+         to_form(
+           %{
+             "palette" => Jidoka.UI.Theme.default_palette(),
+             "mode" => "light",
+             "density" => "compact"
+           },
            as: :appearance
          ),
        palettes: for({id, opts} <- Catalog.config(:themes), do: {opts[:name], to_string(id)})

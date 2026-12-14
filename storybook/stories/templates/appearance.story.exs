@@ -6,7 +6,7 @@ defmodule JidokaUIStorybook.AppearanceStory do
 
   @modes [{"System", "system"}, {"Light", "light"}, {"Dark", "dark"}]
   @densities [{"Default", "default"}, {"Compact", "compact"}]
-  @initial %{"mode" => "system", "palette" => "standard", "density" => "default"}
+  @initial %{"mode" => "system", "palette" => UI.Theme.default_palette(), "density" => "default"}
 
   def doc, do: "Compare color modes, palettes, and densities with the same components."
 

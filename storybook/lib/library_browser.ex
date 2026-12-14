@@ -13,7 +13,7 @@ defmodule JidokaUIStorybook.LibraryBrowser do
   def start(socket, kind, session) do
     components = ComponentRegistry.entries()
     rows = Library.entries(kind, components)
-    palette = to_string(session["theme"] || "standard")
+    palette = to_string(session["theme"] || Jidoka.UI.Theme.default_palette())
     results = Library.filter(rows, @empty)
     first = Enum.find(results, hd(results), &(&1.id == "Button.button"))
 
