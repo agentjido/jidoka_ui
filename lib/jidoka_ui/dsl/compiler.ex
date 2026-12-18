@@ -2,13 +2,14 @@ defmodule Jidoka.UI.DSL.Compiler do
   @moduledoc false
 
   alias Jidoka.UI.DSL.{Intent, Node}
+  alias Jidoka.UI.SurfaceCatalog
   alias Spark.Dsl.Extension
 
   @doc false
   @spec compile!(map(), keyword(), module()) ::
           {Jidoka.UI.Definition.t(), Jidoka.UI.SurfaceCatalog.t()}
   def compile!(dsl, opts, module) do
-    with {:ok, catalog} <- Jidoka.UI.SurfaceCatalog.resolve(opts[:catalog]),
+    with {:ok, catalog} <- SurfaceCatalog.resolve(opts[:catalog]),
          {:ok, definition} <- Jidoka.UI.define(attributes(dsl, opts, catalog), catalog: catalog) do
       {definition, catalog}
     else

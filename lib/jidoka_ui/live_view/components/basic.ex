@@ -11,9 +11,10 @@ defmodule Jidoka.UI.LiveView.Components.Basic do
   @behaviour Jidoka.UI.LiveView.ComponentSet
 
   alias Jidoka.UI.LiveView.Theme
+  alias Jidoka.UI.SurfaceCatalog.Basic, as: BasicCatalog
 
   @impl true
-  def catalog, do: Jidoka.UI.SurfaceCatalog.Basic.catalog()
+  def catalog, do: BasicCatalog.catalog()
 
   @impl true
   def render(%{node: %{component: "stack"}} = assigns) do

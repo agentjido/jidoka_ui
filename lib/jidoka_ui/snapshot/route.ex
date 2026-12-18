@@ -2,6 +2,7 @@ defmodule Jidoka.UI.Snapshot.Route do
   @moduledoc "One stable route in a frozen UI Snapshot."
 
   alias Jidoka.UI.{Error, Release}
+  alias Jidoka.UI.JSON, as: UIJSON
 
   @fields %{
     id: Zoi.string() |> Zoi.min(1),
@@ -26,11 +27,10 @@ defmodule Jidoka.UI.Snapshot.Route do
   def new(attrs) when is_list(attrs), do: attrs |> Map.new() |> new()
 
   def new(attrs) when is_map(attrs) and not is_struct(attrs) do
-    with {:ok, attrs} <- Jidoka.UI.JSON.normalize_object(attrs, Map.keys(@fields)),
+    with {:ok, attrs} <- UIJSON.normalize_object(attrs, Map.keys(@fields)),
          {:ok, release} <- normalize_release(Map.get(attrs, :release)),
-         {:ok, route} <- parse(Map.put(attrs, :release, release)),
-         {:ok, route} <- validate(route) do
-      {:ok, route}
+         {:ok, route} <- parse(Map.put(attrs, :release, release)) do
+      validate(route)
     end
   end
 

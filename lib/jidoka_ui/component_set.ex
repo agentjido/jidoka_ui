@@ -6,14 +6,16 @@ defmodule Jidoka.UI.ComponentSet do
   use Phoenix.Component
   @behaviour Jidoka.UI.LiveView.ComponentSet
   alias Jidoka.UI.{Button, Data, Feedback, Field, Layout}
+  alias Jidoka.UI.LiveView.Theme
+  alias Jidoka.UI.SurfaceCatalog.Basic, as: BasicCatalog
 
   @impl true
-  def catalog, do: Jidoka.UI.SurfaceCatalog.Basic.catalog()
+  def catalog, do: BasicCatalog.catalog()
 
   @impl true
   def render(%{node: node} = assigns) do
     attrs =
-      Jidoka.UI.LiveView.Theme.merge(
+      Theme.merge(
         assigns.theme,
         node.component,
         assigns,

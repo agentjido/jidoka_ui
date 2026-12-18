@@ -1,5 +1,6 @@
 defmodule Jidoka.UI.CompatibilityTest do
   use ExUnit.Case, async: true
+  alias Jido.Agent.Address
   alias Jidoka.UI.{Interaction, Release, Snapshot, Surface, SurfaceCatalog}
 
   # Exported with the original jido_ui v1 writer (6cce8e7). Never regenerate
@@ -67,7 +68,7 @@ defmodule Jidoka.UI.CompatibilityTest do
       assert {:error, _} = Snapshot.open(snapshot, "detail", catalog: changed)
       assert {:error, _} = Release.open(saved["release"], catalog: changed)
 
-      owner = Jido.Agent.Address.new!(namespace: "test/ui", id: "reviewer")
+      owner = Address.new!(namespace: "test/ui", id: "reviewer")
 
       region =
         d

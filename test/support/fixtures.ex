@@ -1,5 +1,8 @@
 defmodule Jidoka.UITest.Fixtures do
+  @moduledoc false
+  alias Jido.Agent.Address
   alias Jidoka.UI.{Child, SurfaceCatalog}
+  alias Jidoka.UI.Surface
   alias Jidoka.UI.SurfaceCatalog.{Basic, Capability}
 
   def catalog do
@@ -24,11 +27,11 @@ defmodule Jidoka.UITest.Fixtures do
   end
 
   def root_owner do
-    Jido.Agent.Address.new!(namespace: "test/ui", id: "workspace-1")
+    Address.new!(namespace: "test/ui", id: "workspace-1")
   end
 
   def child_owner do
-    Jido.Agent.Address.new!(namespace: "test/ui", id: "worker-1")
+    Address.new!(namespace: "test/ui", id: "worker-1")
   end
 
   def root_definition do
@@ -125,7 +128,7 @@ defmodule Jidoka.UITest.Fixtures do
   end
 
   def surface do
-    Jidoka.UI.Surface.compose!("agent-workspace", root_region(), [child_region()])
+    Surface.compose!("agent-workspace", root_region(), [child_region()])
   end
 
   def projected_definition do
@@ -147,6 +150,7 @@ defmodule Jidoka.UITest.Fixtures do
 end
 
 defmodule Jidoka.UITest.Agent do
+  @moduledoc false
   use Jido.Agent, name: "ui_test_agent"
 
   state do
@@ -155,11 +159,14 @@ defmodule Jidoka.UITest.Agent do
 end
 
 defmodule Jidoka.UITest.Projector do
+  @moduledoc false
+  alias Jidoka.UITest.Fixtures
+
   @behaviour Jidoka.UI.Agent.Projector
 
   @impl true
   def project(agent, _context) do
-    Jidoka.UI.project(Jidoka.UITest.Fixtures.projected_definition(), %{
+    Jidoka.UI.project(Fixtures.projected_definition(), %{
       "label" => agent.state.label
     })
   end

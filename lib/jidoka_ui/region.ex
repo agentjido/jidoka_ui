@@ -1,6 +1,7 @@
 defmodule Jidoka.UI.Region do
   @moduledoc "A committed UI Projection owned by one exact Jido Agent boundary."
 
+  alias Jido.Agent.Address
   alias Jidoka.UI.{Definition, Error, JSON, Node}
   alias Jidoka.UI.Region.Action
 
@@ -40,9 +41,8 @@ defmodule Jidoka.UI.Region do
          {:ok, attrs} <- normalize_value(attrs, :definition, &Definition.new/1),
          {:ok, attrs} <- normalize_map(attrs, :nodes, &Node.new/1),
          {:ok, attrs} <- normalize_map(attrs, :actions, &Action.new/1),
-         {:ok, region} <- parse(attrs),
-         {:ok, region} <- validate(region) do
-      {:ok, region}
+         {:ok, region} <- parse(attrs) do
+      validate(region)
     end
   end
 
@@ -60,7 +60,7 @@ defmodule Jidoka.UI.Region do
   @spec validate(term()) :: {:ok, t()} | {:error, Exception.t()}
   def validate(%__MODULE__{} = region) do
     with {:ok, region} <- parse(region),
-         {:ok, _owner} <- Jido.Agent.Address.validate(region.owner),
+         {:ok, _owner} <- Address.validate(region.owner),
          {:ok, _definition} <- Definition.validate(region.definition),
          :ok <- JSON.validate(region.data, [:data]),
          :ok <- JSON.validate(region.metadata, [:metadata]),
@@ -100,7 +100,7 @@ defmodule Jidoka.UI.Region do
         {:ok, attrs}
 
       {:ok, owner} ->
-        with {:ok, owner} <- Jido.Agent.Address.new(owner), do: {:ok, Map.put(attrs, key, owner)}
+        with {:ok, owner} <- Address.new(owner), do: {:ok, Map.put(attrs, key, owner)}
 
       :error ->
         {:ok, attrs}
@@ -124,15 +124,10 @@ defmodule Jidoka.UI.Region do
     values = Map.get(attrs, key, %{})
 
     if is_map(values) and not is_struct(values) do
-      Enum.reduce_while(values, {:ok, %{}}, fn {id, value}, {:ok, result} ->
-        case constructor.(value) do
-          {:ok, value} -> {:cont, {:ok, Map.put(result, id, value)}}
-          {:error, error} -> {:halt, {:error, Error.prepend_path(error, [field, id])}}
-        end
-      end)
-      |> case do
-        {:ok, values} -> {:ok, Map.put(attrs, key, values)}
-        error -> error
+      build = fn _id, value -> constructor.(value) end
+
+      with {:ok, normalized} <- JSON.normalize_entries(values, field, build) do
+        {:ok, Map.put(attrs, key, normalized)}
       end
     else
       invalid(:invalid_region, "Region collection must be a map", %{field: field})

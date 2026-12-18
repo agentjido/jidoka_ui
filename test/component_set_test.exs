@@ -1,8 +1,10 @@
 defmodule Jidoka.UI.ComponentSetTest do
   use ExUnit.Case, async: true
   import Phoenix.LiveViewTest, only: [render_component: 2]
-  alias Jidoka.UI.{Surface, SurfaceCatalog.Basic}
   alias Jidoka.UI.ComponentSet
+  alias Jidoka.UI.LiveView
+  alias Jidoka.UI.{Surface, SurfaceCatalog.Basic}
+  alias Jidoka.UITest.Fixtures
 
   defp render(opts) do
     definition =
@@ -50,11 +52,11 @@ defmodule Jidoka.UI.ComponentSetTest do
     region =
       definition
       |> Jidoka.UI.project!(%{}, status: opts[:status] || :ready)
-      |> Jidoka.UI.instantiate!(owner: Jidoka.UITest.Fixtures.root_owner(), revision: 7)
+      |> Jidoka.UI.instantiate!(owner: Fixtures.root_owner(), revision: 7)
 
     surface = Surface.compose!(opts[:id] || "one", region, [])
 
-    render_component(&Jidoka.UI.LiveView.surface/1,
+    render_component(&LiveView.surface/1,
       surface: surface,
       components: ComponentSet,
       target: "#host",

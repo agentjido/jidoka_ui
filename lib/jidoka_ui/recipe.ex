@@ -21,6 +21,7 @@ defmodule Jidoka.UI.Recipe do
   that request and must authorize writes separately.
   """
   alias Jidoka.UI.{Authoring, Blocks}
+  alias Jidoka.UI.Error
 
   # Explicit shortcuts keep a new catalog capability out of existing recipes.
   @parts %{
@@ -39,22 +40,7 @@ defmodule Jidoka.UI.Recipe do
 
   @doc "Declares one Spark definition and its compact, string-keyed recipe."
   defmacro block(name, do: {:stack, _, [[do: body]]}) when is_atom(name) do
-    entries =
-      case body do
-        {:__block__, _, items} -> items
-        entry -> [entry]
-      end
-
-    children =
-      Enum.map(entries, fn
-        {part, _, [value]} when is_atom(part) and (is_atom(value) or is_binary(value)) ->
-          %{Atom.to_string(part) => to_string(value)}
-
-        _ ->
-          raise ArgumentError, "Expected a recipe part with a literal ID or text"
-      end)
-
-    doc = %{"block" => Atom.to_string(name), "children" => children}
+    doc = recipe_document(name, body)
 
     candidate =
       case expand(doc, schema_for(@parts)) do
@@ -93,6 +79,25 @@ defmodule Jidoka.UI.Recipe do
         unquote_splicing(intents)
       end
     end
+  end
+
+  defp recipe_document(name, body) do
+    entries =
+      case body do
+        {:__block__, _, items} -> items
+        entry -> [entry]
+      end
+
+    children =
+      Enum.map(entries, fn
+        {part, _, [value]} when is_atom(part) and (is_atom(value) or is_binary(value)) ->
+          %{Atom.to_string(part) => to_string(value)}
+
+        _ ->
+          raise ArgumentError, "Expected a recipe part with a literal ID or text"
+      end)
+
+    %{"block" => Atom.to_string(name), "children" => children}
   end
 
   @doc "Produces the compact generation schema for the host's allowed parts."
@@ -192,5 +197,5 @@ defmodule Jidoka.UI.Recipe do
   end
 
   defp invalid,
-    do: {:error, Jidoka.UI.Error.new(:invalid_recipe, "Invalid or unavailable recipe part")}
+    do: {:error, Error.new(:invalid_recipe, "Invalid or unavailable recipe part")}
 end

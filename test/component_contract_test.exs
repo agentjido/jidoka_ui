@@ -3,6 +3,7 @@ defmodule Jidoka.UI.ComponentContractTest do
   use Phoenix.Component
 
   alias Jidoka.UI
+  alias Phoenix.LiveView.LiveStream
   import Phoenix.LiveViewTest, only: [rendered_to_string: 1]
 
   test "the button keeps native form and LiveView bindings" do
@@ -371,7 +372,7 @@ defmodule Jidoka.UI.ComponentContractTest do
   end
 
   test "data table keeps stream IDs, row slots, and the host sort event" do
-    assigns = %{rows: Phoenix.LiveView.LiveStream.new(:cases, 0, [%{id: 7, title: "Review"}], [])}
+    assigns = %{rows: LiveStream.new(:cases, 0, [%{id: 7, title: "Review"}], [])}
 
     html =
       rendered_to_string(~H"""

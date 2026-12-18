@@ -2,6 +2,7 @@ defmodule Jidoka.UI.SurfaceCatalogTest do
   use ExUnit.Case, async: true
 
   alias Jidoka.UI.{Error, SurfaceCatalog}
+  alias Jidoka.UI.JSON, as: UIJSON
   alias Jidoka.UI.SurfaceCatalog.Basic
   alias Jidoka.UITest.Fixtures
 
@@ -77,8 +78,8 @@ defmodule Jidoka.UI.SurfaceCatalogTest do
     left = %{"z" => [1, %{"b" => 2, "a" => 1}], "a" => true}
     right = %{"a" => true, "z" => [1, %{"a" => 1, "b" => 2}]}
 
-    assert {:ok, left_json} = Jidoka.UI.JSON.encode_canonical(left)
-    assert {:ok, ^left_json} = Jidoka.UI.JSON.encode_canonical(right)
+    assert {:ok, left_json} = UIJSON.encode_canonical(left)
+    assert {:ok, ^left_json} = UIJSON.encode_canonical(right)
     assert left_json == ~s({"a":true,"z":[1,{"a":1,"b":2}]})
   end
 end
