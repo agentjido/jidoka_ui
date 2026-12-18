@@ -96,54 +96,28 @@ defmodule Jidoka.UI.Tokens.Source do
     %{"name" => name, "group" => group(name), "values" => values}
   end
 
+  @token_groups [
+    {["shape-"], "status shape"},
+    {["icon-"], "icon"},
+    {["elevation-", "shadow"], "elevation"},
+    {["type-", "font", "mono"], "type"},
+    {["space", "panel-padding", "cell-padding", "shell-"], "space"},
+    {["duration-", "ease-", "motion-"], "motion"},
+    {["size-", "control-height", "touch-target", "tag-height"], "size"},
+    {["focus-"], "focus"},
+    {["bp-", "container-"], "layout"},
+    {["surface-"], "surface"},
+    {["data-"], "data visualization"},
+    {["object-"], "object"},
+    {["info", "success", "warning", "danger"], "status"},
+    {["radius", "surface-radius", "rule"], "shape"}
+  ]
+
   @doc "The documentation group for a token name."
   def group("--jidoka-" <> rest) do
-    cond do
-      String.starts_with?(rest, ["shape-"]) ->
-        "status shape"
-
-      String.starts_with?(rest, ["icon-"]) ->
-        "icon"
-
-      String.starts_with?(rest, ["elevation-", "shadow"]) ->
-        "elevation"
-
-      String.starts_with?(rest, ["type-", "font", "mono"]) ->
-        "type"
-
-      String.starts_with?(rest, ["space", "panel-padding", "cell-padding", "shell-"]) ->
-        "space"
-
-      String.starts_with?(rest, ["duration-", "ease-", "motion-"]) ->
-        "motion"
-
-      String.starts_with?(rest, ["size-", "control-height", "touch-target", "tag-height"]) ->
-        "size"
-
-      String.starts_with?(rest, ["focus-"]) ->
-        "focus"
-
-      String.starts_with?(rest, ["bp-", "container-"]) ->
-        "layout"
-
-      String.starts_with?(rest, ["surface-"]) ->
-        "surface"
-
-      String.starts_with?(rest, ["data-"]) ->
-        "data visualization"
-
-      String.starts_with?(rest, ["object-"]) ->
-        "object"
-
-      String.starts_with?(rest, ["info", "success", "warning", "danger"]) ->
-        "status"
-
-      String.starts_with?(rest, ["radius", "surface-radius", "rule"]) ->
-        "shape"
-
-      true ->
-        "color"
-    end
+    Enum.find_value(@token_groups, "color", fn {prefixes, label} ->
+      if String.starts_with?(rest, prefixes), do: label
+    end)
   end
 
   @doc "Resolves every color for every palette and mode. Returns `%{palette => %{mode => %{name => value}}}`."

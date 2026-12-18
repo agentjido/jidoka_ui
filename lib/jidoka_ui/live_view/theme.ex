@@ -140,8 +140,7 @@ defmodule Jidoka.UI.LiveView.Theme do
     values
     |> List.flatten()
     |> Enum.reject(&(&1 in [nil, false, ""]))
-    |> Enum.map(&to_string/1)
-    |> Enum.join(" ")
+    |> Enum.map_join(" ", &to_string/1)
   end
 
   defp put_classes(attributes, ""), do: Map.delete(attributes, "class")

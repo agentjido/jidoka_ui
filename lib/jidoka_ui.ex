@@ -23,6 +23,7 @@ defmodule Jidoka.UI do
   """
 
   alias Jidoka.UI.{Definition, Interaction, Projection, Region, Surface, SurfaceCatalog}
+  alias Jidoka.UI.Region.Builder, as: RegionBuilder
 
   @doc "Validates one Surface against its trusted Catalog."
   @spec validate(Surface.t(), SurfaceCatalog.t() | module()) ::
@@ -38,9 +39,8 @@ defmodule Jidoka.UI do
           {:ok, Definition.t()} | {:error, Exception.t()}
   def define(value, opts \\ []) do
     with {:ok, definition} <- Definition.new(value),
-         {:ok, catalog} <- definition_catalog(definition, opts),
-         {:ok, definition} <- SurfaceCatalog.validate_definition(catalog, definition) do
-      {:ok, definition}
+         {:ok, catalog} <- definition_catalog(definition, opts) do
+      SurfaceCatalog.validate_definition(catalog, definition)
     end
   end
 
@@ -77,7 +77,7 @@ defmodule Jidoka.UI do
   @doc "Makes an Agent-owned Region from a committed Projection."
   @spec instantiate(Projection.t() | map(), keyword()) ::
           {:ok, Region.t()} | {:error, Exception.t()}
-  def instantiate(projection, opts), do: Jidoka.UI.Region.Builder.build(projection, opts)
+  def instantiate(projection, opts), do: RegionBuilder.build(projection, opts)
 
   @doc "Makes an Agent-owned Region or raises its error."
   @spec instantiate!(Projection.t() | map(), keyword()) :: Region.t()

@@ -4,6 +4,7 @@ defmodule Jidoka.UI.BuilderTest do
   alias Jido.AgentServer
   alias Jidoka.UI.{Builder, Release}
   alias Jidoka.UI.Builder.Agent, as: BuilderAgent
+  alias Jidoka.UI.Builder.State
   alias Jidoka.UITest.Fixtures
 
   @instance __MODULE__.Jido
@@ -204,7 +205,7 @@ defmodule Jidoka.UI.BuilderTest do
   end
 
   test "the authoring packet requires an active build and its exact Catalog" do
-    idle_state = Zoi.parse!(Jidoka.UI.Builder.State.schema(), %{})
+    idle_state = Zoi.parse!(State.schema(), %{})
 
     assert {:error, %Jidoka.UI.Error{code: :invalid_builder_transition}} =
              Builder.authoring_packet(idle_state, Fixtures.catalog())

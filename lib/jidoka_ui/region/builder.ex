@@ -2,6 +2,8 @@ defmodule Jidoka.UI.Region.Builder do
   @moduledoc false
 
   alias Jidoka.UI.{Binding, Projection, Region, SurfaceCatalog}
+  alias Jidoka.UI.Error
+  alias Jidoka.UI.Region.Action
 
   @spec build(Projection.t() | map(), keyword()) ::
           {:ok, Region.t()} | {:error, Exception.t()}
@@ -23,9 +25,8 @@ defmodule Jidoka.UI.Region.Builder do
              actions: actions,
              status: projection.status,
              metadata: projection.metadata
-           }),
-         {:ok, region} <- SurfaceCatalog.validate_region(catalog, region) do
-      {:ok, region}
+           }) do
+      SurfaceCatalog.validate_region(catalog, region)
     end
   end
 
@@ -34,7 +35,7 @@ defmodule Jidoka.UI.Region.Builder do
     |> Enum.reduce_while({:ok, %{}}, fn {id, node}, {:ok, nodes} ->
       case Binding.resolve(node.props, projection.data) do
         {:ok, props} -> {:cont, {:ok, Map.put(nodes, id, %{node | props: props})}}
-        {:error, error} -> {:halt, {:error, Jidoka.UI.Error.prepend_path(error, [:nodes, id])}}
+        {:error, error} -> {:halt, {:error, Error.prepend_path(error, [:nodes, id])}}
       end
     end)
   end
@@ -46,7 +47,7 @@ defmodule Jidoka.UI.Region.Builder do
            {:ok, input} <- Binding.resolve(intent.input, projection.data),
            input = Map.merge(capability.input, input),
            {:ok, action} <-
-             Jidoka.UI.Region.Action.new(%{
+             Action.new(%{
                id: id,
                event: capability.event,
                input: input,
@@ -56,7 +57,7 @@ defmodule Jidoka.UI.Region.Builder do
         {:cont, {:ok, Map.put(actions, id, action)}}
       else
         {:error, error} ->
-          {:halt, {:error, Jidoka.UI.Error.prepend_path(error, [:intents, id])}}
+          {:halt, {:error, Error.prepend_path(error, [:intents, id])}}
       end
     end)
   end
@@ -75,7 +76,7 @@ defmodule Jidoka.UI.Region.Builder do
 
       :error ->
         {:error,
-         Jidoka.UI.Error.new(:missing_runtime_boundary, "Region runtime boundary is incomplete",
+         Error.new(:missing_runtime_boundary, "Region runtime boundary is incomplete",
            path: [key]
          )}
     end

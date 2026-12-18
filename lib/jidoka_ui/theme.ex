@@ -39,16 +39,9 @@ defmodule Jidoka.UI.Theme do
       preset = colors(base, mode)
       fields = if previous == base, do: params[mode], else: %{}
 
-      if is_map(fields) and
-           Enum.all?(Map.take(fields, roles()), fn {_, v} ->
-             is_binary(v) and byte_size(v) <= 7 and Regex.match?(~r/\A#[a-fA-F0-9]{6}\z/, v)
-           end) do
+      if is_map(fields) and Enum.all?(Map.take(fields, roles()), &valid_color_field?/1) do
         overrides =
-          fields
-          |> Map.take(roles())
-          |> Map.reject(fn {k, v} ->
-            String.downcase(v) == String.downcase(preset[k])
-          end)
+          color_overrides(fields, preset)
 
         {:cont, {:ok, Map.put(doc, mode, overrides)}}
       else
@@ -58,6 +51,18 @@ defmodule Jidoka.UI.Theme do
   end
 
   def edit(_, _), do: {:error, "Choose a preset and enter a name of up to 48 characters."}
+
+  defp valid_color_field?({_, value}) do
+    is_binary(value) and byte_size(value) <= 7 and Regex.match?(~r/\A#[a-fA-F0-9]{6}\z/, value)
+  end
+
+  defp color_overrides(fields, preset) do
+    fields
+    |> Map.take(roles())
+    |> Map.reject(fn {k, v} ->
+      String.downcase(v) == String.downcase(preset[k])
+    end)
+  end
 
   @doc """
   Shows a copy of a preset with editable light and dark colors. The host owns the

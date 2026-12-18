@@ -2,8 +2,8 @@ defmodule Jidoka.UI.PersistenceTest do
   use ExUnit.Case, async: true
 
   alias Jidoka.UI.{Persistence, Release, Snapshot}
-  alias Jidoka.UI.SurfaceCatalog.Basic
   alias Jidoka.UI.Persistence.ETS
+  alias Jidoka.UI.SurfaceCatalog.Basic
 
   setup do
     server = start_supervised!(ETS)

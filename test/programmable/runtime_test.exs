@@ -1,8 +1,10 @@
 defmodule Jidoka.UI.RuntimeTest do
   use ExUnit.Case, async: true
 
-  alias Jidoka.UI.{Interaction, Surface, SurfaceCatalog}
+  alias Jido.Agent.Address
   alias Jidoka.UI.Agent.Projector
+  alias Jidoka.UI.{Interaction, Surface, SurfaceCatalog}
+  alias Jidoka.UI.Region
   alias Jidoka.UITest.Fixtures
 
   test "instantiation binds data and adds the committed Agent boundary" do
@@ -77,9 +79,9 @@ defmodule Jidoka.UI.RuntimeTest do
   end
 
   test "Region ownership uses an exact Address and rejects malformed identity" do
-    owner = Jido.Agent.Address.new!(namespace: "test/ui", partition: "tenant-1", id: "worker")
-    assert {:ok, document} = Jido.Agent.Address.to_map(owner)
-    assert {:ok, ^owner} = Jido.Agent.Address.from_map(document)
+    owner = Address.new!(namespace: "test/ui", partition: "tenant-1", id: "worker")
+    assert {:ok, document} = Address.to_map(owner)
+    assert {:ok, ^owner} = Address.from_map(document)
 
     assert {:ok, region} =
              Jidoka.UI.instantiate(Fixtures.root_projection(),
@@ -91,9 +93,9 @@ defmodule Jidoka.UI.RuntimeTest do
     assert region.owner == owner
     assert region.owner.partition == "tenant-1"
 
-    assert {:error, _} = Jidoka.UI.Region.new(%{region | owner: %{owner | id: ""}})
-    assert {:error, _} = Jidoka.UI.Region.new(Map.put(Map.from_struct(region), :owner, [:bad]))
-    assert {:error, _} = Jidoka.UI.Region.new([:bad])
+    assert {:error, _} = Region.new(%{region | owner: %{owner | id: ""}})
+    assert {:error, _} = Region.new(Map.put(Map.from_struct(region), :owner, [:bad]))
+    assert {:error, _} = Region.new([:bad])
   end
 
   test "a Projector cannot choose the trusted owner or revision" do

@@ -59,9 +59,8 @@ defmodule Jidoka.UI.Snapshot do
            {:ok, content_digest} <- attrs |> content_artifact() |> digest_artifact(),
            id <- Keyword.get(opts, :id, "snapshot-#{String.slice(content_digest, 0, 16)}"),
            attrs <- Map.put(attrs, :id, id),
-           {:ok, digest} <- attrs |> artifact() |> digest_artifact(),
-           {:ok, snapshot} <- new(Map.put(attrs, :digest, digest)) do
-        {:ok, snapshot}
+           {:ok, digest} <- attrs |> artifact() |> digest_artifact() do
+        new(Map.put(attrs, :digest, digest))
       end
     else
       invalid(:invalid_options, "Snapshot options must be a keyword list", %{options: opts})
@@ -80,9 +79,8 @@ defmodule Jidoka.UI.Snapshot do
   def new(attrs) when is_map(attrs) and not is_struct(attrs) do
     with {:ok, attrs} <- JSON.normalize_object(attrs, Map.keys(@fields)),
          {:ok, routes} <- normalize_routes(Map.get(attrs, :routes)),
-         {:ok, snapshot} <- parse_attrs(Map.put(attrs, :routes, routes)),
-         {:ok, snapshot} <- validate(snapshot) do
-      {:ok, snapshot}
+         {:ok, snapshot} <- parse_attrs(Map.put(attrs, :routes, routes)) do
+      validate(snapshot)
     end
   end
 
@@ -122,20 +120,18 @@ defmodule Jidoka.UI.Snapshot do
   @spec decode(map()) :: {:ok, t()} | {:error, Exception.t()}
   def decode(%{"type" => @document_type, "vsn" => @document_vsn} = document) do
     with :ok <- exact_wire_keys(document),
-         {:ok, routes} <- decode_routes(document["routes"]),
-         {:ok, snapshot} <-
-           new(%{
-             id: document["id"],
-             digest: document["digest"],
-             application_id: document["application_id"],
-             build_id: document["build_id"],
-             catalog: document["catalog"],
-             catalog_digest: document["catalog_digest"],
-             routes: routes,
-             source: document["source"],
-             metadata: document["metadata"]
-           }) do
-      {:ok, snapshot}
+         {:ok, routes} <- decode_routes(document["routes"]) do
+      new(%{
+        id: document["id"],
+        digest: document["digest"],
+        application_id: document["application_id"],
+        build_id: document["build_id"],
+        catalog: document["catalog"],
+        catalog_digest: document["catalog_digest"],
+        routes: routes,
+        source: document["source"],
+        metadata: document["metadata"]
+      })
     end
   end
 
@@ -244,9 +240,8 @@ defmodule Jidoka.UI.Snapshot do
       result =
         with {:ok, _release} <- Release.validate(release),
              :ok <- equal(:application_id, application_id, release.application_id),
-             :ok <- equal(:catalog, catalog_id, release.catalog),
-             :ok <- equal(:catalog_digest, catalog_digest, release.catalog_digest) do
-          :ok
+             :ok <- equal(:catalog, catalog_id, release.catalog) do
+          equal(:catalog_digest, catalog_digest, release.catalog_digest)
         end
 
       case result do

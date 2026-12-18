@@ -6,6 +6,8 @@ defmodule Jidoka.UI.Projection.Flow do
   `Jidoka.UI.Projection` at its own boundary.
   """
 
+  alias Jidoka.UI.Definition
+
   use Jido.Flow,
     name: "jido_ui_projection",
     description: "Normalizes a UI Definition and projects Agent data",
@@ -20,7 +22,7 @@ defmodule Jidoka.UI.Projection.Flow do
 
   flow do
     step "define", definition <- input(:definition) do
-      case Jidoka.UI.Definition.new(definition) do
+      case Definition.new(definition) do
         {:ok, definition} -> {:ok, %{definition: definition}}
         {:error, error} -> {:error, error}
       end

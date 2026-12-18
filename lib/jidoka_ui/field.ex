@@ -3,6 +3,7 @@ defmodule Jidoka.UI.Field do
   use Phoenix.Component
 
   alias Jidoka.UI.Button
+  alias Phoenix.HTML.Form
   alias Phoenix.LiveView.JS
 
   @doc "Groups a single labeled control with extra text or actions. The caller names the control."
@@ -403,28 +404,25 @@ defmodule Jidoka.UI.Field do
 
   defp control_value("checkbox", _value), do: "true"
   defp control_value("file", _value), do: nil
-  defp control_value(type, value), do: Phoenix.HTML.Form.normalize_value(type, value)
+  defp control_value(type, value), do: Form.normalize_value(type, value)
 
-  defp checked?("checkbox", nil, value), do: Phoenix.HTML.Form.normalize_value("checkbox", value)
+  defp checked?("checkbox", nil, value), do: Form.normalize_value("checkbox", value)
   defp checked?(_type, checked, _value), do: checked
 
   defp field_errors(field) do
     if Phoenix.Component.used_input?(field) do
-      Enum.map(field.errors, fn
-        {message, opts} ->
-          case opts[:count] do
-            nil ->
-              Gettext.dgettext(Jidoka.UIWeb.Gettext, "errors", message, opts)
-
-            count ->
-              Gettext.dngettext(Jidoka.UIWeb.Gettext, "errors", message, message, count, opts)
-          end
-
-        message when is_binary(message) ->
-          message
-      end)
+      Enum.map(field.errors, &translate_error/1)
     else
       []
+    end
+  end
+
+  defp translate_error(message) when is_binary(message), do: message
+
+  defp translate_error({message, opts}) do
+    case opts[:count] do
+      nil -> Gettext.dgettext(Jidoka.UIWeb.Gettext, "errors", message, opts)
+      count -> Gettext.dngettext(Jidoka.UIWeb.Gettext, "errors", message, message, count, opts)
     end
   end
 end

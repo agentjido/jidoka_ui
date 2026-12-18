@@ -36,9 +36,8 @@ defmodule Jidoka.UI.Definition do
     with {:ok, attrs} <- JSON.normalize_object(attrs, Map.keys(@fields)),
          {:ok, attrs} <- normalize_map(attrs, :nodes, &Node.new/1),
          {:ok, attrs} <- normalize_map(attrs, :intents, &Intent.new/1),
-         {:ok, definition} <- parse(attrs),
-         {:ok, definition} <- validate(definition) do
-      {:ok, definition}
+         {:ok, definition} <- parse(attrs) do
+      validate(definition)
     end
   end
 
@@ -75,17 +74,10 @@ defmodule Jidoka.UI.Definition do
     values = Map.get(attrs, key, %{})
 
     if is_map(values) and not is_struct(values) do
-      Enum.reduce_while(values, {:ok, %{}}, fn {id, value}, {:ok, result} ->
-        value = put_id(value, id)
+      build = fn id, value -> constructor.(put_id(value, id)) end
 
-        case constructor.(value) do
-          {:ok, item} -> {:cont, {:ok, Map.put(result, id, item)}}
-          {:error, error} -> {:halt, {:error, Error.prepend_path(error, [field, id])}}
-        end
-      end)
-      |> case do
-        {:ok, values} -> {:ok, Map.put(attrs, key, values)}
-        error -> error
+      with {:ok, normalized} <- JSON.normalize_entries(values, field, build) do
+        {:ok, Map.put(attrs, key, normalized)}
       end
     else
       invalid(:invalid_definition, "Definition collection must be a map", %{field: field})
@@ -202,21 +194,25 @@ defmodule Jidoka.UI.Definition do
         {:ok, visited}
 
       true ->
-        active = MapSet.put(active, id)
-        visited = MapSet.put(visited, id)
-
-        nodes[id].children
-        |> Enum.filter(&match?(%Child{kind: :node}, &1))
-        |> Enum.reduce_while({:ok, visited}, fn %Child{id: child}, {:ok, result} ->
-          case visit_node(child, nodes, result, active) do
-            {:ok, result} -> {:cont, {:ok, result}}
-            error -> {:halt, error}
-          end
-        end)
+        visit_children(id, nodes, visited, active)
     end
   end
 
   defp invalid(code, message, details) do
     {:error, Error.new(code, message, details: details)}
+  end
+
+  defp visit_children(id, nodes, visited, active) do
+    active = MapSet.put(active, id)
+    visited = MapSet.put(visited, id)
+
+    nodes[id].children
+    |> Enum.filter(&match?(%Child{kind: :node}, &1))
+    |> Enum.reduce_while({:ok, visited}, fn %Child{id: child}, {:ok, result} ->
+      case visit_node(child, nodes, result, active) do
+        {:ok, result} -> {:cont, {:ok, result}}
+        error -> {:halt, error}
+      end
+    end)
   end
 end

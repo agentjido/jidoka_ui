@@ -59,5 +59,5 @@ defmodule Jidoka.UI.Tokens.Vision do
     [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)]
   end
 
-  defp f(t), do: if(t > 216 / 24389, do: :math.pow(t, 1 / 3), else: (24389 / 27 * t + 16) / 116)
+  defp f(t), do: if(t > 216 / 24_389, do: :math.pow(t, 1 / 3), else: (24_389 / 27 * t + 16) / 116)
 end

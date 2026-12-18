@@ -1,8 +1,7 @@
 defmodule Jidoka.UI.Builder.Agent do
   @moduledoc "A persistent control point for editable UI drafts and immutable Releases."
 
-  alias Jidoka.UI.Builder
-  alias Jidoka.UI.Builder.{FreezeFlow, ProposeFlow, State}
+  alias Jidoka.UI.Builder.{FreezeFlow, Lifecycle, ProposeFlow, State}
 
   use Jido.Agent,
     name: "jido_ui_builder",
@@ -17,10 +16,10 @@ defmodule Jidoka.UI.Builder.Agent do
 
     route "jido.ui.builder.start", as: :start do
       action input,
-        schema: Builder.start_schema(),
+        schema: Lifecycle.start_schema(),
         output_schema: State.schema(),
         context: context do
-        Builder.begin_build(input, context)
+        Lifecycle.begin_build(input, context)
       end
     end
 
@@ -29,10 +28,10 @@ defmodule Jidoka.UI.Builder.Agent do
 
     route "jido.ui.builder.activate", as: :activate do
       action input,
-        schema: Builder.activate_schema(),
+        schema: Lifecycle.activate_schema(),
         output_schema: State.schema(),
         context: context do
-        Builder.activate_release(input, context)
+        Lifecycle.activate_release(input, context)
       end
     end
   end

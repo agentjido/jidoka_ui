@@ -14,6 +14,7 @@ defmodule Jidoka.UI.TrustedAuthoringTest do
   use ExUnit.Case, async: true
   alias Jidoka.UI.{AuthoredExample, Authoring}
   alias Jidoka.UI.{Release, SurfaceCatalog.Basic}
+  alias Jidoka.UITest.Fixtures
   @codec [codec: Jidoka.UI.Authoring.Codec, catalog: Jido.Catalog.new!([])]
 
   setup do
@@ -70,7 +71,7 @@ defmodule Jidoka.UI.TrustedAuthoringTest do
         ] do
       assert {:error, %{code: ^error}} =
                Jidoka.UI.instantiate(Jidoka.UI.project!(d, data),
-                 owner: Jidoka.UITest.Fixtures.root_owner(),
+                 owner: Fixtures.root_owner(),
                  revision: 1,
                  catalog: Basic
                )
@@ -100,7 +101,7 @@ defmodule Jidoka.UI.TrustedAuthoringTest do
     assert {:ok, _} = Jido.Codec.decode(bad, @codec)
     assert {:error, %{code: :unknown_component}} = Authoring.decode(p, bad)
     assert {:error, _} = Authoring.from_json(p, "no")
-    assert {:error, _} = Authoring.from_json(p, String.duplicate(" ", 65537))
+    assert {:error, _} = Authoring.from_json(p, String.duplicate(" ", 65_537))
     assert {:error, _} = Authoring.validate(Authoring.new!(Basic), c)
 
     refute JSV.valid?(
