@@ -1,7 +1,8 @@
 defmodule Jidoka.UI.SurfaceCatalogTest do
   use ExUnit.Case, async: true
 
-  alias Jidoka.UI.SurfaceCatalog
+  alias Jidoka.UI.{Error, SurfaceCatalog}
+  alias Jidoka.UI.SurfaceCatalog.Basic
   alias Jidoka.UITest.Fixtures
 
   test "a Catalog has a portable identity document and digest" do
@@ -32,6 +33,38 @@ defmodule Jidoka.UI.SurfaceCatalogTest do
 
     assert {:error, %Jidoka.UI.Error{code: :invalid_catalog}} =
              SurfaceCatalog.new("invalid/v1", %{"button" => %{}})
+  end
+
+  test "the built-in catalog agrees with the public constructor and both lookup paths" do
+    catalog = Basic.catalog()
+
+    assert {:ok, ^catalog} =
+             SurfaceCatalog.new(catalog.id, catalog.components, catalog.capabilities)
+
+    assert {:ok, ^catalog} = SurfaceCatalog.resolve(catalog.id)
+    assert {:ok, ^catalog} = SurfaceCatalog.resolve(Basic)
+    assert {:error, %Error{code: :unknown_catalog}} = SurfaceCatalog.resolve("unregistered/v1")
+  end
+
+  test "a capability cannot claim a different identity from its catalog key" do
+    components = Basic.catalog().components
+    capabilities = %{"read" => %{id: "write", event: "workspace.write"}}
+
+    assert {:error, %Error{code: :identity_mismatch, details: %{key: "read", id: "write"}}} =
+             SurfaceCatalog.new("test/v1", components, capabilities)
+  end
+
+  test "a duplicate input reports the capability that rejected it" do
+    components = Basic.catalog().components
+    capabilities = %{"read" => %{event: "workspace.read", accepts: ["path", "path"]}}
+
+    assert {:error,
+            %Error{
+              code: :invalid_capability,
+              path: [:capabilities, "read"],
+              details: %{reason: :duplicate_accepts}
+            }} =
+             SurfaceCatalog.new("test/v1", components, capabilities)
   end
 
   test "resolve revalidates a Catalog struct" do

@@ -13,8 +13,7 @@ defmodule JidokaUIStorybook.Foundations.TypeStory do
       <p class="jidoka-caption">Cost for 30 days, all agents</p>
       <p>
         Run <span class="jidoka-id">run_01HV8Q1I0O</span>
-        used <span class="jidoka-numeric">118,402</span>
-        tokens.
+        used <span class="jidoka-numeric">118,402</span> tokens.
       </p>
       <ul class="jidoka-caption">
         <li><code>.jidoka-display</code>, <code>.jidoka-caption</code></li>
