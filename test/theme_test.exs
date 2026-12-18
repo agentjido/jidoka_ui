@@ -3,7 +3,8 @@ defmodule Jidoka.UI.ThemeTest do
   use Phoenix.Component
   import Phoenix.LiveViewTest, only: [rendered_to_string: 1]
   alias Jidoka.UI.Theme
-  alias Jidoka.UI.Tokens.{Stylesheet, Source, Contrast}
+  alias Jidoka.UI.Tokens.Color
+  alias Jidoka.UI.Tokens.{Contrast, Source, Stylesheet}
 
   test "every shipped palette has a unique name and a complete contrast report" do
     names = Source.load()["palettes"]
@@ -52,7 +53,7 @@ defmodule Jidoka.UI.ThemeTest do
         {mode, values} <- modes,
         {name, expected} <- values do
       actual = Stylesheet.resolve(css, palette, name, String.to_existing_atom(mode))
-      assert Jidoka.UI.Tokens.Color.to_hex(actual) == expected, "#{palette} #{mode} #{name}"
+      assert Color.to_hex(actual) == expected, "#{palette} #{mode} #{name}"
     end
   end
 

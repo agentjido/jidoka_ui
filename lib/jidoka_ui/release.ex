@@ -120,9 +120,8 @@ defmodule Jidoka.UI.Release do
       when is_list(opts) do
     if Keyword.keyword?(opts) do
       with :ok <- exact_wire_keys(document),
-           {:ok, release} <- parse_attrs(wire_attrs(document)),
-           {:ok, release, definition} <- validate_parsed_with_definition(release, opts) do
-        {:ok, release, definition}
+           {:ok, release} <- parse_attrs(wire_attrs(document)) do
+        validate_parsed_with_definition(release, opts)
       end
     else
       invalid(:invalid_options, "Release options must be a keyword list", %{options: opts})
@@ -312,9 +311,8 @@ defmodule Jidoka.UI.Release do
 
       catalog ->
         with {:ok, catalog} <- SurfaceCatalog.resolve(catalog),
-             :ok <- matching_catalog_digest(release, catalog.digest),
-             {:ok, definition} <- SurfaceCatalog.validate_definition(catalog, definition) do
-          {:ok, definition}
+             :ok <- matching_catalog_digest(release, catalog.digest) do
+          SurfaceCatalog.validate_definition(catalog, definition)
         end
     end
   end

@@ -41,6 +41,19 @@ defmodule Jidoka.UI.JSON do
   end
 
   @doc false
+  @spec normalize_entries(map(), atom(), (term(), term() ->
+                                            {:ok, term()} | {:error, Exception.t()})) ::
+          {:ok, map()} | {:error, Exception.t()}
+  def normalize_entries(values, field, build) do
+    Enum.reduce_while(values, {:ok, %{}}, fn {id, value}, {:ok, result} ->
+      case build.(id, value) do
+        {:ok, item} -> {:cont, {:ok, Map.put(result, id, item)}}
+        {:error, error} -> {:halt, {:error, Error.prepend_path(error, [field, id])}}
+      end
+    end)
+  end
+
+  @doc false
   @spec normalize_object(map(), [atom()]) :: {:ok, map()} | {:error, Error.t()}
   def normalize_object(value, fields) when is_map(value) and is_list(fields) do
     Enum.reduce_while(fields, {:ok, value}, fn field, {:ok, result} ->

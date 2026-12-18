@@ -3,6 +3,7 @@ defmodule Jidoka.UI.RenderingTest do
 
   import Phoenix.LiveViewTest
 
+  alias Jidoka.UI.LiveView
   alias Jidoka.UI.Renderer.Text
   alias Jidoka.UITest.Fixtures
 
@@ -28,7 +29,7 @@ defmodule Jidoka.UI.RenderingTest do
 
   test "the LiveView renderer keeps Region revision routing data" do
     html =
-      render_component(&Jidoka.UI.LiveView.surface/1,
+      render_component(&LiveView.surface/1,
         surface: Fixtures.surface(),
         components: Jidoka.UITest.LiveComponents
       )
@@ -42,7 +43,7 @@ defmodule Jidoka.UI.RenderingTest do
 
   test "a DaisyUI Theme adds classes without changing component markup" do
     html =
-      render_component(&Jidoka.UI.LiveView.surface/1,
+      render_component(&LiveView.surface/1,
         surface: Fixtures.surface(),
         components: Jidoka.UITest.LiveComponents,
         theme: {Jidoka.UI.LiveView.Theme.DaisyUI, name: "cupcake"}
@@ -61,7 +62,7 @@ defmodule Jidoka.UI.RenderingTest do
     )
 
     html =
-      render_component(&Jidoka.UI.LiveView.surface/1,
+      render_component(&LiveView.surface/1,
         surface: Fixtures.surface()
       )
 
@@ -71,7 +72,7 @@ defmodule Jidoka.UI.RenderingTest do
 
   test "local Theme overrides extend the global Theme without changing routing" do
     html =
-      render_component(&Jidoka.UI.LiveView.surface/1,
+      render_component(&LiveView.surface/1,
         surface: Fixtures.surface(),
         components: Jidoka.UITest.LiveComponents,
         theme: {Jidoka.UI.LiveView.Theme.DaisyUI, name: "cupcake"},
@@ -101,11 +102,14 @@ defmodule Jidoka.UI.RenderingTest do
 end
 
 defmodule Jidoka.UITest.LiveComponents do
+  alias Jidoka.UI.LiveView.Components.Basic, as: BasicComponents
+  alias Jidoka.UITest.Fixtures
+
   @behaviour Jidoka.UI.LiveView.ComponentSet
 
   @impl true
-  def catalog, do: Jidoka.UITest.Fixtures.catalog()
+  def catalog, do: Fixtures.catalog()
 
   @impl true
-  def render(assigns), do: Jidoka.UI.LiveView.Components.Basic.render(assigns)
+  def render(assigns), do: BasicComponents.render(assigns)
 end

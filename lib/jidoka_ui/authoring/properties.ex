@@ -10,9 +10,8 @@ defmodule Jidoka.UI.Authoring.Properties do
   end
 
   def valid_template?(document, node) do
-    with {:ok, compiled} <- JSV.build(schema(document, node.component, :portable)) do
-      JSV.valid?(node.props, compiled)
-    else
+    case JSV.build(schema(document, node.component, :portable)) do
+      {:ok, compiled} -> JSV.valid?(node.props, compiled)
       _ -> false
     end
   end

@@ -17,11 +17,13 @@ defmodule Mix.Tasks.JidokaUi.LintColors do
     for {file, rows} <- Enum.group_by(findings, &elem(&1, 0)) |> Enum.sort() do
       Mix.shell().info("#{file}: #{length(rows)}")
 
-      if "--verbose" in args do
-        for {_, line, match} <- rows, do: Mix.shell().info("  #{line}: #{match}")
-      end
+      if "--verbose" in args, do: print_findings(rows)
     end
 
     Mix.shell().info("Raw colors outside token blocks: #{length(findings)}")
+  end
+
+  defp print_findings(rows) do
+    for {_, line, match} <- rows, do: Mix.shell().info("  #{line}: #{match}")
   end
 end

@@ -11,14 +11,17 @@ defmodule Jidoka.UI.BlockSet do
     Blocks,
     Button,
     Chat,
+    Collection,
     ComponentSet,
     Feedback,
-    Collection,
     Inference,
     Layout,
-    Review,
-    RecordEditor
+    RecordEditor,
+    Review
   }
+
+  alias Jidoka.UI.Error
+  alias Jidoka.UI.Interaction
 
   alias Phoenix.LiveView.JS
 
@@ -181,11 +184,9 @@ defmodule Jidoka.UI.BlockSet do
           do: Map.drop(values, ~w(_unused_model_id _unused_source_id)),
           else: values
 
-      Jidoka.UI.Interaction.from_params(
-        Map.merge(params, %{"action_id" => action, "values" => values})
-      )
+      Interaction.from_params(Map.merge(params, %{"action_id" => action, "values" => values}))
     else
-      _ -> {:error, Jidoka.UI.Error.new(:unknown_action, "Unavailable selector event")}
+      _ -> {:error, Error.new(:unknown_action, "Unavailable selector event")}
     end
   end
 

@@ -12,6 +12,7 @@ defmodule Jidoka.UI.Authoring do
   The host supplies a limited projection and checks access on every action.
   """
   alias Jidoka.UI.{Builder, Definition, Error, SurfaceCatalog}
+  alias Jidoka.UI.JSON, as: UIJSON
 
   @codec [codec: Jidoka.UI.Authoring.Codec, catalog: Jido.Catalog.new!([])]
   @limit 65_536
@@ -119,7 +120,7 @@ defmodule Jidoka.UI.Authoring do
   end
 
   def validate(policy, value) when is_map(value) and not is_struct(value) do
-    with {:ok, bytes} <- Jidoka.UI.JSON.encode_canonical(value),
+    with {:ok, bytes} <- UIJSON.encode_canonical(value),
          true <- byte_size(bytes) <= @limit and JSV.valid?(value, policy.compiled),
          {:ok, d} <- Jidoka.UI.define(value, catalog: policy.catalog),
          true <- single_tree?(d) and allowed_events?(policy, d) do

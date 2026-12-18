@@ -23,6 +23,7 @@ end
 defmodule Jidoka.UI.DefinitionTest do
   use ExUnit.Case, async: true
 
+  alias Jidoka.UI.Child
   alias Jidoka.UI.{Definition, Projection}
   alias Jidoka.UITest.{DSLView, Fixtures}
 
@@ -52,7 +53,7 @@ defmodule Jidoka.UI.DefinitionTest do
              Jidoka.UI.define(document, catalog: Jidoka.UI.SurfaceCatalog.Basic)
 
     assert definition.name == "json-view"
-    assert definition.nodes["root"].children == [Jidoka.UI.Child.new!("label")]
+    assert definition.nodes["root"].children == [Child.new!("label")]
   end
 
   test "the DSL lowers to the same canonical value shape" do

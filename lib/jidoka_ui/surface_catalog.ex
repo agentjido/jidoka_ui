@@ -6,7 +6,10 @@ defmodule Jidoka.UI.SurfaceCatalog do
   maps those IDs to application Signal types.
   """
 
+  alias Jidoka.UI.Authoring.Properties
   alias Jidoka.UI.{Binding, Definition, Error, Region}
+  alias Jidoka.UI.Surface
+  alias Jidoka.UI.SurfaceCatalog.Basic, as: BasicCatalog
   alias Jidoka.UI.SurfaceCatalog.{Capability, Compiler}
 
   @enforce_keys [:id, :components, :capabilities, :document, :digest]
@@ -58,7 +61,7 @@ defmodule Jidoka.UI.SurfaceCatalog do
   end
 
   def resolve(id) when is_binary(id) do
-    catalog = Jidoka.UI.SurfaceCatalog.Basic.catalog()
+    catalog = BasicCatalog.catalog()
 
     if catalog.id == id do
       {:ok, catalog}
@@ -117,7 +120,7 @@ defmodule Jidoka.UI.SurfaceCatalog do
   @spec validate_surface(t(), Jidoka.UI.Surface.t()) ::
           {:ok, Jidoka.UI.Surface.t()} | {:error, Exception.t()}
   def validate_surface(%__MODULE__{} = catalog, %Jidoka.UI.Surface{} = surface) do
-    with {:ok, surface} <- Jidoka.UI.Surface.validate(surface),
+    with {:ok, surface} <- Surface.validate(surface),
          :ok <- matching_catalog(catalog, surface.catalog),
          :ok <- validate_surface_regions(catalog, surface) do
       {:ok, surface}
@@ -137,18 +140,7 @@ defmodule Jidoka.UI.SurfaceCatalog do
     Enum.reduce_while(definition.nodes, :ok, fn {_id, node}, :ok ->
       case Map.fetch(catalog.components, node.component) do
         {:ok, schema} ->
-          if Binding.bound?(node.props) do
-            document = catalog.document["components"][node.component]
-
-            if Jidoka.UI.Authoring.Properties.valid_template?(document, node) do
-              {:cont, :ok}
-            else
-              {:halt,
-               invalid(:invalid_component_props, "Invalid bound properties", %{node: node.id})}
-            end
-          else
-            validation_result(schema, node.props, node.id, node.component)
-          end
+          validate_node_props(catalog, node, schema)
 
         :error ->
           {:halt,
@@ -158,6 +150,20 @@ defmodule Jidoka.UI.SurfaceCatalog do
            })}
       end
     end)
+  end
+
+  defp validate_node_props(catalog, node, schema) do
+    if Binding.bound?(node.props) do
+      document = catalog.document["components"][node.component]
+
+      if Properties.valid_template?(document, node) do
+        {:cont, :ok}
+      else
+        {:halt, invalid(:invalid_component_props, "Invalid bound properties", %{node: node.id})}
+      end
+    else
+      validation_result(schema, node.props, node.id, node.component)
+    end
   end
 
   defp validate_intents(catalog, definition) do

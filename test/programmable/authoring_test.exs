@@ -1,8 +1,8 @@
 defmodule Jidoka.UI.AuthoringTest do
   use ExUnit.Case, async: true
 
-  alias Jidoka.UI.{Definition, Projection}
   alias Jidoka.UI.Authoring.Codec
+  alias Jidoka.UI.{Definition, Projection}
   alias Jidoka.UITest.Fixtures
 
   test "Definition JSON uses the shared Jido Codec entry point" do

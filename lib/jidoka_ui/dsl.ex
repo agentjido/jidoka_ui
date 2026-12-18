@@ -1,6 +1,8 @@
 defmodule Jidoka.UI.DSL do
   @moduledoc false
 
+  alias Jidoka.UI.DSL.Compiler
+
   use Spark.Dsl,
     default_extensions: [extensions: [Jidoka.UI.DSL.Extension]],
     opt_schema: [
@@ -16,7 +18,7 @@ defmodule Jidoka.UI.DSL do
   def handle_before_compile(opts) do
     quote do
       {definition, catalog} =
-        Jidoka.UI.DSL.Compiler.compile!(
+        Compiler.compile!(
           @spark_dsl_config,
           unquote(Macro.escape(opts)),
           __MODULE__

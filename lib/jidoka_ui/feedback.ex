@@ -2,8 +2,8 @@ defmodule Jidoka.UI.Feedback do
   @moduledoc "Alerts, empty states, and task progress."
   use Phoenix.Component
 
-  alias Jidoka.UI.Layout
   alias Jidoka.UI.Chelekom.{Alert, EmptyState, Progress, Toast}
+  alias Jidoka.UI.Layout
 
   @doc "Shows a placeholder shape. Put aria-busy on the loading region and keep its accessible name."
   attr(:shape, :string,

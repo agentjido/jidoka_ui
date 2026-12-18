@@ -7,8 +7,10 @@ defmodule Jidoka.UI.Builder do
   submit that candidate with `propose_signal/1`.
   """
 
+  alias Jidoka.UI.Authoring.Properties
   alias Jidoka.UI.Builder.{Agent, Lifecycle, State}
   alias Jidoka.UI.{Error, Release, SurfaceCatalog}
+  alias Jidoka.UI.JSON, as: UIJSON
 
   @build_schema Zoi.object(
                   %{
@@ -91,7 +93,7 @@ defmodule Jidoka.UI.Builder do
         "output_schema" => output_schema
       }
 
-      with :ok <- Jidoka.UI.JSON.validate(packet), do: {:ok, packet}
+      with :ok <- UIJSON.validate(packet), do: {:ok, packet}
     end
   end
 
@@ -122,7 +124,7 @@ defmodule Jidoka.UI.Builder do
           Keyword.get(opts, :bindings, :any)
         )
 
-      with :ok <- Jidoka.UI.JSON.validate(schema), do: {:ok, schema}
+      with :ok <- UIJSON.validate(schema), do: {:ok, schema}
     end
   end
 
@@ -188,7 +190,7 @@ defmodule Jidoka.UI.Builder do
         "active_release_id" => state.active_release_id
       }
 
-      with :ok <- Jidoka.UI.JSON.validate(document), do: {:ok, document}
+      with :ok <- UIJSON.validate(document), do: {:ok, document}
     end
   end
 
@@ -323,7 +325,7 @@ defmodule Jidoka.UI.Builder do
       component_schemas
       |> Enum.sort_by(&elem(&1, 0))
       |> Enum.map(fn {id, document} ->
-        props_schema = Jidoka.UI.Authoring.Properties.schema(document, id, bindings)
+        props_schema = Properties.schema(document, id, bindings)
 
         required =
           if props_schema["required"] in [nil, []],

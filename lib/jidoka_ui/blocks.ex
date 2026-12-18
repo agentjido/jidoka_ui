@@ -5,6 +5,7 @@ defmodule Jidoka.UI.Blocks do
   implementations, room IDs or write grants belong in authored documents.
   """
   alias Jidoka.UI.{Authoring, SurfaceCatalog}
+  alias Jidoka.UI.Blocks.Compiled
 
   @events %{
     {"review.scope", "inspect"} => {"ui.inspect", []},
@@ -40,7 +41,7 @@ defmodule Jidoka.UI.Blocks do
   end
 
   @doc "The versioned catalog includes the eight basic schemas. Its identity is independent."
-  def catalog, do: Jidoka.UI.Blocks.Compiled.get()
+  def catalog, do: Compiled.get()
 
   @doc false
   def build do

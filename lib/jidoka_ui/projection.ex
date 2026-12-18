@@ -33,9 +33,8 @@ defmodule Jidoka.UI.Projection do
     key = if Map.has_key?(attrs, "definition"), do: "definition", else: :definition
 
     with {:ok, definition} <- Definition.new(Map.get(attrs, key)),
-         {:ok, projection} <- parse(Map.put(attrs, key, definition)),
-         {:ok, projection} <- validate(projection) do
-      {:ok, projection}
+         {:ok, projection} <- parse(Map.put(attrs, key, definition)) do
+      validate(projection)
     end
   end
 

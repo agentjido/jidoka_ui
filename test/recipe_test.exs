@@ -1,8 +1,10 @@
 defmodule Jidoka.UI.RecipeTest do
   use ExUnit.Case, async: true
   import Phoenix.LiveViewTest, only: [render_component: 2]
-  alias Jidoka.UI.{Release, Surface}
+  alias Jido.Agent.Address
   alias Jidoka.UI.{Authoring, Blocks, BlockSet, Collection, Recipe, Recipes, RecordEditor}
+  alias Jidoka.UI.LiveView
+  alias Jidoka.UI.{Release, Surface}
 
   @data "examples/blocks/data.json" |> File.read!() |> Jason.decode!()
 
@@ -37,7 +39,7 @@ defmodule Jidoka.UI.RecipeTest do
   test "five layouts compile to the same Spark and JSON definitions and survive a release" do
     p = policy()
     schema = JSV.build!(Recipe.schema(p))
-    owner = Jido.Agent.Address.new!(namespace: "examples", id: "demo")
+    owner = Address.new!(namespace: "examples", id: "demo")
     assert length(Recipes.all()) == 5
     assert map_size(Blocks.catalog().components) == 15
 
@@ -59,7 +61,7 @@ defmodule Jidoka.UI.RecipeTest do
       {:ok, region} = mod.instantiate(projection, owner: owner, revision: 1)
 
       html =
-        render_component(&Jidoka.UI.LiveView.surface/1,
+        render_component(&LiveView.surface/1,
           surface: Surface.compose!("demo", region, []),
           components: BlockSet
         )
@@ -108,7 +110,7 @@ defmodule Jidoka.UI.RecipeTest do
     end
 
     assert {:error, _} = Recipe.from_json(p, "{")
-    assert {:error, _} = Recipe.from_json(p, String.duplicate(" ", 16384) <> Jason.encode!(doc))
+    assert {:error, _} = Recipe.from_json(p, String.duplicate(" ", 16_384) <> Jason.encode!(doc))
 
     assert {:error, _} =
              Recipe.from_json(

@@ -28,9 +28,8 @@ defmodule Jidoka.UI.Surface do
 
   def new(attrs) when is_map(attrs) and not is_struct(attrs) do
     with {:ok, attrs} <- normalize_regions(attrs),
-         {:ok, surface} <- parse(attrs),
-         {:ok, surface} <- validate(surface) do
-      {:ok, surface}
+         {:ok, surface} <- parse(attrs) do
+      validate(surface)
     end
   end
 
@@ -112,15 +111,10 @@ defmodule Jidoka.UI.Surface do
     values = Map.get(attrs, key, %{})
 
     if is_map(values) and not is_struct(values) do
-      Enum.reduce_while(values, {:ok, %{}}, fn {id, value}, {:ok, result} ->
-        case Region.new(value) do
-          {:ok, region} -> {:cont, {:ok, Map.put(result, id, region)}}
-          {:error, error} -> {:halt, {:error, Error.prepend_path(error, [:regions, id])}}
-        end
-      end)
-      |> case do
-        {:ok, values} -> {:ok, Map.put(attrs, key, values)}
-        error -> error
+      build = fn _id, value -> Region.new(value) end
+
+      with {:ok, normalized} <- JSON.normalize_entries(values, :regions, build) do
+        {:ok, Map.put(attrs, key, normalized)}
       end
     else
       invalid(:invalid_surface, "Surface Regions must be a map", %{regions: values})
@@ -225,21 +219,25 @@ defmodule Jidoka.UI.Surface do
         {:ok, visited}
 
       true ->
-        active = MapSet.put(active, id)
-        visited = MapSet.put(visited, id)
-
-        regions[id]
-        |> Region.child_regions()
-        |> Enum.reduce_while({:ok, visited}, fn child, {:ok, result} ->
-          case visit_region(child, regions, result, active) do
-            {:ok, result} -> {:cont, {:ok, result}}
-            error -> {:halt, error}
-          end
-        end)
+        visit_children(id, regions, visited, active)
     end
   end
 
   defp invalid(code, message, details) do
     {:error, Error.new(code, message, details: details)}
+  end
+
+  defp visit_children(id, regions, visited, active) do
+    active = MapSet.put(active, id)
+    visited = MapSet.put(visited, id)
+
+    regions[id]
+    |> Region.child_regions()
+    |> Enum.reduce_while({:ok, visited}, fn child, {:ok, result} ->
+      case visit_region(child, regions, result, active) do
+        {:ok, result} -> {:cont, {:ok, result}}
+        error -> {:halt, error}
+      end
+    end)
   end
 end

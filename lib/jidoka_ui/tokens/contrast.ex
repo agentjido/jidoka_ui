@@ -124,12 +124,7 @@ defmodule Jidoka.UI.Tokens.Contrast do
 
       body =
         Enum.map_join(rows, "", fn r ->
-          result =
-            cond do
-              r.pass -> "pass"
-              r.gating -> "FAIL"
-              true -> "info"
-            end
+          result = outcome(r)
 
           "| #{r.mode} | #{r.kind} | `#{short(r.foreground)}` | `#{short(r.background)}` | #{r.ratio} | #{r.required} | #{result} |\n"
         end)
@@ -137,6 +132,10 @@ defmodule Jidoka.UI.Tokens.Contrast do
       header <> body
     end)
   end
+
+  defp outcome(%{pass: true}), do: "pass"
+  defp outcome(%{gating: true}), do: "FAIL"
+  defp outcome(_), do: "info"
 
   defp short("--jidoka-" <> name), do: name
 end

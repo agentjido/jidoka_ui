@@ -32,9 +32,8 @@ defmodule Jidoka.UI.Node do
   def new(attrs) when is_map(attrs) and not is_struct(attrs) do
     with {:ok, attrs} <- JSON.normalize_object(attrs, Map.keys(@fields)),
          {:ok, attrs} <- normalize_children(attrs),
-         {:ok, node} <- parse(attrs),
-         {:ok, node} <- validate(node) do
-      {:ok, node}
+         {:ok, node} <- parse(attrs) do
+      validate(node)
     end
   end
 
@@ -71,16 +70,7 @@ defmodule Jidoka.UI.Node do
     children = Map.get(attrs, key, [])
 
     if is_list(children) do
-      Enum.reduce_while(children, {:ok, []}, fn child, {:ok, acc} ->
-        case Child.new(child) do
-          {:ok, child} -> {:cont, {:ok, [child | acc]}}
-          {:error, error} -> {:halt, {:error, error}}
-        end
-      end)
-      |> case do
-        {:ok, normalized} -> {:ok, Map.put(attrs, key, Enum.reverse(normalized))}
-        {:error, _error} = error -> error
-      end
+      normalize_children(attrs, key, children)
     else
       invalid(children)
     end
@@ -98,5 +88,18 @@ defmodule Jidoka.UI.Node do
 
   defp invalid(details) do
     {:error, Error.new(:invalid_node, "Node is invalid", details: %{reason: details})}
+  end
+
+  defp normalize_children(attrs, key, children) do
+    Enum.reduce_while(children, {:ok, []}, fn child, {:ok, acc} ->
+      case Child.new(child) do
+        {:ok, child} -> {:cont, {:ok, [child | acc]}}
+        {:error, error} -> {:halt, {:error, error}}
+      end
+    end)
+    |> case do
+      {:ok, normalized} -> {:ok, Map.put(attrs, key, Enum.reverse(normalized))}
+      {:error, _error} = error -> error
+    end
   end
 end
