@@ -1,21 +1,20 @@
 defmodule Jidoka.UI.Builder.ProposeFlow do
   @moduledoc "Records and validates one complete Builder candidate in one Agent turn."
 
-  alias Jidoka.UI.Builder
-  alias Jidoka.UI.Builder.State
+  alias Jidoka.UI.Builder.{Lifecycle, State}
 
   use Jido.Flow,
     name: "jido_ui_builder_propose",
-    schema: Builder.propose_schema(),
+    schema: Lifecycle.propose_schema(),
     output_schema: State.schema()
 
   flow do
     step "record", [candidate <- input(:candidate), ctx <- context()] do
-      Builder.record_draft(candidate, ctx)
+      Lifecycle.record_draft(candidate, ctx)
     end
 
     step "validate", [state <- result("record", :state), ctx <- context()] do
-      Builder.validate_draft(state, ctx)
+      Lifecycle.validate_draft(state, ctx)
     end
 
     output(result("validate", :state))
