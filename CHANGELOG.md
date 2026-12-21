@@ -22,7 +22,7 @@
 - Applied shared scrollbar colors and widths to themed content.
 - Added package metadata, license notices and a Phoenix installation check.
 - Added Northline integration tests and CI. Plumbline now requires the
-  Tested level, 91% line coverage and the graph behavior checks.
+  Type checked level, at least 91% line coverage and both graph behavior checks.
 - Added type specifications for the component and authoring APIs.
 - Fixed progress gauges so the reported value stays within the displayed range.
 - Invalid snapshot routes and malformed definition or surface attributes now

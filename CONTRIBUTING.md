@@ -59,7 +59,10 @@ Mix installs Plumbline for development and tests on Elixir 1.20.
 Run `mix plumbline.ci` to check the package against the
 [approved standard](test/plumbline/standard.lock). Then run
 `mix plumbline.climb` to see the next steps. This project requires the
-Tested level, at least 91% line coverage and both graph behavior checks.
+Type checked level, at least 91% line coverage and both graph behavior checks.
+CI runs Doctor to check documentation and type specifications. It runs
+Dialyzer to check for type errors and unused warning filters.
+
 Use `mix plumbline.lock` to preview a change
 to the required level. Review any lock change with the tests that support it.
 
