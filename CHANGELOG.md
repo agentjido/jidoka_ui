@@ -1,0 +1,33 @@
+# Changelog
+
+## Unreleased
+
+### Upgrade notes
+
+- The programmable API now uses `Jidoka.UI`. The combined package requires
+  Jido `3.0.0-beta.3`. Check the host's dependency constraints before you
+  replace `Jido.UI`. See the [migration guide](https://github.com/agentjido/jidoka_ui/blob/main/docs/guides/programmable-ui.md).
+- Mineral is the default palette. Select `palette="standard"` to keep the
+  previous blue palette.
+- The Phoenix example moved from `ui_spike/` to `examples/phoenix/`.
+- Northline is now in `examples/northline/`. Open the static page at
+  `examples/static/index.html`. Run the lifecycle example with
+  `mix run examples/lifecycle/run.exs`.
+
+### Changes
+
+- Added scoped themes, reusable blocks, recipes and a Storybook library.
+- Added an optional Flow Builder with Easel. Hosts that use it must add
+  `{:easel, "~> 0.3.4"}` and load the matching package CSS and hooks.
+- Applied shared scrollbar colors and widths to themed content.
+- Added package metadata, license notices and a Phoenix installation check.
+- Added Northline integration tests and CI. Plumbline now requires the
+  Tested level, 91% line coverage and the graph behavior checks.
+- Added type specifications for the component and authoring APIs.
+- Fixed progress gauges so the reported value stays within the displayed range.
+- Invalid snapshot routes and malformed definition or surface attributes now
+  return validation errors.
+
+## [0.6.0](https://github.com/agentjido/jidoka_ui/tree/v0.6.0)
+
+This tag predates the combined package.

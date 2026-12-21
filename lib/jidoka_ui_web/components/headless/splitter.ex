@@ -38,6 +38,7 @@ defmodule Jidoka.UI.Chelekom.Splitter do
   slot(:first, required: true, doc: "The first (leading) panel")
   slot(:second, required: true, doc: "The second (trailing) panel")
 
+  @spec splitter(map()) :: Phoenix.LiveView.Rendered.t()
   def splitter(assigns) do
     ~H"""
     <div

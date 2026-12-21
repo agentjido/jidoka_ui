@@ -32,6 +32,7 @@ defmodule Jidoka.UI.LiveView.Theme do
   @type attributes :: %{optional(String.t() | atom()) => term()}
   @type overrides :: map()
 
+  @doc "Returns the theme attributes for an element in the supplied rendering context."
   @callback attributes(element(), context(), keyword()) :: attributes()
 
   @doc "Returns validated attributes for one rendered element."

@@ -42,6 +42,7 @@ defmodule Jidoka.UI.Chelekom.Chip do
 
   slot(:inner_block, required: true, doc: "The chip label")
 
+  @spec chip(map()) :: Phoenix.LiveView.Rendered.t()
   def chip(assigns) do
     ~H"""
     <label data-part="root" data-disabled={@disabled} class={["chelekom-chip", @class]}>

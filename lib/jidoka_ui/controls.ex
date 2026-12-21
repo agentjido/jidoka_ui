@@ -15,6 +15,7 @@ defmodule Jidoka.UI.Controls do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec switch(map()) :: Phoenix.LiveView.Rendered.t()
   def switch(assigns) do
     ~H"""
     <Switch.switch
@@ -50,6 +51,7 @@ defmodule Jidoka.UI.Controls do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec segmented_control(map()) :: Phoenix.LiveView.Rendered.t()
   def segmented_control(assigns) do
     ~H"""
     <SegmentedControl.segmented_control
@@ -99,6 +101,7 @@ defmodule Jidoka.UI.Controls do
     attr(:disabled, :boolean)
   end
 
+  @spec combobox(map()) :: Phoenix.LiveView.Rendered.t()
   def combobox(assigns) do
     {aria, rest} = Map.split(assigns.rest, [:"aria-describedby", :"aria-invalid"])
 
@@ -179,6 +182,7 @@ defmodule Jidoka.UI.Controls do
     attr(:field_id, :string)
   end
 
+  @spec validation_summary(map()) :: Phoenix.LiveView.Rendered.t()
   def validation_summary(assigns) do
     ~H"""
     <div id={@id} class={["jidoka-validation", @class]} aria-live="polite" {@rest}>

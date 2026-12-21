@@ -1,0 +1,199 @@
+.jidoka-ui .jidoka-flow {
+  container: flow / inline-size;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--jidoka-text);
+  font: 400 var(--jidoka-type-control)/1.4 var(--jidoka-font);
+  background: var(--jidoka-floating);
+  border: 1px solid var(--jidoka-border);
+  border-radius: var(--jidoka-radius);
+}
+
+.jidoka-ui .jidoka-flow :is(.jidoka-flow__bar, .jidoka-flow__actions, .jidoka-flow__bar form, strong, .jidoka-flow__footer, .jidoka-flow__legend) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.jidoka-ui .jidoka-flow__bar,
+.jidoka-ui .jidoka-flow__footer { padding: 0.75rem 1rem; }
+.jidoka-ui .jidoka-flow__bar { border-bottom: 1px solid var(--jidoka-border); }
+.jidoka-ui .jidoka-flow strong { font-size: var(--jidoka-type-body); font-weight: 600; }
+.jidoka-ui .jidoka-flow__bar strong .jidoka-icon { color: var(--jidoka-accent-ink); }
+.jidoka-ui .jidoka-flow__bar .jidoka-flow__actions { margin-inline-start: auto; gap: 0.25rem; }
+.jidoka-ui .jidoka-flow__bar form { margin: 0; }
+.jidoka-ui .jidoka-flow__bar .jidoka-field { width: 6.5rem; }
+.jidoka-ui .jidoka-flow__count,
+.jidoka-ui .jidoka-flow small { color: var(--jidoka-muted); font-size: var(--jidoka-type-label); font-weight: 400; }
+.jidoka-ui .jidoka-flow__body { display: grid; grid-template-columns: minmax(0, 1fr) 14.5rem; }
+.jidoka-ui .jidoka-flow__view {
+  min-width: 0;
+  max-height: 28rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: var(--jidoka-canvas);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--jidoka-control-border) 38%, transparent) 0.8px, transparent 1px);
+  background-position: center;
+  background-size: 16px 16px;
+  display: grid;
+  align-items: safe center;
+  grid-column: 1 / -1;
+}
+.jidoka-ui .jidoka-flow__view:has(+ form) { grid-column: 1; }
+.jidoka-ui .jidoka-flow__plane { position: relative; margin-inline: auto; }
+.jidoka-ui .jidoka-flow__plane p { text-align: center; padding-top: 8rem; color: var(--jidoka-muted); }
+.jidoka-ui .jidoka-flow__ink { flood-color: var(--jidoka-accent-ink); }
+.jidoka-ui .jidoka-flow__links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  max-width: none;
+}
+.jidoka-ui .jidoka-flow__step {
+  --kind: var(--jidoka-object-agent);
+  position: absolute;
+  width: var(--step-width);
+  height: var(--step-height);
+  border-radius: var(--jidoka-radius);
+  background: var(--jidoka-floating);
+  box-shadow: inset 0 0 0 1px var(--jidoka-control-border), var(--jidoka-elevation-raised);
+}
+.jidoka-ui .jidoka-flow__step:is([data-kind="map"],[data-kind="reduce"],[data-kind="iterate"]) { --kind: var(--jidoka-object-thread); }
+.jidoka-ui .jidoka-flow__step:is([data-kind="choice"],[data-kind="await"],[data-kind="timer"],[data-kind="selection"]) { --kind: var(--jidoka-object-artifact); }
+.jidoka-ui .jidoka-flow__step:is([data-kind="parallel"],[data-kind="scope"],[data-kind="invoke"]) { --kind: var(--jidoka-object-evidence); }
+.jidoka-ui .jidoka-flow__step[data-selected="true"] {
+  box-shadow: 0 0 0 2px var(--jidoka-accent), 0 0 0 5px color-mix(in srgb, var(--jidoka-accent) 14%, transparent);
+  z-index: 1;
+}
+.jidoka-ui .jidoka-flow__step:focus-within { z-index: 2; }
+.jidoka-ui .jidoka-flow__step[data-dragging] { z-index: 3; box-shadow: var(--jidoka-elevation-overlay); }
+.jidoka-ui .jidoka-flow :is(.jidoka-flow__handle,.jidoka-flow__port) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  user-select: none;
+}
+.jidoka-ui .jidoka-flow .jidoka-flow__handle {
+  width: 100%;
+  height: 50px;
+  padding-inline: 12px;
+  gap: 8px;
+  text-align: start;
+  border-bottom: 1px solid var(--jidoka-border);
+  border-radius: var(--jidoka-radius) var(--jidoka-radius) 0 0;
+  cursor: grab;
+  touch-action: none;
+}
+.jidoka-ui .jidoka-flow .jidoka-flow__handle:active { cursor: grabbing; }
+.jidoka-ui .jidoka-flow__symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: var(--jidoka-radius);
+  color: var(--kind);
+  background: color-mix(in srgb, var(--kind) 10%, transparent);
+}
+.jidoka-ui .jidoka-flow__handle span { min-width: 0; }
+.jidoka-ui .jidoka-flow__handle b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.jidoka-ui .jidoka-flow__handle small { display: block; color: var(--kind); }
+.jidoka-ui .jidoka-flow .jidoka-flow__port {
+  position: absolute;
+  left: -12px;
+  height: 24px;
+  transform: translateY(-50%);
+  padding-inline: 7px;
+  gap: 6px;
+  color: var(--jidoka-muted);
+  font-size: var(--jidoka-type-label);
+  border-radius: var(--jidoka-radius);
+  cursor: pointer;
+}
+.jidoka-ui .jidoka-flow .jidoka-flow__port[data-port="result"] { right: -12px; left: auto; flex-direction: row-reverse; }
+.jidoka-ui .jidoka-flow__port::before {
+  content: "";
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--jidoka-control-border);
+  background: var(--jidoka-floating);
+}
+.jidoka-ui .jidoka-flow__port[data-port="needs"]::before { border-radius: 2px; }
+.jidoka-ui .jidoka-flow__port[data-linked="true"]::before { background: var(--jidoka-accent); border-color: var(--jidoka-accent); }
+.jidoka-ui .jidoka-flow__port:is(:hover, [aria-pressed="true"])::before,
+.jidoka-ui .jidoka-flow[data-pending] .jidoka-flow__port:not([data-port="result"])::before {
+  border-color: var(--jidoka-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--jidoka-focus) 20%, transparent);
+}
+.jidoka-ui .jidoka-flow :is(.jidoka-flow__handle,.jidoka-flow__port):focus-visible {
+  outline: 2px solid var(--jidoka-focus);
+  outline-offset: 2px;
+}
+.jidoka-ui .jidoka-flow__inspector {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  border-left: 1px solid var(--jidoka-border);
+  margin: 0;
+  padding: 1rem;
+}
+.jidoka-ui .jidoka-flow__inspector strong { justify-content: space-between; }
+.jidoka-ui .jidoka-flow__inspector fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  max-height: 8rem;
+  overflow-y: auto;
+}
+.jidoka-ui .jidoka-flow__inspector legend { font-size: var(--jidoka-type-label); font-weight: 500; padding: 0 0 0.25rem; }
+.jidoka-ui .jidoka-flow__inspector fieldset label { display: flex; gap: 0.5rem; align-items: center; min-height: 1.5rem; overflow-wrap: anywhere; cursor: pointer; }
+.jidoka-ui .jidoka-flow__inspector input[type="checkbox"] { margin: 0; accent-color: var(--jidoka-accent); }
+.jidoka-ui .jidoka-flow .jidoka-flow__footer {
+  border-top: 1px solid var(--jidoka-border);
+  color: var(--jidoka-muted);
+  font-size: var(--jidoka-type-label);
+  gap: 0.5rem 1rem;
+  overflow-wrap: anywhere;
+}
+.jidoka-ui .jidoka-flow__legend::before { content: ""; width: 1.5rem; border-top: 2px solid var(--jidoka-accent-ink); }
+.jidoka-ui .jidoka-flow__legend[data-dashed]::before { border-top-style: dashed; }
+.jidoka-ui .jidoka-flow__footer [role="status"] { flex: 1 1 16rem; }
+.jidoka-ui .jidoka-flow__error { color: var(--jidoka-danger); }
+.jidoka-ui .jidoka-flow__error + span { margin-inline-start: 0.25rem; }
+
+@container flow (width < 912px) {
+  .jidoka-ui .jidoka-flow__body { grid-template-columns: minmax(0,1fr); }
+  .jidoka-ui .jidoka-flow__inspector {
+    border-left: 0;
+    border-top: 1px solid var(--jidoka-border);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem),1fr));
+    align-items: start;
+  }
+  .jidoka-ui .jidoka-flow__inspector strong { grid-column: 1 / -1; justify-content: start; }
+  .jidoka-ui .jidoka-flow__inspector .jidoka-flow__actions { align-self: center; }
+}
+@container flow (width < 740px) {
+  .jidoka-ui .jidoka-flow__bar > form { width: 100%; }
+  .jidoka-ui .jidoka-flow__bar > form .jidoka-field { flex: 1; }
+}
+@container flow (width < 672px) {
+  /* Scale the canvas and its HTML targets together. Keep narrow views scrollable. */
+  .jidoka-ui .jidoka-flow__plane {
+    zoom: 0.88;
+    zoom: clamp(0.85, calc((100cqi - 2px) / 672px), 1);
+  }
+}
+@container flow (width < 530px) {
+  .jidoka-ui .jidoka-flow__bar .jidoka-flow__actions { margin-inline-start: 0; }
+}

@@ -8,7 +8,7 @@ defmodule UISpike.MixProject do
       elixir: "~> 1.20",
       listeners: [Phoenix.CodeReloader],
       deps: [
-        {:jidoka_ui, path: ".."},
+        {:jidoka_ui, path: System.get_env("JIDOKA_UI_PATH", "../..")},
         {:phoenix, "~> 1.8.0"},
         {:phoenix_live_view, "~> 1.2"},
         {:phoenix_live_reload, "~> 1.5", only: :dev},

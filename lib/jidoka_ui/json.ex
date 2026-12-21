@@ -77,6 +77,7 @@ defmodule Jidoka.UI.JSON do
     end)
   end
 
+  @doc "Checks that a value can travel as JSON and reports the path to invalid data."
   @spec validate(term(), [term()]) :: :ok | {:error, Error.t()}
   def validate(value, path \\ [])
 

@@ -16,6 +16,7 @@ defmodule Jidoka.UI.Intent do
   defstruct Zoi.Struct.struct_fields(@schema)
 
   @doc false
+  @spec schema() :: Zoi.schema()
   def schema, do: @schema
 
   @doc "Creates one Intent."
@@ -32,6 +33,7 @@ defmodule Jidoka.UI.Intent do
   def new(value), do: invalid(value)
 
   @doc "Creates one Intent or raises its error."
+  @spec new!(t() | map() | keyword()) :: t()
   def new!(value) do
     case new(value) do
       {:ok, intent} -> intent

@@ -33,6 +33,7 @@ defmodule Jidoka.UI.Chelekom.JsonInput do
     doc: "Any textarea/global attrs, e.g. phx-change, required"
   )
 
+  @spec json_input(map()) :: Phoenix.LiveView.Rendered.t()
   def json_input(assigns) do
     ~H"""
     <textarea

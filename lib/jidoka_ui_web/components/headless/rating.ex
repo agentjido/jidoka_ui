@@ -65,6 +65,7 @@ defmodule Jidoka.UI.Chelekom.Rating do
   attr(:item_class, :any, default: nil, doc: ~s|Extra classes for every `data-part="item"`|)
   attr(:rest, :global)
 
+  @spec rating(map()) :: Phoenix.LiveView.Rendered.t()
   def rating(assigns) do
     assigns = assign(assigns, :values, values(assigns.count, assigns.precision))
 

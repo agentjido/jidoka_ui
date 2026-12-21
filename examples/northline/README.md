@@ -10,10 +10,10 @@ for the reference and scope.
 
 ## Start the demo
 
-Use Elixir 1.20 with a compatible Erlang/OTP release. From this directory, run:
+Use Elixir 1.20 and OTP 29. Run these commands from this directory.
 
 ```sh
-mix deps.get
+mix deps.get --check-locked
 mix phx.server
 ```
 
@@ -137,10 +137,23 @@ current connection. The email screens show the result of a sample request.
 
 ## Check source changes
 
+The CI job runs the commands below in this directory. The tests connect to
+the LiveView through the Phoenix endpoint. They check navigation, appearance,
+product changes, ticket replies, asset paths and HTTP status codes.
+
 ```sh
-mix format --check-formatted
-mix compile --warnings-as-errors
+(
+  set -e
+  export MIX_ENV=test
+  mix deps.get --check-locked
+  mix deps.unlock --check-unused
+  mix format --check-formatted
+  mix compile --warnings-as-errors
+  mix test --warnings-as-errors
+)
 ```
+
+## Previous browser checks
 
 On Nov 27, 2026, Chrome checks passed at 1,440 px and 390 px in light and
 dark modes. The checks covered Settings saves and validation, inference

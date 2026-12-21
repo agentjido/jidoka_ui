@@ -127,6 +127,7 @@ defmodule Jidoka.UI.Chelekom.NumberField do
     doc: "Custom icon rendered inside the increment button (replaces the default +)"
   )
 
+  @spec number_field(map()) :: Phoenix.LiveView.Rendered.t()
   def number_field(assigns) do
     assigns =
       assign(

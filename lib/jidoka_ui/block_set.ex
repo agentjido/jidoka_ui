@@ -169,6 +169,8 @@ defmodule Jidoka.UI.BlockSet do
   end
 
   @doc "Resolve a selector intent against the server-owned node. Route the result against the same surface."
+  @spec selector_interaction(Jidoka.UI.Surface.t(), map()) ::
+          {:ok, Interaction.t()} | {:error, Error.t()}
   def selector_interaction(surface, params) do
     with %{"node" => id, "intent" => key, "region_id" => region_id}
          when key in ~w(change test save) <- params,
@@ -191,6 +193,7 @@ defmodule Jidoka.UI.BlockSet do
   end
 
   @doc "Converts validated selector data to the existing inference source format."
+  @spec sources(map()) :: [map()]
   def sources(%{"sources" => sources}) do
     kinds = %{"local" => :local, "api" => :api, "harness" => :harness}
     statuses = %{"ready" => :ready, "unavailable" => :unavailable, "unverified" => :unverified}

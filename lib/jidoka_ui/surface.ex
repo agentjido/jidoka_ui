@@ -1,7 +1,7 @@
 defmodule Jidoka.UI.Surface do
   @moduledoc "A complete view composed from a topology of Agent-owned Regions."
 
-  alias Jidoka.UI.{Error, JSON, Region}
+  alias Jidoka.UI.{Error, JSON, Region, Topology}
 
   @fields %{
     id: Zoi.string() |> Zoi.min(1),
@@ -19,12 +19,18 @@ defmodule Jidoka.UI.Surface do
   defstruct Zoi.Struct.struct_fields(@schema)
 
   @doc "Returns the Surface schema."
+  @spec schema() :: Zoi.schema()
   def schema, do: @schema
 
   @doc "Creates one Surface."
   @spec new(t() | map() | keyword()) :: {:ok, t()} | {:error, Exception.t()}
   def new(%__MODULE__{} = surface), do: validate(surface)
-  def new(attrs) when is_list(attrs), do: attrs |> Map.new() |> new()
+
+  def new(attrs) when is_list(attrs) do
+    if Enum.all?(attrs, &match?({_, _}, &1)),
+      do: attrs |> Map.new() |> new(),
+      else: invalid(:invalid_surface, "Surface attributes must be key-value pairs", %{})
+  end
 
   def new(attrs) when is_map(attrs) and not is_struct(attrs) do
     with {:ok, attrs} <- normalize_regions(attrs),
@@ -36,6 +42,7 @@ defmodule Jidoka.UI.Surface do
   def new(value), do: invalid(:invalid_surface, "Surface is invalid", %{value: value})
 
   @doc "Creates one Surface or raises its error."
+  @spec new!(t() | map() | keyword()) :: t()
   def new!(value) do
     case new(value) do
       {:ok, surface} -> surface
@@ -196,48 +203,19 @@ defmodule Jidoka.UI.Surface do
   end
 
   defp connected_region_graph(surface) do
-    case visit_region(surface.root_region, surface.regions, MapSet.new(), MapSet.new()) do
-      {:ok, visited} ->
-        if map_size(surface.regions) == MapSet.size(visited) do
-          :ok
-        else
-          missing = Map.keys(surface.regions) -- MapSet.to_list(visited)
-          invalid(:unreachable_region, "Surface has unreachable Regions", %{regions: missing})
-        end
+    case Topology.check(surface.root_region, surface.regions, &Region.child_regions/1) do
+      :ok ->
+        :ok
 
-      error ->
-        error
-    end
-  end
-
-  defp visit_region(id, regions, visited, active) do
-    cond do
-      MapSet.member?(active, id) ->
+      {:cycle, id} ->
         invalid(:region_cycle, "Surface Region graph has a cycle", %{region: id})
 
-      MapSet.member?(visited, id) ->
-        {:ok, visited}
-
-      true ->
-        visit_children(id, regions, visited, active)
+      {:unreachable, missing} ->
+        invalid(:unreachable_region, "Surface has unreachable Regions", %{regions: missing})
     end
   end
 
   defp invalid(code, message, details) do
     {:error, Error.new(code, message, details: details)}
-  end
-
-  defp visit_children(id, regions, visited, active) do
-    active = MapSet.put(active, id)
-    visited = MapSet.put(visited, id)
-
-    regions[id]
-    |> Region.child_regions()
-    |> Enum.reduce_while({:ok, visited}, fn child, {:ok, result} ->
-      case visit_region(child, regions, result, active) do
-        {:ok, result} -> {:cont, {:ok, result}}
-        error -> {:halt, error}
-      end
-    end)
   end
 end

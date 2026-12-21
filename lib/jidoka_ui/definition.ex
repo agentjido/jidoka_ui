@@ -5,7 +5,7 @@ defmodule Jidoka.UI.Definition do
   A Definition has no Agent identity, revision, or runtime state.
   """
 
-  alias Jidoka.UI.{Child, Error, Intent, JSON, Node}
+  alias Jidoka.UI.{Child, Error, Intent, JSON, Node, Topology}
 
   @fields %{
     name: Zoi.string() |> Zoi.min(1),
@@ -25,12 +25,18 @@ defmodule Jidoka.UI.Definition do
   defstruct Zoi.Struct.struct_fields(@schema)
 
   @doc "Returns the Definition schema."
+  @spec schema() :: Zoi.schema()
   def schema, do: @schema
 
   @doc "Creates one canonical Definition."
   @spec new(t() | map() | keyword()) :: {:ok, t()} | {:error, Exception.t()}
   def new(%__MODULE__{} = definition), do: validate(definition)
-  def new(attrs) when is_list(attrs), do: attrs |> Map.new() |> new()
+
+  def new(attrs) when is_list(attrs) do
+    if Enum.all?(attrs, &match?({_, _}, &1)),
+      do: attrs |> Map.new() |> new(),
+      else: invalid(:invalid_definition, "Definition attributes must be key-value pairs", %{})
+  end
 
   def new(attrs) when is_map(attrs) and not is_struct(attrs) do
     with {:ok, attrs} <- JSON.normalize_object(attrs, Map.keys(@fields)),
@@ -44,6 +50,7 @@ defmodule Jidoka.UI.Definition do
   def new(value), do: invalid(:invalid_definition, "Definition is invalid", %{value: value})
 
   @doc "Creates one Definition or raises its error."
+  @spec new!(t() | map() | keyword()) :: t()
   def new!(value) do
     case new(value) do
       {:ok, definition} -> definition
@@ -171,48 +178,23 @@ defmodule Jidoka.UI.Definition do
   end
 
   defp connected_local_graph(definition) do
-    case visit_node(definition.root, definition.nodes, MapSet.new(), MapSet.new()) do
-      {:ok, visited} ->
-        if map_size(definition.nodes) == MapSet.size(visited) do
-          :ok
-        else
-          missing = Map.keys(definition.nodes) -- MapSet.to_list(visited)
-          invalid(:unreachable_node, "Definition has unreachable Nodes", %{nodes: missing})
-        end
+    case Topology.check(definition.root, definition.nodes, &local_children/1) do
+      :ok ->
+        :ok
 
-      error ->
-        error
+      {:cycle, id} ->
+        invalid(:node_cycle, "Definition Node graph has a cycle", %{node: id})
+
+      {:unreachable, missing} ->
+        invalid(:unreachable_node, "Definition has unreachable Nodes", %{nodes: missing})
     end
   end
 
-  defp visit_node(id, nodes, visited, active) do
-    cond do
-      MapSet.member?(active, id) ->
-        invalid(:node_cycle, "Definition Node graph has a cycle", %{node: id})
-
-      MapSet.member?(visited, id) ->
-        {:ok, visited}
-
-      true ->
-        visit_children(id, nodes, visited, active)
-    end
+  defp local_children(node) do
+    for %Child{kind: :node, id: id} <- node.children, do: id
   end
 
   defp invalid(code, message, details) do
     {:error, Error.new(code, message, details: details)}
-  end
-
-  defp visit_children(id, nodes, visited, active) do
-    active = MapSet.put(active, id)
-    visited = MapSet.put(visited, id)
-
-    nodes[id].children
-    |> Enum.filter(&match?(%Child{kind: :node}, &1))
-    |> Enum.reduce_while({:ok, visited}, fn %Child{id: child}, {:ok, result} ->
-      case visit_node(child, nodes, result, active) do
-        {:ok, result} -> {:cont, {:ok, result}}
-        error -> {:halt, error}
-      end
-    end)
   end
 end

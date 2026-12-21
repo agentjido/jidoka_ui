@@ -32,6 +32,7 @@ defmodule Jidoka.UI.Chelekom.Pill do
 
   slot(:inner_block, required: true, doc: "The pill content")
 
+  @spec pill(map()) :: Phoenix.LiveView.Rendered.t()
   def pill(assigns) do
     ~H"""
     <span data-part="root" data-disabled={@disabled} class={["chelekom-pill", @class]} {@rest}>

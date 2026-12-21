@@ -6,7 +6,7 @@ defmodule Jidoka.UI.FoundationTest do
   alias Jidoka.UI.Tokens.{Color, Source, Stylesheet, Vision}
   import Phoenix.LiveViewTest, only: [rendered_to_string: 1]
 
-  @root Path.expand("..", __DIR__)
+  @root Path.expand("../..", __DIR__)
   @css Stylesheet.read(Path.join(@root, "priv/static/jidoka_ui.css"))
 
   test "F1: the generated token outputs match the source" do

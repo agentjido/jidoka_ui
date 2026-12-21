@@ -337,7 +337,7 @@ defmodule Jidoka.UI.ComponentContractTest do
     assert html =~ ~s(data-jidoka-palette="plum")
 
     alias Jidoka.UI.Tokens.{Color, Stylesheet}
-    css = Stylesheet.read(Path.expand("../priv/static/jidoka_ui.css", __DIR__))
+    css = Stylesheet.read(Path.expand("../../priv/static/jidoka_ui.css", __DIR__))
     assert css =~ ~s(.jidoka-ui[data-jidoka-palette="plum"])
     {:ok, plum} = Color.eval("hsl(306 38% 50%)", :dark)
     assert css =~ "--jidoka-accent-dark: #{Color.to_hex(plum)};"

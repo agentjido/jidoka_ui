@@ -20,7 +20,7 @@ a warning keeps the rows separate. Give each embedded picker an accessible
 name and use one page heading. During a scan the button keeps focus and
 has no click event. The host must also reject a repeated scan while busy.
 
-See the [picker tests](../../test/inference_component_test.exs) and
+See the [picker tests](../../test/components/inference_component_test.exs) and
 [host trial results](../plans/2026-12-12-implementation.md).
 
 ## Connect the form

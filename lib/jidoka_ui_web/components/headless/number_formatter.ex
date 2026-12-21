@@ -26,6 +26,7 @@ defmodule Jidoka.UI.Chelekom.NumberFormatter do
   attr(:class, :any, default: nil, doc: "Extra classes")
   attr(:rest, :global)
 
+  @spec number_formatter(map()) :: Phoenix.LiveView.Rendered.t()
   def number_formatter(assigns) do
     assigns = assign(assigns, :formatted, format_number(assigns))
 

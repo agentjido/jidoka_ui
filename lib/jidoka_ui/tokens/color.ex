@@ -88,6 +88,7 @@ defmodule Jidoka.UI.Tokens.Color do
   end
 
   @doc "Splits the top-level comma arguments of a function call."
+  @spec args(String.t()) :: [String.t()]
   def args(text) do
     inner = text |> String.replace(~r/^[a-z-]+\(/, "") |> String.replace(~r/\)\s*$/, "")
 
@@ -149,10 +150,12 @@ defmodule Jidoka.UI.Tokens.Color do
   end
 
   @doc "Puts a color with alpha over an opaque background."
+  @spec over(t(), t()) :: t()
   def over({r, g, b, a}, {br, bg, bb, _}),
     do: {r * a + br * (1 - a), g * a + bg * (1 - a), b * a + bb * (1 - a), 1.0}
 
   @doc "Returns the WCAG 2 contrast ratio of two opaque colors."
+  @spec contrast(t(), t()) :: float()
   def contrast(a, b) do
     [hi, lo] = Enum.sort([luminance(a), luminance(b)], :desc)
     (hi + 0.05) / (lo + 0.05)
@@ -168,6 +171,7 @@ defmodule Jidoka.UI.Tokens.Color do
   end
 
   @doc "Formats an opaque color as lowercase hex, or a color with alpha as `rgb()`."
+  @spec to_hex(t()) :: String.t()
   def to_hex({r, g, b, a}) when a >= 0.999 do
     "#" <> Enum.map_join([r, g, b], &hex_byte/1)
   end

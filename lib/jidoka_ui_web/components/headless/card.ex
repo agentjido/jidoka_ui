@@ -55,6 +55,7 @@ defmodule Jidoka.UI.Chelekom.Card do
   slot(:actions, doc: "Buttons or links at the end of the body")
   slot(:inner_block, doc: "The card content")
 
+  @spec card(map()) :: Phoenix.LiveView.Rendered.t()
   def card(assigns) do
     assigns = assign(assigns, :link?, assigns.navigate || assigns.patch || assigns.href)
 

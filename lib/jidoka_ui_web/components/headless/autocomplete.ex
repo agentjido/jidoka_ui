@@ -108,6 +108,7 @@ defmodule Jidoka.UI.Chelekom.Autocomplete do
 
   slot(:empty, doc: "Shown when the query matches no options")
 
+  @spec autocomplete(map()) :: Phoenix.LiveView.Rendered.t()
   def autocomplete(assigns) do
     assigns = assign(assigns, :groups, group_options(assigns.option))
 

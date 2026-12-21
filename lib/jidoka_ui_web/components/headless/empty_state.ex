@@ -49,6 +49,7 @@ defmodule Jidoka.UI.Chelekom.EmptyState do
   slot(:actions, doc: "Optional call-to-action buttons rendered after the body")
   slot(:inner_block, doc: "Extra body content, rendered after the description")
 
+  @spec empty_state(map()) :: Phoenix.LiveView.Rendered.t()
   def empty_state(assigns) do
     ~H"""
     <div id={@id} data-align={@align} class={["chelekom-empty-state", @class]} {@rest}>

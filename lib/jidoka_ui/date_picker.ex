@@ -32,6 +32,7 @@ defmodule Jidoka.UI.DatePicker do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec date_picker(map()) :: Phoenix.LiveView.Rendered.t()
   def date_picker(assigns) do
     error_id = assigns.id <> "-errors"
 

@@ -18,6 +18,7 @@ defmodule Jidoka.UI.Badge do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec badge(map()) :: Phoenix.LiveView.Rendered.t()
   def badge(assigns) do
     ~H"""
     <Headless.badge
@@ -46,6 +47,7 @@ defmodule Jidoka.UI.Badge do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec counter(map()) :: Phoenix.LiveView.Rendered.t()
   def counter(assigns) do
     ~H"""
     <span class={["jidoka-counter", @class]} data-tone={@tone} {@rest}>
@@ -69,6 +71,7 @@ defmodule Jidoka.UI.Badge do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec label(map()) :: Phoenix.LiveView.Rendered.t()
   def label(assigns) do
     ~H"""
     <span class={["jidoka-label", @class]} data-tone={@tone} {@rest}>

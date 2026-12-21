@@ -33,6 +33,7 @@ defmodule Jidoka.UI.Chelekom.ActionIcon do
 
   slot(:inner_block, required: true, doc: "The icon (SVG or glyph)")
 
+  @spec action_icon(map()) :: Phoenix.LiveView.Rendered.t()
   def action_icon(assigns) do
     ~H"""
     <button

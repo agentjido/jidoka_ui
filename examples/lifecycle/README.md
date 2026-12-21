@@ -1,9 +1,9 @@
-# Dynamic UI lifecycle spike
+# Dynamic UI lifecycle example
 
 Run this command in the `jidoka_ui` package directory.
 
 ```text
-mix run examples/lifecycle.exs
+mix run examples/lifecycle/run.exs
 ```
 
 The example uses two Jido agents.

@@ -6,7 +6,7 @@
   background: var(--jidoka-work-plane);
   font-size: var(--jidoka-type-control);
   --rail: 15rem;
-  --rail-height: max(15rem, calc(100dvh - 13rem));
+  --library-bar-height: 3rem;
 }
 .library :is(.library-list, .library-count, .library-tabs) button {
   appearance: none;
@@ -27,11 +27,14 @@
   justify-content: space-between;
 }
 .library .library-bar {
+  box-sizing: border-box;
+  min-height: var(--library-bar-height);
   padding-inline: 1rem;
   border-bottom: var(--jidoka-rule);
 }
 /* The Storybook sidebar already shows these links at desktop widths. */
 @media (min-width: 64rem) {
+  #psb-main .library { --library-bar-height: 0px; }
   #psb-main .library .library-bar { display: none; }
 }
 .library .library-bar nav { gap: 1.375rem; }
@@ -63,18 +66,21 @@
   align-items: start;
 }
 .library .library-finder {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   align-self: start;
   position: sticky;
   top: 0;
   box-sizing: border-box;
-  min-height: calc(100dvh - 5.5rem);
+  /* Match the Storybook scrollport. Only the list scrolls under the filters. */
+  height: max(14rem, calc(100cqb - var(--library-bar-height)));
   padding-block: 0.75rem;
   border-inline-end: var(--jidoka-rule);
   background: var(--jidoka-canvas);
 }
 .library :is(#library-search, .library-mobile, .library-count) { margin: 0 0.75rem; }
-.library .library-count { height: 2rem; font-size: 0.75rem; color: var(--jidoka-muted); }
+.library .library-count { flex: none; height: 2rem; font-size: 0.75rem; color: var(--jidoka-muted); }
 .library .library-count button { color: var(--jidoka-accent-ink); cursor: pointer; }
 .library .library-query, .library .library-filters { display: flex; gap: var(--jidoka-space-6); }
 .library .library-query, .library select {
@@ -104,10 +110,9 @@
 .library .library-filters select:first-child { flex-grow: 1.15; }
 .library .library-mobile { display: none; }
 .library .library-list {
-  max-height: var(--rail-height);
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-width: thin;
   padding-inline: 0.5rem;
 }
 .library .library-list section + section { margin-top: 0.625rem; }
@@ -214,6 +219,9 @@
   background: var(--jidoka-canvas);
   resize: vertical;
 }
+.library .library-frame#frame-blocks-application-flow_builder {
+  height: clamp(30rem, calc(var(--story-height, 40rem) + 2rem), 58rem);
+}
 .library-story {
   box-sizing: border-box;
   display: grid;
@@ -262,12 +270,12 @@
 .library .library-code-body {
   max-height: clamp(18rem, calc(100dvh - 22rem), 26rem);
   overflow: auto;
-  scrollbar-width: thin;
   border-radius: var(--jidoka-surface-radius);
 }
 .library .library-code-body pre {
   margin: 0;
   max-height: none;
+  overflow: visible;
   padding: 0.875rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -285,16 +293,12 @@
 }
 @container library (max-width: 46rem) {
   .library .library-layout { grid-template-columns: minmax(0,1fr); }
-  .library .library-finder { position: static; min-height: 0; padding-block: 0.625rem; border: 0; border-bottom: var(--jidoka-rule); }
+  .library .library-finder { position: static; height: auto; padding-block: 0.625rem; border: 0; border-bottom: var(--jidoka-rule); }
   .library .library-list { display: none; }
   .library .library-mobile { display: block; }
   .library .library-mobile select { width: 100%; font-weight: 500; }
   .library .library-bar .library-tools { display: none; }
-  /* The Storybook sidebar already shows these links at desktop widths. */
-@media (min-width: 64rem) {
-  #psb-main .library .library-bar { display: none; }
-}
-.library .library-bar nav { gap: var(--jidoka-space-8); justify-content: space-between; width: 100%; }
+  .library .library-bar nav { gap: var(--jidoka-space-8); justify-content: space-between; width: 100%; }
   .library .library-bar nav a { font-size: 0.8125rem; }
   .library .library-bar nav .jidoka-icon { display: none; }
   .library .library-detail { padding: 0.75rem; }

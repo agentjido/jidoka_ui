@@ -92,6 +92,7 @@ defmodule Jidoka.UI.Chelekom.Popover do
   slot(:inner_block, required: true, doc: "Popup content")
   slot(:close, doc: "Footer / close actions (use data-close on a button to close)")
 
+  @spec popover(map()) :: Phoenix.LiveView.Rendered.t()
   def popover(assigns) do
     ~H"""
     <div

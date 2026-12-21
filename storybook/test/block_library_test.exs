@@ -34,10 +34,10 @@ defmodule JidokaUIStorybook.BlockLibraryTest do
   end
 
   test "start with tasks and find a control or pattern by link and search", %{socket: s} do
-    assert Enum.frequencies_by(s.assigns.rows, & &1.type) == %{task: 22, control: 45, pattern: 15}
-    assert length(s.assigns.results) == 22
+    assert Enum.frequencies_by(s.assigns.rows, & &1.type) == %{task: 23, control: 45, pattern: 15}
+    assert length(s.assigns.results) == 23
     assert Enum.all?(s.assigns.results, &(&1.type == :task))
-    assert length(event(s, "search", %{"family" => "*"}).assigns.results) == 82
+    assert length(event(s, "search", %{"family" => "*"}).assigns.results) == 83
 
     assert event(s, "search", %{"q" => "Agent.card"}).assigns.entry.id ==
              "blocks/agentic/agents/agent_card"
@@ -79,7 +79,7 @@ defmodule JidokaUIStorybook.BlockLibraryTest do
       end
 
     # Compile only package-owned snippets. No submitted code or agent input.
-    assert length(code) == 88
+    assert length(code) == 89
 
     calls =
       for {src, n} <- Enum.with_index(code) do

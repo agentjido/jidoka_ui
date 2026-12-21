@@ -1,0 +1,30 @@
+diff --git a/lib/jidoka_ui_web/components/headless/semi_circle_progress.ex b/lib/jidoka_ui_web/components/headless/semi_circle_progress.ex
+index 6d11c1b..148670d 100644
+--- a/lib/jidoka_ui_web/components/headless/semi_circle_progress.ex
++++ b/lib/jidoka_ui_web/components/headless/semi_circle_progress.ex
+@@ -44,9 +44,9 @@ defmodule Jidoka.UI.Chelekom.SemiCircleProgress do
+   slot(:inner_block, doc: "Optional centered readout")
+
+   def semi_circle_progress(assigns) do
+-    value = to_num(assigns.value)
+-    span = max(assigns.max - assigns.min, 1)
+-    frac = min(max(value - assigns.min, 0), span) / span
++    value = assigns.value |> to_num() |> max(assigns.min) |> min(assigns.max)
++    span = assigns.max - assigns.min
++    frac = if span > 0, do: (value - assigns.min) / span, else: 0.0
+     full? = assigns.shape == "full"
+     circ = Float.round(:math.pi() * 90 * ((full? && 2) || 1), 3)
+
+diff --git a/lib/jidoka_ui_web/components/headless/sparkline.ex b/lib/jidoka_ui_web/components/headless/sparkline.ex
+index 1d09095..e519bc3 100644
+--- a/lib/jidoka_ui_web/components/headless/sparkline.ex
++++ b/lib/jidoka_ui_web/components/headless/sparkline.ex
+@@ -259,8 +259,6 @@ defmodule Jidoka.UI.Chelekom.Sparkline do
+   defp path_d(points, true), do: smooth_d(points)
+   defp path_d(points, _smooth), do: line_d(points)
+
+-  defp line_d([]), do: ""
+-
+   defp line_d([{x0, y0} | rest]) do
+     "M #{fmt(x0)} #{fmt(y0)}" <>
+       Enum.map_join(rest, "", fn {x, y} -> " L #{fmt(x)} #{fmt(y)}" end)

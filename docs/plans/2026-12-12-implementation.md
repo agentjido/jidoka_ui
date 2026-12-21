@@ -37,7 +37,7 @@ does not approve any visual design or interface.
 
 ## Registry and cleanliness
 
-- [Catalog tests](../../test/catalog_test.exs) compare exported functions to
+- [Catalog tests](../../test/foundations/catalog_test.exs) compare exported functions to
   component metadata and the generated list. The [index](../reference/component-index.json)
   has 168 stable, 45 beta and 2 alpha entries. Unknown modules start at alpha.
 - [Preview tests](../../storybook/test/preview_test.exs) render every direct
@@ -92,8 +92,8 @@ storage or external browser was used.
 
 The first trial predates the combined package. After adding Jido, a
 locked fetch failed for Storybook. Both demo apps also needed the new
-dependencies. In an isolated copy, the package, Storybook, `ui_spike`
-and `spikes/application-demo` passed `mix deps.get --check-locked`,
+dependencies. In an isolated copy, the package, Storybook, the Phoenix
+starter and Northline passed `mix deps.get --check-locked`,
 `mix deps.unlock --check-unused` and `mix hex.audit` with the new locks.
 Hex reported no retired packages or advisories on 2026-12-12.
 Some dependencies emitted compilation warnings. No private registry was
@@ -132,9 +132,11 @@ Custom theme persistence is still a host decision.
 One build resolved JavaScript from the old pin while Elixir used the
 local checkout. The trial gives local assets priority in dev and test.
 The rebuilt bundle contained `JidokaChatChoice` and the editor CSS.
-The active host checkout was not edited. Both package demos, `ui_spike` and
-`spikes/application-demo`, compiled with warnings as errors. They have no
-test directory. Live host pages, cross-tab persistence, Hancho, the ReqLLM
+The active host checkout was not edited. The Phoenix starter and Northline
+compiled with warnings as errors. Neither had tests at the time of the trial.
+See the current [examples](../../examples/README.md) and
+[Northline tests](../../examples/northline/test).
+Live host pages, cross-tab persistence, Hancho, the ReqLLM
 maintainer application and EBoss remain unverified.
 
 1. Check the locked builds and hosted CI for the selected revision.

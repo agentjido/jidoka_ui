@@ -18,6 +18,7 @@ defmodule Jidoka.UI.RecordEditor do
   attr(:name, :string, default: "record")
   attr(:on_submit, :any, default: nil, doc: "Submit the fields under the form name.")
 
+  @spec field_form(map()) :: Phoenix.LiveView.Rendered.t()
   def field_form(assigns) do
     ~H"""
     <form id={@id} class="jidoka-stack" phx-submit={@on_submit}>
@@ -65,6 +66,7 @@ defmodule Jidoka.UI.RecordEditor do
   slot(:attachment, doc: "Optional file input with a host-owned upload or file policy.")
   slot(:feedback, doc: "Optional form-level feedback from the host.")
 
+  @spec record_form(map()) :: Phoenix.LiveView.Rendered.t()
   def record_form(assigns) do
     title =
       case assigns.variant do
@@ -196,6 +198,7 @@ defmodule Jidoka.UI.RecordEditor do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec inline(map()) :: Phoenix.LiveView.Rendered.t()
   def inline(assigns) do
     ~H"""
     <div id={@id} class={["jidoka-stack", @class]} {@rest}>

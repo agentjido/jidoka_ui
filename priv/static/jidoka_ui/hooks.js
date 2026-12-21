@@ -1,3 +1,4 @@
+import { JidokaFlowBoard } from "./flow_builder.js";
 import { chelekomHooks } from "./chelekom.js";
 import { JidokaChatComposer, JidokaChatTranscript } from "./chat.js";
 import { JidokaClearField, JidokaCommand, JidokaLocalTime, JidokaLogViewport, JidokaReorder, JidokaSectionNav, JidokaShortcutHelp, JidokaTypeahead } from "./components.js";
@@ -206,6 +207,7 @@ export const hooks = {
   HeadlessCarousel: InertCarousel,
   HeadlessCombobox: LabelledCombobox,
   JidokaCopy,
+  JidokaFlowBoard,
   Popover: LivePopover,
   JidokaChatComposer,
   JidokaChatTranscript,

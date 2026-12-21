@@ -55,6 +55,7 @@ defmodule Jidoka.UI.Chelekom.FileInput do
   attr(:class, :any, default: nil, doc: "Extra classes for the input")
   attr(:rest, :global, include: ~w(capture form), doc: "Any input/global attrs")
 
+  @spec file_input(map()) :: Phoenix.LiveView.Rendered.t()
   def file_input(%{upload: %Phoenix.LiveView.UploadConfig{}} = assigns) do
     assigns = assign(assigns, :invalid?, assigns.errors != [] || assigns.upload.errors != [])
 

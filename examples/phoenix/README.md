@@ -1,4 +1,4 @@
-# Phoenix UI spike template
+# Phoenix LiveView example
 
 Use this starter to try an app idea with Jidoka UI. It has one LiveView page,
 one sample action, and automatic browser reload during development. It uses
@@ -10,14 +10,14 @@ Use Elixir 1.20 with a compatible Erlang/OTP release. From the Jido workspace
 root, run the following commands.
 
 ```sh
-cd jidoka_ui/ui_spike
+cd jidoka_ui/examples/phoenix
 mix deps.get
 mix phx.server
 ```
 
 Open [the prototype](http://localhost:4014/). Click **Mark complete** to check
 that the button changes the sample item's status. Use
-`PORT=4015 mix phx.server` to run on a different port.
+`PORT=4016 mix phx.server` to run on a different port.
 
 ## Copy it for a new idea
 
@@ -28,15 +28,16 @@ folder name.
 spike_dir=spikes/my-idea-ui
 mkdir "$spike_dir" &&
   rsync -a --exclude=_build --exclude=deps --exclude=erl_crash.dump \
-    jidoka_ui/ui_spike/ "$spike_dir/" &&
-  sed 's|path: "\.\."|path: "../../jidoka_ui"|' jidoka_ui/ui_spike/mix.exs > "$spike_dir/mix.exs" &&
-  (cd "$spike_dir" && mix deps.get && mix phx.server)
+    jidoka_ui/examples/phoenix/ "$spike_dir/" &&
+  (cd "$spike_dir" && export JIDOKA_UI_PATH=../../jidoka_ui &&
+    mix deps.get && mix phx.server)
 ```
 
-The copy command sets the local Mix dependency path to `../../jidoka_ui`.
-Keep the copy one level below `spikes/` so that the path resolves. Copies can
-keep the `UISpike` module names and run in separate processes. Use a different
-port for each running copy.
+The example uses the package two directories above it. In a copy, set
+`JIDOKA_UI_PATH` to the package directory for each Mix command. To make
+the change permanent, edit the dependency in [mix.exs](mix.exs).
+Copies can keep the `UISpike` module names. Use a different port for each
+running copy.
 
 ## Build the first screen
 

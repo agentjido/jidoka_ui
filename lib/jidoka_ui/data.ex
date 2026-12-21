@@ -10,6 +10,7 @@ defmodule Jidoka.UI.Data do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec metric_group(map()) :: Phoenix.LiveView.Rendered.t()
   def metric_group(assigns) do
     ~H"""
     <div class={["jidoka-metric-group", @class]} role="group" aria-label={@label} {@rest}>
@@ -33,6 +34,7 @@ defmodule Jidoka.UI.Data do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec metric(map()) :: Phoenix.LiveView.Rendered.t()
   def metric(assigns) do
     ~H"""
     <%= if @href || @navigate || @patch do %>
@@ -67,6 +69,7 @@ defmodule Jidoka.UI.Data do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec record_list(map()) :: Phoenix.LiveView.Rendered.t()
   def record_list(assigns) do
     ~H"""
     <ul class={["jidoka-record-list", @class]} {@rest}>{render_slot(@inner_block)}</ul>
@@ -81,6 +84,7 @@ defmodule Jidoka.UI.Data do
   slot(:inner_block)
   slot(:actions)
 
+  @spec record_row(map()) :: Phoenix.LiveView.Rendered.t()
   def record_row(assigns) do
     ~H"""
     <li class={["jidoka-record-row", @class]} {@rest}>
@@ -102,6 +106,7 @@ defmodule Jidoka.UI.Data do
   slot(:actions)
   slot(:inner_block)
 
+  @spec record_identity(map()) :: Phoenix.LiveView.Rendered.t()
   def record_identity(assigns) do
     ~H"""
     <div
@@ -136,6 +141,7 @@ defmodule Jidoka.UI.Data do
     attr(:label, :string, required: true)
   end
 
+  @spec facts(map()) :: Phoenix.LiveView.Rendered.t()
   def facts(assigns) do
     ~H"""
     <dl class={["jidoka-facts", @class]} {@rest}>
@@ -153,6 +159,7 @@ defmodule Jidoka.UI.Data do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec avatar(map()) :: Phoenix.LiveView.Rendered.t()
   def avatar(assigns) do
     ~H"""
     <span
@@ -175,6 +182,7 @@ defmodule Jidoka.UI.Data do
     attr(:initials, :string, required: true)
   end
 
+  @spec avatar_group(map()) :: Phoenix.LiveView.Rendered.t()
   def avatar_group(assigns) do
     ~H"""
     <ul role="list" aria-label={@label} class={["jidoka-avatar-group", @class]} {@rest}>

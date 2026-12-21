@@ -110,6 +110,7 @@ defmodule Jidoka.UI.Chelekom.Calendar do
   attr(:weekday_class, :any, default: nil, doc: ~s|Extra classes for `data-part="weekday"`|)
   attr(:rest, :global)
 
+  @spec calendar(map()) :: Phoenix.LiveView.Rendered.t()
   def calendar(assigns) do
     today = assigns.today || Date.utc_today()
     selection = selection(assigns.value, assigns.mode)

@@ -106,6 +106,7 @@ defmodule Jidoka.UI.Chelekom.Select do
     attr(:text_class, :any, doc: "Extra classes for this item-text part")
   end
 
+  @spec select(map()) :: Phoenix.LiveView.Rendered.t()
   def select(assigns) do
     values =
       cond do

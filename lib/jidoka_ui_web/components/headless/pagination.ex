@@ -70,6 +70,7 @@ defmodule Jidoka.UI.Chelekom.Pagination do
   attr(:item_class, :any, default: nil, doc: ~s|Extra classes for `data-part="item"`|)
   attr(:rest, :global)
 
+  @spec pagination(map()) :: Phoenix.LiveView.Rendered.t()
   def pagination(assigns) do
     assigns =
       assigns

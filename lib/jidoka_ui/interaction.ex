@@ -18,6 +18,7 @@ defmodule Jidoka.UI.Interaction do
   defstruct Zoi.Struct.struct_fields(@schema)
 
   @doc "Returns the Interaction schema."
+  @spec schema() :: Zoi.schema()
   def schema, do: @schema
 
   @doc "Creates one Interaction."
@@ -38,6 +39,7 @@ defmodule Jidoka.UI.Interaction do
   def new(value), do: invalid(:invalid_interaction, "Interaction is invalid", %{value: value})
 
   @doc "Creates one Interaction or raises its error."
+  @spec new!(t() | map() | keyword()) :: t()
   def new!(value) do
     case new(value) do
       {:ok, interaction} -> interaction

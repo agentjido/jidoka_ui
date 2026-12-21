@@ -23,6 +23,7 @@ defmodule Jidoka.UI.Chelekom.Marquee do
 
   slot(:inner_block, required: true, doc: "The scrolling content")
 
+  @spec marquee(map()) :: Phoenix.LiveView.Rendered.t()
   def marquee(assigns) do
     ~H"""
     <div id={@id} data-part="root" class={["chelekom-marquee", @class]} {@rest}>

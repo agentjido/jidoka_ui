@@ -94,6 +94,7 @@ defmodule Jidoka.UI.Chelekom.Sparkline do
   attr(:class, :any, default: nil, doc: "Extra classes for the SVG")
   attr(:rest, :global)
 
+  @spec sparkline(map()) :: Phoenix.LiveView.Rendered.t()
   def sparkline(assigns) do
     assigns = assign_geometry(assigns)
 
@@ -258,8 +259,6 @@ defmodule Jidoka.UI.Chelekom.Sparkline do
   defp path_d([], _smooth), do: ""
   defp path_d(points, true), do: smooth_d(points)
   defp path_d(points, _smooth), do: line_d(points)
-
-  defp line_d([]), do: ""
 
   defp line_d([{x0, y0} | rest]) do
     "M #{fmt(x0)} #{fmt(y0)}" <>

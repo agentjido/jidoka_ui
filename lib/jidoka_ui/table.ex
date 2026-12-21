@@ -19,6 +19,7 @@ defmodule Jidoka.UI.Table do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec table(map()) :: Phoenix.LiveView.Rendered.t()
   def table(assigns) do
     ~H"""
     <div
@@ -104,6 +105,7 @@ defmodule Jidoka.UI.Table do
       "Detail content for an expanded row. Receives `{dom_id, record}`. Needs `row_id` and a list of rows, not a stream."
   )
 
+  @spec data_table(map()) :: Phoenix.LiveView.Rendered.t()
   def data_table(assigns) do
     check_expansion!(assigns)
 
@@ -233,6 +235,7 @@ defmodule Jidoka.UI.Table do
   attr(:class, :any, default: nil)
   slot(:inner_block, required: true)
 
+  @spec sort_header(map()) :: Phoenix.LiveView.Rendered.t()
   def sort_header(assigns) do
     ~H"""
     <th role="columnheader" scope="col" aria-sort={@direction} data-type={@type} class={@class}>
@@ -261,6 +264,7 @@ defmodule Jidoka.UI.Table do
   attr(:value, :string, default: nil)
   attr(:rest, :global)
 
+  @spec selection_checkbox(map()) :: Phoenix.LiveView.Rendered.t()
   def selection_checkbox(assigns) do
     ~H"""
     <label class="jidoka-table-choice-target">
@@ -301,6 +305,7 @@ defmodule Jidoka.UI.Table do
   attr(:label, :string, default: "Columns")
   attr(:class, :any, default: nil)
 
+  @spec column_menu(map()) :: Phoenix.LiveView.Rendered.t()
   def column_menu(assigns) do
     ~H"""
     <Jidoka.UI.Navigation.popover
@@ -329,6 +334,7 @@ defmodule Jidoka.UI.Table do
   The form always sends an empty entry so that no checked box still sends
   `columns`. This function drops it.
   """
+  @spec hidden_columns([String.t()], map()) :: [String.t()]
   def hidden_columns(keys, %{"columns" => visible}) when is_list(visible) do
     visible = Enum.reject(visible, &(&1 == ""))
     Enum.reject(keys, &(&1 in visible))
@@ -355,6 +361,7 @@ defmodule Jidoka.UI.Table do
     attr(:disabled, :boolean)
   end
 
+  @spec row_menu(map()) :: Phoenix.LiveView.Rendered.t()
   def row_menu(assigns) do
     ~H"""
     <Jidoka.UI.Chelekom.Menu.menu

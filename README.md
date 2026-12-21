@@ -4,21 +4,23 @@ Use `Jidoka.UI` for Phoenix components, themes, reusable blocks and
 programmable surfaces. The Mix dependency is `:jidoka_ui`. Use HEEx
 directly or build the same controls with Spark DSL and validated JSON.
 
-The unreleased version on `main` requires Jido 3. The standalone
+The development version requires Jido `3.0.0-beta.3`. The standalone
 `Jido.UI` modules have moved to `Jidoka.UI`. Read the
 [upgrade and authoring guide](docs/guides/programmable-ui.md#choose-a-provider)
 before you change a dependency or open a saved UI.
 
-See the [documentation index](docs/README.md) for project plans and the review queue.
+See the [changelog](CHANGELOG.md) for changes since the last tag and the
+[documentation index](docs/README.md) for guides and plans.
 
-## Prototype an app idea
+## Try the examples
 
-For a design spike, start with one HTML file, Jidoka UI's CSS, and browser
-JavaScript. The [static prototype guide](docs/guides/static-prototype.md) shows
-how to make a clickable screen in `spikes/`.
+Start with [Northline](examples/northline/README.md) to see Jidoka UI in a
+complete LiveView workspace. Change the palette, add a product or open an
+order and reply to its support ticket. The app uses sample data.
 
-Use the [Phoenix UI spike template](ui_spike/README.md) when you want
-the Jidoka UI HEEx components, hooks, and LiveView events in a standalone app.
+Use the [Phoenix starter](examples/phoenix/README.md) to connect your first
+component, stylesheet and hooks. The [examples index](examples/README.md)
+also covers static HTML, programmable blocks and the UI lifecycle.
 
 ## View the gallery
 
@@ -36,15 +38,15 @@ and enter an unused alias to enable **Save example**. Both panels share the
 sample data. **Reset** restores it. Choose **Slate**, **Paper**, or **All themes**
 to compare other palettes.
 
-[**Blocks**](http://localhost:4013/storybook/block_library) opens with 22 tasks.
-Search all 82 entries by name or select a group. **Start** shows a short
+[**Blocks**](http://localhost:4013/storybook/block_library) opens with 23 tasks.
+Search all 83 entries by name or select a group. **Start** shows a short
 HEEx call. **Configuration** and **Events** explain the example. Select **Spark DSL** under **All formats** to find
 recipes. Select **Both** to read HEEx and Spark DSL together. Select
 **Compare sources** to try the HEEx, Spark and JSON previews.
 See [how to use a recipe](docs/guides/programmable-ui.md#compose-a-block).
 
 [**Components**](http://localhost:4013/storybook/component_library)
-shows one of 217 public functions at a time. Search for `Chat.message` or `Button.button`.
+shows one of 218 public functions at a time. Search for `Chat.message` or `Button.button`.
 Choose a variation to see its preview and HEEx. Select **API** for attributes
 and slots. Select **Open story** for the full example.
 
@@ -106,6 +108,10 @@ changing Elixir source. See the [component inventory](docs/inbox/docs/hozen-comp
 and the [design standards](docs/inbox/docs/design-standards.md).
 
 ## Add the Git dependency
+
+To try the combined package before the next tag, use the local path below.
+For a shared build, pin `ref:` to the full commit ID after the changes are
+available in the Git repository. Keep the host lock file with the host code.
 
 Jidoka UI releases use tags in the public
 [agentjido/jidoka_ui repository](https://github.com/agentjido/jidoka_ui).
@@ -178,12 +184,28 @@ const liveSocket = new LiveSocket("/live", Socket, {
 });
 ~~~
 
+The package ships CSS, fonts and JavaScript modules. Use the host's existing
+asset build to bundle and minify them. You can omit the hooks on a page that
+only uses static markup. Keep the Elixir, CSS and JavaScript at the same revision.
+
 For a path dependency, use its actual path. For an unbundled module import,
 serve the package's `priv/static` through `Plug.Static` and preserve its
 directory structure. If the host
 already registers Chelekom hooks, check the shared names in
 [hooks.js](priv/static/jidoka_ui/hooks.js) and register one compatible
 implementation of each name.
+
+## Edit a flow with Easel
+
+Open [Flow Builder](http://localhost:4013/storybook/blocks/application/flow_builder).
+Select **Load jury** to edit the deliberation example. Select **Result** on
+one step and **Data** or **Needs** on another. **Reset** restores the release
+review. The example keeps the draft in the LiveView session.
+
+Use this checkout for the block. Add `{:easel, "~> 0.3.4"}` to the host's
+dependencies and run `mix deps.get`. Use the stylesheet and hooks above.
+Easel provides its canvas hook at runtime. Other blocks work without Easel.
+See [the host example](docs/guides/storybook-catalog.md#connect-a-flow-builder).
 
 ## Group content on a dashboard
 
@@ -282,3 +304,13 @@ mix test
 
 Run mix format --check-formatted and mix compile --warnings-as-errors in the
 Storybook app as well. See [Chelekom source attribution](THIRD_PARTY.md).
+
+## Contribute
+
+Read the [contribution guide](CONTRIBUTING.md) for the test groups, token
+source, asset generation and package checks. See the [contributors](CONTRIBUTORS.md).
+
+## License
+
+Jidoka UI uses the [Apache License 2.0](LICENSE). See the
+[third-party notices](THIRD_PARTY.md) for Chelekom, Jido UI and the fonts.

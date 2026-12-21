@@ -56,6 +56,7 @@ defmodule Jidoka.UI.Chelekom.Toolbar do
     attr(:class, :any)
   end
 
+  @spec toolbar(map()) :: Phoenix.LiveView.Rendered.t()
   def toolbar(assigns) do
     first =
       Enum.find(assigns.item, fn it ->

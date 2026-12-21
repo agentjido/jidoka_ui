@@ -40,7 +40,7 @@ manager checks activity and manages records in the demo.
 ### Requirements
 
 - **R1** Record each Flowbite demo page and its main contents.
-- **R2** Build the runnable app at `jidoka_ui/spikes/application-demo`.
+- **R2** Build the runnable app at `jidoka_ui/examples/northline`.
 - **R3** Connect Overview, Analytics, Products, Orders, Team, Support, Activity,
   Billing, Settings, System status, and a sample Sign in screen.
 - **R4** Make the main admin actions work with sample data. Include date-range
@@ -105,7 +105,7 @@ Product Contract unchanged.
 
 ### Current System
 
-[The Phoenix spike template](../../ui_spike/README.md) demonstrates a single
+[The Phoenix example](../../examples/phoenix/README.md) demonstrates a single
 stateful page. The [catalog guide](../guides/storybook-catalog.md) documents
 reusable charts, tables, forms, navigation, alerts, and example layouts.
 
@@ -200,7 +200,7 @@ the browser at both widths.
 
 ### Planning Sources
 
-[Spike template](../../ui_spike/README.md) ·
+[Spike template](../../examples/phoenix/README.md) ·
 [Storybook catalog guide](../guides/storybook-catalog.md) ·
 [Flowbite page inventory](../reference/flowbite-application-demo.md)
 

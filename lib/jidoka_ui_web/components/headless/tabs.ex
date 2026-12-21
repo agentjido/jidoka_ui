@@ -68,6 +68,7 @@ defmodule Jidoka.UI.Chelekom.Tabs do
     attr(:class, :any, doc: ~s|Extra classes for this `data-part="panel"`|)
   end
 
+  @spec tabs(map()) :: Phoenix.LiveView.Rendered.t()
   def tabs(assigns) do
     tab_value = fn item, i -> item[:value] || "#{assigns.id}-#{i}" end
 

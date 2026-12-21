@@ -104,7 +104,7 @@ The opt-in catalog `jidoka.ui.blocks/v1` adds seven controls. Use
 the definition. The [example DSL](../../examples/blocks/definition.ex),
 [JSON](../../examples/blocks/candidate.json) and
 [projection](../../examples/blocks/data.json) use the same fields as the
-[tests](../../test/block_set_test.exs).
+[tests](../../test/programmable/block_set_test.exs).
 
 ~~~elixir
 policy = Jidoka.UI.Blocks.policy!(

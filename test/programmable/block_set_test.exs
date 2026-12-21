@@ -1,4 +1,4 @@
-Code.require_file("../examples/blocks/definition.ex", __DIR__)
+Code.require_file("../../examples/blocks/definition.ex", __DIR__)
 
 defmodule Jidoka.UI.BlockSetTest do
   use ExUnit.Case, async: true
@@ -11,6 +11,18 @@ defmodule Jidoka.UI.BlockSetTest do
   @data "examples/blocks/data.json" |> File.read!() |> Jason.decode!()
   @doc_json File.read!("examples/blocks/candidate.json")
   @owner Jido.Agent.Address.new!(namespace: "demo", id: "reviewer")
+
+  test "the compiled block catalog matches its source and protects writes" do
+    catalog = Blocks.build()
+    assert catalog.digest == Blocks.catalog().digest
+    assert catalog.capabilities["records.create"].risk == :guarded
+    assert catalog.capabilities["chat.send"].risk == :guarded
+
+    for {{component, _event}, {name, _accepts}} <- Blocks.events() do
+      assert Map.has_key?(catalog.components, component)
+      assert Map.has_key?(catalog.capabilities, name)
+    end
+  end
 
   defp region(data) do
     Workspace.definition()

@@ -1,5 +1,5 @@
 {
-  "count": 217,
+  "count": 218,
   "components": [
     {
       "attributes": [
@@ -9575,6 +9575,80 @@
       "example": null,
       "purpose": "Renders a file tree.",
       "story": "blocks/components/file_tree"
+    },
+    {
+      "attributes": [
+        {
+          "default": null,
+          "name": "class",
+          "type": ":any",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "error",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "graph",
+          "type": "{:struct, Jidoka.UI.FlowBuilder.Graph}",
+          "values": null,
+          "doc": "A draft with a unique board ID.",
+          "required": true
+        },
+        {
+          "default": "Flow builder",
+          "name": "label",
+          "type": ":string",
+          "values": null,
+          "doc": null,
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "on_change",
+          "type": ":string",
+          "values": null,
+          "doc": "Receives board, revision, op and the fields for the edit.",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "rest",
+          "type": ":global",
+          "values": null,
+          "doc": null,
+          "required": false
+        }
+      ],
+      "function": "board",
+      "module": "Jidoka.UI.FlowBuilder",
+      "name": "FlowBuilder.board",
+      "owner": "Jidoka UI maintainers",
+      "slots": [
+        {
+          "attributes": [],
+          "name": "actions",
+          "doc": "Host actions such as undo and reset.",
+          "required": false
+        }
+      ],
+      "status": "beta",
+      "events": [
+        {
+          "attribute": "on_change",
+          "doc": "Receives board, revision, op and the fields for the edit."
+        }
+      ],
+      "example": null,
+      "story": "blocks/application/flow_builder",
+      "purpose": "Edit steps and their dependencies on an Easel canvas. The host owns the draft. ## Attributes"
     },
     {
       "attributes": [

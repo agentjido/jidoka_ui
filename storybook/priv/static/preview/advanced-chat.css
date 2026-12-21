@@ -171,7 +171,6 @@
   overflow: auto;
   overscroll-behavior: contain;
   border-inline-start: 1px solid var(--jidoka-border);
-  scrollbar-width: thin;
 }
 
 .desk__brief .desk-brief { padding: 0.9rem; }

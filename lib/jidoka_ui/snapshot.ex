@@ -360,14 +360,7 @@ defmodule Jidoka.UI.Snapshot do
 
   defp decode_routes(routes) when is_map(routes) and not is_struct(routes) do
     Enum.reduce_while(routes, {:ok, %{}}, fn {id, document}, {:ok, result} ->
-      value = %{
-        id: document["id"],
-        path: document["path"],
-        label: document["label"],
-        release: document["release"]
-      }
-
-      case Route.new(value) do
+      case decode_route(document) do
         {:ok, %{id: ^id} = route} ->
           {:cont, {:ok, Map.put(result, id, route)}}
 
@@ -386,6 +379,14 @@ defmodule Jidoka.UI.Snapshot do
 
   defp decode_routes(value) do
     invalid(:invalid_snapshot_document, "Snapshot routes are invalid", %{routes: value})
+  end
+
+  defp decode_route(document) when is_map(document) and not is_struct(document) do
+    Route.new(Map.take(document, ~w(id path label release)))
+  end
+
+  defp decode_route(_value) do
+    invalid(:invalid_snapshot_route, "Snapshot route must be an object", %{})
   end
 
   defp digest_artifact({:ok, artifact}), do: JSON.digest(artifact)

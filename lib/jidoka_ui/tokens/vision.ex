@@ -25,9 +25,14 @@ defmodule Jidoka.UI.Tokens.Vision do
     ]
   }
 
+  @type kind :: :normal | :protanopia | :deuteranopia | :tritanopia
+
+  @doc "List the vision profiles available for color comparisons."
+  @spec kinds() :: [kind()]
   def kinds, do: Map.keys(@matrices)
 
   @doc "Returns the CIE76 color difference of two colors as one kind of viewer sees them."
+  @spec delta_e(Jidoka.UI.Tokens.Color.t(), Jidoka.UI.Tokens.Color.t(), kind()) :: float()
   def delta_e(a, b, kind \\ :normal) do
     [l1, a1, b1] = a |> simulate(kind) |> lab()
     [l2, a2, b2] = b |> simulate(kind) |> lab()

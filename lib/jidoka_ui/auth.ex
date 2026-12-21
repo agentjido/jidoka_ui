@@ -21,6 +21,7 @@ defmodule Jidoka.UI.Auth do
   slot(:footer)
   slot(:aside, doc: "Optional supporting content below the form on narrow screens.")
 
+  @spec screen(map()) :: Phoenix.LiveView.Rendered.t()
   def screen(assigns) do
     ~H"""
     <section
@@ -55,6 +56,7 @@ defmodule Jidoka.UI.Auth do
   attr(:rest, :global, include: ~w(autocomplete novalidate))
   slot(:inner_block, doc: "Receives the Phoenix form with this component's ID.")
 
+  @spec action_form(map()) :: Phoenix.LiveView.Rendered.t()
   def action_form(assigns) do
     ~H"""
     <Phoenix.Component.form
@@ -100,6 +102,7 @@ defmodule Jidoka.UI.Auth do
   attr(:rest, :global, include: ~w(autocomplete novalidate))
   slot(:extra, doc: "Additional fields or links. Receives the Phoenix form.")
 
+  @spec password_form(map()) :: Phoenix.LiveView.Rendered.t()
   def password_form(assigns) do
     {submit, submitting} = password_labels(assigns.mode)
 
@@ -177,6 +180,7 @@ defmodule Jidoka.UI.Auth do
   attr(:rest, :global, include: ~w(autocomplete novalidate))
   slot(:extra, doc: "Additional fields. Receives the Phoenix form.")
 
+  @spec request_form(map()) :: Phoenix.LiveView.Rendered.t()
   def request_form(assigns) do
     ~H"""
     <.action_form
@@ -216,6 +220,7 @@ defmodule Jidoka.UI.Auth do
   attr(:error, :string, default: nil)
   attr(:rest, :global)
 
+  @spec confirmation_form(map()) :: Phoenix.LiveView.Rendered.t()
   def confirmation_form(assigns) do
     {submit, token_field, method} = confirmation_defaults(assigns.mode)
 
@@ -275,6 +280,7 @@ defmodule Jidoka.UI.Auth do
   attr(:rest, :global, include: ~w(autocomplete novalidate))
   slot(:extra, doc: "Supplies additional fields from the host. Receives the Phoenix form.")
 
+  @spec code_form(map()) :: Phoenix.LiveView.Rendered.t()
   def code_form(assigns) do
     ~H"""
     <.action_form
@@ -332,6 +338,7 @@ defmodule Jidoka.UI.Auth do
     attr(:attrs, :map, doc: "Optional attributes on the provider link.")
   end
 
+  @spec providers(map()) :: Phoenix.LiveView.Rendered.t()
   def providers(assigns) do
     ~H"""
     <nav aria-label={@label} class={["jidoka-auth__providers", @class]} {@rest}>

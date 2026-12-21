@@ -46,6 +46,7 @@ defmodule Jidoka.UI.Files do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec file_tree(map()) :: Phoenix.LiveView.Rendered.t()
   def file_tree(assigns) do
     assigns = assign(assigns, :changes, @changes)
 
@@ -97,5 +98,6 @@ defmodule Jidoka.UI.Files do
   defp node_icon(_state), do: "file"
 
   @doc false
+  @spec changes() :: %{String.t() => String.t()}
   def changes, do: @changes
 end

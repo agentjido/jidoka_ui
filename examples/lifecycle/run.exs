@@ -1,7 +1,5 @@
-example_dir = Path.join(__DIR__, "lifecycle")
-
 for file <- ["catalog.exs", "events.exs", "runtime.exs"] do
-  Code.require_file(Path.join(example_dir, file))
+  Code.require_file(file, __DIR__)
 end
 
 result = Jidoka.UI.Examples.Lifecycle.Example.run()

@@ -21,6 +21,7 @@ defmodule Jidoka.UI.Collection do
   attr(:on_previous, :any, default: nil, doc: "Request the previous page.")
   attr(:on_next, :any, default: nil, doc: "Request the next page.")
 
+  @spec record_page(map()) :: Phoenix.LiveView.Rendered.t()
   def record_page(assigns) do
     ~H"""
     <div class="jidoka-stack" id={@id}>
@@ -87,6 +88,7 @@ defmodule Jidoka.UI.Collection do
     attr(:label, :string, required: true)
   end
 
+  @spec reorder_list(map()) :: Phoenix.LiveView.Rendered.t()
   def reorder_list(assigns) do
     assigns = assign(assigns, :last_index, length(assigns.item) - 1)
 
@@ -152,6 +154,7 @@ defmodule Jidoka.UI.Collection do
   slot(:inner_block, required: true)
   slot(:actions)
 
+  @spec filter_bar(map()) :: Phoenix.LiveView.Rendered.t()
   def filter_bar(assigns) do
     ~H"""
     <Layout.toolbar
@@ -187,6 +190,7 @@ defmodule Jidoka.UI.Collection do
   attr(:target, :any, default: nil)
   attr(:class, :any, default: nil)
 
+  @spec saved_view_picker(map()) :: Phoenix.LiveView.Rendered.t()
   def saved_view_picker(assigns) do
     ~H"""
     <form id={@id} class={@class} phx-change={@on_select} phx-target={@target}>
@@ -215,6 +219,7 @@ defmodule Jidoka.UI.Collection do
   slot(:inner_block, required: true)
   slot(:actions, required: true)
 
+  @spec record_workbench(map()) :: Phoenix.LiveView.Rendered.t()
   def record_workbench(assigns) do
     ~H"""
     <section aria-label={@label} class={["jidoka-stack", @class]} {@rest}>
@@ -235,6 +240,7 @@ defmodule Jidoka.UI.Collection do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec selection_summary(map()) :: Phoenix.LiveView.Rendered.t()
   def selection_summary(assigns) do
     ~H"""
     <span role="status" class={["jidoka-selection-summary", @class]} {@rest}>
@@ -252,6 +258,7 @@ defmodule Jidoka.UI.Collection do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec bulk_action_bar(map()) :: Phoenix.LiveView.Rendered.t()
   def bulk_action_bar(assigns) do
     ~H"""
     <Layout.toolbar

@@ -7,6 +7,7 @@ defmodule Jidoka.UI.Content do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec kbd(map()) :: Phoenix.LiveView.Rendered.t()
   def kbd(assigns) do
     ~H"""
     <kbd class={["jidoka-kbd", @class]} {@rest}>{render_slot(@inner_block)}</kbd>
@@ -21,6 +22,7 @@ defmodule Jidoka.UI.Content do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec local_time(map()) :: Phoenix.LiveView.Rendered.t()
   def local_time(assigns) do
     assigns = assign(assigns, :utc, DateTime.shift_zone!(assigns.value, "Etc/UTC"))
 
@@ -56,6 +58,7 @@ defmodule Jidoka.UI.Content do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec copy_button(map()) :: Phoenix.LiveView.Rendered.t()
   def copy_button(assigns) do
     ~H"""
     <span
@@ -79,6 +82,7 @@ defmodule Jidoka.UI.Content do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec code_block(map()) :: Phoenix.LiveView.Rendered.t()
   def code_block(assigns) do
     ~H"""
     <Code.code block class={["jidoka-code", @class]} {@rest}>{@text}</Code.code>
@@ -98,6 +102,7 @@ defmodule Jidoka.UI.Content do
   attr(:class, :any, default: nil)
   attr(:rest, :global, include: ~w(capture form))
 
+  @spec file_input(map()) :: Phoenix.LiveView.Rendered.t()
   def file_input(assigns) do
     control_id = if assigns.upload, do: assigns.upload.ref, else: assigns.id
 
@@ -154,6 +159,7 @@ defmodule Jidoka.UI.Content do
     attr(:detail, :string)
   end
 
+  @spec attachments(map()) :: Phoenix.LiveView.Rendered.t()
   def attachments(assigns) do
     ~H"""
     <ul aria-label={@label} class={["jidoka-attachments", @class]} {@rest}>
@@ -180,6 +186,7 @@ defmodule Jidoka.UI.Content do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec citation(map()) :: Phoenix.LiveView.Rendered.t()
   def citation(assigns) do
     ~H"""
     <Navigation.link
@@ -201,6 +208,7 @@ defmodule Jidoka.UI.Content do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec ai_label(map()) :: Phoenix.LiveView.Rendered.t()
   def ai_label(assigns) do
     ~H"""
     <span class={["jidoka-ai-label", @class]} title={@description} {@rest}>
@@ -227,6 +235,7 @@ defmodule Jidoka.UI.Content do
 
   slot(:actions)
 
+  @spec provenance(map()) :: Phoenix.LiveView.Rendered.t()
   def provenance(assigns) do
     ~H"""
     <footer class={["jidoka-provenance", @class]} {@rest}>
@@ -257,6 +266,7 @@ defmodule Jidoka.UI.Content do
   slot(:sources)
   slot(:attachments)
 
+  @spec message(map()) :: Phoenix.LiveView.Rendered.t()
   def message(assigns) do
     ~H"""
     <article class={["jidoka-message", @class]} data-object="thread" {@rest}>
@@ -281,6 +291,7 @@ defmodule Jidoka.UI.Content do
   attr(:rest, :global)
   slot(:actions, required: true)
 
+  @spec composer(map()) :: Phoenix.LiveView.Rendered.t()
   def composer(assigns) do
     ~H"""
     <div class={["jidoka-composer", @class]} {@rest}>
@@ -316,6 +327,7 @@ defmodule Jidoka.UI.Content do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec code_view(map()) :: Phoenix.LiveView.Rendered.t()
   def code_view(assigns) do
     assigns = assign(assigns, :lines, code_lines(assigns))
 

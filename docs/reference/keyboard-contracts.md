@@ -1,7 +1,7 @@
 ---
 title: Keyboard contracts
 status: current
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-21
 evidence: priv/static/jidoka_ui/hooks.js, priv/static/jidoka_ui/chelekom/*.js, priv/static/jidoka_ui/components.js, priv/static/jidoka_ui/chat.js
 ---
 
@@ -382,6 +382,20 @@ and [Inference](../../storybook/stories/templates/inference.story.exs).
 | Key | Result |
 | --- | --- |
 | Command+K or Ctrl+K | Opens the palette when `shortcut` is set. Inside, Dialog and Combobox rules apply. |
+
+## Flow Builder
+
+[`JidokaFlowBoard`](../../priv/static/jidoka_ui/flow_builder.js) handles
+movement and cancellation within one board. Native controls select steps
+and edit the inputs in the inspector.
+
+| Key | Result |
+| --- | --- |
+| Tab or Shift+Tab | Move between step headers, ports and form controls. |
+| Enter or Space on a step header | Select the step and open its inspector. |
+| Arrow key on a step header | Move the step eight logical pixels. Hold Shift to move one pixel. |
+| Enter or Space on Result, then Data or Needs | Connect the two steps. |
+| Escape | Cancel a pending connection or drag. |
 
 ## Hooks with no keyboard behavior
 

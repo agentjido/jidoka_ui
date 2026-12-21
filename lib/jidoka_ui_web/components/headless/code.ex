@@ -26,6 +26,7 @@ defmodule Jidoka.UI.Chelekom.Code do
 
   slot(:inner_block, required: true, doc: "The code content")
 
+  @spec code(map()) :: Phoenix.LiveView.Rendered.t()
   def code(assigns) do
     ~H"""
     <pre :if={@block} id={@id} class={["chelekom-code", @class]} {@rest}><code>{render_slot(@inner_block)}</code></pre>

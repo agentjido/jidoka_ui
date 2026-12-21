@@ -67,6 +67,7 @@ defmodule Jidoka.UI.Chelekom.Textarea do
     doc: "Any textarea/global attrs, e.g. phx-change"
   )
 
+  @spec textarea(map()) :: Phoenix.LiveView.Rendered.t()
   def textarea(%{field: %Phoenix.HTML.FormField{} = field} = assigns) do
     errors = if Phoenix.Component.used_input?(field), do: field.errors, else: []
 

@@ -22,6 +22,7 @@ defmodule Jidoka.UI.Navigation do
     attr(:icon, :string, doc: "Optional decorative symbol.")
   end
 
+  @spec sidebar(map()) :: Phoenix.LiveView.Rendered.t()
   def sidebar(assigns) do
     assigns = assign(assigns, :groups, Enum.chunk_by(assigns.item, & &1[:group]))
 
@@ -71,6 +72,7 @@ defmodule Jidoka.UI.Navigation do
     attr(:section, :string, required: true, doc: "ID of the section, in page order.")
   end
 
+  @spec section_nav(map()) :: Phoenix.LiveView.Rendered.t()
   def section_nav(assigns) do
     ~H"""
     <nav
@@ -100,6 +102,7 @@ defmodule Jidoka.UI.Navigation do
   attr(:rest, :global, include: ~w(download hreflang referrerpolicy rel target))
   slot(:inner_block, required: true)
 
+  @spec link(map()) :: Phoenix.LiveView.Rendered.t()
   def link(assigns) do
     ~H"""
     <Anchor.anchor
@@ -127,6 +130,7 @@ defmodule Jidoka.UI.Navigation do
   attr(:rest, :global)
   slot(:item, required: true)
 
+  @spec nav(map()) :: Phoenix.LiveView.Rendered.t()
   def nav(assigns) do
     ~H"""
     <nav aria-label={@label} class={["jidoka-nav", @class]} data-variant={@variant} {@rest}>
@@ -148,6 +152,7 @@ defmodule Jidoka.UI.Navigation do
   slot(:summary, required: true)
   slot(:inner_block, required: true)
 
+  @spec disclosure(map()) :: Phoenix.LiveView.Rendered.t()
   def disclosure(assigns) do
     ~H"""
     <details
@@ -174,6 +179,7 @@ defmodule Jidoka.UI.Navigation do
   slot(:trigger, required: true)
   slot(:inner_block, required: true)
 
+  @spec popover(map()) :: Phoenix.LiveView.Rendered.t()
   def popover(assigns) do
     ~H"""
     <Popover.popover
@@ -204,6 +210,7 @@ defmodule Jidoka.UI.Navigation do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec pagination(map()) :: Phoenix.LiveView.Rendered.t()
   def pagination(assigns) do
     ~H"""
     <Pagination.pagination
@@ -249,6 +256,7 @@ defmodule Jidoka.UI.Navigation do
     attr(:disabled, :boolean)
   end
 
+  @spec tabs(map()) :: Phoenix.LiveView.Rendered.t()
   def tabs(assigns) do
     assigns = assign(assigns, :active, assigns.value || hd(assigns.tab).value)
 

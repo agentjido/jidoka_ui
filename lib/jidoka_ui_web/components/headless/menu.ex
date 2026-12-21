@@ -127,6 +127,7 @@ defmodule Jidoka.UI.Chelekom.Menu do
 
   slot(:inner_block, doc: "Compose rows with the menu_* components instead of <:item>")
 
+  @spec menu(map()) :: Phoenix.LiveView.Rendered.t()
   def menu(assigns) do
     ~H"""
     <div
@@ -307,6 +308,7 @@ defmodule Jidoka.UI.Chelekom.Menu do
   attr(:rest, :global, doc: "e.g. phx-click for the action")
   slot(:inner_block, required: true)
 
+  @spec menu_item(map()) :: Phoenix.LiveView.Rendered.t()
   def menu_item(assigns) do
     ~H"""
     <button
@@ -338,6 +340,7 @@ defmodule Jidoka.UI.Chelekom.Menu do
   slot(:indicator, doc: "Override the checked glyph")
   slot(:inner_block, required: true)
 
+  @spec menu_checkbox(map()) :: Phoenix.LiveView.Rendered.t()
   def menu_checkbox(assigns) do
     ~H"""
     <button
@@ -376,6 +379,7 @@ defmodule Jidoka.UI.Chelekom.Menu do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec menu_radio_group(map()) :: Phoenix.LiveView.Rendered.t()
   def menu_radio_group(assigns) do
     ~H"""
     <div
@@ -419,6 +423,7 @@ defmodule Jidoka.UI.Chelekom.Menu do
   slot(:indicator, doc: "Override the selected glyph")
   slot(:inner_block, required: true)
 
+  @spec menu_radio(map()) :: Phoenix.LiveView.Rendered.t()
   def menu_radio(assigns) do
     ~H"""
     <button
@@ -458,6 +463,7 @@ defmodule Jidoka.UI.Chelekom.Menu do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec menu_link(map()) :: Phoenix.LiveView.Rendered.t()
   def menu_link(assigns) do
     ~H"""
     <a
@@ -480,6 +486,7 @@ defmodule Jidoka.UI.Chelekom.Menu do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec menu_separator(map()) :: Phoenix.LiveView.Rendered.t()
   def menu_separator(assigns) do
     ~H"""
     <div
@@ -503,6 +510,7 @@ defmodule Jidoka.UI.Chelekom.Menu do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec menu_group(map()) :: Phoenix.LiveView.Rendered.t()
   def menu_group(assigns) do
     ~H"""
     <div
@@ -539,6 +547,7 @@ defmodule Jidoka.UI.Chelekom.Menu do
   slot(:chevron, doc: "Override the submenu chevron glyph")
   slot(:inner_block, required: true, doc: "Nested submenu rows")
 
+  @spec menu_submenu(map()) :: Phoenix.LiveView.Rendered.t()
   def menu_submenu(assigns) do
     ~H"""
     <div data-part="submenu" class={["chelekom-menu__submenu", @class]} {@rest}>

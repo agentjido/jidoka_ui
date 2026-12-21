@@ -29,8 +29,12 @@ if (previewParams.get("component_review") === "preview") {
       let custom = [];
       const applySettings = () => {
         const next = Array.from(scope.style).filter(name => name.startsWith("--jidoka-"));
-        for (const node of document.querySelectorAll(".psb-sandbox.jidoka-ui")) {
-          const { jidokaTheme, jidokaPalette, jidokaDensity } = scope.dataset;
+        const { jidokaTheme, jidokaPalette, jidokaDensity } = scope.dataset;
+        // The frame's viewport scrollbar takes its palette from html, outside the story.
+        const root = document.documentElement;
+        const palette = Array.from(root.classList).find(name => name.startsWith("jidoka-palette-"));
+        if (palette) root.classList.replace(palette, "jidoka-palette-" + jidokaPalette);
+        for (const node of document.querySelectorAll(":root, .psb-sandbox.jidoka-ui")) {
           node.dataset.jidokaPalette = jidokaPalette;
           node.dataset.jidokaDensity = jidokaDensity;
           node.style.colorScheme = jidokaTheme === "system" ? "light dark" : jidokaTheme;

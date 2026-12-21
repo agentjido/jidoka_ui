@@ -1,7 +1,7 @@
 ---
 title: Do and do not
 status: current
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-21
 evidence: lib/jidoka_ui/catalog.ex, docs/reference/component-index.json
 ---
 
@@ -32,6 +32,7 @@ module. The [content guidelines](content-guidelines.md) give the words to use.
 | `Evidence` | Give each source an `index` that citations can link to. State freshness in text. | Do not show a fact without its source when one exists. |
 | `Feedback` | Use `skeleton` with `delay` for loads that are often fast. Use the assertive toast region only for errors that block work. | Do not stack more than `limit` toasts. Do not put the only copy of an error in a toast. |
 | `Field` | Mark optional fields with `optional`. Use `counter` with `maxlength`. | Do not mark required fields with only an asterisk. |
+| `FlowBuilder` | Use a unique board ID. Check each edit in the host. | Do not run a draft or trust client input. |
 | `Files` | Mark agent changes with `change`, so the text says what the agent did. | Do not load a large folder up front. Use `has_children` and `on_load_children`. |
 | `Icon` | Give an icon a `label` when it is the only content of a control. | Do not use an icon without a label for a state. |
 | `Inference` | Show which source and model answer, and what happens if it fails. | Do not hide a fallback to a different model. |

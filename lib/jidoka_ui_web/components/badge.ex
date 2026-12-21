@@ -21,6 +21,9 @@ defmodule Jidoka.UI.Chelekom.Badge do
   import Jidoka.UIWeb.Components.Icon, only: [icon: 1]
   use Gettext, backend: Jidoka.UIWeb.Gettext
 
+  @typedoc "A LiveView command that can be combined with other badge actions."
+  @type command :: %JS{}
+
   @icon_positions [
     "right_icon",
     "left_icon"
@@ -118,6 +121,7 @@ defmodule Jidoka.UI.Chelekom.Badge do
 
   attr(:type, :string, default: "button", doc: "Determines the type of the badge")
 
+  @spec badge(map()) :: Phoenix.LiveView.Rendered.t()
   def badge(assigns) do
     ~H"""
     <div
@@ -437,6 +441,7 @@ defmodule Jidoka.UI.Chelekom.Badge do
   ```
   This example will show the badge element with the ID badge-element using the defined transition effect.
   """
+  @spec show_badge(command(), String.t()) :: command()
   def show_badge(js \\ %JS{}, selector) do
     JS.show(js,
       to: selector,
@@ -476,6 +481,7 @@ defmodule Jidoka.UI.Chelekom.Badge do
 
   This example will hide the badge element with the ID badge-element using the defined transition effect.
   """
+  @spec hide_badge(command(), String.t()) :: command()
   def hide_badge(js \\ %JS{}, selector) do
     JS.hide(js,
       to: selector,

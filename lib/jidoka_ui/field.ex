@@ -13,6 +13,7 @@ defmodule Jidoka.UI.Field do
   slot(:suffix)
   slot(:inner_block, required: true)
 
+  @spec input_group(map()) :: Phoenix.LiveView.Rendered.t()
   def input_group(assigns) do
     ~H"""
     <div class={["jidoka-input-group", @class]} {@rest}>
@@ -34,6 +35,7 @@ defmodule Jidoka.UI.Field do
   attr(:required, :boolean, default: false)
   attr(:class, :any, default: nil)
 
+  @spec password_input(map()) :: Phoenix.LiveView.Rendered.t()
   def password_input(assigns) do
     assigns = assign(assigns, :control_id, assigns.id || assigns.field.id)
 
@@ -78,6 +80,7 @@ defmodule Jidoka.UI.Field do
   attr(:label, :string, default: "Clear")
   attr(:disabled, :boolean, default: false)
 
+  @spec clear_button(map()) :: Phoenix.LiveView.Rendered.t()
   def clear_button(assigns) do
     ~H"""
     <Button.button
@@ -107,6 +110,7 @@ defmodule Jidoka.UI.Field do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec date_range(map()) :: Phoenix.LiveView.Rendered.t()
   def date_range(assigns) do
     ~H"""
     <fieldset id={@id} disabled={@disabled} class={["jidoka-date-range", @class]} {@rest}>
@@ -158,6 +162,7 @@ defmodule Jidoka.UI.Field do
     attr(:disabled, :boolean)
   end
 
+  @spec locale_select(map()) :: Phoenix.LiveView.Rendered.t()
   def locale_select(assigns) do
     options =
       Enum.map(assigns.locale, fn locale ->
@@ -230,6 +235,7 @@ defmodule Jidoka.UI.Field do
       ~w(accept autocomplete capture form list max maxlength min minlength multiple pattern placeholder readonly rows step)
   )
 
+  @spec input(map()) :: Phoenix.LiveView.Rendered.t()
   def input(%{field: %Phoenix.HTML.FormField{} = field} = assigns) do
     assigns
     |> assign(
@@ -352,6 +358,7 @@ defmodule Jidoka.UI.Field do
   attr(:rest, :global, include: ~w(disabled form name))
   slot(:inner_block, required: true)
 
+  @spec group(map()) :: Phoenix.LiveView.Rendered.t()
   def group(assigns) do
     ~H"""
     <fieldset class={["jidoka-fieldset", @class]} {@rest}>

@@ -10,6 +10,7 @@ defmodule Jidoka.UI.Button do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec group(map()) :: Phoenix.LiveView.Rendered.t()
   def group(assigns) do
     ~H"""
     <div role="group" aria-label={@label} class={["jidoka-button-group", @class]} {@rest}>
@@ -43,6 +44,7 @@ defmodule Jidoka.UI.Button do
   slot(:end_icon, doc: "Decorative icon after the label.")
   slot(:inner_block, required: true)
 
+  @spec button(map()) :: Phoenix.LiveView.Rendered.t()
   def button(assigns) do
     ~H"""
     <Headless.button
@@ -78,6 +80,7 @@ defmodule Jidoka.UI.Button do
   attr(:class, :any, default: nil)
   attr(:rest, :global, include: ~w(form name value))
 
+  @spec icon_button(map()) :: Phoenix.LiveView.Rendered.t()
   def icon_button(assigns) do
     ~H"""
     <span class="jidoka-icon-button-wrap">
@@ -120,6 +123,7 @@ defmodule Jidoka.UI.Button do
     attr(:disabled, :boolean)
   end
 
+  @spec split(map()) :: Phoenix.LiveView.Rendered.t()
   def split(assigns) do
     ~H"""
     <div id={@id} class={["jidoka-split-button", @class]} data-variant={@variant} {@rest}>

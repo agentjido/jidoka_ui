@@ -25,6 +25,7 @@ defmodule Jidoka.UI.Upload do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec queue(map()) :: Phoenix.LiveView.Rendered.t()
   def queue(assigns) do
     ~H"""
     <div id={@id} class={["jidoka-upload-queue jidoka-stack", @class]} {@rest}>
@@ -91,6 +92,7 @@ defmodule Jidoka.UI.Upload do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec ingestion_run(map()) :: Phoenix.LiveView.Rendered.t()
   def ingestion_run(assigns) do
     {tone, status} =
       case assigns.state do

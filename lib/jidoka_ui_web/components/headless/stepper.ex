@@ -89,6 +89,7 @@ defmodule Jidoka.UI.Chelekom.Stepper do
     attr(:class, :any)
   end
 
+  @spec stepper(map()) :: Phoenix.LiveView.Rendered.t()
   def stepper(assigns) do
     ~H"""
     <ol

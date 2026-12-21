@@ -75,6 +75,7 @@ defmodule Jidoka.UI.Chelekom.Toast do
     attr(:duration, :integer, doc: "Auto-dismiss delay in ms (default 5000; 0 disables)")
   end
 
+  @spec toast(map()) :: Phoenix.LiveView.Rendered.t()
   def toast(assigns) do
     ~H"""
     <div

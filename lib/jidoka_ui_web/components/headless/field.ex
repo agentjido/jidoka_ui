@@ -81,6 +81,7 @@ defmodule Jidoka.UI.Chelekom.Field do
 
   slot(:description, doc: "Optional help text describing the control")
 
+  @spec field(map()) :: Phoenix.LiveView.Rendered.t()
   def field(assigns) do
     validity =
       cond do

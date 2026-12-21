@@ -56,6 +56,7 @@ defmodule Jidoka.UI.Chelekom.ToggleGroup do
     attr(:"aria-label", :string, doc: "Accessible label for this item's button")
   end
 
+  @spec toggle_group(map()) :: Phoenix.LiveView.Rendered.t()
   def toggle_group(assigns) do
     values =
       cond do

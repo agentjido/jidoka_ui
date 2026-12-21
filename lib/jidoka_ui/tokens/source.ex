@@ -24,6 +24,11 @@ defmodule Jidoka.UI.Tokens.Source do
   @json "priv/static/jidoka_ui/tokens.json"
   @html "docs/reference/design-tokens.html"
 
+  @type source :: %{String.t() => term()}
+  @type paths :: %{source: Path.t(), css: Path.t(), json: Path.t(), html: Path.t()}
+
+  @doc "Return the editable source and generated file paths under a repository root."
+  @spec paths(Path.t()) :: paths()
   def paths(root \\ File.cwd!()),
     do: %{
       source: Path.join(root, @source),
@@ -33,6 +38,7 @@ defmodule Jidoka.UI.Tokens.Source do
     }
 
   @doc "Loads the source file."
+  @spec load(Path.t()) :: source()
   def load(path \\ default_source()), do: path |> File.read!() |> Jason.decode!()
 
   defp default_source do
@@ -41,6 +47,7 @@ defmodule Jidoka.UI.Tokens.Source do
   end
 
   @doc "Builds a source from token blocks in a stylesheet text."
+  @spec bootstrap(String.t()) :: source()
   def bootstrap(css) do
     tokens = Stylesheet.tokens(css)
 
@@ -114,6 +121,7 @@ defmodule Jidoka.UI.Tokens.Source do
   ]
 
   @doc "The documentation group for a token name."
+  @spec group(String.t()) :: String.t()
   def group("--jidoka-" <> rest) do
     Enum.find_value(@token_groups, "color", fn {prefixes, label} ->
       if String.starts_with?(rest, prefixes), do: label
@@ -121,6 +129,7 @@ defmodule Jidoka.UI.Tokens.Source do
   end
 
   @doc "Resolves every color for every palette and mode. Returns `%{palette => %{mode => %{name => value}}}`."
+  @spec resolve(source()) :: %{String.t() => Stylesheet.palettes()}
   def resolve(source) do
     palettes = source["palettes"]
 
@@ -151,6 +160,7 @@ defmodule Jidoka.UI.Tokens.Source do
   end
 
   @doc "Writes the CSS custom properties."
+  @spec to_css(source()) :: String.t()
   def to_css(source) do
     resolved = resolve(source)
     [default | alternatives] = source["palettes"]
@@ -193,6 +203,7 @@ defmodule Jidoka.UI.Tokens.Source do
   end
 
   @doc "Writes literal values for agents, design tools, and the token page."
+  @spec to_json(source()) :: String.t()
   def to_json(source) do
     %{
       "generated_from" => @source,
@@ -207,6 +218,7 @@ defmodule Jidoka.UI.Tokens.Source do
   end
 
   @doc "Writes the design system token page."
+  @spec to_html(source()) :: String.t()
   def to_html(source) do
     resolved = resolve(source)
 
@@ -266,6 +278,7 @@ defmodule Jidoka.UI.Tokens.Source do
       |> String.replace(">", "&gt;")
 
   @doc "Returns `{path, content}` for each output."
+  @spec outputs(source(), Path.t()) :: [{Path.t(), String.t()}]
   def outputs(source, root \\ File.cwd!()) do
     p = paths(root)
     [{p.css, to_css(source)}, {p.json, to_json(source)}, {p.html, to_html(source)}]

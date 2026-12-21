@@ -14,6 +14,7 @@ defmodule Jidoka.UI.Layout do
   slot(:footer)
   slot(:inner_block, required: true)
 
+  @spec shell(map()) :: Phoenix.LiveView.Rendered.t()
   def shell(assigns) do
     ~H"""
     <div class={["jidoka-shell", @class]} {@rest}>
@@ -38,6 +39,7 @@ defmodule Jidoka.UI.Layout do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec container(map()) :: Phoenix.LiveView.Rendered.t()
   def container(assigns) do
     ~H"""
     <div class={["jidoka-container", @class]} {@rest}>{render_slot(@inner_block)}</div>
@@ -53,6 +55,7 @@ defmodule Jidoka.UI.Layout do
   slot(:meta, doc: "Status, source, or other context about the page.")
   slot(:actions)
 
+  @spec page_header(map()) :: Phoenix.LiveView.Rendered.t()
   def page_header(assigns) do
     ~H"""
     <header class={["jidoka-page-header", @class]} {@rest}>
@@ -81,6 +84,7 @@ defmodule Jidoka.UI.Layout do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec panel(map()) :: Phoenix.LiveView.Rendered.t()
   def panel(assigns) do
     ~H"""
     <Card.card
@@ -103,6 +107,7 @@ defmodule Jidoka.UI.Layout do
   slot(:inner_block, required: true)
   slot(:rail, required: true)
 
+  @spec split(map()) :: Phoenix.LiveView.Rendered.t()
   def split(assigns) do
     ~H"""
     <div class={["jidoka-split", @class]} {@rest}>
@@ -123,6 +128,7 @@ defmodule Jidoka.UI.Layout do
   slot(:rail)
   slot(:inner_block, required: true)
 
+  @spec workspace(map()) :: Phoenix.LiveView.Rendered.t()
   def workspace(assigns) do
     ~H"""
     <div
@@ -145,6 +151,7 @@ defmodule Jidoka.UI.Layout do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec toolbar(map()) :: Phoenix.LiveView.Rendered.t()
   def toolbar(assigns) do
     ~H"""
     <div class={["jidoka-toolbar", @class]} {@rest}>{render_slot(@inner_block)}</div>

@@ -51,6 +51,7 @@ defmodule Jidoka.UI.Catalog do
     Jidoka.UI.Agent,
     Jidoka.UI.Evidence,
     Jidoka.UI.Files,
+    Jidoka.UI.FlowBuilder,
     Jidoka.UI.Icon,
     Jidoka.UI.Operations,
     Jidoka.UI.Overlay,
@@ -63,6 +64,7 @@ defmodule Jidoka.UI.Catalog do
   @successors []
 
   @doc "Returns `{status, owner}` for a component module."
+  @spec status(module()) :: {String.t(), String.t()}
   def status(module) do
     cond do
       List.keymember?(@successors, module, 0) -> {"deprecated", @default_owner}
@@ -73,6 +75,7 @@ defmodule Jidoka.UI.Catalog do
   end
 
   @doc "Returns the component status, including new functions under review."
+  @spec status(module(), atom()) :: {String.t(), String.t()}
   def status(Jidoka.UI.Chat, :choice_card), do: {"alpha", @default_owner}
   def status(Jidoka.UI.Theme, :editor), do: {"alpha", @default_owner}
   def status(Jidoka.UI.Collection, :record_page), do: {"beta", @default_owner}
@@ -80,6 +83,7 @@ defmodule Jidoka.UI.Catalog do
   def status(module, _function), do: status(module)
 
   @doc "Returns the successor of a deprecated module, or nil."
+  @spec successor(module()) :: module() | nil
   def successor(module) do
     case List.keyfind(@successors, module, 0) do
       {_, successor} -> successor
@@ -88,6 +92,7 @@ defmodule Jidoka.UI.Catalog do
   end
 
   @doc "Lists the public component families used by the design system."
+  @spec modules() :: [module()]
   def modules do
     {:ok, modules} = :application.get_key(:jidoka_ui, :modules)
 

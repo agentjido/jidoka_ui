@@ -66,6 +66,7 @@ defmodule Jidoka.UI.Chelekom.CheckboxGroup do
     attr(:indicator_class, :any, doc: "Extra classes for this item's indicator box")
   end
 
+  @spec checkbox_group(map()) :: Phoenix.LiveView.Rendered.t()
   def checkbox_group(assigns) do
     # Derive the parent's initial state from the items (all → checked · none → unchecked · some →
     # mixed) so the server-rendered "select all" already matches its children (no hydration flash).

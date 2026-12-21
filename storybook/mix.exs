@@ -9,6 +9,7 @@ defmodule JidokaUIStorybook.MixProject do
       elixirc_paths: ["lib", Path.expand("../examples/blocks", __DIR__)],
       deps: [
         {:jidoka_ui, path: ".."},
+        {:easel, "~> 0.3.4"},
         {:phoenix, "~> 1.8.0"},
         {:phoenix_storybook, "~> 1.5.0"},
         {:phx_icons, "~> 0.3.0"},

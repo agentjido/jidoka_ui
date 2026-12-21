@@ -30,6 +30,7 @@ defmodule Jidoka.UI.Chelekom.Scroller do
 
   slot(:inner_block, required: true, doc: "The scrollable items (place them in a row)")
 
+  @spec scroller(map()) :: Phoenix.LiveView.Rendered.t()
   def scroller(assigns) do
     ~H"""
     <div

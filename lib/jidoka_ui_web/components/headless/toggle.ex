@@ -52,6 +52,7 @@ defmodule Jidoka.UI.Chelekom.Toggle do
 
   slot(:inner_block, required: true, doc: "The toggle label / content")
 
+  @spec toggle(map()) :: Phoenix.LiveView.Rendered.t()
   def toggle(assigns) do
     ~H"""
     <button

@@ -7,12 +7,18 @@ defmodule Jidoka.UI.Theme.Palette do
   @roles ~w(accent accent-hover on-accent accent-ink focus)
   @limit 4096
 
+  @doc "List the color roles that a host can override."
+  @spec roles() :: [String.t()]
   def roles, do: @roles
 
+  @doc "Read the editable roles for one preset and color mode."
+  @spec colors(String.t(), String.t()) :: %{String.t() => String.t()}
   def colors(base, mode) do
     Map.new(@roles, fn role -> {role, @presets[base][mode]["--jidoka-" <> role]} end)
   end
 
+  @doc "Validate a map or JSON document and check contrast in both modes."
+  @spec validate(term()) :: {:ok, map()} | {:error, String.t()}
   def validate(json) when is_binary(json) and byte_size(json) <= @limit do
     with {:ok, %Jason.OrderedObject{} = object} <- Jason.decode(json, objects: :ordered_objects),
          {:ok, document} <- unique(object) do
@@ -101,6 +107,8 @@ defmodule Jidoka.UI.Theme.Palette do
     end
   end
 
+  @doc "Build the CSS declarations for a validated palette."
+  @spec declarations(map()) :: String.t()
   def declarations(doc) do
     Enum.map_join(overrides(doc), ";", fn {name, value} -> name <> ":" <> value end)
   end
