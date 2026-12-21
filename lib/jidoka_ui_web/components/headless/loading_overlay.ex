@@ -29,6 +29,7 @@ defmodule Jidoka.UI.Chelekom.LoadingOverlay do
 
   slot(:inner_block, doc: "The loader content (spinner, text, …)")
 
+  @spec loading_overlay(map()) :: Phoenix.LiveView.Rendered.t()
   def loading_overlay(assigns) do
     ~H"""
     <div

@@ -55,6 +55,12 @@
 .overview output { display: block; overflow-wrap: anywhere; color: var(--jidoka-success); }
 .overview .jidoka-progress { flex: 1 1 7rem; }
 
+/* Keep the two status rows in view on short displays. */
+@media (max-height: 46rem) {
+  .overview .overview-panel { padding-block: var(--jidoka-space-12); }
+  .overview h3 { margin-block-start: var(--jidoka-space-12); }
+}
+
 @container overview (max-width: 56rem) {
   .overview-pair { grid-template-columns: minmax(0, 1fr); }
 }

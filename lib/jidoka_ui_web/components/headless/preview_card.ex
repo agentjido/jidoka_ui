@@ -60,6 +60,7 @@ defmodule Jidoka.UI.Chelekom.PreviewCard do
   slot(:arrow, doc: "Optional pointer arrow rendered inside the popup (carries data-side)")
   slot(:inner_block, required: true, doc: "The preview card content")
 
+  @spec preview_card(map()) :: Phoenix.LiveView.Rendered.t()
   def preview_card(assigns) do
     ~H"""
     <div

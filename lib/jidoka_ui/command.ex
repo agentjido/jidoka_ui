@@ -52,6 +52,7 @@ defmodule Jidoka.UI.Command do
     attr(:nested, :boolean, doc: "The action opens more commands. Shows an arrow.")
   end
 
+  @spec palette(map()) :: Phoenix.LiveView.Rendered.t()
   def palette(assigns) do
     ~H"""
     <div

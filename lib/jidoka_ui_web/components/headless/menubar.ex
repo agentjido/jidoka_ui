@@ -42,6 +42,7 @@ defmodule Jidoka.UI.Chelekom.Menubar do
     attr(:disabled, :boolean, doc: "Disable just this menu")
   end
 
+  @spec menubar(map()) :: Phoenix.LiveView.Rendered.t()
   def menubar(assigns) do
     # The tabbable trigger is the first enabled one.
     tabbable =

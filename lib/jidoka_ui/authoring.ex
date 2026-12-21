@@ -22,7 +22,16 @@ defmodule Jidoka.UI.Authoring do
   @enforce_keys [:catalog, :schema, :compiled, :events]
   defstruct @enforce_keys ++ [components: []]
 
+  @type t :: %__MODULE__{
+          catalog: SurfaceCatalog.t(),
+          schema: map(),
+          compiled: JSV.Root.t(),
+          events: %{{String.t(), String.t()} => String.t()},
+          components: [String.t()]
+        }
+
   @doc "Compiles the host allowlist. Use :item for a step through a list."
+  @spec new!(module() | SurfaceCatalog.t(), keyword()) :: t()
   def new!(catalog, opts \\ []) do
     {:ok, catalog} = SurfaceCatalog.resolve(catalog)
     components = Keyword.get(opts, :components, [])
@@ -95,6 +104,7 @@ defmodule Jidoka.UI.Authoring do
   end
 
   @doc "Accepts a candidate JSON string with at most 64 KiB."
+  @spec from_json(t(), binary()) :: {:ok, Definition.t()} | {:error, term()}
   def from_json(policy, json) when is_binary(json) and byte_size(json) <= @limit do
     with {:ok, candidate} <- Jason.decode(json), do: validate(policy, candidate)
   end
@@ -102,6 +112,7 @@ defmodule Jidoka.UI.Authoring do
   def from_json(_, _), do: denied()
 
   @doc "Decode a portable document, check its trusted catalog, then apply host limits."
+  @spec decode(t(), map()) :: {:ok, Definition.t()} | {:error, term()}
   def decode(policy, document) do
     with {:ok, d} <- Jido.Codec.decode(document, @codec),
          {:ok, ^d} <- SurfaceCatalog.validate_definition(policy.catalog, d),
@@ -114,6 +125,7 @@ defmodule Jidoka.UI.Authoring do
   end
 
   @doc "Checks a Spark definition or a candidate with string keys."
+  @spec validate(t(), map()) :: {:ok, Definition.t()} | {:error, term()}
   def validate(policy, %Definition{} = d) do
     with {:ok, document} <- Jido.Codec.encode(d, @codec),
          do: validate(policy, candidate(document))
@@ -134,6 +146,8 @@ defmodule Jidoka.UI.Authoring do
   def validate(_, _), do: denied()
 
   @doc "Checks the host policy before the Builder can freeze a candidate."
+  @spec freeze(t(), map(), keyword()) ::
+          {:ok, %{release: Jidoka.UI.Release.t(), state: map(), audit: map()}} | {:error, term()}
   def freeze(policy, value, opts) do
     with {:ok, d} <- validate(policy, value),
          {:ok, document} <- Jido.Codec.encode(d, @codec) do

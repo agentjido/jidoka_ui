@@ -71,7 +71,8 @@ defmodule Jidoka.UI.Recipe do
 
     quote do
       use Jidoka.UI, name: unquote(doc["block"]), catalog: Jidoka.UI.Blocks
-      def recipe, do: unquote(Macro.escape(doc))
+
+      @jidoka_ui_recipe unquote(Macro.escape(doc))
 
       ui do
         root("root")
@@ -101,6 +102,7 @@ defmodule Jidoka.UI.Recipe do
   end
 
   @doc "Produces the compact generation schema for the host's allowed parts."
+  @spec schema(Authoring.t()) :: map()
   def schema(%Authoring{} = policy) do
     catalog = Blocks.catalog()
 
@@ -149,6 +151,7 @@ defmodule Jidoka.UI.Recipe do
     }
 
   @doc "Validates compact JSON and checks the expanded definition against the same host policy."
+  @spec from_json(Authoring.t(), binary()) :: {:ok, Jidoka.UI.Definition.t()} | {:error, term()}
   def from_json(%Authoring{} = policy, bytes)
       when is_binary(bytes) and byte_size(bytes) <= 16_384 do
     with {:ok, doc} <- Jason.decode(bytes),

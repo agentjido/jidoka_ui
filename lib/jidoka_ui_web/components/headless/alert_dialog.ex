@@ -56,6 +56,7 @@ defmodule Jidoka.UI.Chelekom.AlertDialog do
     doc: "Footer with the confirm/cancel buttons (use data-close on a button to close)"
   )
 
+  @spec alert_dialog(map()) :: Phoenix.LiveView.Rendered.t()
   def alert_dialog(assigns) do
     ~H"""
     <div

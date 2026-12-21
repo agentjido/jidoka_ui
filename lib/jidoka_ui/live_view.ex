@@ -25,6 +25,7 @@ defmodule Jidoka.UI.LiveView do
   attr(:id, :string, default: nil)
 
   @doc "Renders a Surface with the selected ComponentSet and Theme."
+  @spec surface(map()) :: Phoenix.LiveView.Rendered.t()
   def surface(assigns) do
     surface = assigns.surface
 

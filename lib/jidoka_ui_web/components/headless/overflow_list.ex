@@ -37,6 +37,7 @@ defmodule Jidoka.UI.Chelekom.OverflowList do
 
   slot(:item, required: true, doc: "One entry per list item (order = priority)")
 
+  @spec overflow_list(map()) :: Phoenix.LiveView.Rendered.t()
   def overflow_list(assigns) do
     ~H"""
     <div

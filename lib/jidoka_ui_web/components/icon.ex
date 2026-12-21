@@ -50,6 +50,7 @@ defmodule Jidoka.UIWeb.Components.Icon do
       "Global attributes can define defaults which are merged with attributes provided by the caller"
   )
 
+  @spec icon(map()) :: Phoenix.LiveView.Rendered.t()
   def icon(%{name: "hero-" <> _} = assigns) do
     ~H"""
     <span class={[@name, @class]} {@rest} />

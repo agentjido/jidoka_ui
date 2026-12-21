@@ -9,11 +9,29 @@ defmodule Jidoka.UI.DSL.Node do
     children: [],
     events: %{}
   ]
+
+  @type t :: %__MODULE__{
+          id: String.t(),
+          component: String.t(),
+          __identifier__: String.t() | nil,
+          __spark_metadata__: Spark.Dsl.Entity.spark_meta() | nil,
+          props: map(),
+          children: [String.t() | Jidoka.UI.Child.t()],
+          events: map()
+        }
 end
 
 defmodule Jidoka.UI.DSL.Intent do
   @moduledoc false
   defstruct [:id, :capability, :__identifier__, :__spark_metadata__, input: %{}]
+
+  @type t :: %__MODULE__{
+          id: String.t(),
+          capability: String.t(),
+          __identifier__: String.t() | nil,
+          __spark_metadata__: Spark.Dsl.Entity.spark_meta() | nil,
+          input: map()
+        }
 end
 
 defmodule Jidoka.UI.DSL.Extension do

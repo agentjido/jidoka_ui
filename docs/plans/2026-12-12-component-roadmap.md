@@ -118,7 +118,7 @@ The complete examples use 3,232 bytes.
   controls separately so the comparison can reveal differences.
 - [Field.input](../../lib/jidoka_ui/field.ex) assigns common control
   attributes once. The hidden checkbox value stays separate. The
-  [contract tests](../../test/component_contract_test.exs) check the
+  [contract tests](../../test/components/component_contract_test.exs) check the
   controls and their names, descriptions and errors.
 - Keep the [distinct workflows](../guides/storybook-catalog.md#choose-the-shortest-example)
   for messages, composers, run summaries, confirmations and approvals.
@@ -454,7 +454,7 @@ Example assignment for the first task, when local implementation is authorized.
 
 ~~~text
 A01. Return one accurate public component list for Jidoka UI.
-Read the catalog, the Storybook index builder and test/catalog_test.exs.
+Read the catalog, the Storybook index builder and test/foundations/catalog_test.exs.
 Compare Phoenix declarations with callable exports. Keep the hidden-doc
 rule. Make a missing entry, private entry and duplicate fail the test.
 Show the before and after names. Keep the public component API unchanged.
@@ -503,11 +503,11 @@ C6. It leaves earlier measurements intact.
 
 | Direct check | Observed result | Follow-up |
 | --- | --- | --- |
-| [Catalog](../../lib/jidoka_ui/catalog.ex), [generator](../../storybook/lib/mix/tasks/jidoka_ui.index.ex), [test](../../test/catalog_test.exs) | 228 indexed names. 213 callable public component functions in 37 modules. 15 private helpers. 168 stable and 45 beta by module. The default is stable. All use the same owner label. | A01, A04, A06. Test exact set equality and uniqueness. Avoid the same private-function blind spot in test and generator. |
+| [Catalog](../../lib/jidoka_ui/catalog.ex), [generator](../../storybook/lib/mix/tasks/jidoka_ui.index.ex), [test](../../test/foundations/catalog_test.exs) | 228 indexed names. 213 callable public component functions in 37 modules. 15 private helpers. 168 stable and 45 beta by module. The default is stable. All use the same owner label. | A01, A04, A06. Test exact set equality and uniqueness. Avoid the same private-function blind spot in test and generator. |
 | [Component index](../reference/component-index.json) versus fresh build | Three stale rows. Only 44 public functions have recipe examples there. The generator reads block recipes. Its check excludes example text. | A04, A05, A10. Compare HEEx semantics and resolve every example target. |
 | Render inventory | 140 direct stories, 61 example matches, 12 local samples. 87 generated exports in 70 modules with 51 preview matches. An attempted contact block render needed LiveComponent state. | B08, R05, R09. A source match is provisional. Verify contact inside its live example. |
 | Public attribute scan | 25 lack rest and 11 lack class. The groups overlap at six functions, leaving 30 distinct cases. | B05. Test the rendered element before changing the API. |
-| Root tests and [token checks](../../test/tokens_test.exs) | 121 tests passed. Token outputs current. Zero gating failures among 882 pairs. Five literal colors remain. The [score command](../../lib/mix/tasks/jidoka_ui.scores.ex) reports 263,476 CSS bytes and 355,377 JS bytes. | B02. Four shadows and one danger hover mix. Compare source bytes separately from actual host transfer size. |
+| Root tests and [token checks](../../test/foundations/tokens_test.exs) | 121 tests passed. Token outputs current. Zero gating failures among 882 pairs. Five literal colors remain. The [score command](../../lib/mix/tasks/jidoka_ui.scores.ex) reports 263,476 CSS bytes and 355,377 JS bytes. | B02. Four shadows and one danger hover mix. Compare source bytes separately from actual host transfer size. |
 | Storybook and automation | The index check failed. The prior locked fetch reported an out-of-date lock and flagged six packages. Storybook compiled locally. No repository CI caller was present. | A02, A03, A07, A08. Separate advisory evidence from actual exposure. Check the local [Mix project](../../mix.exs) before adopting a shared workflow. |
 | Host source | A maintained settings host already uses the selector with its own heading. A second integration uses the selector helpers. Jidoka at `ec0a4a6` pins v0.6.0 at `a8daf71`. Its chat source references 16 of 24 Chat functions. | A09, C01, P06, P07, S04. No host test or upgrade was run. The owner still decides the supported source. |
 

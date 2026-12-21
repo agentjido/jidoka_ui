@@ -1,7 +1,7 @@
 ---
 title: Storybook catalog guide
 status: current
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-21
 ---
 
 # Storybook catalog guide
@@ -23,15 +23,15 @@ Use the palette links to try Slate and Paper. Each comparison starts with
 new sample data. Select **All themes** to check each palette and density.
 Use the same field IDs with a unique mode suffix for side-by-side samples.
 
-Quick search includes all 332 stories. The sidebar uses five links.
+Quick search includes all 333 stories. The sidebar uses five links.
 Older links to pages, variations, the source gallery and the programmable
 comparisons still work.
 
 ## Find a block or component
 
-**Blocks** opens with 22 tasks. These include the five approved recipes,
-16 HEEx examples and the Inference Selector. Type a query to search all
-82 entries, or select **All entries**. Select **Patterns** to see the 15
+**Blocks** opens with 23 tasks. These include the five approved recipes,
+17 HEEx examples and the Inference Selector. Type a query to search all
+83 entries, or select **All entries**. Select **Patterns** to see the 15
 control demonstrations. The other 45 individual controls link back to
 the same stories used in **Components**. The format filter can also show
 only HEEx stories or [Spark DSL recipes](programmable-ui.md#compose-a-block).
@@ -209,6 +209,48 @@ calendar and presets on the same selection. Check range order and date
 availability before use. Convert a native time and selected date in the
 time zone shown in the form.
 [Review scheduling](../../storybook/stories/templates/scheduling.story.exs)
+
+### Connect a Flow Builder
+
+[Install Easel](../../README.md#edit-a-flow-with-easel) and open
+[Flow Builder](http://localhost:4013/storybook/block_library#blocks.application.flow_builder).
+The [story](../../storybook/stories/blocks/application/flow_builder.story.exs)
+shows two sample drafts, undo and reset. Use one unique board ID per draft on the page.
+
+~~~elixir
+alias Jidoka.UI.FlowBuilder.Graph
+
+def mount(_, _, socket) do
+  graph = Graph.new!("review", [
+    %{id: "read", kind: "step", label: "Read changes"},
+    %{id: "check", kind: "map", label: "Check files", data: "read"}
+  ])
+
+  {:ok, assign(socket, graph: graph, error: nil)}
+end
+
+def handle_event("edit", event, socket) do
+  # Check access in the host before you accept an edit.
+  case Graph.change(socket.assigns.graph, event) do
+    {:ok, graph} -> {:noreply, assign(socket, graph: graph, error: nil)}
+    {:error, reason} -> {:noreply, assign(socket, :error, reason)}
+  end
+end
+~~~
+
+~~~heex
+<Jidoka.UI.FlowBuilder.board graph={@graph} on_change="edit" error={@error} />
+~~~
+
+The event includes the board ID, revision and operation. `Graph.change/2`
+checks the step IDs, ports and dependencies. If a connection creates a cycle,
+keep the old draft and show the error. **Data** replaces the input source.
+**Needs** adds an execution dependency. Use the inspector to clear either one.
+Wait steps accept only **Needs**. A handoff has no **Result**.
+
+The draft stores steps in `graph.nodes` and positions in `graph.layout`.
+The host owns storage, conversion to a Jido Flow, validation and execution.
+For a read-only workflow list, use `Workspace.workflow_canvas/1`.
 
 ### Connect a workspace shell
 

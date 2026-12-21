@@ -118,6 +118,12 @@ defmodule JidokaUIStorybook.LibraryBrowser do
 
     extras =
       case entry.id do
+        "blocks/application/flow_builder" ->
+          [
+            "edit  ·  board, revision, op and step fields",
+            "Pass the event to Jidoka.UI.FlowBuilder.Graph.change/2 after the host checks access."
+          ]
+
         "blocks/marketing/contact" ->
           ["send-contact  ·  contact[name], contact[email], contact[message]"]
 

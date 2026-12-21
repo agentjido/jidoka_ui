@@ -32,6 +32,7 @@ defmodule Jidoka.UI.Chelekom.CloseButton do
 
   slot(:inner_block, doc: "Custom icon; falls back to a built-in ✕ when empty")
 
+  @spec close_button(map()) :: Phoenix.LiveView.Rendered.t()
   def close_button(assigns) do
     ~H"""
     <button

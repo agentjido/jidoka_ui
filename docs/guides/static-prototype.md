@@ -1,14 +1,14 @@
 ---
 title: Prototype an app idea with Jidoka UI
 status: current
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-21
 ---
 
 # Prototype an app idea with Jidoka UI
 
-Put an app design spike in `spikes/<idea>-ui/`. Start with one HTML file, the
-Jidoka UI stylesheet, and sample data. Use browser JavaScript for clicks and
-state changes. Open the file directly in a browser.
+Open the [static example](../../examples/static/index.html) directly in a
+browser. The page uses the stylesheet in the checkout and local JavaScript.
+Select **Queue sample run** to change the sample status to **Queued**.
 
 ## Start a spike
 
@@ -19,14 +19,15 @@ sample run status.
 ```sh
 spike_dir=spikes/hancho-ui
 ui_static=jidoka_ui/priv/static
-mkdir -p "$spike_dir/ui/jidoka_ui"
-cp -n jidoka_ui/examples/static-spike/index.html "$spike_dir/index.html"
-cp -n "$ui_static/jidoka_ui.css" "$spike_dir/ui/"
-cp -n "$ui_static"/jidoka_ui/*.css "$spike_dir/ui/jidoka_ui/"
-open "$spike_dir/index.html"
+mkdir "$spike_dir" &&
+  mkdir "$spike_dir/ui" &&
+  cp -R "$ui_static/jidoka_ui.css" "$ui_static/jidoka_ui" "$spike_dir/ui/" &&
+  sed 's|../../priv/static/jidoka_ui.css|ui/jidoka_ui.css|' \
+    jidoka_ui/examples/static/index.html > "$spike_dir/index.html"
 ```
 
-Keep the `ui/jidoka_ui/` folder next to `ui/jidoka_ui.css`. The main stylesheet
+Open the new `index.html` in your browser. Keep the `ui/jidoka_ui/` folder
+next to `ui/jidoka_ui.css`. The main stylesheet
 uses relative imports to load the files in that folder. To share the spike,
 send the whole folder.
 
@@ -48,9 +49,9 @@ functions, HEEx templates, and LiveView hooks run in a Phoenix host.
 ## Choose when to use Phoenix
 
 Use a Storybook story when you want to try a component on its own. Copy the
-[Phoenix UI spike template](../../ui_spike/README.md) when you want to
+[Phoenix example](../../examples/phoenix/README.md) when you want to
 try the Jidoka UI HEEx components and hooks in your own app, or test server
 behavior such as running a job or streaming its progress through LiveView.
 
-[Static starter HTML](../../examples/static-spike/index.html) ·
+[Static starter HTML](../../examples/static/index.html) ·
 [Jidoka UI stylesheet](../../priv/static/jidoka_ui.css)

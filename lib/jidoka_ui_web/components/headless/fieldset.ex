@@ -35,6 +35,7 @@ defmodule Jidoka.UI.Chelekom.Fieldset do
 
   slot(:inner_block, required: true, doc: "The grouped form controls")
 
+  @spec fieldset(map()) :: Phoenix.LiveView.Rendered.t()
   def fieldset(assigns) do
     ~H"""
     <fieldset

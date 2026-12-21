@@ -76,6 +76,7 @@ defmodule Jidoka.UI.Chelekom.Dialog do
   slot(:inner_block, required: true, doc: "Dialog body")
   slot(:close, doc: "Footer / close actions (use data-close on a button to close)")
 
+  @spec dialog(map()) :: Phoenix.LiveView.Rendered.t()
   def dialog(assigns) do
     ~H"""
     <div

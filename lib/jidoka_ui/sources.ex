@@ -45,6 +45,7 @@ defmodule Jidoka.UI.Sources do
   attr(:rest, :global)
   slot(:inner_block)
 
+  @spec browser(map()) :: Phoenix.LiveView.Rendered.t()
   def browser(assigns) do
     ~H"""
     <section id={@id} aria-label={@title} class={["jidoka-source-browser", @class]} {@rest}>

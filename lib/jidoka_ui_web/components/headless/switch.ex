@@ -80,6 +80,7 @@ defmodule Jidoka.UI.Chelekom.Switch do
   slot(:off_icon, doc: "Optional icon rendered inside the track, shown while off")
   slot(:inner_block, doc: "Optional label content")
 
+  @spec switch(map()) :: Phoenix.LiveView.Rendered.t()
   def switch(assigns) do
     ~H"""
     <button

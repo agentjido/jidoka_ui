@@ -21,6 +21,7 @@ defmodule Jidoka.UI.Chelekom.RollingNumber do
   attr(:class, :any, default: nil, doc: "Extra classes")
   attr(:rest, :global)
 
+  @spec rolling_number(map()) :: Phoenix.LiveView.Rendered.t()
   def rolling_number(assigns) do
     ~H"""
     <span

@@ -108,6 +108,9 @@ defmodule JidokaUIStorybook.Starters do
     </Jidoka.UI.Chat.context_scope>
     """
 
+  def example("flow_builder"),
+    do: ~S|<Jidoka.UI.FlowBuilder.board graph={@graph} on_change="edit" />|
+
   def example("record_workbench"),
     do: ~S"""
     <Jidoka.UI.Collection.record_workbench count={@count}>

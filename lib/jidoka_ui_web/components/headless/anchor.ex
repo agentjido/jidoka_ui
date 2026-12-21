@@ -26,6 +26,7 @@ defmodule Jidoka.UI.Chelekom.Anchor do
 
   slot(:inner_block, required: true, doc: "The link text/content")
 
+  @spec anchor(map()) :: Phoenix.LiveView.Rendered.t()
   def anchor(%{navigate: navigate} = assigns) when is_binary(navigate) do
     ~H"""
     <.link navigate={@navigate} id={@id} class={["chelekom-anchor", @class]} {@rest}>{render_slot(

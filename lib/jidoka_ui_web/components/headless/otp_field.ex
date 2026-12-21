@@ -107,6 +107,7 @@ defmodule Jidoka.UI.Chelekom.OtpField do
 
   attr(:rest, :global)
 
+  @spec otp_field(map()) :: Phoenix.LiveView.Rendered.t()
   def otp_field(assigns) do
     default_mode =
       case assigns.validation_type do

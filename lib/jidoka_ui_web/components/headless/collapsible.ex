@@ -64,6 +64,7 @@ defmodule Jidoka.UI.Chelekom.Collapsible do
   slot(:trigger, required: true, doc: "The toggle button label")
   slot(:inner_block, required: true, doc: "The collapsible content")
 
+  @spec collapsible(map()) :: Phoenix.LiveView.Rendered.t()
   def collapsible(assigns) do
     ~H"""
     <div

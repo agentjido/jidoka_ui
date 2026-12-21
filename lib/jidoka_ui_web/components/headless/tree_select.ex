@@ -31,6 +31,7 @@ defmodule Jidoka.UI.Chelekom.TreeSelect do
 
   slot(:inner_block, required: true, doc: "The tree (and anything else) to show in the panel")
 
+  @spec tree_select(map()) :: Phoenix.LiveView.Rendered.t()
   def tree_select(assigns) do
     ~H"""
     <div

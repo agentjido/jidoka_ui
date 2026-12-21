@@ -42,6 +42,7 @@ defmodule Jidoka.UI.Run do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec tool_call(map()) :: Phoenix.LiveView.Rendered.t()
   def tool_call(assigns) do
     ~H"""
     <details id={@id} class={["jidoka-tool-call", @class]} data-state={@state} open={@open} {@rest}>
@@ -94,6 +95,7 @@ defmodule Jidoka.UI.Run do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec stream_controls(map()) :: Phoenix.LiveView.Rendered.t()
   def stream_controls(assigns) do
     ~H"""
     <div id={@id} class={["jidoka-stream-controls", @class]} data-state={@state} {@rest}>
@@ -148,6 +150,7 @@ defmodule Jidoka.UI.Run do
     attr(:note, :string)
   end
 
+  @spec plan(map()) :: Phoenix.LiveView.Rendered.t()
   def plan(assigns) do
     ~H"""
     <section class={["jidoka-plan", @class]} {@rest}>
@@ -200,6 +203,7 @@ defmodule Jidoka.UI.Run do
     attr(:output, :string)
   end
 
+  @spec run_timeline(map()) :: Phoenix.LiveView.Rendered.t()
   def run_timeline(assigns) do
     ~H"""
     <ol id={@id} class={["jidoka-run-timeline", @class]} aria-label={@label} {@rest}>
@@ -251,6 +255,7 @@ defmodule Jidoka.UI.Run do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec trace_waterfall(map()) :: Phoenix.LiveView.Rendered.t()
   def trace_waterfall(assigns) do
     total =
       assigns.spans
@@ -323,6 +328,7 @@ defmodule Jidoka.UI.Run do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec tree_view(map()) :: Phoenix.LiveView.Rendered.t()
   def tree_view(assigns) do
     ~H"""
     <div class={["jidoka-tree-view", @class]} role="group" aria-label={@label} {@rest}>
@@ -386,6 +392,7 @@ defmodule Jidoka.UI.Run do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec signal_log(map()) :: Phoenix.LiveView.Rendered.t()
   def signal_log(assigns) do
     ~H"""
     <section id={@id} class={["jidoka-signal-log", @class]} aria-label="Signals" {@rest}>
@@ -458,6 +465,7 @@ defmodule Jidoka.UI.Run do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec directive_queue(map()) :: Phoenix.LiveView.Rendered.t()
   def directive_queue(assigns) do
     groups = [
       {"Pending", Enum.filter(assigns.directives, &(&1.state == "pending"))},
@@ -526,6 +534,7 @@ defmodule Jidoka.UI.Run do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec run_comparison(map()) :: Phoenix.LiveView.Rendered.t()
   def run_comparison(assigns) do
     keys =
       (Enum.map(assigns.left.steps, & &1.key) ++ Enum.map(assigns.right.steps, & &1.key))
@@ -602,6 +611,7 @@ defmodule Jidoka.UI.Run do
   attr(:rest, :global)
   slot(:inner_block, doc: "The state of the run at the current step.")
 
+  @spec replay(map()) :: Phoenix.LiveView.Rendered.t()
   def replay(assigns) do
     count = length(assigns.steps)
     position = assigns.position |> max(1) |> min(max(count, 1))

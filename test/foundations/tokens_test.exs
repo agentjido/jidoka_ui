@@ -3,7 +3,7 @@ defmodule Jidoka.UI.TokensTest do
 
   alias Jidoka.UI.Tokens.{Color, Contrast, Lint, Stylesheet}
 
-  @css_path Path.expand("../priv/static/jidoka_ui.css", __DIR__)
+  @css_path Path.expand("../../priv/static/jidoka_ui.css", __DIR__)
 
   # Ratchets from the score log. Lower them when a step removes a failure.
   @max_contrast_failures 0
@@ -45,6 +45,20 @@ defmodule Jidoka.UI.TokensTest do
     end
   end
 
+  test "scrollbar thumbs contrast with the surface below the transparent track", %{tokens: tokens} do
+    css = Stylesheet.read(@css_path)
+    assert css =~ "scrollbar-color: var(--jidoka-control-border) transparent;"
+    assert css =~ ~r/:not\(\.chelekom-scroll_area__viewport\)[^{]*\{\s*scrollbar-width: thin;/
+
+    for palette <- Stylesheet.palettes(),
+        mode <- [:light, :dark],
+        surface <- ~w(canvas work-plane well floating selected-surface) do
+      thumb = Stylesheet.resolve(tokens, palette, "--jidoka-control-border", mode)
+      background = Stylesheet.resolve(tokens, palette, "--jidoka-#{surface}", mode)
+      assert Color.contrast(thumb, background) >= 3.0, "#{palette} #{mode} on #{surface}"
+    end
+  end
+
   test "the high-contrast and colorblind palettes keep their R1 and R2 values", %{tokens: tokens} do
     hc = fn name, mode ->
       tokens |> Stylesheet.resolve("high-contrast", name, mode) |> Color.to_hex()
@@ -62,7 +76,7 @@ defmodule Jidoka.UI.TokensTest do
   end
 
   test "raw colors outside token blocks do not increase" do
-    findings = Lint.scan(Lint.default_paths(Path.expand("..", __DIR__)))
+    findings = Lint.scan(Lint.default_paths(Path.expand("../..", __DIR__)))
     assert length(findings) <= @max_raw_colors, inspect(findings)
   end
 end

@@ -67,6 +67,7 @@ defmodule Jidoka.UI.Chelekom.Countdown do
   attr(:separator_class, :any, default: nil, doc: ~s|Extra classes for `data-part="separator"`|)
   attr(:rest, :global)
 
+  @spec countdown(map()) :: Phoenix.LiveView.Rendered.t()
   def countdown(assigns) do
     remaining = remaining(assigns.target, assigns.seconds)
 

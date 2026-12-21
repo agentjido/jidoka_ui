@@ -8,9 +8,11 @@ defmodule Jidoka.UI.Theme do
   @default_palette hd(@palettes)
 
   @doc "Returns the preset used by an unconfigured scope."
+  @spec default_palette() :: String.t()
   def default_palette, do: @default_palette
 
   @doc "Returns preset names in display order, with the default first."
+  @spec palettes() :: [String.t()]
   def palettes, do: @palettes
 
   @doc "Validates a version 1 custom theme map or JSON document, including both modes."
@@ -23,6 +25,7 @@ defmodule Jidoka.UI.Theme do
   defdelegate colors(base, mode), to: Palette
 
   @doc "Returns scoped CSS declarations for a validated host stylesheet."
+  @spec declarations(map() | String.t()) :: {:ok, String.t()} | {:error, String.t()}
   def declarations(document) do
     with {:ok, doc} <- validate(document), do: {:ok, Palette.declarations(doc)}
   end
@@ -31,6 +34,7 @@ defmodule Jidoka.UI.Theme do
   Applies the editor's `theme` fields to a draft. Changing base starts a new copy.
   Returns the draft even when a color needs correction. Use validate/1 before saving.
   """
+  @spec edit(map(), map()) :: {:ok, map()} | {:error, String.t()}
   def edit(%{"base" => previous}, %{"base" => base, "id" => id} = params)
       when base in @palettes and is_binary(id) and byte_size(id) <= 48 do
     doc = %{"version" => 1, "base" => base, "id" => id}
@@ -78,6 +82,7 @@ defmodule Jidoka.UI.Theme do
   attr(:rest, :global)
   slot(:actions)
 
+  @spec editor(map()) :: Phoenix.LiveView.Rendered.t()
   def editor(assigns) do
     assigns =
       assign(assigns,
@@ -154,6 +159,7 @@ defmodule Jidoka.UI.Theme do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec mode_switch(map()) :: Phoenix.LiveView.Rendered.t()
   def mode_switch(assigns) do
     ~H"""
     <Jidoka.UI.Controls.segmented_control
@@ -186,6 +192,7 @@ defmodule Jidoka.UI.Theme do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec scope(map()) :: Phoenix.LiveView.Rendered.t()
   def scope(assigns) do
     assigns = scope_settings(assigns)
 

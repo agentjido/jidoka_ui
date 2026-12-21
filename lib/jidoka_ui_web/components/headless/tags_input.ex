@@ -57,6 +57,7 @@ defmodule Jidoka.UI.Chelekom.TagsInput do
   attr(:tag_label_class, :any, default: nil, doc: ~s|Extra classes for `data-part="tag-label"`|)
   attr(:rest, :global)
 
+  @spec tags_input(map()) :: Phoenix.LiveView.Rendered.t()
   def tags_input(assigns) do
     ~H"""
     <div

@@ -15,7 +15,22 @@ jobs:
     with:
       test_matrix: '[{"otp":"29","elixir":"1.20"}]'
       changelog_guard: false
-      validate_hex_package: false
+      validate_hex_package: true
+      hex_package_command: |
+        export JIDOKA_UI_PATH="$RUNNER_TEMP/jidoka_ui"
+        mix hex.build --unpack -o "$JIDOKA_UI_PATH"
+        node --test test/foundations/assets.test.mjs
+        cd examples/phoenix
+        export MIX_ENV=prod
+        mix deps.get --check-locked
+        mix compile --warnings-as-errors
+        mix run --no-start -e '
+          false = Code.ensure_loaded?(Easel.LiveView)
+          false = Code.ensure_loaded?(Jidoka.UI.FlowBuilder)
+          rendered = UISpike.PrototypeLive.render(%{completed: false, __changed__: nil})
+          html = rendered |> Phoenix.HTML.Safe.to_iodata() |> IO.iodata_to_binary()
+          true = html =~ "Mark complete"
+        '
       docs: false
       # This library uses token and color checks in the two configurable quality jobs.
       credo_command: mix jidoka_ui.lint_colors --verbose
@@ -38,6 +53,29 @@ jobs:
       - run: mix format --check-formatted
       - run: mix compile --warnings-as-errors
       - run: mix jidoka_ui.index --check
+      - run: mix test --warnings-as-errors
+
+  northline:
+    name: Northline LiveView
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MIX_ENV: test
+    defaults:
+      run:
+        working-directory: examples/northline
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1
+        with:
+          otp-version: "29"
+          elixir-version: "1.20.5"
+      - run: mix deps.get --check-locked
+      - run: mix deps.unlock --check-unused
+      - run: mix format --check-formatted
+      - run: mix compile --warnings-as-errors
       - run: mix test --warnings-as-errors
 
   plumbline:

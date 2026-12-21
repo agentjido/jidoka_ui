@@ -5,7 +5,7 @@ v0.0.10. The generator emits headless components and the styled badge and icon.
 `scripts/generate` lists the generated modules. It also copies the upstream
 JavaScript hooks into `priv/static/jidoka_ui/chelekom/` and scopes the upstream
 functional CSS in `priv/static/jidoka_ui/chelekom.css`. The generator records
-the package's local markup and dialog hook patches. Jidoka UI provides the
+the package's local markup, chart and dialog hook patches. Jidoka UI provides the
 public wrappers, theme, and additional hook adaptations.
 
 Petal's public catalog informed component coverage. The implementation uses
@@ -22,3 +22,11 @@ in `lib/jidoka_ui/`, the v1 fixtures, tests and lifecycle example derive from
 [Jido UI](https://github.com/agentjido/jido_ui/tree/a52b74078169962818c36450a19af48abebf812b).
 See the [Apache 2.0 notice](LICENSE-JIDO-UI). This package adds authoring
 checks and support for Jidoka UI configuration.
+
+## Fonts
+
+The package includes Latin subsets of two fonts. Each font uses the
+SIL Open Font License 1.1. Keep the corresponding notice with the font files.
+
+- [Inter](priv/static/jidoka_ui/fonts/inter-LICENSE.txt), copyright 2016 The Inter Project Authors.
+- [JetBrains Mono](priv/static/jidoka_ui/fonts/jetbrains-mono-LICENSE.txt), copyright 2020 The JetBrains Mono Project Authors.

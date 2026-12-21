@@ -119,6 +119,7 @@ defmodule Jidoka.UI.Chelekom.Drawer do
   slot(:inner_block, required: true, doc: "Drawer body")
   slot(:close, doc: "Footer with confirm/cancel buttons (use data-close to close)")
 
+  @spec drawer(map()) :: Phoenix.LiveView.Rendered.t()
   def drawer(assigns) do
     dismiss_dir = assigns.swipe_direction || drawer_dismiss_dir(assigns.side)
 

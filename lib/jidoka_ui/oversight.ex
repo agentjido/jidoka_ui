@@ -38,6 +38,7 @@ defmodule Jidoka.UI.Oversight do
   attr(:rest, :global)
   slot(:evidence, doc: "Evidence for the decision.")
 
+  @spec approval_request(map()) :: Phoenix.LiveView.Rendered.t()
   def approval_request(assigns) do
     ~H"""
     <section
@@ -141,6 +142,7 @@ defmodule Jidoka.UI.Oversight do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec approval_inbox(map()) :: Phoenix.LiveView.Rendered.t()
   def approval_inbox(assigns) do
     stale = Enum.count(assigns.requests, & &1[:stale])
     selected_stale = Enum.any?(assigns.requests, &(&1[:stale] && &1.id in assigns.selected))
@@ -228,6 +230,7 @@ defmodule Jidoka.UI.Oversight do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec input_request(map()) :: Phoenix.LiveView.Rendered.t()
   def input_request(assigns) do
     ~H"""
     <form
@@ -302,6 +305,7 @@ defmodule Jidoka.UI.Oversight do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec steer(map()) :: Phoenix.LiveView.Rendered.t()
   def steer(assigns) do
     ~H"""
     <form id={@id} class={["jidoka-steer", @class]} phx-submit={@on_steer} data-state={@state} {@rest}>
@@ -392,6 +396,7 @@ defmodule Jidoka.UI.Oversight do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec draft_review(map()) :: Phoenix.LiveView.Rendered.t()
   def draft_review(assigns) do
     assigns = assign(assigns, :edited, assigns.original && assigns.original != assigns.draft)
 
@@ -441,6 +446,7 @@ defmodule Jidoka.UI.Oversight do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec undo_notice(map()) :: Phoenix.LiveView.Rendered.t()
   def undo_notice(assigns) do
     ~H"""
     <div id={@id} class={["jidoka-undo-notice", @class]} role="status" {@rest}>
@@ -480,6 +486,7 @@ defmodule Jidoka.UI.Oversight do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec feedback(map()) :: Phoenix.LiveView.Rendered.t()
   def feedback(assigns) do
     ~H"""
     <div id={@id} class={["jidoka-output-feedback", @class]} {@rest}>

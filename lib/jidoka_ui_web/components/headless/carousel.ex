@@ -80,6 +80,7 @@ defmodule Jidoka.UI.Chelekom.Carousel do
 
   slot(:controls, doc: "Custom markup for the controls row, instead of the default buttons")
 
+  @spec carousel(map()) :: Phoenix.LiveView.Rendered.t()
   def carousel(assigns) do
     assigns = assign(assigns, :count, length(assigns.slide))
 

@@ -17,6 +17,7 @@ defmodule Jidoka.UI.Chelekom.VisuallyHidden do
 
   slot(:inner_block, required: true, doc: "The screen-reader-only content")
 
+  @spec visually_hidden(map()) :: Phoenix.LiveView.Rendered.t()
   def visually_hidden(assigns) do
     ~H"""
     <span

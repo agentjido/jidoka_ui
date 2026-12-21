@@ -170,7 +170,13 @@
   .chelekom-splitter__resizer:is(:hover, :focus-visible) { background-color: var(--jidoka-selected-surface); }
   .chelekom-scroll_area__scrollbar { inline-size: 0.625rem; block-size: auto; }
   .chelekom-scroll_area__scrollbar[data-orientation="horizontal"] { block-size: 0.625rem; inline-size: auto; }
-  .chelekom-scroll_area__thumb { min-block-size: 0.5rem; border: 2px solid transparent; border-radius: 1rem; background: var(--jidoka-muted) padding-box; }
+  .chelekom-scroll_area__thumb { min-block-size: 0.5rem; border: 2px solid transparent; border-radius: 1rem; background: var(--jidoka-control-border) padding-box; }
+  @media (forced-colors: none) {
+    .chelekom-scroll_area__thumb:is(:hover, :active) { background-color: var(--jidoka-muted); }
+  }
+  @media (forced-colors: active) {
+    .chelekom-scroll_area__thumb { forced-color-adjust: none; background-color: ButtonText; }
+  }
 
   :is(.chelekom-preview_card__popup, .chelekom-tooltip__popup, .chelekom-select__popup,
       .chelekom-context_menu__popup, .chelekom-context_menu__submenu-popup, .chelekom-tree-select__panel) {
@@ -623,7 +629,6 @@
     display: flex;
     overflow: auto;
     scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
   }
   .chelekom-carousel[data-orientation="vertical"] .chelekom-carousel__viewport {
     flex-direction: column;
@@ -659,7 +664,7 @@
   .chelekom-carousel__indicator[data-current]::before { background: currentColor; }
 
   .chelekom-scroller { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.4rem; }
-  .chelekom-scroller__viewport { overflow-x: auto; scrollbar-width: thin; }
+  .chelekom-scroller__viewport { overflow-x: auto; }
 
   .chelekom-rating { display: inline-flex; align-items: center; color: var(--jidoka-muted); }
   .chelekom-rating__item {

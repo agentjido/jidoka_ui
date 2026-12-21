@@ -340,15 +340,15 @@ token output check passed. Live host behavior still needs verification.
 Run focused package checks first when implementation starts.
 
 ~~~sh
-mix test test/chat_component_test.exs test/tokens_test.exs
+mix test test/components/chat_component_test.exs test/foundations/tokens_test.exs
 mix jidoka_ui.tokens --check
 mix jidoka_ui.contrast
 mix jidoka_ui.lint_colors
 mix test
 ~~~
 
-Compare the [component tests](../../test/chat_component_test.exs) and
-[token tests](../../test/tokens_test.exs) with the new cases. Keep
+Compare the [component tests](../../test/components/chat_component_test.exs) and
+[token tests](../../test/foundations/tokens_test.exs) with the new cases. Keep
 [chat guidance](../inbox/docs/chat-components.md) and the
 [advanced example](../inbox/docs/advanced-chat.md) marked as examples
 until the host tests pass.

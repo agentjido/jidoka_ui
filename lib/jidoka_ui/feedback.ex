@@ -21,6 +21,7 @@ defmodule Jidoka.UI.Feedback do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec skeleton(map()) :: Phoenix.LiveView.Rendered.t()
   def skeleton(assigns) do
     ~H"""
     <span
@@ -61,6 +62,7 @@ defmodule Jidoka.UI.Feedback do
     attr(:duration, :integer)
   end
 
+  @spec toast_region(map()) :: Phoenix.LiveView.Rendered.t()
   def toast_region(assigns) do
     ~H"""
     <Toast.toast
@@ -108,6 +110,7 @@ defmodule Jidoka.UI.Feedback do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec load_more(map()) :: Phoenix.LiveView.Rendered.t()
   def load_more(assigns) do
     ~H"""
     <div id={@id} class={["jidoka-load-more", @class]} data-direction={@direction} {@rest}>
@@ -144,6 +147,7 @@ defmodule Jidoka.UI.Feedback do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec inline_loading(map()) :: Phoenix.LiveView.Rendered.t()
   def inline_loading(assigns) do
     ~H"""
     <span class={["jidoka-inline-loading", @class]} role="status" {@rest}>
@@ -171,6 +175,7 @@ defmodule Jidoka.UI.Feedback do
   slot(:actions)
   slot(:inner_block, required: true)
 
+  @spec alert(map()) :: Phoenix.LiveView.Rendered.t()
   def alert(assigns) do
     ~H"""
     <Alert.alert
@@ -206,6 +211,7 @@ defmodule Jidoka.UI.Feedback do
   slot(:visual)
   slot(:actions)
 
+  @spec empty_state(map()) :: Phoenix.LiveView.Rendered.t()
   def empty_state(assigns) do
     ~H"""
     <EmptyState.empty_state
@@ -230,6 +236,7 @@ defmodule Jidoka.UI.Feedback do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec progress(map()) :: Phoenix.LiveView.Rendered.t()
   def progress(assigns) do
     ~H"""
     <Progress.progress
@@ -255,6 +262,7 @@ defmodule Jidoka.UI.Feedback do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec status_indicator(map()) :: Phoenix.LiveView.Rendered.t()
   def status_indicator(assigns) do
     ~H"""
     <span class={["jidoka-status", @class]} data-state={@state} {@rest}>
@@ -280,6 +288,7 @@ defmodule Jidoka.UI.Feedback do
   slot(:details)
   slot(:actions)
 
+  @spec diagnostic_card(map()) :: Phoenix.LiveView.Rendered.t()
   def diagnostic_card(assigns) do
     ~H"""
     <Layout.panel id={@id} title={@title} class={@class} {@rest}>
@@ -305,6 +314,7 @@ defmodule Jidoka.UI.Feedback do
   slot(:inner_block)
   slot(:actions)
 
+  @spec workspace_state(map()) :: Phoenix.LiveView.Rendered.t()
   def workspace_state(assigns) do
     default_title =
       case assigns.state do

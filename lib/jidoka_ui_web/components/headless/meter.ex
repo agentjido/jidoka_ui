@@ -46,6 +46,7 @@ defmodule Jidoka.UI.Chelekom.Meter do
 
   attr(:rest, :global)
 
+  @spec meter(map()) :: Phoenix.LiveView.Rendered.t()
   def meter(assigns) do
     lo = assigns.min
     hi = assigns.max

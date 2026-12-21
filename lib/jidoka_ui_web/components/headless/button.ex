@@ -62,6 +62,7 @@ defmodule Jidoka.UI.Chelekom.Button do
   slot(:loader, doc: "Shown while loading — bring your own spinner")
   slot(:inner_block, doc: "Label content, used when the label attr is not set")
 
+  @spec button(map()) :: Phoenix.LiveView.Rendered.t()
   def button(%{navigate: navigate} = assigns) when is_binary(navigate) do
     ~H"""
     <.link
@@ -141,6 +142,7 @@ defmodule Jidoka.UI.Chelekom.Button do
   slot(:loader)
   slot(:inner_block)
 
+  @spec button_content(map()) :: Phoenix.LiveView.Rendered.t()
   def button_content(assigns) do
     ~H"""
     <span

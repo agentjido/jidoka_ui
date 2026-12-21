@@ -43,10 +43,11 @@ defmodule Jidoka.UI.Chelekom.SemiCircleProgress do
 
   slot(:inner_block, doc: "Optional centered readout")
 
+  @spec semi_circle_progress(map()) :: Phoenix.LiveView.Rendered.t()
   def semi_circle_progress(assigns) do
-    value = to_num(assigns.value)
-    span = max(assigns.max - assigns.min, 1)
-    frac = min(max(value - assigns.min, 0), span) / span
+    value = assigns.value |> to_num() |> max(assigns.min) |> min(assigns.max)
+    span = assigns.max - assigns.min
+    frac = if span > 0, do: (value - assigns.min) / span, else: 0.0
     full? = assigns.shape == "full"
     circ = Float.round(:math.pi() * 90 * ((full? && 2) || 1), 3)
 

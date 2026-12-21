@@ -7,7 +7,7 @@ last-reviewed: 2026-11-27
 # Northline advanced settings and operations screens
 
 Build the next set of Northline Equipment examples in
-`spikes/application-demo`. Start with Settings. Add an Inference pane that uses
+`examples/northline`. Start with Settings. Add an Inference pane that uses
 the Jidoka UI Inference Selector. Then add connected operations pages so the
 same workspace provides realistic data for design review.
 
@@ -100,5 +100,5 @@ app screen and the observed behavior so the review can act on them.
   `mix compile --warnings-as-errors`. Update the spike README with the new
   routes and fixture limits.
 
-[Current spike README](../../spikes/application-demo/README.md) ·
+[Northline README](../../examples/northline/README.md) ·
 [Original application demo plan](2026-11-27-1455-application-demo-plan.md)

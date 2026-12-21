@@ -28,6 +28,7 @@ defmodule Jidoka.UI.Chelekom.PillsInput do
 
   slot(:pills, doc: "The pills / tokens (e.g. the `pill` component)")
 
+  @spec pills_input(map()) :: Phoenix.LiveView.Rendered.t()
   def pills_input(assigns) do
     ~H"""
     <div

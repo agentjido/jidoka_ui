@@ -18,6 +18,7 @@ defmodule Jidoka.UI.Chat do
   slot(:inner_block, required: true)
   slot(:composer, required: true)
 
+  @spec room(map()) :: Phoenix.LiveView.Rendered.t()
   def room(assigns) do
     ~H"""
     <section aria-label={@label} class={["jidoka-chat-room", @class]} {@rest}>
@@ -37,6 +38,7 @@ defmodule Jidoka.UI.Chat do
   slot(:identity)
   slot(:actions)
 
+  @spec room_header(map()) :: Phoenix.LiveView.Rendered.t()
   def room_header(assigns) do
     ~H"""
     <header class={["jidoka-chat-header", @class]} {@rest}>
@@ -66,6 +68,7 @@ defmodule Jidoka.UI.Chat do
     attr(:presence, :string)
   end
 
+  @spec participants(map()) :: Phoenix.LiveView.Rendered.t()
   def participants(assigns) do
     ~H"""
     <Popover.popover
@@ -116,6 +119,7 @@ defmodule Jidoka.UI.Chat do
   slot(:inner_block, required: true)
   slot(:footer)
 
+  @spec transcript(map()) :: Phoenix.LiveView.Rendered.t()
   def transcript(assigns) do
     ~H"""
     <div
@@ -153,6 +157,7 @@ defmodule Jidoka.UI.Chat do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec divider(map()) :: Phoenix.LiveView.Rendered.t()
   def divider(assigns) do
     ~H"""
     <Separator.separator
@@ -191,6 +196,7 @@ defmodule Jidoka.UI.Chat do
   slot(:inner_block)
   slot(:details)
 
+  @spec message(map()) :: Phoenix.LiveView.Rendered.t()
   def message(assigns) do
     ~H"""
     <article
@@ -237,6 +243,7 @@ defmodule Jidoka.UI.Chat do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec receipt(map()) :: Phoenix.LiveView.Rendered.t()
   def receipt(assigns) do
     ~H"""
     <span class={["jidoka-chat-receipt", @class]} data-state={@state} {@rest}>
@@ -250,6 +257,7 @@ defmodule Jidoka.UI.Chat do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec activity_status(map()) :: Phoenix.LiveView.Rendered.t()
   def activity_status(assigns) do
     ~H"""
     <div role="status" class={["jidoka-chat-activity", @class]} {@rest}>
@@ -282,6 +290,7 @@ defmodule Jidoka.UI.Chat do
     attr(:items, :list, required: true, doc: "Maps with the same fields as the item slot.")
   end
 
+  @spec action_menu(map()) :: Phoenix.LiveView.Rendered.t()
   def action_menu(assigns) do
     ~H"""
     <Menu.menu
@@ -342,6 +351,7 @@ defmodule Jidoka.UI.Chat do
     attr(:value, :string)
   end
 
+  @spec reactions(map()) :: Phoenix.LiveView.Rendered.t()
   def reactions(assigns) do
     ~H"""
     <ul class={["jidoka-chat-reactions", @class]} aria-label={@label} {@rest}>
@@ -371,6 +381,7 @@ defmodule Jidoka.UI.Chat do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec reply_context(map()) :: Phoenix.LiveView.Rendered.t()
   def reply_context(assigns) do
     ~H"""
     <div class={["jidoka-chat-context", @class]} {@rest}>
@@ -403,6 +414,7 @@ defmodule Jidoka.UI.Chat do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec thread_link(map()) :: Phoenix.LiveView.Rendered.t()
   def thread_link(assigns) do
     text =
       case assigns.count do
@@ -454,6 +466,7 @@ defmodule Jidoka.UI.Chat do
   slot(:trigger)
   slot(:inner_block, required: true)
 
+  @spec panel(map()) :: Phoenix.LiveView.Rendered.t()
   def panel(assigns) do
     ~H"""
     <Dialog.dialog
@@ -490,6 +503,7 @@ defmodule Jidoka.UI.Chat do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec rich_content(map()) :: Phoenix.LiveView.Rendered.t()
   def rich_content(assigns) do
     ~H"""
     <div class={["jidoka-chat-rich", @class]} {@rest}>{render_slot(@inner_block)}</div>
@@ -503,6 +517,7 @@ defmodule Jidoka.UI.Chat do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec code_sample(map()) :: Phoenix.LiveView.Rendered.t()
   def code_sample(assigns) do
     ~H"""
     <div class={["jidoka-chat-code", @class]} {@rest}>
@@ -527,6 +542,7 @@ defmodule Jidoka.UI.Chat do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec preview_card(map()) :: Phoenix.LiveView.Rendered.t()
   def preview_card(assigns) do
     ~H"""
     <div class={["jidoka-chat-preview", @class]} data-kind={@kind} {@rest}>
@@ -570,6 +586,7 @@ defmodule Jidoka.UI.Chat do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec disclosure(map()) :: Phoenix.LiveView.Rendered.t()
   def disclosure(assigns) do
     ~H"""
     <Navigation.disclosure
@@ -600,6 +617,7 @@ defmodule Jidoka.UI.Chat do
     attr(:status, :string)
   end
 
+  @spec steps(map()) :: Phoenix.LiveView.Rendered.t()
   def steps(assigns) do
     ~H"""
     <ul class={["jidoka-chat-steps", @class]} aria-label={@label} {@rest}>
@@ -623,6 +641,7 @@ defmodule Jidoka.UI.Chat do
   slot(:actions)
   slot(:feedback)
 
+  @spec request_card(map()) :: Phoenix.LiveView.Rendered.t()
   def request_card(assigns) do
     ~H"""
     <Card.card class={["jidoka-chat-request", @class]} data-kind={@kind} data-tone={@tone} {@rest}>
@@ -658,6 +677,7 @@ defmodule Jidoka.UI.Chat do
   attr(:rest, :global)
   slot(:inner_block)
 
+  @spec choice_card(map()) :: Phoenix.LiveView.Rendered.t()
   def choice_card(assigns) do
     status =
       cond do
@@ -720,6 +740,7 @@ defmodule Jidoka.UI.Chat do
   attr(:rest, :global)
   slot(:actions, required: true)
 
+  @spec queue(map()) :: Phoenix.LiveView.Rendered.t()
   def queue(assigns) do
     ~H"""
     <div class={["jidoka-chat-queue", @class]} {@rest}>
@@ -743,6 +764,7 @@ defmodule Jidoka.UI.Chat do
     attr(:on_remove, :any)
   end
 
+  @spec context_scope(map()) :: Phoenix.LiveView.Rendered.t()
   def context_scope(assigns) do
     ~H"""
     <div role="group" aria-label={@label} class={["jidoka-chat-context", @class]} {@rest}>
@@ -767,6 +789,7 @@ defmodule Jidoka.UI.Chat do
   attr(:rest, :global)
   slot(:actions)
 
+  @spec recovery(map()) :: Phoenix.LiveView.Rendered.t()
   def recovery(assigns) do
     ~H"""
     <div class={["jidoka-chat-context", "jidoka-chat-recovery", @class]} {@rest}>
@@ -790,6 +813,7 @@ defmodule Jidoka.UI.Chat do
     attr(:disabled, :boolean)
   end
 
+  @spec draft_items(map()) :: Phoenix.LiveView.Rendered.t()
   def draft_items(assigns) do
     ~H"""
     <ul class={["jidoka-chat-draft", @class]} aria-label={@label} {@rest}>
@@ -867,6 +891,7 @@ defmodule Jidoka.UI.Chat do
   slot(:tools)
   slot(:actions, required: true)
 
+  @spec composer(map()) :: Phoenix.LiveView.Rendered.t()
   def composer(assigns) do
     assigns = assign(assigns, :rich_on, assigns.rich and not assigns.disabled)
 

@@ -19,6 +19,7 @@ defmodule Jidoka.UI.Directory do
   slot(:media, doc: "Optional thumbnail or decorative icon.")
   slot(:actions, doc: "Host-provided actions, such as opening or selecting the tool.")
 
+  @spec tool_card(map()) :: Phoenix.LiveView.Rendered.t()
   def tool_card(assigns) do
     ~H"""
     <Layout.panel

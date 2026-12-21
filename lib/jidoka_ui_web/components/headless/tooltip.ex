@@ -70,6 +70,7 @@ defmodule Jidoka.UI.Chelekom.Tooltip do
   slot(:arrow, doc: "Optional arrow rendered inside the popup (pointing at the trigger)")
   slot(:inner_block, required: true, doc: "Tooltip content")
 
+  @spec tooltip(map()) :: Phoenix.LiveView.Rendered.t()
   def tooltip(assigns) do
     ~H"""
     <div

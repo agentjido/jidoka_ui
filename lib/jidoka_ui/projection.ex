@@ -22,6 +22,7 @@ defmodule Jidoka.UI.Projection do
   defstruct Zoi.Struct.struct_fields(@schema)
 
   @doc "Returns the Projection schema."
+  @spec schema() :: Zoi.schema()
   def schema, do: @schema
 
   @doc "Creates one Projection."
@@ -41,6 +42,7 @@ defmodule Jidoka.UI.Projection do
   def new(value), do: invalid(value)
 
   @doc "Creates one Projection or raises its error."
+  @spec new!(t() | map() | keyword()) :: t()
   def new!(value) do
     case new(value) do
       {:ok, projection} -> projection

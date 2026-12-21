@@ -12,9 +12,14 @@ reviewed material is in its final location.
 
 | Source | Destination | Intake date | Status |
 | --- | --- | --- | --- |
+| Jidoka UI v0.7.0 Git tag and host requirements | [Install from GitHub](../../README.md#add-the-git-dependency), [changelog](../../CHANGELOG.md) and [migration log](../reference/migration-log.md#v070) | 2026-12-21 | placed |
+| Northline move, LiveView tests and Plumbline requirements | [Examples](../../examples/README.md), [Northline checks](../../examples/northline/README.md#check-source-changes) and [quality checks](../../CONTRIBUTING.md#check-package-quality) | 2026-12-21 | placed |
+| Package review, Apache 2.0 decision and test inventory | [Contribution guide](../../CONTRIBUTING.md), [Phoenix example](../../examples/phoenix/README.md), [license](../../LICENSE) and [changelog](../../CHANGELOG.md) | 2026-12-21 | placed |
+| Flow Builder block, Easel 0.3.4 and Storybook tests | [Host example](../guides/storybook-catalog.md#connect-a-flow-builder) and [keyboard controls](../reference/keyboard-contracts.md#flow-builder) | 2026-12-21 | placed |
+| Owner priorities, Storybook measurements at `df6dffb`, Flow Builder and Easel editor spikes | [Integration roadmap](../plans/2026-12-21-integration-roadmap.md) and [decision record](../plans/jidoka-ui-roadmap.csv) | 2026-12-21 | placed |
 | Approved Mineral defaults | [Migration log](../reference/migration-log.md#mineral-defaults) and [Storybook guide](../guides/storybook-catalog.md) | 2026-12-13 | placed |
 | Single namespace and v1 contracts | [Upgrade steps](../guides/programmable-ui.md#choose-a-provider) and [migration log](../reference/migration-log.md#combined-ui-package) | 2026-12-13 | placed |
-| Simplification review of the local consistency build | [Milestone](../plans/2026-12-12-component-roadmap.md#simplification-milestone) and [four starting points](../guides/storybook-catalog.md#four-starting-points) | 2026-12-12 | placed |
+| Simplification review of the local consistency build | [Milestone](../plans/2026-12-12-component-roadmap.md#simplification-milestone) and [current starting points](../guides/storybook-catalog.md#five-starting-points) | 2026-12-12 | placed |
 | Main at `d0bbacf` and the consistency scope | [Pre-adoption milestone](../plans/2026-12-12-component-roadmap.md) | 2026-12-12 | placed |
 | Jido UI at `a52b740`, v1 fixtures and local candidate | [Programmable UI](../guides/programmable-ui.md) | 2026-12-12 | placed |
 | Component and host trials on 2026-12-12 | [Chat and themes guide](../guides/chat-and-themes.md) and [verification](../plans/2026-12-12-implementation.md) | 2026-12-12 | placed |

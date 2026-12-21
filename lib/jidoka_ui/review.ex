@@ -16,6 +16,7 @@ defmodule Jidoka.UI.Review do
     attr(:href, :string, required: true)
   end
 
+  @spec evidence_panel(map()) :: Phoenix.LiveView.Rendered.t()
   def evidence_panel(assigns) do
     ~H"""
     <Layout.panel
@@ -47,6 +48,7 @@ defmodule Jidoka.UI.Review do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec permission_scope(map()) :: Phoenix.LiveView.Rendered.t()
   def permission_scope(assigns) do
     ~H"""
     <Data.facts class={["jidoka-permission-scope", @class]} {@rest}>
@@ -65,6 +67,7 @@ defmodule Jidoka.UI.Review do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec action_bar(map()) :: Phoenix.LiveView.Rendered.t()
   def action_bar(assigns) do
     ~H"""
     <Layout.toolbar role="group" aria-label={@label} class={["jidoka-review-actions", @class]} {@rest}>
@@ -99,6 +102,7 @@ defmodule Jidoka.UI.Review do
   slot(:inner_block)
   slot(:actions, required: true)
 
+  @spec confirmation_dialog(map()) :: Phoenix.LiveView.Rendered.t()
   def confirmation_dialog(assigns) do
     ~H"""
     <AlertDialog.alert_dialog
@@ -162,6 +166,7 @@ defmodule Jidoka.UI.Review do
   slot(:dialog_actions)
   slot(:recovery)
 
+  @spec approval_panel(map()) :: Phoenix.LiveView.Rendered.t()
   def approval_panel(assigns) do
     assigns = assign(assigns, :scope, assigns.reviewed || assigns.action)
 
@@ -237,6 +242,7 @@ defmodule Jidoka.UI.Review do
   attr(:surface, :string, values: ~w(well work-plane), default: "work-plane")
   slot(:inner_block)
 
+  @spec run_summary(map()) :: Phoenix.LiveView.Rendered.t()
   def run_summary(assigns) do
     ~H"""
     <Layout.panel id={@id} title={@title} surface={@surface} class="jidoka-stack">
@@ -262,6 +268,7 @@ defmodule Jidoka.UI.Review do
   attr(:duration, :string, default: nil)
   slot(:inner_block)
 
+  @spec tool_call_row(map()) :: Phoenix.LiveView.Rendered.t()
   def tool_call_row(assigns) do
     ~H"""
     <Data.record_row id={@id}>
@@ -282,6 +289,7 @@ defmodule Jidoka.UI.Review do
   attr(:description, :string, required: true)
   attr(:comparison, :map, default: nil, doc: "Host comparison with label and unified diff text.")
 
+  @spec revision_summary(map()) :: Phoenix.LiveView.Rendered.t()
   def revision_summary(assigns) do
     ~H"""
     <.evidence_panel title={"Revision #{@revision}"} id={@id}>
@@ -301,6 +309,7 @@ defmodule Jidoka.UI.Review do
   attr(:label, :string, required: true)
   attr(:text, :string, required: true)
 
+  @spec diff_viewer(map()) :: Phoenix.LiveView.Rendered.t()
   def diff_viewer(assigns) do
     ~H"""
     <figure id={@id} class="jidoka-stack jidoka-diff" aria-labelledby={@id <> "-caption"}>
@@ -324,6 +333,7 @@ defmodule Jidoka.UI.Review do
   attr(:rest, :global)
   slot(:recovery)
 
+  @spec artifact_inspector(map()) :: Phoenix.LiveView.Rendered.t()
   def artifact_inspector(assigns) do
     display_state =
       if assigns.state == "ready" && !assigns.artifact, do: "empty", else: assigns.state

@@ -1,7 +1,10 @@
 # Jidoka UI documentation
 
-- [Package README](../README.md) explains how to install Jidoka UI, run Storybook,
+- [Install Jidoka UI v0.7.0 from GitHub](../README.md#add-the-git-dependency).
+  The [package README](../README.md) also explains how to run Storybook
   and add or upgrade a component.
+- [Contribution guide](../CONTRIBUTING.md) covers the test groups, generated
+  files and package checks. See the [changelog](../CHANGELOG.md) for upgrade notes.
 - [Documentation instructions](AGENTS.md) explain how to collect, review, and
   maintain project documents.
 - [Yaru project role](ROLE.md) gives the project's purpose and decision rights.
@@ -11,8 +14,12 @@
 
 ## Guides
 
+- [Examples](../examples/README.md) covers Northline, the Phoenix starter,
+  the static page, programmable blocks and the UI lifecycle.
+
 - [Programmable UI](guides/programmable-ui.md) explains the single namespace, host migration and authoring policy.
 - [Chat and themes](guides/chat-and-themes.md) covers custom colors, presets and reusable chat blocks.
+- [Flow Builder](guides/storybook-catalog.md#connect-a-flow-builder) shows how to edit a draft with Easel.
 - [Implementation and verification](plans/2026-12-12-implementation.md) lists the local checks and open decisions.
 - [Inference Selector integration](guides/inference-selector.md) shows how to
   connect a picker to app discovery, test requests, and settings storage.
@@ -34,6 +41,10 @@
 
 ## Plans
 
+- [Visual consistency and Easel for the next tag](plans/2026-12-21-integration-roadmap.md)
+  gives the first measured differences, the Flow Builder example, the
+  [installation checks](plans/2026-12-21-integration-roadmap.md#installation-and-tag)
+  and the [open decisions](plans/jidoka-ui-roadmap.csv).
 - [Component roadmap](plans/2026-12-12-component-roadmap.md) records the
   [pre-adoption milestone](plans/2026-12-12-component-roadmap.md#pre-adoption-milestone--12-december-2026) and
   [local verification](plans/2026-12-12-component-roadmap.md#local-consistency-results).

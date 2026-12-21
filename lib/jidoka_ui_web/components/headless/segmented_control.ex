@@ -40,6 +40,7 @@ defmodule Jidoka.UI.Chelekom.SegmentedControl do
   attr(:label_class, :any, default: nil, doc: ~s|Extra classes for `data-part="label"`|)
   attr(:rest, :global)
 
+  @spec segmented_control(map()) :: Phoenix.LiveView.Rendered.t()
   def segmented_control(assigns) do
     ~H"""
     <div

@@ -13,6 +13,7 @@ defmodule Jidoka.UI.Tokens.Lint do
   @color ~r/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(|(?<![\w-])(?:white|black)(?![\w-])/
 
   @doc "Returns `{file, line, text}` for each raw color in the given CSS files."
+  @spec scan([Path.t()]) :: [{Path.t(), pos_integer(), String.t()}]
   def scan(paths) do
     Enum.flat_map(paths, fn path ->
       path |> File.read!() |> exempt() |> findings(Path.relative_to_cwd(path))
@@ -20,6 +21,7 @@ defmodule Jidoka.UI.Tokens.Lint do
   end
 
   @doc "The default files: every CSS file in `priv/static`, except vendor files."
+  @spec default_paths(Path.t()) :: [Path.t()]
   def default_paths(root \\ File.cwd!()) do
     Path.wildcard(Path.join(root, "priv/static/**/*.css"))
     |> Enum.reject(&String.contains?(&1, "/vendor/"))

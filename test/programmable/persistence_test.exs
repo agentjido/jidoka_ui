@@ -10,6 +10,50 @@ defmodule Jidoka.UI.PersistenceTest do
     %{adapter: ETS.adapter(server)}
   end
 
+  test "a new code default does not overwrite the active snapshot", %{adapter: adapter} do
+    original = snapshot_document("v1", "First")
+    next = snapshot_document("v2", "Next")
+    open = &Snapshot.open(&1, &2, catalog: Basic)
+    assert {:ok, first} = Persistence.ensure_application(adapter, "test/crud", original)
+    assert {:ok, updated} = Persistence.ensure_application(adapter, first.id, next)
+    assert updated.golden_snapshot_id == next["id"]
+    assert updated.active_snapshot_id == first.active_snapshot_id
+    assert {:ok, active} = Persistence.resolve(adapter, first.id, "customers", next, open)
+    assert active.source == :active
+    assert active.snapshot.id == original["id"]
+
+    unavailable = %{
+      updated
+      | active_snapshot_id: "missing",
+        last_good_snapshot_id: "missing",
+        golden_snapshot_id: "missing"
+    }
+
+    assert {:ok, fallback} = Persistence.resolve(adapter, unavailable, "customers", next, open)
+    assert fallback.source == :code_golden
+    assert fallback.stored_snapshot == nil
+    assert fallback.snapshot.id == next["id"]
+  end
+
+  test "invalid references cannot change an application", %{adapter: adapter} do
+    doc = snapshot_document("app", "Example")
+
+    assert {:error, :ui_application_mismatch} =
+             Persistence.ensure_application(adapter, "other", doc)
+
+    assert {:error, :invalid_ui_application} = Persistence.ensure_application(adapter, "", doc)
+
+    assert {:error, :invalid_ui_snapshot_annotations} =
+             Persistence.put_snapshot(adapter, doc, annotations: [])
+
+    assert {:error, :ui_snapshot_not_found} = Persistence.fetch_snapshot(adapter, doc["id"])
+
+    assert {:error, :invalid_ui_activation} =
+             Persistence.activate(adapter, "test/crud", doc["id"], 0)
+
+    assert {:error, :ui_application_not_found} = Persistence.fetch_application(adapter, "other")
+  end
+
   test "the ETS adapter stores immutable Snapshots and activates by revision", %{
     adapter: adapter
   } do

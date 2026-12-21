@@ -64,6 +64,21 @@ defmodule Jidoka.UI.DefinitionTest do
     assert definition.metadata == %{"source" => "spark"}
     assert definition.nodes["title"].props["text"] == %{"$path" => "/title"}
     assert DSLView.__jido_authoring__().kind == :ui_definition
+    assert DSLView.__jido_authoring__().id == "tests/dsl-view"
+    refute function_exported?(DSLView, :recipe, 0)
+  end
+
+  test "the generated host API projects data and uses the declared catalog" do
+    data = %{"title" => "Inspection", "target" => "room"}
+    assert {:ok, projection} = DSLView.project(data)
+
+    assert {:ok, region} =
+             DSLView.instantiate(projection, owner: Fixtures.root_owner(), revision: 1)
+
+    assert region.definition == DSLView.definition()
+    assert region.definition.catalog == DSLView.catalog().id
+    assert region.nodes["title"].props["text"] == "Inspection"
+    assert region.actions["inspect"].input == %{"target" => "room"}
   end
 
   test "a Projection has data but no Agent boundary" do

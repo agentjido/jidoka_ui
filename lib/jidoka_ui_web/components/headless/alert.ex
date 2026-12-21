@@ -56,6 +56,7 @@ defmodule Jidoka.UI.Chelekom.Alert do
   slot(:close_icon, doc: "Custom close glyph; falls back to ✕")
   slot(:inner_block, required: true, doc: "The message")
 
+  @spec alert(map()) :: Phoenix.LiveView.Rendered.t()
   def alert(assigns) do
     assigns = assign(assigns, :dismiss, dismiss_action(assigns))
 

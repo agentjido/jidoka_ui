@@ -5,10 +5,14 @@ defmodule Jidoka.UI.Authoring.Properties do
   # A host can narrow each component property to a list of JSON pointers.
   @pointer "^(/([^~/]|~[01])*)+$"
 
+  @doc "Build a property schema with the binding paths allowed by the host."
+  @spec schema(map(), String.t(), :portable | :any | map()) :: map()
   def schema(document, component, bindings) do
     document |> Map.delete("$schema") |> walk(component, [], bindings)
   end
 
+  @doc "Check the authored properties before resolving data bindings."
+  @spec valid_template?(map(), Jidoka.UI.Node.t()) :: boolean()
   def valid_template?(document, node) do
     case JSV.build(schema(document, node.component, :portable)) do
       {:ok, compiled} -> JSV.valid?(node.props, compiled)

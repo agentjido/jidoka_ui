@@ -32,6 +32,7 @@ defmodule Jidoka.UI.Activity do
   slot(:search)
   slot(:recovery)
 
+  @spec log_viewer(map()) :: Phoenix.LiveView.Rendered.t()
   def log_viewer(assigns) do
     query = String.trim(assigns.query)
     normalized = String.downcase(query)
@@ -118,6 +119,7 @@ defmodule Jidoka.UI.Activity do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec timeline(map()) :: Phoenix.LiveView.Rendered.t()
   def timeline(assigns) do
     ~H"""
     <ol aria-label={@label} class={["jidoka-timeline", @class]} {@rest}>
@@ -149,6 +151,7 @@ defmodule Jidoka.UI.Activity do
   slot(:status)
   slot(:inner_block)
 
+  @spec audit_event(map()) :: Phoenix.LiveView.Rendered.t()
   def audit_event(assigns) do
     ~H"""
     <li
@@ -176,6 +179,7 @@ defmodule Jidoka.UI.Activity do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec timeline_break(map()) :: Phoenix.LiveView.Rendered.t()
   def timeline_break(assigns) do
     ~H"""
     <li class={["jidoka-timeline__break", @class]} {@rest}>{@label}</li>
@@ -200,6 +204,7 @@ defmodule Jidoka.UI.Activity do
   slot(:inner_block)
   slot(:actions)
 
+  @spec run_summary(map()) :: Phoenix.LiveView.Rendered.t()
   def run_summary(assigns) do
     ~H"""
     <Layout.panel id={@id} title={@title} class={["jidoka-run-summary", @class]} {@rest}>
@@ -229,6 +234,7 @@ defmodule Jidoka.UI.Activity do
     attr(:current, :boolean)
   end
 
+  @spec stage_progress(map()) :: Phoenix.LiveView.Rendered.t()
   def stage_progress(assigns) do
     ~H"""
     <ol class={["jidoka-stage-progress", @class]} aria-label={@label} {@rest}>
@@ -248,6 +254,7 @@ defmodule Jidoka.UI.Activity do
   attr(:rest, :global)
   slot(:status)
 
+  @spec agent_identity(map()) :: Phoenix.LiveView.Rendered.t()
   def agent_identity(assigns) do
     ~H"""
     <div class={["jidoka-agent-identity", @class]} data-object="agent" {@rest}>
@@ -276,6 +283,7 @@ defmodule Jidoka.UI.Activity do
   attr(:rest, :global)
   slot(:actions)
 
+  @spec agent_status_row(map()) :: Phoenix.LiveView.Rendered.t()
   def agent_status_row(assigns) do
     ~H"""
     <Data.record_row class={@class} {@rest}>

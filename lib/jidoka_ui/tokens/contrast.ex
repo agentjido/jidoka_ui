@@ -13,7 +13,21 @@ defmodule Jidoka.UI.Tokens.Contrast do
 
   @surfaces ~w(--jidoka-canvas --jidoka-work-plane --jidoka-well --jidoka-floating)
 
+  @type kind :: :text | :ui | :decorative
+  @type result :: %{
+          palette: String.t(),
+          mode: :light | :dark,
+          kind: kind(),
+          foreground: String.t(),
+          background: String.t(),
+          ratio: float(),
+          required: float(),
+          pass: boolean(),
+          gating: boolean()
+        }
+
   @doc "The checked pairs as `{kind, foreground, background}`."
+  @spec pairs() :: [{kind(), String.t(), String.t()}]
   def pairs do
     text =
       for fg <- ~w(--jidoka-text --jidoka-muted), bg <- @surfaces, do: {:text, fg, bg}
@@ -62,12 +76,14 @@ defmodule Jidoka.UI.Tokens.Contrast do
   end
 
   @doc "The required ratio for a pair kind in a palette."
+  @spec required(kind(), String.t()) :: float()
   def required(:text, "high-contrast"), do: 7.0
   def required(:text, _palette), do: 4.5
   def required(:ui, _palette), do: 3.0
   def required(:decorative, _palette), do: 3.0
 
   @doc "Checks every pair. Returns a list of result maps."
+  @spec check(Stylesheet.palettes()) :: [result()]
   def check(tokens \\ Stylesheet.tokens()) do
     builtins = Stylesheet.palettes()
 
@@ -77,6 +93,7 @@ defmodule Jidoka.UI.Tokens.Contrast do
   end
 
   @doc "Checks a resolved palette against its base profile, including all required roles."
+  @spec check_palette(String.t(), Stylesheet.variables(), String.t() | nil) :: [result()]
   def check_palette(palette, vars, profile \\ nil) do
     tokens = %{palette => vars}
     pairs = pairs()
@@ -107,9 +124,11 @@ defmodule Jidoka.UI.Tokens.Contrast do
   end
 
   @doc "Returns the gating failures."
+  @spec failures([result()]) :: [result()]
   def failures(results), do: Enum.filter(results, &(&1.gating and not &1.pass))
 
   @doc "Formats one Markdown table for each palette."
+  @spec to_markdown([result()]) :: String.t()
   def to_markdown(results) do
     results
     |> Enum.group_by(& &1.palette)

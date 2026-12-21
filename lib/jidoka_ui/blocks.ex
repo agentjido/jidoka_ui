@@ -23,12 +23,15 @@ defmodule Jidoka.UI.Blocks do
   }
 
   @doc "Lists the supported block events and their local input keys."
+  @spec events() :: %{{String.t(), String.t()} => {String.t(), [String.t()]}}
   def events, do: @events
 
   @doc "The single host projection path for a compound node."
+  @spec path(String.t()) :: String.t()
   def path(component), do: "/" <> String.replace(component, ".", "/")
 
   @doc "Build a policy from trusted component IDs and enabled event pairs."
+  @spec policy!([String.t()], [{String.t(), String.t()}]) :: Authoring.t()
   def policy!(components, enabled \\ []) do
     events = Map.new(enabled, fn key -> {key, elem(Map.fetch!(@events, key), 0)} end)
 
@@ -41,9 +44,11 @@ defmodule Jidoka.UI.Blocks do
   end
 
   @doc "The versioned catalog includes the eight basic schemas. Its identity is independent."
+  @spec catalog() :: SurfaceCatalog.t()
   def catalog, do: Compiled.get()
 
   @doc false
+  @spec build() :: SurfaceCatalog.t()
   def build do
     basic = SurfaceCatalog.Basic.catalog()
 
@@ -151,5 +156,8 @@ end
 defmodule Jidoka.UI.Blocks.Compiled do
   @moduledoc false
   @catalog Jidoka.UI.Blocks.build()
+
+  @doc "Return the block catalog built at compile time."
+  @spec get() :: Jidoka.UI.SurfaceCatalog.t()
   def get, do: @catalog
 end

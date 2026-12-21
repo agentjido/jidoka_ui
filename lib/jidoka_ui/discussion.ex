@@ -18,6 +18,7 @@ defmodule Jidoka.UI.Discussion do
   slot(:actions)
   slot(:reply)
 
+  @spec thread(map()) :: Phoenix.LiveView.Rendered.t()
   def thread(assigns) do
     ~H"""
     <section

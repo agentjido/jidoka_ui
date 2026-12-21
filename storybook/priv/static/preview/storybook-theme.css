@@ -36,8 +36,24 @@
   color-scheme: dark;
 }
 
+/* The Storybook shell and iframe viewport sit outside the component scope. */
+@media (forced-colors: none) {
+  :root { scrollbar-color: var(--jidoka-control-border) transparent; }
+  :root, .psb { scrollbar-width: thin; }
+}
+
+/* Use the space below the toolbar, including the shell's own padding. */
+#psb-story-live { height: auto; min-height: 100%; }
+#psb-story-live > .psb\:pb-12 { padding-bottom: 0; }
+#psb-playground .psb\:overflow-y-scroll { overflow-y: auto; }
+/* Match the playground table's gutters to the 1.5rem content inset. */
+@media (min-width: 48rem) {
+  #psb-playground .psb\:md\:-mx-8 { margin-inline: -1.5rem; }
+  #psb-playground .psb\:md\:px-8 { padding-inline: 1.5rem; }
+}
+
 /* The overview and libraries provide their own title and spacing. */
 #psb-live-container:has(.library, .overview) { padding: 0; }
-#psb-story-live:has(.library, .overview) { height: auto; }
+#psb-live-container:has(.library) { container-type: size; }
 #psb-story-live:has(.library, .overview) > :first-child:not(.psb-sandbox) { display: none; }
 #psb-story-live > .psb-sandbox:has(> .library, > .overview) { margin: 0; padding: 0; }

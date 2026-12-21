@@ -3,9 +3,41 @@ defmodule Jidoka.UI.RuntimeTest do
 
   alias Jido.Agent.Address
   alias Jidoka.UI.Agent.Projector
-  alias Jidoka.UI.{Interaction, Surface, SurfaceCatalog}
+  alias Jidoka.UI.{Error, Interaction, Surface, SurfaceCatalog}
   alias Jidoka.UI.Region
   alias Jidoka.UITest.Fixtures
+
+  test "LiveView accepts a complete revision number and checks the surface and action" do
+    params = %{
+      "surface-id" => "agent-workspace",
+      "region-id" => "workspace",
+      "action-id" => "continue",
+      "region-revision" => "7"
+    }
+
+    assert {:ok, interaction} = Interaction.from_params(params)
+    assert interaction.region_revision == 7
+    assert {:ok, ^interaction} = Interaction.new(interaction)
+    assert {:ok, _, _} = Interaction.route(interaction, Fixtures.surface())
+
+    for bad_revision <- ["7x", "-1", "", -1, 1.5, nil] do
+      assert {:error, %Error{code: :invalid_interaction}} =
+               Interaction.from_params(Map.put(params, "region-revision", bad_revision))
+    end
+
+    assert {:error, %Error{code: :surface_mismatch}} =
+             Interaction.route(%{interaction | surface_id: "other"}, Fixtures.surface())
+
+    assert {:error, %Error{code: :unknown_action}} =
+             Interaction.route(%{interaction | action_id: "other"}, Fixtures.surface())
+  end
+
+  test "incomplete interactions are rejected before dispatch" do
+    assert {:error, %Error{code: :invalid_interaction}} = Interaction.from_params(nil)
+    assert {:error, %Error{code: :invalid_interaction}} = Interaction.new(nil)
+    assert {:error, %Error{code: :invalid_interaction}} = Interaction.validate(%{})
+    assert_raise Error, fn -> Interaction.new!(%{}) end
+  end
 
   test "instantiation binds data and adds the committed Agent boundary" do
     region = Fixtures.root_region()

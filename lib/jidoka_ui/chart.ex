@@ -18,6 +18,7 @@ defmodule Jidoka.UI.Chart do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec bar_chart(map()) :: Phoenix.LiveView.Rendered.t()
   def bar_chart(assigns) do
     {minimum, maximum} = [0 | Enum.map(assigns.values, &elem(&1, 1))] |> Enum.min_max()
     range = maximum - minimum
@@ -63,6 +64,7 @@ defmodule Jidoka.UI.Chart do
     )
   end
 
+  @spec distribution_chart(map()) :: Phoenix.LiveView.Rendered.t()
   def distribution_chart(assigns) do
     total = Enum.sum(for %{value: value} <- assigns.segment, value > 0, do: value)
     assigns = assign(assigns, :total, total)
@@ -109,6 +111,7 @@ defmodule Jidoka.UI.Chart do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec line_chart(map()) :: Phoenix.LiveView.Rendered.t()
   def line_chart(assigns) do
     assigns = assign(assigns, :coordinates, coordinates(assigns.points))
 

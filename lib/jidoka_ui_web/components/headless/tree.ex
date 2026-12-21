@@ -151,6 +151,7 @@ defmodule Jidoka.UI.Chelekom.Tree do
 
   slot(:node, doc: "Renders a node label. Receives the node map plus its derived state")
 
+  @spec tree(map()) :: Phoenix.LiveView.Rendered.t()
   def tree(assigns) do
     assigns =
       assigns

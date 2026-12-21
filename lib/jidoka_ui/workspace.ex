@@ -26,6 +26,7 @@ defmodule Jidoka.UI.Workspace do
 
   attr(:class, :any, default: nil)
 
+  @spec shell_session(map()) :: Phoenix.LiveView.Rendered.t()
   def shell_session(assigns) do
     ~H"""
     <section id={@id} class={["jidoka-shell-session", @class]} aria-labelledby={@id <> "-title"}>
@@ -101,6 +102,7 @@ defmodule Jidoka.UI.Workspace do
   attr(:on_select, :string, default: nil, doc: "Sends the selected action number in `step`.")
   attr(:class, :any, default: nil)
 
+  @spec browser_view(map()) :: Phoenix.LiveView.Rendered.t()
   def browser_view(assigns) do
     ~H"""
     <section id={@id} class={["jidoka-browser-view", @class]} aria-labelledby={@id <> "-title"}>
@@ -183,6 +185,7 @@ defmodule Jidoka.UI.Workspace do
 
   attr(:class, :any, default: nil)
 
+  @spec connector_list(map()) :: Phoenix.LiveView.Rendered.t()
   def connector_list(assigns) do
     assigns = assign(assigns, :health, @health)
 
@@ -269,6 +272,7 @@ defmodule Jidoka.UI.Workspace do
   attr(:on_select, :string, default: nil, doc: "Sends the selected workflow node `id`.")
   attr(:class, :any, default: nil)
 
+  @spec workflow_canvas(map()) :: Phoenix.LiveView.Rendered.t()
   def workflow_canvas(assigns) do
     by_id = Map.new(assigns.nodes, &{&1.id, &1})
     ranks = assigns.nodes |> Enum.group_by(& &1.rank) |> Enum.sort_by(&elem(&1, 0))

@@ -18,6 +18,7 @@ defmodule Jidoka.UI.SurfaceCatalog.Capability do
   defstruct Zoi.Struct.struct_fields(@schema)
 
   @doc false
+  @spec schema() :: Zoi.schema()
   def schema, do: @schema
 
   @doc "Creates one trusted Capability."
@@ -28,6 +29,7 @@ defmodule Jidoka.UI.SurfaceCatalog.Capability do
   def new(value), do: invalid(value)
 
   @doc "Creates one Capability or raises its error."
+  @spec new!(t() | map() | keyword()) :: t()
   def new!(value) do
     case new(value) do
       {:ok, capability} -> capability

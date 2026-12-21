@@ -2,6 +2,7 @@
 @import "./jidoka_ui/fonts.css";
 @import "./jidoka_ui/chelekom.css";
 @import "./jidoka_ui/workbench.css";
+@import "./jidoka_ui/flow_builder.css";
 @import "./jidoka_ui/marketing.css";
 
 .jidoka-ui {
@@ -15,6 +16,18 @@
 .jidoka-ui :where(.jidoka-ui:not([data-jidoka-theme])) { color-scheme: inherit; }
 .jidoka-ui[data-jidoka-theme="dark"] { color-scheme: dark; }
 .jidoka-ui[data-jidoka-theme="system"] { color-scheme: light dark; }
+
+/* Color inherits through unconfigured wrappers. Width applies to each scrollport. */
+@media (forced-colors: none) {
+  :where(.jidoka-ui:not(.jidoka-ui *), .jidoka-ui[data-jidoka-palette], .jidoka-ui[data-jidoka-theme]) {
+    scrollbar-color: var(--jidoka-control-border) transparent;
+  }
+
+  /* ScrollArea draws its own thumb over a keyboard-scrollable viewport. */
+  :where(.jidoka-ui, .jidoka-ui :not(.chelekom-scroll_area__viewport)) {
+    scrollbar-width: thin;
+  }
+}
 
 .jidoka-ui ::selection {
   color: var(--jidoka-text);
@@ -812,7 +825,6 @@
   overflow-x: auto;
   /* Reveal the whole focused action even if one edge is already visible. */
   scroll-padding-inline: min(25%, 6rem);
-  scrollbar-color: var(--jidoka-control-border) var(--jidoka-well);
   border: var(--jidoka-rule);
   border-radius: var(--jidoka-surface-radius);
   background: var(--jidoka-work-plane);
@@ -2682,7 +2694,6 @@
   color: var(--jidoka-text);
   box-shadow: var(--jidoka-shadow);
   font: 400 var(--jidoka-type-label)/1.4 var(--jidoka-font);
-  scrollbar-width: thin;
 }
 
 .jidoka-ui :is(.jidoka-chat-popup, .chelekom-menu__popup, .chelekom-menu__submenu-popup)[hidden] { display: none; }
@@ -3409,7 +3420,7 @@
 
 /* C13: tabs with counters and overflow. */
 .jidoka-ui .jidoka-tabs .jidoka-tabs__list {
-  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity;
+  flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity;
 }
 .jidoka-ui .jidoka-tabs .jidoka-tabs__tab {
   display: inline-flex; align-items: center; gap: var(--jidoka-space-6); flex: none; scroll-snap-align: start;

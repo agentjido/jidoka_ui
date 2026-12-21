@@ -23,6 +23,7 @@ defmodule Jidoka.UI.Chelekom.Highlight do
   attr(:mark_class, :any, default: nil, doc: "Extra classes for each <mark>")
   attr(:rest, :global)
 
+  @spec highlight(map()) :: Phoenix.LiveView.Rendered.t()
   def highlight(assigns) do
     assigns = assign(assigns, :parts, highlight_parts(assigns.text, List.wrap(assigns.highlight)))
 

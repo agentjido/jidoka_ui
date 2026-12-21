@@ -34,6 +34,7 @@ defmodule Jidoka.UI.Chelekom.Separator do
 
   slot(:inner_block, doc: "Optional label for a labelled separator")
 
+  @spec separator(map()) :: Phoenix.LiveView.Rendered.t()
   def separator(assigns) do
     ~H"""
     <div

@@ -82,6 +82,7 @@ defmodule Jidoka.UI.Inference do
   attr(:rest, :global)
   slot(:setup, doc: "Host instructions or links for credentials, local servers, and CLI setup.")
 
+  @spec selector(map()) :: Phoenix.LiveView.Rendered.t()
   def selector(assigns) do
     %{form: draft_form, sources: sources} = assigns
 
@@ -359,7 +360,15 @@ defmodule Jidoka.UI.Inference do
     """
   end
 
+  @type selection :: %{
+          source_id: String.t(),
+          model_id: String.t() | nil,
+          reasoning_effort: String.t() | nil
+        }
+
   @doc "Checks posted form parameters against the available sources and returns the draft selection."
+  @spec selection([map()], map()) ::
+          {:ok, selection()} | {:error, :source_id | :model_id | :reasoning_effort}
   def selection(sources, params) do
     with %{id: id} = source <- find_source(sources, params["source_id"]),
          true <- selectable?(source),
@@ -376,6 +385,7 @@ defmodule Jidoka.UI.Inference do
   end
 
   @doc "Converts a saved selection into parameters for the selector form."
+  @spec form_params([map()], map() | nil) :: %{optional(String.t()) => String.t() | nil}
   def form_params(_sources, nil), do: %{}
 
   def form_params(sources, %{source_id: id} = saved) do

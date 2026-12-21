@@ -19,6 +19,7 @@ defmodule Jidoka.UI.Agent do
   }
 
   @doc "Returns the presence states and their labels."
+  @spec states() :: %{String.t() => String.t()}
   def states, do: @states
 
   @doc """
@@ -31,6 +32,7 @@ defmodule Jidoka.UI.Agent do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec presence(map()) :: Phoenix.LiveView.Rendered.t()
   def presence(assigns) do
     assigns = assign(assigns, :text, @states[assigns.state])
 
@@ -67,6 +69,7 @@ defmodule Jidoka.UI.Agent do
   attr(:rest, :global)
   slot(:actions)
 
+  @spec card(map()) :: Phoenix.LiveView.Rendered.t()
   def card(assigns) do
     ~H"""
     <article id={@id} class={["jidoka-agent-card", @class]} aria-labelledby={@id <> "-name"} {@rest}>
@@ -126,6 +129,7 @@ defmodule Jidoka.UI.Agent do
   attr(:on_edit, :string, default: nil, doc: "Requests an edit with the sheet `id`.")
   attr(:class, :any, default: nil)
 
+  @spec capability_sheet(map()) :: Phoenix.LiveView.Rendered.t()
   def capability_sheet(assigns) do
     ~H"""
     <section id={@id} class={["jidoka-capability-sheet", @class]} aria-labelledby={@id <> "-title"}>
@@ -204,6 +208,7 @@ defmodule Jidoka.UI.Agent do
 
   attr(:class, :any, default: nil)
 
+  @spec config_editor(map()) :: Phoenix.LiveView.Rendered.t()
   def config_editor(assigns) do
     ~H"""
     <form
@@ -296,6 +301,7 @@ defmodule Jidoka.UI.Agent do
 
   attr(:class, :any, default: nil)
 
+  @spec roster(map()) :: Phoenix.LiveView.Rendered.t()
   def roster(assigns) do
     ~H"""
     <section id={@id} class={["jidoka-roster", @class]} aria-labelledby={@id <> "-title"}>

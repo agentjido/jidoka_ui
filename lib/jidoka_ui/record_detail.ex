@@ -24,6 +24,7 @@ defmodule Jidoka.UI.RecordDetail do
   slot(:media)
   slot(:actions)
 
+  @spec details(map()) :: Phoenix.LiveView.Rendered.t()
   def details(assigns) do
     ~H"""
     <Layout.panel title={@title} title_level={@title_level} class={@class} {@rest}>

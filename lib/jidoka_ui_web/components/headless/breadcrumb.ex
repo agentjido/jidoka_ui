@@ -67,6 +67,7 @@ defmodule Jidoka.UI.Chelekom.Breadcrumb do
     attr(:class, :any)
   end
 
+  @spec breadcrumb(map()) :: Phoenix.LiveView.Rendered.t()
   def breadcrumb(assigns) do
     assigns =
       assign(assigns, :entries, collapse(assigns.item, assigns.max_items, assigns.boundary))

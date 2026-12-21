@@ -63,6 +63,7 @@ defmodule Jidoka.UI.Chelekom.NavigationMenu do
     )
   end
 
+  @spec navigation_menu(map()) :: Phoenix.LiveView.Rendered.t()
   def navigation_menu(assigns) do
     first_trigger = Enum.find_index(assigns.item, &dropdown?/1) || 0
     open_value = assigns.value || (assigns.open && assigns.default_value) || nil

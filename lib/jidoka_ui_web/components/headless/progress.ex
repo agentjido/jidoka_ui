@@ -41,6 +41,7 @@ defmodule Jidoka.UI.Chelekom.Progress do
   attr(:indicator_class, :any, default: nil, doc: ~s|Extra classes for `data-part="indicator"`|)
   attr(:rest, :global)
 
+  @spec progress(map()) :: Phoenix.LiveView.Rendered.t()
   def progress(assigns) do
     lo = assigns.min
     hi = assigns.max

@@ -5,6 +5,7 @@ defmodule Jidoka.UI.Region.Builder do
   alias Jidoka.UI.Error
   alias Jidoka.UI.Region.Action
 
+  @doc "Binds the projection to an owner and revision, then validates the region against its catalog."
   @spec build(Projection.t() | map(), keyword()) ::
           {:ok, Region.t()} | {:error, Exception.t()}
   def build(projection, opts) when is_list(opts) do

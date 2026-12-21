@@ -4,10 +4,15 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
 
   The reader collects the custom properties of the base token blocks and of
   each palette block, applies them in cascade order, and resolves `var()`
-  references. Use `resolve/3` to get one token as a literal color.
+  references. Use `resolve/4` to get one token as a literal color.
   """
 
   alias Jidoka.UI.Tokens.Color
+
+  @type variables :: %{String.t() => String.t()}
+  @typedoc "CSS custom properties grouped by palette name."
+  @type palettes :: %{String.t() => variables()}
+  @type selector :: :base | :other | {:palette, String.t()} | {:surfaces, [String.t()]}
 
   @external_resource Path.expand("../../../priv/tokens/source.json", __DIR__)
   @palettes @external_resource |> File.read!() |> Jason.decode!() |> Map.fetch!("palettes")
@@ -19,9 +24,11 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
   @surface_palettes ~w(standard colorblind)
 
   @doc "The palette names, in Theme scope order."
+  @spec palettes() :: [String.t()]
   def palettes, do: @palettes
 
   @doc "The default stylesheet path."
+  @spec default_path() :: Path.t()
   def default_path,
     do: Application.app_dir(:jidoka_ui, "priv/static/jidoka_ui.css") |> existing_or_source()
 
@@ -32,6 +39,7 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
   end
 
   @doc "Reads the stylesheet and its local `@import` files as one text."
+  @spec read(Path.t()) :: String.t()
   def read(path \\ default_path()) do
     text = File.read!(path)
     dir = Path.dirname(path)
@@ -45,6 +53,7 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
   end
 
   @doc "Returns the top-level rules as `{selector, body}` pairs. Comments are removed."
+  @spec rules(String.t()) :: [{String.t(), String.t()}]
   def rules(css) do
     css
     |> String.replace(~r{/\*.*?\*/}s, "")
@@ -74,6 +83,7 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
     do: scan(rest, depth, selector, body <> <<c::utf8>>, acc)
 
   @doc "Returns the custom property declarations of a rule body, without nested blocks."
+  @spec declarations(String.t()) :: [{String.t(), String.t()}]
   def declarations(body) do
     flat = strip_nested(body)
 
@@ -89,6 +99,7 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
   end
 
   @doc "Classifies a selector as `:base`, `{:surfaces, palettes}`, `{:palette, name}`, or `:other`."
+  @spec classify(String.t()) :: selector()
   def classify(selector) do
     selector = String.replace(selector, ~r/\s+/, " ")
 
@@ -112,6 +123,7 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
   end
 
   @doc "Returns the merged custom properties for each palette."
+  @spec tokens(String.t()) :: palettes()
   def tokens(css \\ read()) do
     rules = for {selector, body} <- rules(css), do: {classify(selector), declarations(body)}
 
@@ -131,6 +143,7 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
   end
 
   @doc "Substitutes every `var()` reference in a value."
+  @spec substitute(String.t(), variables(), non_neg_integer()) :: String.t()
   def substitute(value, vars, depth \\ 0) do
     if depth > 20, do: raise(ArgumentError, "var() cycle in #{value}")
 
@@ -157,6 +170,7 @@ defmodule Jidoka.UI.Tokens.Stylesheet do
   end
 
   @doc "Resolves one token to a color for a palette and mode."
+  @spec resolve(palettes(), String.t(), String.t(), :light | :dark) :: Color.t()
   def resolve(tokens, palette, name, mode) do
     vars = Map.fetch!(tokens, palette)
     value = vars |> Map.fetch!(name) |> substitute(vars)

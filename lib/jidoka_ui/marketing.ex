@@ -24,6 +24,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:current, :boolean)
   end
 
+  @spec site_header(map()) :: Phoenix.LiveView.Rendered.t()
   def site_header(assigns) do
     ~H"""
     <header class={["jidoka-site-header", @class]} data-variant={@variant} {@rest}>
@@ -78,6 +79,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:label, :string, required: true)
   end
 
+  @spec site_footer(map()) :: Phoenix.LiveView.Rendered.t()
   def site_footer(assigns) do
     ~H"""
     <footer class={["jidoka-site-footer", @class]} data-variant={@variant} {@rest}>
@@ -102,6 +104,7 @@ defmodule Jidoka.UI.Marketing do
   slot(:inner_block, required: true)
   slot(:action)
 
+  @spec announcement(map()) :: Phoenix.LiveView.Rendered.t()
   def announcement(assigns) do
     ~H"""
     <aside class={["jidoka-announcement", @class]} data-variant={@variant} {@rest}>
@@ -122,6 +125,7 @@ defmodule Jidoka.UI.Marketing do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec section(map()) :: Phoenix.LiveView.Rendered.t()
   def section(assigns) do
     ~H"""
     <section class={["jidoka-marketing-section", @class]} data-tone={@tone} {@rest}>
@@ -138,6 +142,7 @@ defmodule Jidoka.UI.Marketing do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec prose(map()) :: Phoenix.LiveView.Rendered.t()
   def prose(assigns) do
     ~H"""
     <div class={["jidoka-marketing-prose", @class]} {@rest}>{render_slot(@inner_block)}</div>
@@ -153,6 +158,7 @@ defmodule Jidoka.UI.Marketing do
   slot(:actions)
   slot(:media)
 
+  @spec hero(map()) :: Phoenix.LiveView.Rendered.t()
   def hero(assigns) do
     ~H"""
     <section class={["jidoka-hero", @class]} data-variant={@variant} {@rest}>
@@ -177,6 +183,7 @@ defmodule Jidoka.UI.Marketing do
   slot(:actions, required: true)
   slot(:illustration)
 
+  @spec recovery(map()) :: Phoenix.LiveView.Rendered.t()
   def recovery(assigns) do
     ~H"""
     <.hero
@@ -201,6 +208,7 @@ defmodule Jidoka.UI.Marketing do
   slot(:inner_block)
   slot(:media, required: true)
 
+  @spec feature_split(map()) :: Phoenix.LiveView.Rendered.t()
   def feature_split(assigns) do
     ~H"""
     <section class={["jidoka-marketing-section", @class]} {@rest}>
@@ -221,6 +229,7 @@ defmodule Jidoka.UI.Marketing do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec media_frame(map()) :: Phoenix.LiveView.Rendered.t()
   def media_frame(assigns) do
     ~H"""
     <figure class={["jidoka-media-frame", @class]} {@rest}>
@@ -238,6 +247,7 @@ defmodule Jidoka.UI.Marketing do
   slot(:inner_block)
   slot(:actions)
 
+  @spec spotlight_card(map()) :: Phoenix.LiveView.Rendered.t()
   def spotlight_card(assigns) do
     ~H"""
     <article class={["jidoka-marketing-card", "jidoka-spotlight-card", @class]} {@rest}>
@@ -261,6 +271,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:icon, :string, doc: "Short decorative symbol. The title names the feature.")
   end
 
+  @spec feature_grid(map()) :: Phoenix.LiveView.Rendered.t()
   def feature_grid(assigns) do
     ~H"""
     <.section title={@title} description={@description} class={@class} {@rest}>
@@ -287,6 +298,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:href, :string)
   end
 
+  @spec logo_cloud(map()) :: Phoenix.LiveView.Rendered.t()
   def logo_cloud(assigns) do
     ~H"""
     <.section title={@title} class={["jidoka-logo-cloud", @class]} {@rest}>
@@ -314,6 +326,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:value, :string, required: true)
   end
 
+  @spec stats(map()) :: Phoenix.LiveView.Rendered.t()
   def stats(assigns) do
     ~H"""
     <.section title={@title} tone="muted" class={["jidoka-marketing-stats", @class]} {@rest}>
@@ -336,6 +349,7 @@ defmodule Jidoka.UI.Marketing do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec testimonial(map()) :: Phoenix.LiveView.Rendered.t()
   def testimonial(assigns) do
     ~H"""
     <figure class={["jidoka-marketing-card", "jidoka-testimonial", @class]} {@rest}>
@@ -367,6 +381,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:image, :string)
   end
 
+  @spec people(map()) :: Phoenix.LiveView.Rendered.t()
   def people(assigns) do
     ~H"""
     <.section title={@title} description={@description} class={@class} {@rest}>
@@ -406,6 +421,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:speaker, :string)
   end
 
+  @spec event_schedule(map()) :: Phoenix.LiveView.Rendered.t()
   def event_schedule(assigns) do
     ~H"""
     <.section id={@id} title={@title} description={@description} class={@class} {@rest}>
@@ -440,6 +456,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:highlight, :boolean)
   end
 
+  @spec pricing(map()) :: Phoenix.LiveView.Rendered.t()
   def pricing(assigns) do
     ~H"""
     <.section title={@title} description={@description} class={@class} {@rest}>
@@ -469,6 +486,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:values, :list, required: true)
   end
 
+  @spec comparison(map()) :: Phoenix.LiveView.Rendered.t()
   def comparison(assigns) do
     ~H"""
     <div class={["jidoka-comparison", @class]} {@rest}>
@@ -504,6 +522,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:open, :boolean)
   end
 
+  @spec faq(map()) :: Phoenix.LiveView.Rendered.t()
   def faq(assigns) do
     ~H"""
     <.section
@@ -555,6 +574,7 @@ defmodule Jidoka.UI.Marketing do
   attr(:rest, :global)
   slot(:actions, required: true)
 
+  @spec call_to_action(map()) :: Phoenix.LiveView.Rendered.t()
   def call_to_action(assigns) do
     ~H"""
     <section class={["jidoka-marketing-section", @class]} {@rest}>
@@ -585,6 +605,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:image_alt, :string)
   end
 
+  @spec article_grid(map()) :: Phoenix.LiveView.Rendered.t()
   def article_grid(assigns) do
     ~H"""
     <.section title={@title} description={@description} class={@class} {@rest}>
@@ -617,6 +638,7 @@ defmodule Jidoka.UI.Marketing do
   attr(:rest, :global)
   slot(:navigation)
 
+  @spec article_header(map()) :: Phoenix.LiveView.Rendered.t()
   def article_header(assigns) do
     ~H"""
     <header class={["jidoka-article-header", @class]} {@rest}>
@@ -662,6 +684,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:href, :string, required: true)
   end
 
+  @spec article_navigation(map()) :: Phoenix.LiveView.Rendered.t()
   def article_navigation(assigns) do
     ~H"""
     <nav
@@ -696,6 +719,7 @@ defmodule Jidoka.UI.Marketing do
     attr(:date_label, :string)
   end
 
+  @spec release_notes(map()) :: Phoenix.LiveView.Rendered.t()
   def release_notes(assigns) do
     ~H"""
     <.section title={@title} description={@description} width="narrow" class={@class} {@rest}>
@@ -734,6 +758,7 @@ defmodule Jidoka.UI.Marketing do
   attr(:rest, :global)
   slot(:after_form)
 
+  @spec signup(map()) :: Phoenix.LiveView.Rendered.t()
   def signup(%{action: nil, on_submit: nil}) do
     raise ArgumentError, "signup requires a POST action or a LiveView submit event"
   end
@@ -777,6 +802,7 @@ defmodule Jidoka.UI.Marketing do
   attr(:rest, :global, include: ~w(novalidate))
   slot(:after_form)
 
+  @spec signup_form(map()) :: Phoenix.LiveView.Rendered.t()
   def signup_form(%{action: nil, on_submit: nil}) do
     raise ArgumentError, "signup_form requires a POST action or a LiveView submit event"
   end
@@ -833,6 +859,7 @@ defmodule Jidoka.UI.Marketing do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec contact_panel(map()) :: Phoenix.LiveView.Rendered.t()
   def contact_panel(%{action: nil, on_submit: nil}) do
     raise ArgumentError, "contact_panel requires a POST action or a LiveView submit event"
   end

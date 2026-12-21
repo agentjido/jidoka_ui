@@ -50,6 +50,7 @@ defmodule Jidoka.UI.Chelekom.RadioGroup do
     attr(:disabled, :boolean, doc: "Disable just this option")
   end
 
+  @spec radio_group(map()) :: Phoenix.LiveView.Rendered.t()
   def radio_group(assigns) do
     # The tabbable entry is the selected option, else the first enabled one (APG roving tabindex).
     tabbable =

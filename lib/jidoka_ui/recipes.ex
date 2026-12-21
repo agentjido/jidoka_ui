@@ -3,6 +3,7 @@ defmodule Jidoka.UI.Recipes do
   alias Jidoka.UI.Recipes
 
   @doc "Lists the built-in recipes. Never resolve a module from an authored string."
+  @spec all() :: [module()]
   def all,
     do: [
       Recipes.SmallChatRoom,

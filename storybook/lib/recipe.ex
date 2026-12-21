@@ -180,6 +180,7 @@ defmodule JidokaUIStorybook.Recipe do
   end
 
   @doc "The same task label in both block browsers."
+  def title("blocks/application/flow_builder"), do: "Flow Builder"
   def title("blocks/application/record_workbench"), do: "Bulk Record Actions"
   def title("blocks/chat/small_room"), do: "Chat with Attachments and Retry"
 

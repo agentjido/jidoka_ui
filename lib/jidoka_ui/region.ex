@@ -24,6 +24,7 @@ defmodule Jidoka.UI.Region do
   defstruct Zoi.Struct.struct_fields(@schema)
 
   @doc "Returns the Region schema."
+  @spec schema() :: Zoi.schema()
   def schema, do: @schema
 
   @doc "Creates one Agent-owned Region."
@@ -49,6 +50,7 @@ defmodule Jidoka.UI.Region do
   def new(value), do: invalid(:invalid_region, "Region is invalid", %{value: value})
 
   @doc "Creates one Region or raises its error."
+  @spec new!(t() | map() | keyword()) :: t()
   def new!(value) do
     case new(value) do
       {:ok, region} -> region

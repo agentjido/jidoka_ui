@@ -34,6 +34,7 @@ defmodule Jidoka.UI.Chelekom.MaskInput do
     doc: "Any input/global attrs, e.g. phx-change, required"
   )
 
+  @spec mask_input(map()) :: Phoenix.LiveView.Rendered.t()
   def mask_input(assigns) do
     ~H"""
     <input

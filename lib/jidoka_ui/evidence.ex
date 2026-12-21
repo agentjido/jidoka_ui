@@ -28,6 +28,7 @@ defmodule Jidoka.UI.Evidence do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec source_panel(map()) :: Phoenix.LiveView.Rendered.t()
   def source_panel(assigns) do
     ~H"""
     <section
@@ -70,6 +71,7 @@ defmodule Jidoka.UI.Evidence do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec freshness(map()) :: Phoenix.LiveView.Rendered.t()
   def freshness(assigns) do
     ~H"""
     <span class={["jidoka-freshness", @class]} data-state={@state} {@rest}>
@@ -98,6 +100,7 @@ defmodule Jidoka.UI.Evidence do
   attr(:rest, :global)
   slot(:inner_block, required: true, doc: "The value of the fact.")
 
+  @spec fact(map()) :: Phoenix.LiveView.Rendered.t()
   def fact(assigns) do
     ~H"""
     <div class={["jidoka-fact", @class]} data-freshness={@freshness} {@rest}>
@@ -142,6 +145,7 @@ defmodule Jidoka.UI.Evidence do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec memory_inspector(map()) :: Phoenix.LiveView.Rendered.t()
   def memory_inspector(assigns) do
     ~H"""
     <section id={@id} class={["jidoka-memory", @class]} aria-labelledby={@id <> "-title"} {@rest}>
@@ -217,6 +221,7 @@ defmodule Jidoka.UI.Evidence do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec artifact_versions(map()) :: Phoenix.LiveView.Rendered.t()
   def artifact_versions(assigns) do
     ~H"""
     <section
@@ -285,6 +290,7 @@ defmodule Jidoka.UI.Evidence do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec context_meter(map()) :: Phoenix.LiveView.Rendered.t()
   def context_meter(assigns) do
     used = assigns.parts |> Enum.map(&elem(&1, 1)) |> Enum.sum()
     percent = if assigns.limit > 0, do: round(100 * used / assigns.limit), else: 0
@@ -352,6 +358,7 @@ defmodule Jidoka.UI.Evidence do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec context_chips(map()) :: Phoenix.LiveView.Rendered.t()
   def context_chips(assigns) do
     ~H"""
     <ul

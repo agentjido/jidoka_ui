@@ -17,6 +17,7 @@ defmodule Jidoka.UI.Billing do
   slot(:details)
   slot(:actions)
 
+  @spec summary(map()) :: Phoenix.LiveView.Rendered.t()
   def summary(assigns) do
     ~H"""
     <Layout.panel title={@title} surface={@surface} class={@class} {@rest}>

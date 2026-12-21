@@ -28,6 +28,7 @@ defmodule Jidoka.UI.Overlay do
   slot(:inner_block, required: true)
   slot(:footer)
 
+  @spec dialog(map()) :: Phoenix.LiveView.Rendered.t()
   def dialog(assigns) do
     ~H"""
     <Dialog.dialog
@@ -69,6 +70,7 @@ defmodule Jidoka.UI.Overlay do
   slot(:title, required: true)
   slot(:inner_block, required: true)
 
+  @spec sheet(map()) :: Phoenix.LiveView.Rendered.t()
   def sheet(assigns) do
     ~H"""
     <Dialog.dialog
@@ -131,6 +133,7 @@ defmodule Jidoka.UI.Overlay do
   attr(:class, :any, default: nil)
   slot(:trigger)
 
+  @spec confirm_dialog(map()) :: Phoenix.LiveView.Rendered.t()
   def confirm_dialog(assigns) do
     assigns = assign(assigns, :pattern, pattern(assigns.target))
 
@@ -182,6 +185,7 @@ defmodule Jidoka.UI.Overlay do
   Returns true when `confirm_dialog/1` params hold the exact target name.
   Call it in the `on_confirm` handler before the destructive action.
   """
+  @spec confirmed?(map(), String.t()) :: boolean()
   def confirmed?(%{"confirmation" => confirmation}, target)
       when is_binary(confirmation) and is_binary(target),
       do: confirmation == target
@@ -191,6 +195,7 @@ defmodule Jidoka.UI.Overlay do
   @doc false
   # The HTML pattern attribute uses the `v` flag. Outside a class, only the
   # syntax characters and `/` may be escaped.
+  @spec pattern(String.t()) :: String.t()
   def pattern(target), do: Regex.replace(~r"[\\^$.*+?()\[\]{}|/]", target, "\\\\\\0")
 
   @doc """
@@ -207,6 +212,7 @@ defmodule Jidoka.UI.Overlay do
     attr(:group, :string)
   end
 
+  @spec shortcut_help(map()) :: Phoenix.LiveView.Rendered.t()
   def shortcut_help(assigns) do
     assigns =
       assign(assigns, :groups, Enum.group_by(assigns.shortcut, &(&1[:group] || "General")))

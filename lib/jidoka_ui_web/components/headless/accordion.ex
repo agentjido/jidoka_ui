@@ -80,6 +80,7 @@ defmodule Jidoka.UI.Chelekom.Accordion do
       "Optional icon rendered inside every trigger (e.g. a chevron or plus). Style it off the trigger's `data-panel-open` state, e.g. `group-data-[panel-open]:rotate-45`."
   )
 
+  @spec accordion(map()) :: Phoenix.LiveView.Rendered.t()
   def accordion(assigns) do
     assigns = assign(assigns, :item, prepare_items(assigns))
 

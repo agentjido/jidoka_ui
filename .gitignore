@@ -2,6 +2,11 @@
 /cover/
 /deps/
 /assets/vendor/
+/.elixir_ls/
+/jidoka_ui-*.tar
+.claude/
+.claud/
+.impeccable/
 /storybook/_build/
 /storybook/deps/
 *.ez

@@ -99,6 +99,7 @@ defmodule Jidoka.UI.Chelekom.Combobox do
     doc: "Icon (e.g. a checkmark) rendered inside each option's `indicator` part"
   )
 
+  @spec combobox(map()) :: Phoenix.LiveView.Rendered.t()
   def combobox(assigns) do
     values = if assigns.multiple, do: List.wrap(assigns.value), else: []
     assigns = assign(assigns, groups: group_options(assigns.option), values: values)

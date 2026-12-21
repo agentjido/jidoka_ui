@@ -76,6 +76,7 @@ defmodule Jidoka.UI.Chelekom.Slider do
   attr(:value_class, :any, default: nil, doc: ~s|Extra classes for `data-part="value"`|)
   attr(:rest, :global)
 
+  @spec slider(map()) :: Phoenix.LiveView.Rendered.t()
   def slider(assigns) do
     values =
       cond do

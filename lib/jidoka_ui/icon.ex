@@ -11,9 +11,11 @@ defmodule Jidoka.UI.Icon do
   @actions ~w(copy edit delete stop play pause more external add close search filter undo send)
 
   @doc "The object kind icon names."
+  @spec kinds() :: [String.t()]
   def kinds, do: @kinds
 
   @doc "The action icon names."
+  @spec actions() :: [String.t()]
   def actions, do: @actions
 
   @doc """
@@ -26,6 +28,7 @@ defmodule Jidoka.UI.Icon do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec icon(map()) :: Phoenix.LiveView.Rendered.t()
   def icon(assigns) do
     ~H"""
     <span

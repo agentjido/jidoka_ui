@@ -115,6 +115,8 @@ defmodule Jidoka.UI.Builder do
   def output_schema(catalog), do: output_schema(catalog, [])
 
   @doc "Restricts each {component, property path} to host-approved binding paths."
+  @spec output_schema(SurfaceCatalog.t() | module(), keyword()) ::
+          {:ok, map()} | {:error, Error.t()}
   def output_schema(catalog, opts) do
     with {:ok, catalog} <- SurfaceCatalog.resolve(catalog) do
       schema =

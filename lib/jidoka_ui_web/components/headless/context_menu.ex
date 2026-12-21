@@ -100,6 +100,7 @@ defmodule Jidoka.UI.Chelekom.ContextMenu do
 
   slot(:inner_block, doc: "Compose rows with the context_menu_* components instead of <:item>")
 
+  @spec context_menu(map()) :: Phoenix.LiveView.Rendered.t()
   def context_menu(assigns) do
     ~H"""
     <div
@@ -265,6 +266,7 @@ defmodule Jidoka.UI.Chelekom.ContextMenu do
   attr(:rest, :global, doc: "e.g. phx-click for the action")
   slot(:inner_block, required: true)
 
+  @spec context_menu_item(map()) :: Phoenix.LiveView.Rendered.t()
   def context_menu_item(assigns) do
     ~H"""
     <button
@@ -301,6 +303,7 @@ defmodule Jidoka.UI.Chelekom.ContextMenu do
   slot(:indicator, doc: "Override the checked glyph")
   slot(:inner_block, required: true)
 
+  @spec context_menu_checkbox(map()) :: Phoenix.LiveView.Rendered.t()
   def context_menu_checkbox(assigns) do
     ~H"""
     <button
@@ -344,6 +347,7 @@ defmodule Jidoka.UI.Chelekom.ContextMenu do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec context_menu_radio_group(map()) :: Phoenix.LiveView.Rendered.t()
   def context_menu_radio_group(assigns) do
     ~H"""
     <div
@@ -393,6 +397,7 @@ defmodule Jidoka.UI.Chelekom.ContextMenu do
   slot(:indicator, doc: "Override the selected glyph")
   slot(:inner_block, required: true)
 
+  @spec context_menu_radio(map()) :: Phoenix.LiveView.Rendered.t()
   def context_menu_radio(assigns) do
     ~H"""
     <button
@@ -432,6 +437,7 @@ defmodule Jidoka.UI.Chelekom.ContextMenu do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec context_menu_link(map()) :: Phoenix.LiveView.Rendered.t()
   def context_menu_link(assigns) do
     ~H"""
     <a
@@ -454,6 +460,7 @@ defmodule Jidoka.UI.Chelekom.ContextMenu do
   attr(:class, :any, default: nil)
   attr(:rest, :global)
 
+  @spec context_menu_separator(map()) :: Phoenix.LiveView.Rendered.t()
   def context_menu_separator(assigns) do
     ~H"""
     <div
@@ -482,6 +489,7 @@ defmodule Jidoka.UI.Chelekom.ContextMenu do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
+  @spec context_menu_group(map()) :: Phoenix.LiveView.Rendered.t()
   def context_menu_group(assigns) do
     ~H"""
     <div
@@ -523,6 +531,7 @@ defmodule Jidoka.UI.Chelekom.ContextMenu do
   slot(:chevron, doc: "Override the submenu chevron glyph")
   slot(:inner_block, required: true, doc: "Nested submenu rows")
 
+  @spec context_menu_submenu(map()) :: Phoenix.LiveView.Rendered.t()
   def context_menu_submenu(assigns) do
     ~H"""
     <div data-part="submenu" class={["chelekom-context_menu__submenu", @class]} {@rest}>

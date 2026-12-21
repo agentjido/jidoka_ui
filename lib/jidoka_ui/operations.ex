@@ -22,6 +22,7 @@ defmodule Jidoka.UI.Operations do
   attr(:currency, :string, default: "USD")
   attr(:class, :any, default: nil)
 
+  @spec usage_summary(map()) :: Phoenix.LiveView.Rendered.t()
   def usage_summary(assigns) do
     assigns =
       assign(assigns,
@@ -79,12 +80,14 @@ defmodule Jidoka.UI.Operations do
   end
 
   @doc false
+  @spec number(String.Chars.t()) :: String.t()
   def number(n) when is_integer(n),
     do: n |> Integer.to_string() |> String.replace(~r/\B(?=(\d{3})+(?!\d))/, ",")
 
   def number(n), do: to_string(n)
 
   @doc false
+  @spec money(number()) :: String.t()
   def money(n), do: :erlang.float_to_binary(n / 1, decimals: 2)
 
   defp percent(_part, 0), do: "0%"
@@ -110,6 +113,7 @@ defmodule Jidoka.UI.Operations do
 
   attr(:class, :any, default: nil)
 
+  @spec budget_meter(map()) :: Phoenix.LiveView.Rendered.t()
   def budget_meter(assigns) do
     ratio = if assigns.limit > 0, do: assigns.used / assigns.limit, else: 0
 
@@ -182,6 +186,7 @@ defmodule Jidoka.UI.Operations do
 
   attr(:class, :any, default: nil)
 
+  @spec health_tree(map()) :: Phoenix.LiveView.Rendered.t()
   def health_tree(assigns) do
     assigns = assign(assigns, :states, @process_states)
 
@@ -287,6 +292,7 @@ defmodule Jidoka.UI.Operations do
   attr(:on_run, :string, default: nil, doc: "Requests a run for the job with this `id`.")
   attr(:class, :any, default: nil)
 
+  @spec schedule_list(map()) :: Phoenix.LiveView.Rendered.t()
   def schedule_list(assigns) do
     ~H"""
     <div
@@ -380,6 +386,7 @@ defmodule Jidoka.UI.Operations do
   attr(:on_show, :string, default: nil, doc: "Sends the selected result filter in `show`.")
   attr(:class, :any, default: nil)
 
+  @spec eval_results(map()) :: Phoenix.LiveView.Rendered.t()
   def eval_results(assigns) do
     passed = Enum.count(assigns.cases, &(&1.state == "pass"))
     total = length(assigns.cases)
@@ -511,6 +518,7 @@ defmodule Jidoka.UI.Operations do
   attr(:on_scan, :string, default: nil, doc: "Requests a new source scan. Sends no source ID.")
   attr(:class, :any, default: nil)
 
+  @spec model_fallback(map()) :: Phoenix.LiveView.Rendered.t()
   def model_fallback(assigns) do
     assigns = assign(assigns, states: @source_states, count: length(assigns.sources))
 

@@ -31,6 +31,7 @@ defmodule Jidoka.UI.Chelekom.ScrollArea do
 
   slot(:inner_block, required: true)
 
+  @spec scroll_area(map()) :: Phoenix.LiveView.Rendered.t()
   def scroll_area(assigns) do
     ~H"""
     <div
