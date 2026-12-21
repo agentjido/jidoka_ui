@@ -4,12 +4,12 @@ Use `Jidoka.UI` for Phoenix components, themes, reusable blocks and
 programmable surfaces. The Mix dependency is `:jidoka_ui`. Use HEEx
 directly or build the same controls with Spark DSL and validated JSON.
 
-The development version requires Jido `3.0.0-beta.3`. The standalone
+Jidoka UI `0.7.0` requires Jido `3.0.0-beta.3`. The standalone
 `Jido.UI` modules have moved to `Jidoka.UI`. Read the
 [upgrade and authoring guide](docs/guides/programmable-ui.md#choose-a-provider)
 before you change a dependency or open a saved UI.
 
-See the [changelog](CHANGELOG.md) for changes since the last tag and the
+See the [changelog](CHANGELOG.md) for release notes and the
 [documentation index](docs/README.md) for guides and plans.
 
 ## Try the examples
@@ -109,22 +109,16 @@ and the [design standards](docs/inbox/docs/design-standards.md).
 
 ## Add the Git dependency
 
-To try the combined package before the next tag, use the local path below.
-For a shared build, pin `ref:` to the full commit ID after the changes are
-available in the Git repository. Keep the host lock file with the host code.
-
-Jidoka UI releases use tags in the public
-[agentjido/jidoka_ui repository](https://github.com/agentjido/jidoka_ui).
-For the last tagged version, add this entry to `deps/0` in the host
-project's `mix.exs`. This tag predates the combined package and recipes.
+Add this entry to `deps/0` in the host project's `mix.exs` to use
+[Jidoka UI v0.7.0](https://github.com/agentjido/jidoka_ui/tree/v0.7.0).
 
 ~~~elixir
-{:jidoka_ui, github: "agentjido/jidoka_ui", tag: "v0.6.0"}
+{:jidoka_ui, github: "agentjido/jidoka_ui", tag: "v0.7.0"}
 ~~~
 
 Run `mix deps.get` and commit the updated `mix.lock` in the host project.
-The package requires Elixir `~> 1.18`, Phoenix `~> 1.8.0`, and Phoenix
-LiveView `~> 1.2`.
+The package requires Elixir `~> 1.18`, Phoenix `~> 1.8.0`, Phoenix
+LiveView `~> 1.2` and Jido `== 3.0.0-beta.3`.
 
 For local development, use a path dependency.
 
@@ -202,7 +196,7 @@ Select **Load jury** to edit the deliberation example. Select **Result** on
 one step and **Data** or **Needs** on another. **Reset** restores the release
 review. The example keeps the draft in the LiveView session.
 
-Use this checkout for the block. Add `{:easel, "~> 0.3.4"}` to the host's
+To use Flow Builder, add `{:easel, "~> 0.3.4"}` to the host's
 dependencies and run `mix deps.get`. Use the stylesheet and hooks above.
 Easel provides its canvas hook at runtime. Other blocks work without Easel.
 See [the host example](docs/guides/storybook-catalog.md#connect-a-flow-builder).

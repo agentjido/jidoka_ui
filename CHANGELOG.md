@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased
+## [0.7.0](https://github.com/agentjido/jidoka_ui/tree/v0.7.0) (2026-12-21)
 
 ### Upgrade notes
 
 - The programmable API now uses `Jidoka.UI`. The combined package requires
   Jido `3.0.0-beta.3`. Check the host's dependency constraints before you
-  replace `Jido.UI`. See the [migration guide](https://github.com/agentjido/jidoka_ui/blob/main/docs/guides/programmable-ui.md).
+  replace `Jido.UI`. See the [migration guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md).
 - Mineral is the default palette. Select `palette="standard"` to keep the
   previous blue palette.
 - The Phoenix example moved from `ui_spike/` to `examples/phoenix/`.

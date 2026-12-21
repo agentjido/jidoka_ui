@@ -1,13 +1,13 @@
 # Use programmable UI
 
-Unreleased, reviewed 2026-12-13. Use these steps to render the same
+Jidoka UI v0.7.0, reviewed 2026-12-21. Use these steps to render the same
 controls from HEEx, Spark or an agent proposal.
 
 ## Choose a provider
 
 Use `:jidoka_ui` for all UI code. The combined package requires Jido
-3.0.0-beta.3, Spark, Zoi and JSV, including for HEEx hosts. The `v0.6.0`
-tag predates this change. Pin a tested revision that includes the new
+3.0.0-beta.3, Spark, Zoi and JSV, including for HEEx hosts.
+[Pin the v0.7.0 tag](../../README.md#add-the-git-dependency) to use the new
 namespace. Existing component calls such as `Jidoka.UI.Button.button/1`
 stay the same.
 

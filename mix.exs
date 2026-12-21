@@ -4,7 +4,7 @@ defmodule Jidoka.UI.MixProject do
   def project do
     [
       app: :jidoka_ui,
-      version: "0.7.0-dev",
+      version: "0.7.0",
       description: "Phoenix LiveView components, themes, blocks and programmable UI for Jido.",
       package: package(),
       elixir: "~> 1.18",

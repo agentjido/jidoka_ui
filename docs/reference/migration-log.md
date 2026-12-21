@@ -1,7 +1,7 @@
 ---
 title: Migration log
 status: current
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-21
 evidence: priv/static/jidoka_ui.css, priv/tokens/source.json, lib/jidoka_ui/catalog.ex, docs/reference/component-index.json
 ---
 
@@ -11,7 +11,11 @@ Each release adds one entry. An entry lists the changed classes, tokens,
 events, and attributes, and each change that a host can see. Hosts read the
 entry before they update.
 
-## Unreleased
+## v0.7.0
+
+Use the [Git dependency](../../README.md#add-the-git-dependency) and update
+the stylesheet and hooks together. To use [Flow Builder](../guides/storybook-catalog.md#connect-a-flow-builder),
+also add `{:easel, "~> 0.3.4"}` to the host.
 
 ### Mineral defaults
 
@@ -34,7 +38,7 @@ entry before they update.
 
 ### Combined UI package
 
-The unreleased version requires Jido 3.0.0-beta.3. Remove `:jido_ui`
+Jidoka UI v0.7.0 requires Jido 3.0.0-beta.3. Remove `:jido_ui`
 and use one `:jidoka_ui` dependency. Existing HEEx component calls stay
 the same. The programmable API moves from `Jido.UI` to `Jidoka.UI`
 without compatibility modules. Use `Jidoka.UI.SurfaceCatalog` for
@@ -58,6 +62,8 @@ identities. Follow the [migration and rollback steps](../guides/programmable-ui.
 - The selector accepts `summarize_match`. During a scan the button uses
   `aria-disabled` and drops its click event. Keep the host busy check.
   See [integration](../guides/inference-selector.md).
+
+## v0.6.0
 
 ### Visible changes
 
@@ -136,7 +142,7 @@ and the block classes of each new module (`.jidoka-tool-call`,
 "Foundations F2–F10", "Components C1–C15", and agentic sections in
 `jidoka_ui.css`.
 
-## R1–R10 (first refinement set, unreleased)
+## R1–R10 (first refinement set)
 
 | ID | Change | Host impact |
 | --- | --- | --- |

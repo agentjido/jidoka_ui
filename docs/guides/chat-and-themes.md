@@ -1,13 +1,13 @@
 ---
 title: Add a theme and a conversation
-status: unreleased
-last-reviewed: 2026-12-13
+status: current
+last-reviewed: 2026-12-21
 ---
 
 # Add a theme and a conversation
 
-Use this guide to try the unreleased changes in a Phoenix LiveView.
-The v0.6.0 tag does not include these additions. Keep the package, CSS
+Use [Jidoka UI v0.7.0](../../README.md#add-the-git-dependency) to add a
+theme and a conversation to a Phoenix LiveView. Keep the package, CSS
 and [hooks](../../priv/static/jidoka_ui/hooks.js) at the same revision.
 Register the hooks once in the host LiveSocket.
 

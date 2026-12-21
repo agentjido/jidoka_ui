@@ -1,6 +1,7 @@
 # Jidoka UI documentation
 
-- [Package README](../README.md) explains how to install Jidoka UI, run Storybook,
+- [Install Jidoka UI v0.7.0 from GitHub](../README.md#add-the-git-dependency).
+  The [package README](../README.md) also explains how to run Storybook
   and add or upgrade a component.
 - [Contribution guide](../CONTRIBUTING.md) covers the test groups, generated
   files and package checks. See the [changelog](../CHANGELOG.md) for upgrade notes.

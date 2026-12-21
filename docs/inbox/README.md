@@ -12,6 +12,7 @@ reviewed material is in its final location.
 
 | Source | Destination | Intake date | Status |
 | --- | --- | --- | --- |
+| Jidoka UI v0.7.0 Git tag and host requirements | [Install from GitHub](../../README.md#add-the-git-dependency), [changelog](../../CHANGELOG.md) and [migration log](../reference/migration-log.md#v070) | 2026-12-21 | placed |
 | Northline move, LiveView tests and Plumbline requirements | [Examples](../../examples/README.md), [Northline checks](../../examples/northline/README.md#check-source-changes) and [quality checks](../../CONTRIBUTING.md#check-package-quality) | 2026-12-21 | placed |
 | Package review, Apache 2.0 decision and test inventory | [Contribution guide](../../CONTRIBUTING.md), [Phoenix example](../../examples/phoenix/README.md), [license](../../LICENSE) and [changelog](../../CHANGELOG.md) | 2026-12-21 | placed |
 | Flow Builder block, Easel 0.3.4 and Storybook tests | [Host example](../guides/storybook-catalog.md#connect-a-flow-builder) and [keyboard controls](../reference/keyboard-contracts.md#flow-builder) | 2026-12-21 | placed |
