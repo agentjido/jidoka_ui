@@ -19,7 +19,7 @@ node --test test/foundations/assets.test.mjs
 mix jidoka_ui.tokens --check
 mix jidoka_ui.lint_colors --verbose
 mix jidoka_ui.contrast
-mix plumbline.ci
+mix plumbline
 ```
 
 Use `mix test test/blocks` to run one group. Put a regression test next to
@@ -56,25 +56,23 @@ focus and overflow at narrow widths. See the
 ## Check package quality
 
 Mix installs Plumbline for development and tests on Elixir 1.20.
-Run `mix plumbline.ci` to check the package against the
-[approved standard](test/plumbline/standard.lock). Then run
-`mix plumbline.climb` to see the next steps. This project requires the
-Type checked level, at least 91% line coverage and both graph behavior checks.
-CI runs Doctor to check documentation and type specifications. It runs
-Dialyzer to check for type errors and unused warning filters.
+Run `mix plumbline` to check the package against the standard in
+[.plumbline.exs](.plumbline.exs). It exits 1 when a requirement fails.
+Then run `mix plumbline.climb --compact --limit 1` to see the next step.
 
-Use `mix plumbline.lock` to preview a change
-to the required level. Review any lock change with the tests that support it.
+The standard is the Jido standard with these project floors:
 
-The [behavior requirements](test/plumbline/standard.exs) describe how
-definitions and surfaces handle graph references. Run
-`mix test test/plumbline/behavior` for a quick check. To see whether
-the tests catch changes to the shared graph check, run these commands.
+- At least 91% line coverage, and 100% function documentation and typespecs.
+- The curated Plumbline Credo rules.
+- A [public API contract](test/plumbline/api_test.exs) for each public module.
+  Review a contract diff together with the API change that causes it.
+- The token, contrast and raw color checks in [checks/jidoka_ui.exs](checks/jidoka_ui.exs).
+- Both graph behavior requirements.
 
-```sh
-mix plumbline.challenge definition.topology --module Jidoka.UI.Topology
-mix plumbline.challenge surface.topology --module Jidoka.UI.Topology
-```
+The [behavior tests](test/plumbline/behavior/topology_test.exs) describe how
+definitions and surfaces handle graph references. Each requirement must
+pass for the shared, cycle, unreachable and missing cases. Run
+`mix test test/plumbline/behavior` for a quick check.
 
 ## Edit design tokens
 

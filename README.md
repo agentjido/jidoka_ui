@@ -173,7 +173,7 @@ this import.
 import { hooks as jidokaHooks } from "../../deps/jidoka_ui/priv/static/jidoka_ui/hooks.js";
 
 const liveSocket = new LiveSocket("/live", Socket, {
-  hooks: { ...jidokaHooks, ...colocatedHooks, ...Hooks },
+  hooks: { ...jidokaHooks, ...colocatedHooks },
   params: { _csrf_token: csrfToken },
 });
 ~~~
