@@ -27,17 +27,22 @@ See the [README](README.md) for installation and the
 
 ## Build a programmable UI
 
+- Author a UI with a map, JSON or the Spark DSL (`use Jidoka.UI`).
 - Create a definition with `Jidoka.UI.define/2`. It returns `{:ok, definition}`
   or `{:error, exception}`. Use `define!/2` only when an error is a bug.
-- Validate every definition and surface against a trusted
-  `Jidoka.UI.SurfaceCatalog`. Do not render components or actions that the
-  catalog does not approve.
+- Pass `catalog:` to `define/2` with a trusted `Jidoka.UI.SurfaceCatalog` or
+  catalog module. Without it, `define/2` resolves the catalog that the
+  definition names. The catalog ID must match the definition in both cases.
 - Project a definition with runtime data with `Jidoka.UI.project/3`. Use
   `Jidoka.UI.bind/1` for a value that comes from runtime data.
 - Make a region with `Jidoka.UI.instantiate/2` only after the owning Agent
-  commits its state. A `Jidoka.UI.Surface` composes regions. Renderers
-  receive only a complete surface.
-- Send a user interaction to its owning Agent with `Jidoka.UI.route/3`.
+  commits its state. Pass `owner:` (the Agent address) and `revision:`.
+  `id:` and `catalog:` are optional.
+- Compose regions into a surface with `Jidoka.UI.Surface.compose/4`. Check
+  the surface against a trusted catalog with `Jidoka.UI.validate/2`.
+  Renderers receive only a complete surface.
+- Resolve a user interaction with `Jidoka.UI.route/3`. It returns the owning
+  Agent address and a signal. The host sends the signal to that Agent.
 
 ## Use optional features
 

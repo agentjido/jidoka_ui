@@ -7,7 +7,8 @@ defmodule Jidoka.UI do
   use UI.Theme.scope to set the color mode, palette, and density.
 
   For programmable UI, use this module to define and project a UI, then
-  instantiate a region. Use `Jidoka.UI.SurfaceCatalog` for trusted components
+  instantiate a region. Author with a map, JSON or the Spark DSL
+  (`use Jidoka.UI`). Use `Jidoka.UI.SurfaceCatalog` for trusted components
   and actions. `Jidoka.UI.Catalog` lists component owners and support levels.
 
   The authoring and release path is
@@ -18,8 +19,9 @@ defmodule Jidoka.UI do
                                           Projection
 
   After the owning Agent commits its state, the application adds the trusted
-  Agent reference and revision to make a Region. A Surface composes Regions.
-  Renderers only receive a complete Surface.
+  Agent reference and revision to make a Region. `Jidoka.UI.Surface.compose/4`
+  composes Regions into a Surface, and `validate/2` checks it against a
+  trusted Catalog. Renderers only receive a complete Surface.
   """
 
   alias Jidoka.UI.{Definition, Interaction, Projection, Region, Surface, SurfaceCatalog}
@@ -34,7 +36,13 @@ defmodule Jidoka.UI do
     end
   end
 
-  @doc "Creates one canonical UI Definition."
+  @doc """
+  Creates one canonical UI Definition.
+
+  Pass `catalog:` to validate against a trusted Catalog or Catalog module.
+  Without it, the Definition's own Catalog ID is resolved. The Catalog ID
+  must match the Definition in both cases.
+  """
   @spec define(Definition.t() | map() | keyword(), keyword()) ::
           {:ok, Definition.t()} | {:error, Exception.t()}
   def define(value, opts \\ []) do
@@ -53,7 +61,11 @@ defmodule Jidoka.UI do
     end
   end
 
-  @doc "Projects one Definition with runtime data."
+  @doc """
+  Projects one Definition with runtime data.
+
+  Options are `:status` (default `:ready`) and `:metadata` (default `%{}`).
+  """
   @spec project(Definition.t() | map(), map(), keyword()) ::
           {:ok, Projection.t()} | {:error, Exception.t()}
   def project(definition, data, opts \\ []) do
@@ -74,7 +86,12 @@ defmodule Jidoka.UI do
     end
   end
 
-  @doc "Makes an Agent-owned Region from a committed Projection."
+  @doc """
+  Makes an Agent-owned Region from a committed Projection.
+
+  Requires `:owner`, the owning Agent address, and `:revision`. `:id` defaults
+  to the Definition name. `:catalog` works as in `define/2`.
+  """
   @spec instantiate(Projection.t() | map(), keyword()) ::
           {:ok, Region.t()} | {:error, Exception.t()}
   def instantiate(projection, opts), do: RegionBuilder.build(projection, opts)
@@ -92,7 +109,11 @@ defmodule Jidoka.UI do
   @spec bind(String.t()) :: map()
   def bind(path) when is_binary(path), do: %{"$path" => path}
 
-  @doc "Routes one UI interaction to the Agent that owns its Region."
+  @doc """
+  Resolves one UI interaction to the Agent that owns its Region.
+
+  Returns that Agent's address and the Signal to send. The caller sends it.
+  """
   @spec route(Interaction.t(), Surface.t(), keyword()) ::
           {:ok, Jido.Agent.Address.t(), Jido.Signal.t()} | {:error, Exception.t()}
   defdelegate route(interaction, surface, opts \\ []), to: Interaction

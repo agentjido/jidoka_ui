@@ -99,4 +99,34 @@ defmodule Jidoka.UI.DefinitionTest do
     assert {:error, %Jidoka.UI.Error{code: :unknown_capability}} =
              Jidoka.UI.define(attrs, catalog: Jidoka.UI.SurfaceCatalog.Basic)
   end
+
+  test "project/3 keeps the status and metadata options" do
+    definition = Fixtures.root_definition()
+
+    assert {:ok, %Projection{status: :busy, metadata: %{"step" => 2}}} =
+             Jidoka.UI.project(definition, %{}, status: :busy, metadata: %{"step" => 2})
+
+    assert {:ok, %Projection{status: :ready, metadata: metadata}} =
+             Jidoka.UI.project(definition, %{})
+
+    assert metadata == %{}
+  end
+
+  test "the raising variants raise the error that the tuple variants return" do
+    projection = Fixtures.root_projection()
+
+    assert {:error, define_error} = Jidoka.UI.define(%{})
+    assert catch_error(Jidoka.UI.define!(%{})) == define_error
+
+    assert {:error, project_error} =
+             Jidoka.UI.project(Fixtures.root_definition(), %{"x" => self()})
+
+    assert catch_error(Jidoka.UI.project!(Fixtures.root_definition(), %{"x" => self()})) ==
+             project_error
+
+    assert {:error, %Jidoka.UI.Error{code: :missing_runtime_boundary} = instantiate_error} =
+             Jidoka.UI.instantiate(projection, revision: 1)
+
+    assert catch_error(Jidoka.UI.instantiate!(projection, revision: 1)) == instantiate_error
+  end
 end
