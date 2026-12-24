@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Upgrade notes
+
+- `Jidoka.UI.project/3` returns an `:invalid_options` error for an option
+  other than `:status`, `:metadata` or `:catalog`. It validates a map
+  definition against its Catalog, so pass `catalog:` for a custom Catalog.
+- `Jidoka.UI.validate/2` takes the Catalog first, like
+  `SurfaceCatalog.validate_surface/2`. The Surface-first order still works
+  and is deprecated.
+- `Jidoka.UI.Agent.Projector.instantiate/5` replaces the deprecated
+  `project/5`. It wraps a Projector error that is not an exception in a
+  `Jidoka.UI.Error` with code `:projector_failed`.
+- Plumbline 1.0.0-rc.1 replaces 0.7.0. Run `mix plumbline` to check the package.
+
 ## [0.7.0](https://github.com/agentjido/jidoka_ui/tree/v0.7.0) (2026-12-21)
 
 ### Upgrade notes

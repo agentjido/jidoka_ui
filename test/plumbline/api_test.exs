@@ -21,8 +21,10 @@ defmodule Jidoka.UI.PublicAPITest do
             {:error, Exception.t()} | {:ok, Jidoka.UI.Projection.t()}
     @spec route(Jidoka.UI.Interaction.t(), Jidoka.UI.Surface.t(), keyword()) ::
             {:error, Exception.t()} | {:ok, Jido.Agent.Address.t(), Jido.Signal.t()}
-    @spec validate(Jidoka.UI.Surface.t(), Jidoka.UI.SurfaceCatalog.t() | module()) ::
-            {:error, Exception.t()} | {:ok, Jidoka.UI.Surface.t()}
+    @spec validate(
+            Jidoka.UI.Surface.t() | Jidoka.UI.SurfaceCatalog.t() | module(),
+            Jidoka.UI.Surface.t() | Jidoka.UI.SurfaceCatalog.t() | module()
+          ) :: {:error, Exception.t()} | {:ok, Jidoka.UI.Surface.t()}
   end
 
   public_api Jidoka.UI.Activity do
@@ -48,6 +50,14 @@ defmodule Jidoka.UI.PublicAPITest do
   public_api Jidoka.UI.Agent.Projector do
     @callback project(Jido.Agent.instance(), map()) ::
                 {:error, term()} | {:ok, Jidoka.UI.Projection.t()}
+    @function instantiate: 4
+    @spec instantiate(
+            module(),
+            Jido.Agent.instance(),
+            Jido.Agent.Address.t(),
+            non_neg_integer(),
+            keyword()
+          ) :: {:error, Exception.t()} | {:ok, Jidoka.UI.Region.t()}
     @function project: 4
     @spec project(
             module(),

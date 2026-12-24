@@ -171,3 +171,11 @@ defmodule Jidoka.UITest.Projector do
     })
   end
 end
+
+defmodule Jidoka.UITest.FailingProjector do
+  @moduledoc false
+  @behaviour Jidoka.UI.Agent.Projector
+
+  @impl true
+  def project(_agent, context), do: {:error, Map.get(context, :error, :boom)}
+end

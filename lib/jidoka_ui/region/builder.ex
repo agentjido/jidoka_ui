@@ -12,7 +12,8 @@ defmodule Jidoka.UI.Region.Builder do
     with {:ok, projection} <- Projection.new(projection),
          {:ok, owner} <- fetch_option(opts, :owner),
          {:ok, revision} <- fetch_option(opts, :revision),
-         {:ok, catalog} <- projection_catalog(projection, opts),
+         {:ok, catalog} <-
+           SurfaceCatalog.resolve(opts[:catalog] || projection.definition.catalog),
          {:ok, nodes} <- bind_nodes(projection),
          {:ok, actions} <- resolve_actions(projection, catalog),
          {:ok, region} <-
@@ -61,13 +62,6 @@ defmodule Jidoka.UI.Region.Builder do
           {:halt, {:error, Error.prepend_path(error, [:intents, id])}}
       end
     end)
-  end
-
-  defp projection_catalog(projection, opts) do
-    case Keyword.get(opts, :catalog) do
-      nil -> SurfaceCatalog.resolve(projection.definition.catalog)
-      catalog -> SurfaceCatalog.resolve(catalog)
-    end
   end
 
   defp fetch_option(opts, key) do

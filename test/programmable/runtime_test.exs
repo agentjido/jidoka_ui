@@ -134,7 +134,7 @@ defmodule Jidoka.UI.RuntimeTest do
     agent = Jidoka.UITest.Agent.instantiate!(id: "workspace-1")
 
     assert {:ok, region} =
-             Projector.project(
+             Projector.instantiate(
                Jidoka.UITest.Projector,
                agent,
                Fixtures.root_owner(),
@@ -145,5 +145,28 @@ defmodule Jidoka.UI.RuntimeTest do
     assert region.owner == Fixtures.root_owner()
     assert region.revision == 9
     assert region.nodes["root"].props["text"] == "Test"
+  end
+
+  test "Projector.instantiate/5 wraps a Projector error that is not an exception" do
+    agent = Jidoka.UITest.Agent.instantiate!(id: "workspace-1")
+
+    assert {:error, %Jidoka.UI.Error{code: :projector_failed, details: %{reason: :boom}}} =
+             Projector.instantiate(
+               Jidoka.UITest.FailingProjector,
+               agent,
+               Fixtures.root_owner(),
+               1
+             )
+
+    error = Error.new(:unknown_node, "lost")
+
+    assert {:error, ^error} =
+             Projector.instantiate(
+               Jidoka.UITest.FailingProjector,
+               agent,
+               Fixtures.root_owner(),
+               1,
+               context: %{error: error}
+             )
   end
 end
