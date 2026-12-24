@@ -10,8 +10,90 @@ defmodule Jidoka.UI.MixProject do
       elixir: "~> 1.18",
       elixirc_paths: if(Mix.env() == :test, do: ["lib", "test/support"], else: ["lib"]),
       dialyzer: [plt_add_apps: [:mix]],
-      test_ignore_filters: ["test/plumbline/standard.exs"],
+      docs: docs(),
       deps: deps()
+    ]
+  end
+
+  defp docs do
+    [
+      groups_for_modules: [
+        "Programmable UI": [
+          Jidoka.UI,
+          Jidoka.UI.Agent.Projector,
+          Jidoka.UI.Authoring,
+          Jidoka.UI.Authoring.Codec,
+          Jidoka.UI.Binding,
+          Jidoka.UI.Child,
+          Jidoka.UI.Definition,
+          Jidoka.UI.Error,
+          Jidoka.UI.Intent,
+          Jidoka.UI.Interaction,
+          Jidoka.UI.Node,
+          Jidoka.UI.Projection,
+          Jidoka.UI.Projection.Flow,
+          Jidoka.UI.Region,
+          Jidoka.UI.Region.Action,
+          Jidoka.UI.Snapshot,
+          Jidoka.UI.Snapshot.Route,
+          Jidoka.UI.Surface
+        ],
+        "Catalogs and Rendering": [
+          Jidoka.UI.BlockSet,
+          Jidoka.UI.Blocks,
+          Jidoka.UI.Catalog,
+          Jidoka.UI.ComponentSet,
+          ~r/^Jidoka\.UI\.LiveView/,
+          ~r/^Jidoka\.UI\.Renderer/,
+          ~r/^Jidoka\.UI\.SurfaceCatalog/
+        ],
+        Recipes: [Jidoka.UI.Recipe, ~r/^Jidoka\.UI\.Recipes/],
+        Builders: [~r/^Jidoka\.UI\.Builder/, ~r/^Jidoka\.UI\.FlowBuilder/],
+        Persistence: [~r/^Jidoka\.UI\.Persistence/],
+        "Themes and Tokens": [Jidoka.UI.Theme, ~r/^Jidoka\.UI\.Tokens\./],
+        Components: [
+          Jidoka.UI.Activity,
+          Jidoka.UI.Agent,
+          Jidoka.UI.Auth,
+          Jidoka.UI.Badge,
+          Jidoka.UI.Billing,
+          Jidoka.UI.Button,
+          Jidoka.UI.Chart,
+          Jidoka.UI.Chat,
+          Jidoka.UI.Collection,
+          Jidoka.UI.Command,
+          Jidoka.UI.Content,
+          Jidoka.UI.Controls,
+          Jidoka.UI.Data,
+          Jidoka.UI.DatePicker,
+          Jidoka.UI.Directory,
+          Jidoka.UI.Discussion,
+          Jidoka.UI.Evidence,
+          Jidoka.UI.Feedback,
+          Jidoka.UI.Field,
+          Jidoka.UI.Files,
+          Jidoka.UI.Icon,
+          Jidoka.UI.Inference,
+          Jidoka.UI.Layout,
+          Jidoka.UI.Marketing,
+          Jidoka.UI.Navigation,
+          Jidoka.UI.Operations,
+          Jidoka.UI.Overlay,
+          Jidoka.UI.Oversight,
+          Jidoka.UI.RecordDetail,
+          Jidoka.UI.RecordEditor,
+          Jidoka.UI.Release,
+          Jidoka.UI.Review,
+          Jidoka.UI.Run,
+          Jidoka.UI.Sources,
+          Jidoka.UI.Table,
+          Jidoka.UI.Upload,
+          Jidoka.UI.Workspace,
+          Jidoka.UIWeb.Components.Icon
+        ],
+        "Chelekom Components": [~r/^Jidoka\.UI\.Chelekom\./],
+        "Mix Tasks": [~r/^Mix\.Tasks\.JidokaUi/]
+      ]
     ]
   end
 
@@ -24,7 +106,7 @@ defmodule Jidoka.UI.MixProject do
         priv/tokens/source.json priv/static/jidoka_ui.css
         priv/static/jidoka_ui/*.{css,js,json} priv/static/jidoka_ui/chelekom/*.js
         priv/static/jidoka_ui/fonts/*.{woff2,txt}
-        README.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTORS.md THIRD_PARTY.md
+        README.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTORS.md THIRD_PARTY.md usage-rules.md
         LICENSE LICENSE-CHELEKOM LICENSE-JIDO-UI
       )
     ]
@@ -46,7 +128,7 @@ defmodule Jidoka.UI.MixProject do
       {:spark, "~> 2.7"},
       {:zoi, "~> 0.19.0"},
       {:jason, "~> 1.4"},
-      {:plumbline, "~> 0.7.0", only: plumbline_envs(), runtime: false},
+      {:plumbline, "1.0.0-rc.1", only: plumbline_envs(), runtime: false},
       {:mishka_chelekom, "0.0.10", only: :dev, runtime: false},
       {:tailwind, "~> 0.5", only: [:dev, :test], runtime: false}
     ]

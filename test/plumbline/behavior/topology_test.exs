@@ -5,7 +5,7 @@ defmodule Jidoka.UI.TopologyTest do
   alias Jidoka.UITest.Fixtures
 
   describe "node references" do
-    @describetag obligation: "definition.topology"
+    @describetag requirement: "definition.topology"
 
     @tag scenario: "shared"
     test "two branches can share a completed node and mount an external region" do
@@ -43,7 +43,7 @@ defmodule Jidoka.UI.TopologyTest do
   end
 
   describe "region mounts" do
-    @describetag obligation: "surface.topology"
+    @describetag requirement: "surface.topology"
 
     @tag scenario: "shared"
     test "the same child can be reached from two regions" do
