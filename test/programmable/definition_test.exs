@@ -24,7 +24,7 @@ defmodule Jidoka.UI.DefinitionTest do
   use ExUnit.Case, async: true
 
   alias Jidoka.UI.Child
-  alias Jidoka.UI.{Definition, Projection}
+  alias Jidoka.UI.{Definition, Projection, SurfaceCatalog}
   alias Jidoka.UITest.{DSLView, Fixtures}
 
   test "normalizes map authoring into one canonical Definition" do
@@ -128,5 +128,62 @@ defmodule Jidoka.UI.DefinitionTest do
              Jidoka.UI.instantiate(projection, revision: 1)
 
     assert catch_error(Jidoka.UI.instantiate!(projection, revision: 1)) == instantiate_error
+  end
+
+  test "project/3 rejects unknown options" do
+    assert {:error, %Jidoka.UI.Error{code: :invalid_options, details: %{options: [:stauts]}}} =
+             Jidoka.UI.project(Fixtures.root_definition(), %{}, stauts: :busy)
+  end
+
+  test "project/3 validates a map definition against its catalog" do
+    raw = %{
+      name: "raw",
+      catalog: "jido.ui.basic/v1",
+      root: "n",
+      nodes: %{"n" => %{component: "not_in_catalog"}}
+    }
+
+    assert {:error, %Jidoka.UI.Error{code: :unknown_component}} = Jidoka.UI.project(raw, %{})
+
+    with_intent = %{
+      name: "raw",
+      catalog: "jido.ui.basic/v1",
+      root: "n",
+      nodes: %{
+        "n" => %{component: "heading", props: %{"text" => "Hi", "level" => 1}}
+      },
+      intents: %{"go" => %{capability: "worker.refresh"}}
+    }
+
+    assert {:error, %Jidoka.UI.Error{code: :unknown_capability}} =
+             Jidoka.UI.project(with_intent, %{})
+
+    assert {:ok, %Projection{}} =
+             Jidoka.UI.project(with_intent, %{}, catalog: Fixtures.catalog())
+  end
+
+  test "define/2 with catalog: nil uses the catalog the definition names" do
+    definition = Fixtures.root_definition()
+
+    assert {:error, %Jidoka.UI.Error{code: :unknown_capability}} =
+             Jidoka.UI.define(definition, catalog: nil)
+
+    assert {:ok, ^definition} = Jidoka.UI.define(definition, catalog: Fixtures.catalog())
+  end
+
+  test "validate/2 takes the catalog first and still accepts the surface first" do
+    surface = Fixtures.surface()
+    catalog = Fixtures.catalog()
+
+    assert {:ok, ^surface} = Jidoka.UI.validate(catalog, surface)
+    assert {:ok, ^surface} = Jidoka.UI.validate(surface, catalog)
+
+    other = SurfaceCatalog.new!("other/v1", catalog.components, %{})
+
+    assert {:error, %Jidoka.UI.Error{code: :catalog_mismatch}} =
+             Jidoka.UI.validate(other, surface)
+
+    assert {:error, %Jidoka.UI.Error{code: :catalog_mismatch}} =
+             Jidoka.UI.validate(surface, other)
   end
 end

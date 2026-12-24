@@ -34,12 +34,14 @@ See the [README](README.md) for installation and the
   catalog module. Without it, `define/2` resolves the catalog that the
   definition names. The catalog ID must match the definition in both cases.
 - Project a definition with runtime data with `Jidoka.UI.project/3`. Use
-  `Jidoka.UI.bind/1` for a value that comes from runtime data.
+  `Jidoka.UI.bind/1` for a value that comes from runtime data. Pass `catalog:`
+  when you project a map that uses a custom Catalog.
 - Make a region with `Jidoka.UI.instantiate/2` only after the owning Agent
   commits its state. Pass `owner:` (the Agent address) and `revision:`.
   `id:` and `catalog:` are optional.
 - Compose regions into a surface with `Jidoka.UI.Surface.compose/4`. Check
-  the surface against a trusted catalog with `Jidoka.UI.validate/2`.
+  the surface against a trusted catalog with
+  `Jidoka.UI.validate(catalog, surface)`.
   Renderers receive only a complete surface.
 - Resolve a user interaction with `Jidoka.UI.route/3`. It returns the owning
   Agent address and a signal. The host sends the signal to that Agent.

@@ -24,13 +24,24 @@ defmodule Jidoka.UI do
   trusted Catalog. Renderers only receive a complete Surface.
   """
 
-  alias Jidoka.UI.{Definition, Interaction, Projection, Region, Surface, SurfaceCatalog}
+  alias Jidoka.UI.{Definition, Error, Interaction, Projection, Region, Surface, SurfaceCatalog}
   alias Jidoka.UI.Region.Builder, as: RegionBuilder
 
-  @doc "Validates one Surface against its trusted Catalog."
-  @spec validate(Surface.t(), SurfaceCatalog.t() | module()) ::
+  @doc """
+  Validates one Surface against its trusted Catalog.
+
+  Pass the Catalog first, as in `Jidoka.UI.SurfaceCatalog.validate_surface/2`.
+  The Surface-first order `validate(surface, catalog)` still works but is
+  deprecated.
+  """
+  @spec validate(
+          SurfaceCatalog.t() | module() | Surface.t(),
+          Surface.t() | SurfaceCatalog.t() | module()
+        ) ::
           {:ok, Surface.t()} | {:error, Exception.t()}
-  def validate(surface, catalog) do
+  def validate(%Surface{} = surface, catalog), do: validate(catalog, surface)
+
+  def validate(catalog, surface) do
     with {:ok, catalog} <- SurfaceCatalog.resolve(catalog) do
       SurfaceCatalog.validate_surface(catalog, surface)
     end
@@ -47,44 +58,42 @@ defmodule Jidoka.UI do
           {:ok, Definition.t()} | {:error, Exception.t()}
   def define(value, opts \\ []) do
     with {:ok, definition} <- Definition.new(value),
-         {:ok, catalog} <- definition_catalog(definition, opts) do
+         {:ok, catalog} <- SurfaceCatalog.resolve(opts[:catalog] || definition.catalog) do
       SurfaceCatalog.validate_definition(catalog, definition)
     end
   end
 
   @doc "Creates one canonical UI Definition or raises its error."
   @spec define!(Definition.t() | map() | keyword(), keyword()) :: Definition.t()
-  def define!(value, opts \\ []) do
-    case define(value, opts) do
-      {:ok, definition} -> definition
-      {:error, error} -> raise error
-    end
-  end
+  def define!(value, opts \\ []), do: unwrap!(define(value, opts))
 
   @doc """
   Projects one Definition with runtime data.
 
-  Options are `:status` (default `:ready`) and `:metadata` (default `%{}`).
+  Options are `:status` (default `:ready`), `:metadata` (default `%{}`) and
+  `:catalog`. Any other option returns an `:invalid_options` error.
+
+  A Definition from `define/2` is already validated. A map is validated against
+  `:catalog`, or against the Catalog it names, before it is projected. Pass
+  `:catalog` to validate a Definition struct again.
   """
   @spec project(Definition.t() | map(), map(), keyword()) ::
           {:ok, Projection.t()} | {:error, Exception.t()}
   def project(definition, data, opts \\ []) do
-    Projection.new(%{
-      definition: definition,
-      data: data,
-      status: Keyword.get(opts, :status, :ready),
-      metadata: Keyword.get(opts, :metadata, %{})
-    })
+    with :ok <- known_options(opts, [:status, :metadata, :catalog]),
+         {:ok, definition} <- project_definition(definition, opts) do
+      Projection.new(%{
+        definition: definition,
+        data: data,
+        status: Keyword.get(opts, :status, :ready),
+        metadata: Keyword.get(opts, :metadata, %{})
+      })
+    end
   end
 
   @doc "Projects one Definition or raises its error."
   @spec project!(Definition.t() | map(), map(), keyword()) :: Projection.t()
-  def project!(definition, data, opts \\ []) do
-    case project(definition, data, opts) do
-      {:ok, projection} -> projection
-      {:error, error} -> raise error
-    end
-  end
+  def project!(definition, data, opts \\ []), do: unwrap!(project(definition, data, opts))
 
   @doc """
   Makes an Agent-owned Region from a committed Projection.
@@ -98,12 +107,7 @@ defmodule Jidoka.UI do
 
   @doc "Makes an Agent-owned Region or raises its error."
   @spec instantiate!(Projection.t() | map(), keyword()) :: Region.t()
-  def instantiate!(projection, opts) do
-    case instantiate(projection, opts) do
-      {:ok, region} -> region
-      {:error, error} -> raise error
-    end
-  end
+  def instantiate!(projection, opts), do: unwrap!(instantiate(projection, opts))
 
   @doc "Creates a portable runtime-data binding."
   @spec bind(String.t()) :: map()
@@ -124,10 +128,25 @@ defmodule Jidoka.UI do
     end
   end
 
-  defp definition_catalog(definition, opts) do
-    case Keyword.get(opts, :catalog) do
-      nil -> SurfaceCatalog.resolve(definition.catalog)
-      catalog -> SurfaceCatalog.resolve(catalog)
+  defp project_definition(%Definition{} = definition, opts) do
+    if Keyword.has_key?(opts, :catalog), do: define(definition, opts), else: {:ok, definition}
+  end
+
+  defp project_definition(definition, opts), do: define(definition, opts)
+
+  defp known_options(opts, allowed) when is_list(opts) do
+    case Keyword.keys(opts) -- allowed do
+      [] ->
+        :ok
+
+      unknown ->
+        {:error,
+         Error.new(:invalid_options, "Unknown options",
+           details: %{options: unknown, allowed: allowed}
+         )}
     end
   end
+
+  defp unwrap!({:ok, value}), do: value
+  defp unwrap!({:error, error}), do: raise(error)
 end
