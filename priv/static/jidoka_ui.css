@@ -3332,7 +3332,20 @@
 }
 .jidoka-ui .jidoka-file-tree__path li + li::before { content: "/"; margin-inline-end: var(--jidoka-space-4); }
 .jidoka-ui .jidoka-file-tree__path [aria-current] { color: var(--jidoka-text); font-weight: 600; }
-.jidoka-ui .jidoka-file-tree .chelekom-tree__label { display: flex; align-items: center; gap: var(--jidoka-space-6); }
+.jidoka-ui .jidoka-file-tree .chelekom-tree__label { gap: var(--jidoka-space-4); font-size: var(--jidoka-type-control); }
+@media not (pointer: coarse) {
+  .jidoka-ui .jidoka-file-tree .chelekom-tree__label { min-block-size: var(--jidoka-size-24); }
+}
+.jidoka-ui .jidoka-file-tree .chelekom-tree__label-text { display: flex; flex: 1 1 auto; align-items: center; gap: var(--jidoka-space-6); min-inline-size: 0; }
+.jidoka-ui .jidoka-file-tree .chelekom-tree__label-text > .jidoka-icon { margin-inline: var(--jidoka-space-2); color: var(--jidoka-muted); }
+.jidoka-ui .jidoka-file-tree .chelekom-tree__expand-icon { display: inline-flex; flex: none; justify-content: center; inline-size: var(--jidoka-size-12); }
+.jidoka-ui .jidoka-file-tree .chelekom-tree__node:not([data-loading]) > .chelekom-tree__label > .chelekom-tree__loader { display: none; }
+.jidoka-ui .jidoka-file-tree__type {
+  flex: none; inline-size: var(--jidoka-size-20); border-radius: 0.1875rem; text-align: center;
+  font: 600 0.625rem / 1.5 var(--jidoka-mono);
+  color: color-mix(in oklab, var(--jidoka-file-type) 65%, var(--jidoka-text));
+  background: color-mix(in oklab, var(--jidoka-file-type) 14%, transparent);
+}
 .jidoka-ui .jidoka-tree__chevron {
   display: inline-block; inline-size: 0.4rem; block-size: 0.4rem;
   border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; rotate: -45deg;
@@ -3340,7 +3353,7 @@
 .jidoka-ui [data-expanded="true"] > .chelekom-tree__label .jidoka-tree__chevron { rotate: 45deg; }
 .jidoka-ui .jidoka-file-tree__name[data-change="deleted"] { text-decoration: line-through; }
 .jidoka-ui .jidoka-file-tree__change {
-  margin-inline-start: auto; color: var(--jidoka-object-agent); font-size: var(--jidoka-type-caption);
+  flex: none; margin-inline-start: auto; color: var(--jidoka-object-agent); font-size: var(--jidoka-type-caption);
 }
 
 /* C8: command palette scopes, shortcuts, and nested commands. */
