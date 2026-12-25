@@ -3,8 +3,8 @@ defmodule Jidoka.UI.Files do
   File and workspace trees (C7, W1).
 
   `file_tree/1` wraps the headless tree. It adds a selected path, type-ahead
-  to the next item that starts with the typed letters, and a text mark on
-  files that an agent changed.
+  to the next item that starts with the typed letters, a badge for common file
+  types, and a text mark on files that an agent changed.
   """
   use Phoenix.Component
 
@@ -16,12 +16,38 @@ defmodule Jidoka.UI.Files do
     "deleted" => "Deleted by agent"
   }
 
+  # Extension => {badge text, categorical color}. Other files use the file icon.
+  @file_types %{
+    ".ex" => {"EX", 6},
+    ".exs" => {"XS", 6},
+    ".heex" => {"HX", 2},
+    ".eex" => {"EE", 2},
+    ".html" => {"<>", 2},
+    ".css" => {"#", 1},
+    ".js" => {"JS", 5},
+    ".mjs" => {"JS", 5},
+    ".jsx" => {"JS", 5},
+    ".ts" => {"TS", 1},
+    ".tsx" => {"TS", 1},
+    ".json" => {"{}", 5},
+    ".yml" => {"YM", 4},
+    ".yaml" => {"YM", 4},
+    ".md" => {"MD", 3},
+    ".sql" => {"SQ", 3},
+    ".sh" => {"SH", 8},
+    ".py" => {"PY", 1},
+    ".rb" => {"RB", 7},
+    ".rs" => {"RS", 2},
+    ".go" => {"GO", 1}
+  }
+
   @doc """
   Renders a file tree.
 
   Each node is a map with `label` and `value`, and optionally `children`,
   `has_children` (lazy loading), `kind` (`"folder"` or `"file"`), and `change`
-  (`"added"`, `"modified"`, or `"deleted"`). Answer `on_load_children` by
+  (`"added"`, `"modified"`, or `"deleted"`). A file's badge comes from the
+  extension in its `label`. Answer `on_load_children` by
   pushing `tree:<id>:children`. `selected_path` lists the labels from the
   root to the selected node.
   """
@@ -79,7 +105,7 @@ defmodule Jidoka.UI.Files do
           <:expand_icon><span class="jidoka-tree__chevron" aria-hidden="true"></span></:expand_icon>
           <:loader><span class="jidoka-button__spinner" aria-label="Loading"></span></:loader>
           <:node :let={state}>
-            <Jidoka.UI.Icon.icon name={node_icon(state)} />
+            <.node_mark folder={folder?(state)} type={file_type(state.node.label)} />
             <span class="jidoka-file-tree__name" data-change={state.node[:change]}>
               {state.node.label}
             </span>
@@ -93,9 +119,30 @@ defmodule Jidoka.UI.Files do
     """
   end
 
-  defp node_icon(%{node: %{kind: "file"}}), do: "file"
-  defp node_icon(%{has_children: true}), do: "workflow"
-  defp node_icon(_state), do: "file"
+  attr(:folder, :boolean, required: true)
+  attr(:type, :any, required: true)
+
+  defp node_mark(%{folder: true} = assigns), do: ~H|<Jidoka.UI.Icon.icon name="folder" />|
+  defp node_mark(%{type: nil} = assigns), do: ~H|<Jidoka.UI.Icon.icon name="file" />|
+
+  # The file name already gives the type, so the badge is decorative.
+  defp node_mark(%{type: {text, color}} = assigns) do
+    assigns = assign(assigns, text: text, color: color)
+
+    ~H"""
+    <span
+      class="jidoka-file-tree__type"
+      style={"--jidoka-file-type: var(--jidoka-data-cat-#{@color})"}
+      aria-hidden="true"
+    >{@text}</span>
+    """
+  end
+
+  defp folder?(%{node: %{kind: "file"}}), do: false
+  defp folder?(%{node: %{kind: "folder"}}), do: true
+  defp folder?(state), do: state.has_children
+
+  defp file_type(label), do: @file_types[label |> Path.extname() |> String.downcase()]
 
   @doc false
   @spec changes() :: %{String.t() => String.t()}

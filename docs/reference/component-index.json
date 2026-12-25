@@ -9685,6 +9685,7 @@
             "signal",
             "memory",
             "file",
+            "folder",
             "source",
             "connector",
             "workflow",

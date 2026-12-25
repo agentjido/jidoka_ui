@@ -176,6 +176,25 @@ defmodule Jidoka.UI.ComponentRefinementCTest do
     assert html =~ ~s(role="tree")
   end
 
+  test "C7: folders, known file types, and other files have their own mark" do
+    assigns = %{
+      nodes: [
+        %{label: "lib", value: "lib", children: [%{label: "APP.EX", value: "app"}]},
+        %{label: "empty", value: "empty", kind: "folder"},
+        %{label: "page.html.heex", value: "page", kind: "file"},
+        %{label: "LICENSE", value: "license", kind: "file"}
+      ]
+    }
+
+    html = rendered_to_string(~H|<UI.Files.file_tree id="ft" label="Files" nodes={@nodes} />|)
+
+    assert length(tags(html, [~s(data-icon="folder")])) == 2
+    assert length(tags(html, [~s(data-icon="file")])) == 1
+    assert length(tags(html, ["jidoka-file-tree__type", ~s(aria-hidden="true")])) == 2
+    assert html =~ ">EX</span>"
+    assert html =~ ">HX</span>"
+  end
+
   test "C8: scopes, recent first, shortcut hints, and nested commands" do
     assigns = %{}
 

@@ -7,7 +7,7 @@ defmodule Jidoka.UI.Icon do
   """
   use Phoenix.Component
 
-  @kinds ~w(agent evidence artifact decision retry thread tool run approval signal memory file source connector workflow)
+  @kinds ~w(agent evidence artifact decision retry thread tool run approval signal memory file folder source connector workflow)
   @actions ~w(copy edit delete stop play pause more external add close search filter undo send)
 
   @doc "The object kind icon names."
