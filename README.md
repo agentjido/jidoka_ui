@@ -31,7 +31,7 @@ your components, events or data. Jidoka UI handles both:
 - **One theme wrapper**: 12 palettes, three color modes, two densities. See the [Quick start](#quick-start).
 - **Application blocks**: dashboards, streamed tables and an Easel flow editor. See [Examples](#examples).
 - **Screens as data**: one definition renders as HTML or text. See [Describe a screen as data](#describe-a-screen-as-data).
-- **Checked proposals**: a host policy rejects what you did not allow. See [Check an agent's proposal](#check-an-agents-proposal-before-rendering-it).
+- **Checked proposals**: a host policy rejects what you did not allow. See [Check an agent proposal](#check-an-agent-proposal-before-rendering-it).
 - **Safe clicks**: each click routes to the Agent that owns it, and stale ones fail. See [Route a click](#route-a-click-to-the-agent-that-owns-it).
 - **Keyboard access**: controls follow written [keyboard contracts](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/reference/keyboard-contracts.md).
 
@@ -316,7 +316,9 @@ end
 
 `/dashboard` shows three metrics side by side in one bordered group, then a
 "Recent orders" heading and a borderless table with two rows. The `flex` and
-`gap-6` classes come from the Tailwind setup that `mix phx.new` generates.
+`gap-6` classes come from the Tailwind setup that `mix phx.new` generates. The
+[Application UI section](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/storybook-catalog.md#application-ui)
+of the Storybook guide lists complete screens built from these parts.
 
 ### Render a data table
 
@@ -475,7 +477,9 @@ Checks: All 18 checks passed
 
 A component, prop or capability that the catalog lacks fails at compile time.
 The same definition can come from a map with `Jidoka.UI.define/2` or from JSON,
-as in [Check an agent's proposal](#check-an-agents-proposal-before-rendering-it).
+as in [Check an agent proposal](#check-an-agent-proposal-before-rendering-it).
+The [programmable UI guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md#render-a-control)
+compares the same screen written in HEEx, the Spark DSL and JSON.
 
 ### Route a click to the Agent that owns it
 
@@ -509,7 +513,10 @@ It adds three lines:
 The Signal carries the bound release ID plus the one field the capability
 accepts. A click from an older revision and a browser value outside `accepts`
 are both rejected. Send the Signal to its owner, for example with `Jido.call/3`,
-only after your own access check.
+only after your own access check. The
+[lifecycle example](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/examples/lifecycle/README.md)
+delivers a routed Signal to a running Agent and rebuilds the screen at the new
+revision.
 
 ### Show a programmable screen in a LiveView
 
@@ -559,9 +566,12 @@ end
 The example only displays the routed Signal. In your application, check that
 the user may act, then send the Signal to its owner. `components={UI.ComponentSet}`
 selects the themed Jidoka UI components; without it the default renderer emits
-plain HTML.
+plain HTML. [Configuration essentials](#configuration-essentials) shows how to
+make it the default, and the
+[programmable UI guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md#render-a-control)
+covers theme scopes around generated views.
 
-### Check an agent's proposal before rendering it
+### Check an agent proposal before rendering it
 
 An authoring policy allows a subset of a catalog for one task: which
 components, which bound data paths and which events. Send `policy.schema` to
