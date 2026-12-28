@@ -749,8 +749,10 @@ The documentation lives in the repository; v0.7.0 has no HexDocs site.
   on OTP 29 only.
 - Maintenance: fixes land on `main` and ship in the next tag. Earlier tags,
   including 0.6.0, which predates the combined package, get no fixes.
-- Security: Jidoka UI has no private vulnerability reporting channel yet. Don't
-  post vulnerability details in a public issue.
+- Security: report a vulnerability through
+  [GitHub private vulnerability reporting](https://github.com/agentjido/jidoka_ui/security/advisories/new),
+  not in a public issue. The [security policy](https://github.com/agentjido/jidoka_ui/blob/main/SECURITY.md)
+  says what to include and what to expect.
 - Release notes are in the [changelog](https://github.com/agentjido/jidoka_ui/blob/main/CHANGELOG.md).
 
 ## Community and contributing
