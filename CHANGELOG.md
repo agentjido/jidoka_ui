@@ -15,6 +15,12 @@
   `Jidoka.UI.Error` with code `:projector_failed`.
 - Plumbline 1.0.0-rc.1 replaces 0.7.0. Run `mix plumbline` to check the package.
 
+### Changes
+
+- `use Jidoka.UI, catalog: MyApp.Catalog` now compiles when the Catalog module
+  is in the same Mix project. The DSL used to fail with "Catalog module does
+  not export catalog/0" if Mix had not compiled the Catalog yet.
+
 ## [0.7.0](https://github.com/agentjido/jidoka_ui/tree/v0.7.0) (2026-12-21)
 
 ### Upgrade notes
