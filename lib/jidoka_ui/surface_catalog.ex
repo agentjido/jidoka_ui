@@ -47,7 +47,9 @@ defmodule Jidoka.UI.SurfaceCatalog do
   end
 
   def resolve(module) when is_atom(module) do
-    if Code.ensure_loaded?(module) and function_exported?(module, :catalog, 0) do
+    # ensure_compiled waits for a module that the same compile run has not finished yet.
+    if match?({:module, _}, Code.ensure_compiled(module)) and
+         function_exported?(module, :catalog, 0) do
       case module.catalog() do
         %__MODULE__{} = catalog ->
           {:ok, catalog}

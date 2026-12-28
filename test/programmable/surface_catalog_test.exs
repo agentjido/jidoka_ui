@@ -74,6 +74,51 @@ defmodule Jidoka.UI.SurfaceCatalogTest do
     assert {:error, %Jidoka.UI.Error{code: :invalid_catalog}} = SurfaceCatalog.resolve(invalid)
   end
 
+  test "a DSL definition compiles with a catalog module from the same project" do
+    # Mix compiles a project's files in parallel, so the definition can start
+    # compiling before its catalog module exists.
+    dir = Path.join(System.tmp_dir!(), "jidoka-ui-catalog-#{System.unique_integer([:positive])}")
+    ebin = Path.join(dir, "ebin")
+    File.mkdir_p!(ebin)
+    on_exit(fn -> File.rm_rf!(dir) end)
+    screen = Path.join(dir, "a_screen.ex")
+    catalog = Path.join(dir, "b_catalog.ex")
+
+    File.write!(screen, """
+    defmodule Jidoka.UITest.SameProjectScreen do
+      use Jidoka.UI, name: "same_project", catalog: Jidoka.UITest.SameProjectCatalog
+
+      ui do
+        root "root"
+        node "root", "text", props: %{"text" => "Ready"}
+      end
+    end
+    """)
+
+    File.write!(catalog, """
+    defmodule Jidoka.UITest.SameProjectCatalog do
+      def catalog, do: Jidoka.UI.SurfaceCatalog.Basic.catalog()
+    end
+    """)
+
+    assert {:ok, modules, _diagnostics} =
+             Kernel.ParallelCompiler.compile_to_path([screen, catalog], ebin,
+               return_diagnostics: true
+             )
+
+    on_exit(fn ->
+      for module <- modules do
+        :code.purge(module)
+        :code.delete(module)
+      end
+    end)
+
+    # The module exists only after the compile above, so build its name at runtime.
+    screen_module = Module.concat([Jidoka.UITest, "SameProjectScreen"])
+    definition = screen_module.definition()
+    assert definition.nodes["root"].props == %{"text" => "Ready"}
+  end
+
   test "canonical JSON does not depend on map insertion order" do
     left = %{"z" => [1, %{"b" => 2, "a" => 1}], "a" => true}
     right = %{"a" => true, "z" => [1, %{"a" => 1, "b" => 2}]}
