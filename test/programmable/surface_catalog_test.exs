@@ -113,8 +113,8 @@ defmodule Jidoka.UI.SurfaceCatalogTest do
       end
     end)
 
-    # The module exists only after the compile above, so call it through a variable.
-    screen_module = Jidoka.UITest.SameProjectScreen
+    # The module exists only after the compile above, so build its name at runtime.
+    screen_module = Module.concat([Jidoka.UITest, "SameProjectScreen"])
     definition = screen_module.definition()
     assert definition.nodes["root"].props == %{"text" => "Ready"}
   end
