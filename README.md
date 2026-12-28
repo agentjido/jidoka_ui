@@ -1,310 +1,769 @@
 # Jidoka UI
 
-Use `Jidoka.UI` for Phoenix components, themes, reusable blocks and
-programmable surfaces. The Mix dependency is `:jidoka_ui`. Use HEEx
-directly or build the same controls with Spark DSL and validated JSON.
+[![CI](https://github.com/agentjido/jidoka_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/agentjido/jidoka_ui/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/agentjido/jidoka_ui/blob/main/LICENSE)
+[![Ecosystem](https://img.shields.io/badge/ecosystem-jido.run-0ea5e9.svg)](https://jido.run/ecosystem)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2.svg?logo=discord&logoColor=white)](https://jido.run/discord)
 
-Jidoka UI `0.7.0` requires Jido `3.0.0-beta.3`. The standalone
-`Jido.UI` modules have moved to `Jidoka.UI`. Read the
-[upgrade and authoring guide](docs/guides/programmable-ui.md#choose-a-provider)
-before you change a dependency or open a saved UI.
+Jidoka UI is a Phoenix LiveView component library for Elixir teams building
+agent workspaces, review queues and chat on Jido. It ships themed HEEx
+components and blocks, plus programmable screens: an Agent or a model describes
+a screen as data, and your server checks it against a trusted catalog before it
+renders.
 
-See the [changelog](CHANGELOG.md) for release notes and the
-[documentation index](docs/README.md) for guides and plans.
+Jidoka UI requires Jido 3.0.0-beta.3 but not Jidoka, the separate agent
+framework, and its HEEx components work in any LiveView without Agents.
+[Documentation](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/README.md) · [Jido ecosystem](https://jido.run/ecosystem)
 
-## Try the examples
+> **Status:** Not yet published on Hex. This README documents the
+> [v0.7.0 Git tag](https://github.com/agentjido/jidoka_ui/tree/v0.7.0), a pre-1.0
+> release for evaluation. Any 0.x tag can change the API, and `main` has
+> unreleased changes. Moving from the standalone `Jido.UI` package? Follow the
+> [upgrade guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md#choose-a-provider).
 
-Start with [Northline](examples/northline/README.md) to see Jidoka UI in a
-complete LiveView workspace. Change the palette, add a product or open an
-order and reply to its support ticket. The app uses sample data.
+## Why Jidoka UI?
 
-Use the [Phoenix starter](examples/phoenix/README.md) to connect your first
-component, stylesheet and hooks. The [examples index](examples/README.md)
-also covers static HTML, programmable blocks and the UI lifecycle.
+Agent products need many screens, such as run inspectors, approvals, chat and
+settings. Built by hand, each one needs its own theming and keyboard handling.
+Showing a screen that an agent proposed is riskier: model output must not pick
+your components, events or data. Jidoka UI handles both:
 
-## View the gallery
+- **One theme wrapper**: 12 palettes, three color modes, two densities. See the [Quick start](#quick-start).
+- **Application blocks**: dashboards, streamed tables and an Easel flow editor. See [Examples](#examples).
+- **Screens as data**: one definition renders as HTML or text. See [Describe a screen as data](#describe-a-screen-as-data).
+- **Checked proposals**: a host policy rejects what you did not allow. See [Check an agent proposal](#check-an-agent-proposal-before-rendering-it).
+- **Safe clicks**: each click routes to the Agent that owns it, and stale ones fail. See [Route a click](#route-a-click-to-the-agent-that-owns-it).
+- **Keyboard access**: controls follow written [keyboard contracts](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/reference/keyboard-contracts.md).
 
-Use Elixir 1.20 with a compatible Erlang/OTP release to run the gallery.
+## Requirements
 
-~~~sh
-cd storybook
-mix deps.get
-mix phx.server
-~~~
-
-[**Overview**](http://localhost:4013/storybook) opens with the Mineral palette.
-Compare live controls in light and dark modes. Filter the rows, select records,
-and enter an unused alias to enable **Save example**. Both panels share the
-sample data. **Reset** restores it. Choose **Slate**, **Paper**, or **All themes**
-to compare other palettes.
-
-[**Blocks**](http://localhost:4013/storybook/block_library) opens with 23 tasks.
-Search all 83 entries by name or select a group. **Start** shows a short
-HEEx call. **Configuration** and **Events** explain the example. Select **Spark DSL** under **All formats** to find
-recipes. Select **Both** to read HEEx and Spark DSL together. Select
-**Compare sources** to try the HEEx, Spark and JSON previews.
-See [how to use a recipe](docs/guides/programmable-ui.md#compose-a-block).
-
-[**Components**](http://localhost:4013/storybook/component_library)
-shows one of 218 public functions at a time. Search for `Chat.message` or `Button.button`.
-Choose a variation to see its preview and HEEx. Select **API** for attributes
-and slots. Select **Open story** for the full example.
-
-The [**Design System**](http://localhost:4013/storybook/component_review) shows
-visual foundations and one live preview for each component story.
-[**Examples**](http://localhost:4013/storybook/block_examples) links to
-application and marketing pages. Quick search includes the original stories.
-
-The two libraries share preview controls for mode, palette and density.
-Select Studio to check a custom palette. Changing mode keeps the selected palette.
-
-The header has separate controls for color mode and palette. Light, Dark, and
-System apply to the gallery and its previews. The palette menu applies one of
-the 12 palettes and includes that choice in the story URL. Use
-**Preview density** on Design System to compare Default and Compact.
-
-- [Programmable UI](http://localhost:4013/storybook/programmable) compares HEEx, Spark and JSON.
-- [Block Examples](http://localhost:4013/storybook/block_examples) groups tasks by chat, settings and review.
-- [Custom themes and chat](docs/guides/chat-and-themes.md) explains the local
-  editor, two-room example, choice card and conversation search.
-- [Advanced chat](http://localhost:4013/storybook/templates/advanced_chat) shows
-  room drafts, prompt shortcuts, queue and steer controls, voice controls,
-  and a versioned handoff brief. See the [design comparison](docs/inbox/docs/advanced-chat.md).
-- [Operations room](http://localhost:4013/storybook/templates/operations_room) shows
-  a chat room with agent responses, evidence, approvals, and threads. See the
-  [AI Chat component inventory](docs/inbox/docs/chat-components.md).
-- [Cases workbench](http://localhost:4013/storybook/templates/cases_workbench) shows
-  filters, LiveView streams, selection, evidence, and an approval preview.
-- [Browse and inspect](http://localhost:4013/storybook/templates/browse_and_inspect)
-  shows date and source filters, a resizable inspector, and a narrow-screen drawer.
-- [Agent run review](http://localhost:4013/storybook/templates/agent_run_review)
-  shows a revisioned approval, permission scope, failure, and stale approval.
-- [Appearance](http://localhost:4013/storybook/templates/appearance) shows the three
-  color modes, 12 palettes, and two densities.
-- [Activity](http://localhost:4013/storybook/templates/activity),
-  [Settings controls](http://localhost:4013/storybook/templates/settings_controls),
-  and [Evidence content](http://localhost:4013/storybook/templates/evidence_content)
-  show the rest of the shared workbench patterns.
-- [Declarative table](http://localhost:4013/storybook/templates/declarative_table) and
-  [Declarative form](http://localhost:4013/storybook/templates/declarative_form) use
-  Gervaz with the same public components.
-- [Authentication](http://localhost:4013/storybook/templates/authentication) shows
-  sign-in, registration, password recovery, and verification. See the
-  [Ash Authentication integration guide](docs/inbox/docs/authentication.md).
-- [Inference settings](http://localhost:4013/storybook/templates/inference) shows
-  searchable sources, test and scan results, and bounded run settings. It uses
-  the [Inference Selector](lib/jidoka_ui/inference.ex) with sample data.
-  See the [integration guide](docs/guides/inference-selector.md) for the
-  event mapping and host responsibilities.
-- [Marketing landing page](http://localhost:4013/storybook/templates/marketing)
-  shows a responsive header, hero, product preview, feature grid, pricing, and
-  FAQ. The [release journal](http://localhost:4013/storybook/templates/release_journal)
-  shows an article, related guides, and release notes.
-  [Marketing components](storybook/stories/components/marketing) also include
-  an example signup form.
-
-Set `JIDOKA_STORYBOOK_PORT` if port 4013 is in use. Restart Storybook after
-changing Elixir source. See the [component inventory](docs/inbox/docs/hozen-components.md)
-and the [design standards](docs/inbox/docs/design-standards.md).
+- Elixir 1.18 or later and a Phoenix 1.8 application with LiveView 1.2.
+  A project from `mix phx.new` 1.8 qualifies.
+- Jido 3.0.0-beta.3, which Mix installs with Jidoka UI. A host that pins Jido
+  2.x can't use this release.
 
 ## Add the Git dependency
 
-Add this entry to `deps/0` in the host project's `mix.exs` to use
-[Jidoka UI v0.7.0](https://github.com/agentjido/jidoka_ui/tree/v0.7.0).
+Add Jidoka UI to `deps/0` in your application's `mix.exs`, pinned to the tag:
 
-~~~elixir
+```elixir
 {:jidoka_ui, github: "agentjido/jidoka_ui", tag: "v0.7.0"}
-~~~
+```
 
-Run `mix deps.get` and commit the updated `mix.lock` in the host project.
-The package requires Elixir `~> 1.18`, Phoenix `~> 1.8.0`, Phoenix
-LiveView `~> 1.2` and Jido `== 3.0.0-beta.3`.
+Run `mix deps.get` and commit `mix.lock`. The Quick start loads the
+stylesheet, fonts and browser hooks.
 
-For local development, use a path dependency.
+## Quick start
 
-~~~elixir
-{:jidoka_ui, path: "../jidoka_ui"}
-~~~
+This adds a task list to a new Phoenix 1.8 application named `my_app`. It needs
+no Agent, database or API key.
 
-Import the package stylesheet from the host's assets/css/app.css.
+In `assets/css/app.css`, import the stylesheet right after the Tailwind import:
 
-~~~css
+```css
 @import "../../deps/jidoka_ui/priv/static/jidoka_ui.css";
-~~~
+```
 
-You can also serve `jidoka_ui.css` and the adjacent `jidoka_ui/` directory
-with Plug.Static from the jidoka_ui application. Storybook uses this method.
-The stylesheet uses plain CSS and supports Tailwind 4 imports. The generated
-component skin uses CSS `@scope` to keep its rules inside the theme wrapper.
+In `lib/my_app_web/endpoint.ex`, serve the bundled fonts next to the compiled
+stylesheet. Put this plug before the existing `Plug.Static`:
 
-The package includes the Latin subsets of Inter and JetBrains Mono with
-their SIL Open Font Licenses. If you compile the CSS to `/assets/css/app.css`,
-serve the font directory next to that file. Put this plug before the host's
-static plug. Set `at` to the directory that contains your compiled stylesheet.
-
-~~~elixir
+```elixir
 plug Plug.Static,
   at: "/assets/css",
   from: {:jidoka_ui, "priv/static/jidoka_ui"},
   only: ~w(fonts)
-~~~
+```
 
-Alias `Jidoka.UI` as `UI` in your Phoenix module and wrap the area that uses
-the components in `UI.Theme.scope`. The defaults are Mineral, system color
-mode, and default density. Use `palette="standard"` to retain the previous
-blue palette. See the [migration log](docs/reference/migration-log.md#mineral-defaults).
+In `assets/js/app.js`, import the hooks and add them to the `LiveSocket`
+options, so its `hooks:` line becomes `hooks: {...jidokaHooks, ...colocatedHooks},`:
 
-~~~heex
-<UI.Theme.scope>
-  <UI.Button.button variant="secondary" phx-click="review">Review</UI.Button.button>
-  <UI.Badge.badge tone="warning">Needs review</UI.Badge.badge>
-</UI.Theme.scope>
-~~~
+```js
+import {hooks as jidokaHooks} from "../../deps/jidoka_ui/priv/static/jidoka_ui/hooks.js"
+```
 
-An existing `jidoka-ui` wrapper can use `data-jidoka-theme`,
-`data-jidoka-palette`, and `data-jidoka-density` directly. Bind the values
-to the host's appearance settings.
+Save this as `lib/my_app_web/live/tasks_live.ex`, and add
+`live "/tasks", TasksLive` to the `scope "/"` block in
+`lib/my_app_web/router.ex`:
 
-Register the package hooks in the host LiveSocket to activate the interactive
-controls. For a Git dependency, a standard Phoenix `assets/js/app.js` uses
-this import.
+```elixir
+defmodule MyAppWeb.TasksLive do
+  use MyAppWeb, :live_view
 
-~~~js
-import { hooks as jidokaHooks } from "../../deps/jidoka_ui/priv/static/jidoka_ui/hooks.js";
+  alias Jidoka.UI
 
-const liveSocket = new LiveSocket("/live", Socket, {
-  hooks: { ...jidokaHooks, ...colocatedHooks },
-  params: { _csrf_token: csrfToken },
-});
-~~~
+  def mount(_params, _session, socket), do: {:ok, assign(socket, done: false)}
 
-The package ships CSS, fonts and JavaScript modules. Use the host's existing
-asset build to bundle and minify them. You can omit the hooks on a page that
-only uses static markup. Keep the Elixir, CSS and JavaScript at the same revision.
+  def handle_event("complete", _params, socket), do: {:noreply, assign(socket, done: true)}
 
-For a path dependency, use its actual path. For an unbundled module import,
-serve the package's `priv/static` through `Plug.Static` and preserve its
-directory structure. If the host
-already registers Chelekom hooks, check the shared names in
-[hooks.js](priv/static/jidoka_ui/hooks.js) and register one compatible
-implementation of each name.
+  def render(assigns) do
+    ~H"""
+    <UI.Theme.scope mode="system">
+      <UI.Layout.panel title="Release tasks">
+        <UI.Data.record_list aria-label="Tasks">
+          <UI.Data.record_row>
+            <:title>Review the release notes</:title>
+            <:meta>
+              <UI.Badge.badge tone={if @done, do: "success", else: "neutral"}>
+                {if @done, do: "Complete", else: "Ready"}
+              </UI.Badge.badge>
+            </:meta>
+            <:actions>
+              <UI.Button.button phx-click="complete" disabled={@done}>
+                Mark complete
+              </UI.Button.button>
+            </:actions>
+          </UI.Data.record_row>
+        </UI.Data.record_list>
+      </UI.Layout.panel>
+    </UI.Theme.scope>
+    """
+  end
+end
+```
 
-## Edit a flow with Easel
+Run `mix phx.server` and open `http://localhost:4000/tasks`. A "Release tasks"
+panel shows one row with a **Ready** badge and a **Mark complete** button in
+the Inter font. Click the button: the badge changes to **Complete** and the
+button is disabled. Stop the server with Ctrl+C twice.
 
-Open [Flow Builder](http://localhost:4013/storybook/blocks/application/flow_builder).
-Select **Load jury** to edit the deliberation example. Select **Result** on
-one step and **Data** or **Needs** on another. **Reset** restores the release
-review. The example keeps the draft in the LiveView session.
+`UI.Theme.scope` sets the palette (Mineral by default), the color mode and the
+density for everything inside it. Try `palette="plum"`, `mode="dark"` or
+`density="compact"`.
 
-To use Flow Builder, add `{:easel, "~> 0.3.4"}` to the host's
-dependencies and run `mix deps.get`. Use the stylesheet and hooks above.
-Easel provides its canvas hook at runtime. Other blocks work without Easel.
-See [the host example](docs/guides/storybook-catalog.md#connect-a-flow-builder).
+## How it works
 
-## Group content on a dashboard
+Jidoka UI has two layers. Use the components alone, or add programmable
+screens when Agents or models decide what a screen shows.
 
-Use `UI.Layout.panel surface="inline"` for page sections such as recent
-orders or activity. Use the parent layout gap to separate the sections.
-Use `UI.Data.metric_group` to put related metrics on one surface with thin
-dividers, and `UI.Table.table surface="inline"` to place a table directly on
-that surface or on the page.
+**Components** are Phoenix function components, such as `UI.Button.button` and
+`UI.Table.data_table`. `UI.Theme.scope` writes `data-jidoka-theme`,
+`data-jidoka-palette` and `data-jidoka-density` on a wrapper, and the
+stylesheet reads its design tokens from those attributes. Interactive controls
+use the LiveView hooks you registered. Your LiveView owns the state and handles
+every event, as in the Quick start.
 
-## Render a data table
+**Programmable screens** travel as data and become HTML only at the edge:
 
-Use `Jidoka.UI.Table.data_table/1` with a list of records or a LiveView stream.
-Declare columns with `:col` slots. Pass the current sort and selection from the
-host LiveView, and handle events in that LiveView. Place filter, bulk action,
-and pagination controls around the table as needed.
+```text
+Spark DSL, map or JSON
+  -> Definition    nodes, bindings and intents, checked against a SurfaceCatalog
+  -> Projection    the Definition plus the runtime data for its bindings
+  -> Region        adds the owning Agent's address and committed revision
+  -> Surface       composes one or more Regions into a screen
+  -> Renderer      Jidoka.UI.LiveView.surface/1 or Jidoka.UI.Renderer.Text
+  -> Interaction   a click, routed back to the Region's owner as a Jido Signal
+```
 
-See [Operations Records](storybook/stories/templates/collection_tools.story.exs)
-for a streamed table with sorting, selection, and pagination.
+- **SurfaceCatalog**: the trusted list of components and capabilities. A
+  capability names the event an intent sends and the input fields a browser
+  may add.
+- **Definition**: a tree of nodes. Each node names a component, its props and
+  its children. `bind("/path")` reads a value from the Projection's data, and
+  an event names an intent, which names a capability.
+- **Region and Surface**: a Region is one Agent's part of a screen at one
+  revision. A Surface composes Regions from one or more Agents.
+- **Interaction**: `Jidoka.UI.route/3` turns a click into the owner's address
+  and a Signal. It rejects unknown actions, stale revisions and browser values
+  outside the capability.
+- **Authoring policy**: narrows a catalog for one task before you accept a
+  model's proposal.
 
-## Compose a Gervaz layout
+Your application owns the data, the access checks, the Agents and the decision
+to act on a routed Signal, which is only a request. Jidoka UI owns validation,
+binding, rendering and routing. The
+[`Jidoka.UI` module](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/lib/jidoka_ui.ex)
+documents the full path, including freezing a Definition into a Release.
 
-Install Gervaz in the application that uses Ash. Keep the adapter next to that
-application's resources and layouts. Use MishkaGervaz.Behaviours.UIAdapter and
-override the callbacks the layout needs. Gervaz delegates other callbacks to its
-Tailwind adapter. Select the adapter in the resource's table or form.
+## Components, catalogs and integrations
 
-~~~elixir
+v0.7.0 groups its component modules by the screens you build. The
+[component index](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/reference/component-index.json)
+lists every public function, and the gallery shows each one.
+
+| Area | Modules under `Jidoka.UI` |
+| --- | --- |
+| Layout and navigation | `Layout`, `Navigation`, `Workspace`, `Overlay`, `Command` |
+| Forms and input | `Button`, `Field`, `Controls`, `DatePicker`, `Upload`, `RecordEditor` |
+| Records and data | `Table`, `Data`, `Collection`, `RecordDetail`, `Chart`, `Directory`, `Files` |
+| Agents and review | `Chat`, `Agent`, `Run`, `Review`, `Evidence`, `Oversight`, `Inference`, `Sources`, `Activity`, `Discussion`, `Operations`, `Release` |
+| Product pages | `Auth`, `Billing`, `Marketing`, `Content` |
+| Status | `Badge`, `Feedback`, `Icon` |
+
+Programmable screens can use two catalogs. `jido.ui.basic/v1`
+(`Jidoka.UI.SurfaceCatalog.Basic`) has stack, action bar, heading, text,
+button, choice group, notice and key-value nodes. The opt-in
+`jidoka.ui.blocks/v1` (`Jidoka.UI.Blocks`) adds seven compound controls for
+review, records, chat and model selection, rendered by `Jidoka.UI.BlockSet`.
+The [programmable UI guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md#try-the-compound-controls)
+lists their data paths and events.
+
+Integrations and limits:
+
+- **Easel** (optional): `{:easel, "~> 0.3.4"}` enables the Flow Builder. Other
+  blocks work without it.
+- **Gervaz** (optional): Gervaz tables and forms for Ash resources can render
+  with Jidoka UI controls. See [Compose a Gervaz layout](#compose-a-gervaz-layout).
+- **Mishka Chelekom**: many controls are generated from Chelekom and live under
+  `Jidoka.UI.Chelekom`. If your host already registers Chelekom hooks, check
+  the shared names in
+  [hooks.js](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/priv/static/jidoka_ui/hooks.js)
+  and register one compatible implementation of each.
+- **CSS**: the stylesheet is plain CSS that Tailwind 4 can import. The
+  generated component skin uses CSS `@scope` to stay inside the theme wrapper.
+  The bundled Inter and JetBrains Mono fonts cover Latin only.
+- **Static pages**: you can use the CSS and browser JavaScript without Phoenix.
+  See the [static prototype guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/static-prototype.md).
+
+### Wire interactive controls in the host
+
+Some controls keep state in the browser, so the host must keep them in step:
+
+- For dependent selects and number fields, change the component `id` when the
+  server resets the value, so the hook restarts with the new value. Keep the
+  `id` stable during normal edits.
+- For tabs that must stay selected across LiveView updates, bind `value` and
+  `on_change`.
+- For a tooltip that describes a real button or link, set
+  `focusable_trigger={false}` and put `aria-describedby="<tooltip-id>-popup"`
+  on that control.
+- For long source lists, set `search_sources` on
+  `Jidoka.UI.Inference.selector/1`. It sends the same form fields and events.
+- The [command palette](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/storybook/stories/components/actions/command_palette.story.exs)
+  binds command IDs to host actions. The
+  [reorder list](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/storybook/stories/components/collections/reorder_list.story.exs)
+  offers keyboard moves and optional drag, and the host owns the order. For
+  dates, use the [date picker](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/storybook/stories/components/forms/date_picker.story.exs)
+  or a [date range](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/storybook/stories/components/forms/date_range.story.exs)
+  of two native dates.
+
+### Compose a Gervaz layout
+
+Install Gervaz in the application that uses Ash, and keep the adapter next to
+that application's resources and layouts. Write a module with
+`use MishkaGervaz.Behaviours.UIAdapter` that overrides only the callbacks your
+layout needs; Gervaz delegates the rest to its Tailwind adapter. Then select
+the adapter in the resource's table or form:
+
+```elixir
 presentation do
   ui_adapter MyAppWeb.GervazUI
 end
-~~~
+```
 
-- [The example adapter](storybook/lib/demo/gervaz.ex) maps Gervaz text
-  buttons, badges, and basic form fields to Jidoka UI.
-- [The table template](storybook/lib/demo/release_table.ex) passes the Gervaz
-  stream and its DOM ID to `data_table/1`. Sort events target the Gervaz
-  LiveComponent, which handles filtering, sorting, and row actions.
-- [The form story](storybook/stories/templates/declarative_form.story.exs) places a
-  Gervaz group in UI.Layout.panel with a UI.Button submit button. Gervaz
-  handles validation and runs the Ash action.
-- [The Ash resource](storybook/lib/demo/release_task.ex) declares both
-  interfaces with in-memory data. See the [Gervaz adapter docs](https://mishka.tools/gervaz#adapters).
+The gallery app contains a working setup, run against `mishka_gervaz` 0.0.13:
 
-Load the Gervaz styles and hooks for features that use them. Phoenix
-Storybook, Ash, and Gervaz are dependencies of the separate gallery app.
+- [The adapter](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/storybook/lib/demo/gervaz.ex)
+  maps Gervaz text buttons, badges and basic form fields to Jidoka UI.
+- [The table template](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/storybook/lib/demo/release_table.ex)
+  passes the Gervaz stream and its DOM ID to `data_table/1`. Sort events go to
+  the Gervaz LiveComponent, which handles filtering, sorting and row actions.
+- [The form story](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/storybook/stories/templates/declarative_form.story.exs)
+  puts a Gervaz group in `UI.Layout.panel` with a `UI.Button` submit button.
+  Gervaz validates and runs the Ash action.
+- [The Ash resource](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/storybook/lib/demo/release_task.ex)
+  declares both interfaces with in-memory data. See the
+  [Gervaz adapter docs](https://mishka.tools/gervaz#adapters).
 
-## Add or upgrade a component
+Load the Gervaz styles and hooks for the features that use them.
 
-Public component families live in lib/jidoka_ui/. The namespace entry point
-is lib/jidoka_ui.ex. Chelekom's generated code lives in
-lib/jidoka_ui_web/components/ and uses the Jidoka.UI.Chelekom namespace.
-The shared theme is in priv/static/jidoka_ui.css.
+## Examples
 
-Use the [Chelekom stories](storybook/stories/components/chelekom) for the
-generated modules and their HEEx. For dependent selects and number fields,
-change the component ID on a server reset to replace the hook with the new
-value and settings. Keep the ID stable during normal edits. Bind `value` and
-`on_change` for tabs that must stay selected across LiveView updates. For tooltip
-content that describes a real button or link, set `focusable_trigger={false}`
-and put `aria-describedby="<tooltip-id>-popup"` on that control.
+Each example runs in the Quick start application against v0.7.0. None needs a
+database, an API key or a network call. For each LiveView, add its route to the
+`scope "/"` block in `lib/my_app_web/router.ex`. Run each script with
+`mix run <file>`.
 
-Set `search_sources` on `Jidoka.UI.Inference.selector/1` for larger source
-lists. It uses the same form fields and events as the native-select version.
+### Group content on a dashboard
 
-Use [Command palette](storybook/stories/components/actions/command_palette.story.exs)
-to bind command IDs to host actions. Use [Date picker](storybook/stories/components/forms/date_picker.story.exs)
-for a calendar or [Date range](storybook/stories/components/forms/date_range.story.exs)
-for two native dates. The [reorder list](storybook/stories/components/collections/reorder_list.story.exs)
-shows keyboard move controls and optional pointer drag. The host owns the order.
+Use `UI.Data.metric_group` to put related metrics on one surface with thin
+dividers. Use `surface="inline"` on `UI.Layout.panel` and `UI.Table.table` to
+place a section directly on the page, and let the parent's gap separate the
+sections. Save as `lib/my_app_web/live/dashboard_live.ex` and route
+`live "/dashboard", DashboardLive`.
 
-1. Start with the [Chelekom headless catalog](https://mishka.tools/chelekom/docs/headless)
-   for a new shared control. Reuse its markup, slots, and behavior, and apply
-   Jidoka UI tokens. Use native HTML for controls that already meet the need.
-2. Use the generated API directly when it fits. Add a wrapper when a shared
-   default, integration fix, or compatibility contract needs one. Add a story
-   under `storybook/stories/components/` and check the keyboard behavior.
-   Use `storybook/stories/blocks/` for reusable sections and
-   `storybook/stories/templates/` for complete workflows. Include copyable
-   HEEx and host event examples. Follow the
-   [Storybook catalog guide](docs/guides/storybook-catalog.md).
-3. Keep regeneration steps in [scripts/generate](scripts/generate). The
-   [asset script](scripts/chelekom_assets.exs) applies the
-   [keyboard fixes](scripts/chelekom-hooks.patch) in a temporary directory.
-   Keep the local `escape_stack.js` helper. If the patch fails, compare the
-   changed upstream hooks and update the patch before retrying. Check slots,
-   markup, focus and [keyboard behavior](docs/reference/keyboard-contracts.md)
-   before an upgrade. Keep existing tags fixed.
+```elixir
+defmodule MyAppWeb.DashboardLive do
+  use MyAppWeb, :live_view
 
-~~~sh
+  alias Jidoka.UI
+
+  def mount(_params, _session, socket) do
+    orders = [%{id: "1042", customer: "Ada", total: "$120.00"}, %{id: "1043", customer: "Grace", total: "$64.50"}]
+    {:ok, assign(socket, orders: orders)}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <UI.Theme.scope class="flex flex-col gap-6 p-6">
+      <UI.Data.metric_group label="Today">
+        <UI.Data.metric label="Orders" value="42" />
+        <UI.Data.metric label="Revenue" value="$3,180" />
+        <UI.Data.metric label="Open tickets" value="5" />
+      </UI.Data.metric_group>
+      <UI.Layout.panel surface="inline" title="Recent orders">
+        <UI.Table.table label="Recent orders" surface="inline">
+          <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr :for={order <- @orders}><td>{order.id}</td><td>{order.customer}</td><td>{order.total}</td></tr>
+          </tbody>
+        </UI.Table.table>
+      </UI.Layout.panel>
+    </UI.Theme.scope>
+    """
+  end
+end
+```
+
+`/dashboard` shows three metrics side by side in one bordered group, then a
+"Recent orders" heading and a borderless table with two rows. The `flex` and
+`gap-6` classes come from the Tailwind setup that `mix phx.new` generates. The
+[Application UI section](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/storybook-catalog.md#application-ui)
+of the Storybook guide lists complete screens built from these parts.
+
+### Render a data table
+
+`UI.Table.data_table/1` takes a list or a LiveView stream, and `:col` slots
+declare the columns. The host keeps the sort and selection state and handles
+their events; a sortable header sends its `sort_key` as `column`. Save as
+`lib/my_app_web/live/orders_live.ex` and route `live "/orders", OrdersLive`.
+
+```elixir
+defmodule MyAppWeb.OrdersLive do
+  use MyAppWeb, :live_view
+
+  alias Jidoka.UI
+  @orders [%{id: 3, customer: "Lin", total: 42}, %{id: 1, customer: "Ada", total: 120}, %{id: 2, customer: "Grace", total: 64}]
+
+  def mount(_params, _session, socket) do
+    {:ok, socket |> assign(sort: nil) |> stream(:orders, @orders)}
+  end
+
+  def handle_event("sort", %{"column" => "total"}, socket) do
+    dir = if socket.assigns.sort == "ascending", do: "descending", else: "ascending"
+    orders = Enum.sort_by(@orders, & &1.total, if(dir == "ascending", do: :asc, else: :desc))
+    {:noreply, socket |> assign(sort: dir) |> stream(:orders, orders, reset: true)}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <UI.Theme.scope class="p-6">
+      <UI.Table.data_table label="Orders" rows={@streams.orders} stream_id="orders" on_sort="sort">
+        <:col :let={{_id, order}} label="Order" row_header>#{order.id}</:col>
+        <:col :let={{_id, order}} label="Customer">{order.customer}</:col>
+        <:col :let={{_id, order}} label="Total" type="number" sort_key="total" sort_direction={@sort}>
+          ${order.total}
+        </:col>
+      </UI.Table.data_table>
+    </UI.Theme.scope>
+    """
+  end
+end
+```
+
+The table lists orders 3, 1 and 2. Click **Total**: the rows reorder to $42,
+$64, $120 and the header's `aria-sort` becomes `ascending`. Click again for
+descending. Add `:selection` and `:select_all` slots with
+`UI.Table.selection_checkbox/1` for row selection;
+[Operations Records](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/storybook/stories/templates/collection_tools.story.exs)
+adds selection, bulk actions and pagination.
+
+### Edit a flow with Easel
+
+The Flow Builder is an editable workflow board. Add `{:easel, "~> 0.3.4"}` to
+your dependencies and run `mix deps.get`; Mix recompiles Jidoka UI with the
+board enabled. Easel provides its canvas hook at runtime, so the Quick start
+stylesheet and hooks are enough. Restart the server after changing
+dependencies. Save as `lib/my_app_web/live/flow_live.ex` and route
+`live "/flow", FlowLive`.
+
+```elixir
+defmodule MyAppWeb.FlowLive do
+  use MyAppWeb, :live_view
+
+  alias Jidoka.UI.FlowBuilder.Graph
+
+  def mount(_params, _session, socket) do
+    read = %{id: "read", kind: "step", label: "Read changes"}
+    check = %{id: "check", kind: "map", label: "Check files", data: "read"}
+    {:ok, assign(socket, graph: Graph.new!("review", [read, check]), error: nil)}
+  end
+
+  def handle_event("edit", event, socket) do
+    # Check that the user may edit this draft before you accept the change.
+    case Graph.change(socket.assigns.graph, event) do
+      {:ok, graph} -> {:noreply, assign(socket, graph: graph, error: nil)}
+      {:error, reason} -> {:noreply, assign(socket, error: reason)}
+    end
+  end
+
+  def render(assigns) do
+    ~H"""
+    <Jidoka.UI.Theme.scope class="p-6">
+      <Jidoka.UI.FlowBuilder.board graph={@graph} on_change="edit" error={@error} />
+    </Jidoka.UI.Theme.scope>
+    """
+  end
+end
+```
+
+`/flow` shows a "Flow builder" board with two connected steps and an inspector.
+Click **Add step** and the count changes from "2 steps" to "3 steps".
+`Graph.change/2` checks step IDs, ports and dependencies, and returns an error
+instead of a cycle. The draft keeps steps in `graph.nodes` and positions in
+`graph.layout`; the host owns storage, conversion to a Jido Flow and execution.
+Use one board ID per draft on a page. The
+[Flow Builder guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/storybook-catalog.md#connect-a-flow-builder)
+explains **Data**, **Needs** and **Result** connections.
+
+### Describe a screen as data
+
+A catalog lists the components and capabilities you trust, and a definition
+written with the Spark DSL uses only those. This script defines both, fills
+the bindings with data, assigns the screen to an Agent at revision 3 and
+renders it as text. Save it as `screen.exs`.
+
+```elixir
+defmodule MyApp.ReviewCatalog do
+  alias Jidoka.UI.SurfaceCatalog
+  alias Jidoka.UI.SurfaceCatalog.{Basic, Capability}
+
+  def catalog do
+    basic = Basic.catalog()
+    approve = Capability.new!(%{id: "release.approve", event: "release.approve", accepts: ["note"]})
+    SurfaceCatalog.new!(basic.id, basic.components, %{"release.approve" => approve})
+  end
+end
+
+defmodule MyApp.ReviewScreen do
+  use Jidoka.UI, name: "release_review", catalog: MyApp.ReviewCatalog
+
+  ui do
+    root "root"
+    node "root", "stack", children: ~w(title status actions)
+    node "title", "heading", props: %{"text" => bind("/title"), "level" => 1}
+    node "status", "notice", props: %{"title" => "Checks", "text" => bind("/checks")}
+    node "actions", "action_bar", children: ["approve"]
+
+    node "approve", "button",
+      props: %{"label" => "Approve", "variant" => "primary"},
+      events: %{"activate" => "approve"}
+
+    intent "approve", capability: "release.approve", input: %{"release" => bind("/id")}
+  end
+end
+
+owner = Jido.Agent.Address.new!(namespace: "my_app", id: "release-42")
+data = %{"id" => "42", "title" => "Release 42", "checks" => "All 18 checks passed"}
+
+region =
+  MyApp.ReviewScreen.definition()
+  |> Jidoka.UI.project!(data)
+  |> Jidoka.UI.instantiate!(id: "review", owner: owner, revision: 3, catalog: MyApp.ReviewCatalog)
+
+surface = Jidoka.UI.Surface.compose!("release-page", region, [])
+{:ok, text} = Jidoka.UI.Renderer.Text.render(surface, catalog: MyApp.ReviewCatalog.catalog())
+IO.puts(text)
+```
+
+It prints:
+
+```text
+# Release 42
+
+Checks: All 18 checks passed
+
+[Approve]
+```
+
+A component, prop or capability that the catalog lacks fails at compile time.
+The same definition can come from a map with `Jidoka.UI.define/2` or from JSON,
+as in [Check an agent proposal](#check-an-agent-proposal-before-rendering-it).
+The [programmable UI guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md#render-a-control)
+compares the same screen written in HEEx, the Spark DSL and JSON.
+
+### Route a click to the Agent that owns it
+
+`Jidoka.UI.route/3` turns a click into the owning Agent's address and a Signal
+built from the trusted intent. Append this to `screen.exs` and run it again:
+
+```elixir
+click = %{surface_id: "release-page", region_id: "review", action_id: "approve"}
+
+current = Jidoka.UI.Interaction.new!(Map.merge(click, %{region_revision: 3, values: %{"note" => "Ship it"}}))
+{:ok, ^owner, signal} = Jidoka.UI.route(current, surface)
+IO.inspect({signal.type, signal.data["input"]})
+
+stale = Jidoka.UI.Interaction.new!(Map.put(click, :region_revision, 2))
+{:error, error} = Jidoka.UI.route(stale, surface)
+IO.inspect(error.code)
+
+forged = Jidoka.UI.Interaction.new!(Map.merge(click, %{region_revision: 3, values: %{"release" => "99"}}))
+{:error, error} = Jidoka.UI.route(forged, surface)
+IO.inspect(error.code)
+```
+
+It adds three lines:
+
+```text
+{"release.approve", %{"note" => "Ship it", "release" => "42"}}
+:stale_region
+:unexpected_values
+```
+
+The Signal carries the bound release ID plus the one field the capability
+accepts. A click from an older revision and a browser value outside `accepts`
+are both rejected. Send the Signal to its owner, for example with `Jido.call/3`,
+only after your own access check. The
+[lifecycle example](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/examples/lifecycle/README.md)
+delivers a routed Signal to a running Agent and rebuilds the screen at the new
+revision.
+
+### Show a programmable screen in a LiveView
+
+`Jidoka.UI.LiveView.surface/1` renders a Surface, and its buttons send the
+`jido_ui.action` event. Move the two modules from `screen.exs` into
+`lib/my_app/review_catalog.ex` and `lib/my_app/review_screen.ex`. In v0.7.0 the
+DSL looks up a catalog module from the same project before Mix has compiled it,
+so add `Code.ensure_compiled!(MyApp.ReviewCatalog)` as the first line inside
+`defmodule MyApp.ReviewScreen`. Then save this as
+`lib/my_app_web/live/review_live.ex` and route `live "/review", ReviewLive`.
+
+```elixir
+defmodule MyAppWeb.ReviewLive do
+  use MyAppWeb, :live_view
+  alias Jidoka.UI
+
+  def mount(_params, _session, socket) do
+    owner = Jido.Agent.Address.new!(namespace: "my_app", id: "release-42")
+    data = %{"id" => "42", "title" => "Release 42", "checks" => "All 18 checks passed"}
+    projection = UI.project!(MyApp.ReviewScreen.definition(), data)
+    region = UI.instantiate!(projection, id: "review", owner: owner, revision: 3, catalog: MyApp.ReviewCatalog)
+    {:ok, assign(socket, surface: UI.Surface.compose!("release-page", region, []), routed: nil)}
+  end
+
+  def handle_event("jido_ui.action", params, socket) do
+    with {:ok, interaction} <- UI.Interaction.from_params(params),
+         {:ok, owner, signal} <- UI.route(interaction, socket.assigns.surface) do
+      {:noreply, assign(socket, routed: "#{signal.type} → #{owner.id}")}
+    else
+      {:error, error} -> {:noreply, assign(socket, routed: "Rejected: #{error.code}")}
+    end
+  end
+
+  def render(assigns) do
+    ~H"""
+    <UI.Theme.scope class="p-6">
+      <UI.LiveView.surface surface={@surface} components={UI.ComponentSet} />
+      <p :if={@routed} role="status">{@routed}</p>
+    </UI.Theme.scope>
+    """
+  end
+end
+```
+
+`/review` shows the "Release 42" heading, a "Checks" notice and a styled
+**Approve** button. Click it and the page shows `release.approve → release-42`.
+The example only displays the routed Signal. In your application, check that
+the user may act, then send the Signal to its owner. `components={UI.ComponentSet}`
+selects the themed Jidoka UI components; without it the default renderer emits
+plain HTML. [Configuration essentials](#configuration-essentials) shows how to
+make it the default, and the
+[programmable UI guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md#render-a-control)
+covers theme scopes around generated views.
+
+### Check an agent proposal before rendering it
+
+An authoring policy allows a subset of a catalog for one task: which
+components, which bound data paths and which events. Send `policy.schema` to
+the model, then check its answer with `Authoring.from_json/2`. Save as
+`proposal.exs`.
+
+```elixir
+alias Jidoka.UI.Authoring
+
+policy =
+  Authoring.new!(Jidoka.UI.SurfaceCatalog.Basic,
+    components: ~w(stack heading button),
+    bindings: %{{"heading", ["text"]} => ["/case/title"]},
+    events: %{{"button", "activate"} => "ui.inspect"}
+  )
+
+proposal = %{
+  "name" => "case_view",
+  "catalog" => "jido.ui.basic/v1",
+  "root" => "root",
+  "nodes" => %{
+    "root" => %{"component" => "stack", "children" => ["title", "open"]},
+    "title" => %{"component" => "heading", "props" => %{"text" => %{"$path" => "/case/title"}}},
+    "open" => %{"component" => "button", "props" => %{"label" => "Open case"}, "events" => %{"activate" => "inspect"}}
+  },
+  "intents" => %{"inspect" => %{"capability" => "ui.inspect"}}
+}
+
+{:ok, definition} = Authoring.from_json(policy, Jason.encode!(proposal))
+IO.inspect(Map.keys(definition.nodes))
+
+leaky = put_in(proposal, ["nodes", "title", "props", "text"], %{"$path" => "/case/owner_email"})
+{:error, error} = Authoring.from_json(policy, Jason.encode!(leaky))
+IO.inspect({error.code, Exception.message(error)})
+```
+
+It prints:
+
+```text
+["open", "root", "title"]
+{:invalid_candidate, "Candidate is outside the host policy"}
+```
+
+The second proposal binds a path the policy does not allow, so it never becomes
+a Definition. Adding a component outside the policy, such as a notice, fails
+the same way. Candidates are limited to 64 KiB, 128 nodes and 32 intents. The
+[programmable UI guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md#check-a-proposal)
+covers freezing, storing and reopening checked definitions, and
+[recipes](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md#compose-a-block)
+for compact agent layouts.
+
+### View the gallery
+
+The Storybook gallery shows every component and block with live previews. It
+runs from a checkout of the tag and needs Elixir 1.20 with a compatible
+Erlang/OTP release. It uses sample data and no external services.
+
+```sh
+git clone --branch v0.7.0 https://github.com/agentjido/jidoka_ui.git
+cd jidoka_ui/storybook
 mix deps.get
-scripts/generate
-mix format --check-formatted
-mix compile --warnings-as-errors
-mix test
-~~~
+mix phx.server
+```
 
-Run mix format --check-formatted and mix compile --warnings-as-errors in the
-Storybook app as well. See [Chelekom source attribution](THIRD_PARTY.md).
+Open `http://localhost:4013/storybook`. Set `JIDOKA_STORYBOOK_PORT` if port
+4013 is in use, and restart Storybook after changing Elixir source.
 
-## Contribute
+- **Overview** opens in the Mineral palette with live controls in light and
+  dark modes. **Reset** restores the shared sample data.
+- **Blocks** lists task-sized examples. **Start** shows a short HEEx call;
+  **Spark DSL** under **All formats** lists recipes, and **Compare sources**
+  previews HEEx, Spark and JSON side by side.
+- **Components** shows one public function at a time. Search for
+  `Chat.message` or `Button.button`, pick a variation, and select **API** for
+  its attributes and slots.
+- **Design System** shows visual foundations and one live preview per
+  component story. **Examples** links application and marketing pages.
 
-Read the [contribution guide](CONTRIBUTING.md) for the test groups, token
-source, asset generation and package checks. See the [contributors](CONTRIBUTORS.md).
+The header switches color mode (Light, Dark or System) and the 12 palettes,
+and the palette is kept in the story URL. **Preview density** on Design System
+compares Default and Compact. The preview palette menu in Blocks and Components
+includes **Studio (custom)** for checking a custom palette. Templates
+under `/storybook/templates/` show complete screens: `advanced_chat`,
+`operations_room`, `cases_workbench`, `browse_and_inspect`,
+`agent_run_review`, `appearance`, `activity`, `settings_controls`,
+`evidence_content`, `declarative_table`, `declarative_form` (both use Gervaz),
+`authentication`, `inference`, `marketing` and `release_journal`. The
+[Storybook catalog guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/storybook-catalog.md)
+explains how to connect each block in a host.
+
+### Try the example applications
+
+The tag's `examples/` directory holds complete apps that use a local copy of
+the package. From the checkout above, with Elixir 1.20 and OTP 29:
+
+```sh
+cd examples/northline
+mix deps.get --check-locked
+mix phx.server
+```
+
+Northline opens at `http://localhost:4015/`: a LiveView workspace with sample
+data where you change the palette, add a product, or open an order and reply
+to its support ticket. The
+[examples index](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/examples/README.md)
+also covers the one-page Phoenix starter, a static HTML page, programmable
+blocks, and a lifecycle script that repairs a proposal, freezes a release and
+routes an interaction through two Agents.
+
+## Configuration essentials
+
+To make the themed components the default for every `UI.LiveView.surface/1`,
+set them once in `config/config.exs`:
+
+```elixir
+config :jidoka_ui, Jidoka.UI.LiveView, components: Jidoka.UI.ComponentSet
+```
+
+A surface can still pass `components=` or `theme=` to override the default.
+
+Theme settings:
+
+- The defaults are the Mineral palette, system color mode and default density.
+  Use `palette="standard"` to keep the earlier blue palette; the
+  [migration log](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/reference/migration-log.md#mineral-defaults)
+  lists the visible changes.
+- An existing `jidoka-ui` wrapper can set `data-jidoka-theme`,
+  `data-jidoka-palette` and `data-jidoka-density` directly from the host's
+  appearance settings.
+- The [chat and themes guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/chat-and-themes.md)
+  covers custom palettes and the theme editor.
+
+Assets:
+
+- The package ships CSS, fonts and JavaScript modules. Let the host's asset
+  build bundle and minify them, and keep the Elixir, CSS and JavaScript at the
+  same revision.
+- A page that renders only static markup can skip the hooks.
+- If you compile the CSS somewhere other than `/assets/css/app.css`, set the
+  fonts plug's `at:` to the directory that holds the compiled stylesheet.
+- To load the modules without a bundler, serve the package's `priv/static`
+  with `Plug.Static` and keep its directory structure. Storybook works this way.
+
+## When to use something else
+
+- Use the core components and daisyUI that `mix phx.new` generates when you
+  need only generic controls and can't take a Jido 3 prerelease dependency.
+- Use [Mishka Chelekom](https://mishka.tools/chelekom/docs/headless) directly
+  when you want its generated components without Jido. Many Jidoka UI controls
+  start from it.
+- Use Gervaz with the adapter above when Ash resources should define your
+  tables and forms; Jidoka UI then supplies the controls.
+- Use [Jidoka](https://hex.pm/packages/jidoka) or Jido to build the agents
+  themselves. Jidoka UI only renders their screens and routes clicks to them.
+
+## Documentation
+
+The documentation lives in the repository; v0.7.0 has no HexDocs site.
+
+- [Programmable UI guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/programmable-ui.md): migrate from `Jido.UI`, check proposals, use blocks and recipes.
+- [`Jidoka.UI` module](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/lib/jidoka_ui.ex): the programmable API and its authoring path.
+- [Storybook catalog guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/storybook-catalog.md): connect each block and component in a host.
+- [Chat and themes guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/chat-and-themes.md): custom palettes and reusable chat rooms.
+- [Inference Selector guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/inference-selector.md): connect a model picker to discovery, test requests and settings.
+- [Keyboard contracts](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/reference/keyboard-contracts.md): keys, roles and focus for each interactive component.
+- [Examples index](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/examples/README.md): run Northline, the Phoenix starter and the lifecycle script.
+- [Documentation index](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/README.md): every guide, reference and plan.
+
+## Versions and support
+
+- Current release: 0.7.0, installed from the `v0.7.0` Git tag; not published
+  on Hex. Jidoka UI is pre-1.0, so any 0.x tag can change the API. Upgrade
+  notes are in each changelog entry.
+- Supported: Elixir 1.18 or later, as `mix.exs` requires. CI tests Elixir 1.20
+  on OTP 29 only.
+- Maintenance: fixes land on `main` and ship in the next tag. Earlier tags,
+  including 0.6.0, which predates the combined package, get no fixes.
+- Security: report a vulnerability through
+  [GitHub private vulnerability reporting](https://github.com/agentjido/jidoka_ui/security/advisories/new),
+  not in a public issue. The [security policy](https://github.com/agentjido/jidoka_ui/blob/main/SECURITY.md)
+  says what to include and what to expect.
+- Release notes are in the [changelog](https://github.com/agentjido/jidoka_ui/blob/main/CHANGELOG.md).
+
+## Community and contributing
+
+- [Join the Jido Discord](https://jido.run/discord)
+- [Report an issue](https://github.com/agentjido/jidoka_ui/issues)
+- [Contributing](https://github.com/agentjido/jidoka_ui/blob/main/CONTRIBUTING.md): checks, design tokens, generated components and release checks
+- [Contributors](https://github.com/agentjido/jidoka_ui/blob/main/CONTRIBUTORS.md)
 
 ## License
 
-Jidoka UI uses the [Apache License 2.0](LICENSE). See the
-[third-party notices](THIRD_PARTY.md) for Chelekom, Jido UI and the fonts.
+[Apache-2.0](https://github.com/agentjido/jidoka_ui/blob/main/LICENSE). Generated
+components, the Jido UI code and the fonts keep their own licenses; see the
+[third-party notices](https://github.com/agentjido/jidoka_ui/blob/main/THIRD_PARTY.md).
