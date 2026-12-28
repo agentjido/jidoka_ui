@@ -104,6 +104,41 @@ paths intact. Hosts with a bundler can import both files in their existing build
 - [scripts/contracts](scripts/contracts) contains a separate browser check for
   the keyboard contracts. The package build does not run it.
 
+## Add or upgrade a component
+
+Public component families live in `lib/jidoka_ui/`, and the namespace entry
+point is `lib/jidoka_ui.ex`. Chelekom's generated code lives in
+`lib/jidoka_ui_web/components/` under the `Jidoka.UI.Chelekom` namespace. The
+shared theme is in [jidoka_ui.css](priv/static/jidoka_ui.css). The
+[Chelekom stories](storybook/stories/components/chelekom) show the generated
+modules and their HEEx.
+
+1. Start a new shared control from the
+   [Chelekom headless catalog](https://mishka.tools/chelekom/docs/headless).
+   Reuse its markup, slots and behavior, and apply Jidoka UI tokens. Use native
+   HTML for controls that already meet the need.
+2. Use the generated API directly when it fits. Add a wrapper only when a
+   shared default, an integration fix or a compatibility contract needs one.
+   Add a story under `storybook/stories/components/` and check the keyboard
+   behavior. Use `storybook/stories/blocks/` for reusable sections and
+   `storybook/stories/templates/` for complete workflows. Include copyable HEEx
+   and host event examples, and follow the
+   [Storybook catalog guide](docs/guides/storybook-catalog.md).
+3. Keep regeneration steps in [scripts/generate](scripts/generate). The
+   [asset script](scripts/chelekom_assets.exs) applies the
+   [keyboard fixes](scripts/chelekom-hooks.patch) in a temporary directory.
+   Keep the local `escape_stack.js` helper. If the patch fails, compare the
+   changed upstream hooks and update the patch before you retry. Before an
+   upgrade, check slots, markup, focus and
+   [keyboard behavior](docs/reference/keyboard-contracts.md). Keep existing
+   tags fixed.
+
+After regenerating, run the checks in [Check a change](#check-a-change) in the
+package and in the Storybook app.
+
+To try a local checkout in a host application, replace the Git dependency with
+`{:jidoka_ui, path: "../jidoka_ui"}`.
+
 ## Check a package before release
 
 The [Mix project](mix.exs) lists the files in the Hex archive. Run
