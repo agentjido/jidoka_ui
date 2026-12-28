@@ -113,7 +113,9 @@ defmodule Jidoka.UI.SurfaceCatalogTest do
       end
     end)
 
-    definition = apply(Jidoka.UITest.SameProjectScreen, :definition, [])
+    # The module exists only after the compile above, so call it through a variable.
+    screen_module = Jidoka.UITest.SameProjectScreen
+    definition = screen_module.definition()
     assert definition.nodes["root"].props == %{"text" => "Ready"}
   end
 
