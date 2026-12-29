@@ -66,7 +66,7 @@ The standard is the Jido standard with these project floors:
 - The curated Plumbline Credo rules.
 - A [public API contract](test/plumbline/api_test.exs) for each public module.
   Review a contract diff together with the API change that causes it.
-- The token, contrast and raw color checks in [checks/jidoka_ui.exs](checks/jidoka_ui.exs).
+- The token, contrast and raw color checks defined at the top of [.plumbline.exs](.plumbline.exs).
 - Both graph behavior requirements.
 
 The [behavior tests](test/plumbline/behavior/topology_test.exs) describe how
