@@ -31,13 +31,16 @@ defmodule Jidoka.UI.Examples.Lifecycle.Events do
     |> Jido.Signal.Dispatch.dispatch(dispatch)
   end
 
-  def drain(timeout \\ 25), do: drain([], timeout)
+  # Agents emit their signals from their own processes. Wait until each awaited
+  # signal type arrives, then take only what is already in the mailbox.
+  def drain(awaited, timeout \\ 5_000), do: drain([], MapSet.new(awaited), timeout)
 
-  defp drain(events, timeout) do
+  defp drain(events, awaited, timeout) do
     receive do
-      {:signal, %Signal{} = signal} -> drain([classify(signal) | events], timeout)
+      {:signal, %Signal{} = signal} ->
+        drain([classify(signal) | events], MapSet.delete(awaited, signal.type), timeout)
     after
-      timeout -> Enum.reverse(events)
+      if(MapSet.size(awaited) == 0, do: 0, else: timeout) -> Enum.reverse(events)
     end
   end
 

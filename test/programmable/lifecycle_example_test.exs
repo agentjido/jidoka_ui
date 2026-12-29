@@ -5,7 +5,7 @@ for file <- ["catalog.exs", "events.exs", "runtime.exs"] do
 end
 
 defmodule Jidoka.UI.LifecycleExampleTest do
-  use ExUnit.Case, async: false
+  use ExUnit.Case, async: true
 
   alias Jidoka.UI.Examples.Lifecycle.Example
 

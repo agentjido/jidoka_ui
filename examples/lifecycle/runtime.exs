@@ -254,7 +254,11 @@ defmodule Jidoka.UI.Examples.Lifecycle.Example do
         )
 
       stale_interaction_result = Jidoka.UI.route(interaction, next_surface)
-      events = Events.drain()
+      events =
+        Events.drain([
+          "jido.ui.builder.release.activated",
+          "jido.ui.lifecycle.runtime.state_changed"
+        ])
 
       %{
         builder: builder,

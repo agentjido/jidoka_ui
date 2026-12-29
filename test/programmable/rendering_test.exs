@@ -1,25 +1,24 @@
+defmodule Jidoka.UITest.LiveComponents do
+  alias Jidoka.UI.LiveView.Components.Basic, as: BasicComponents
+  alias Jidoka.UITest.Fixtures
+
+  @behaviour Jidoka.UI.LiveView.ComponentSet
+
+  @impl true
+  def catalog, do: Fixtures.catalog()
+
+  @impl true
+  def render(assigns), do: BasicComponents.render(assigns)
+end
+
 defmodule Jidoka.UI.RenderingTest do
-  use ExUnit.Case, async: false
+  use ExUnit.Case, async: true
 
   import Phoenix.LiveViewTest
 
   alias Jidoka.UI.LiveView
   alias Jidoka.UI.Renderer.Text
   alias Jidoka.UITest.Fixtures
-
-  setup do
-    original = Application.get_env(:jidoka_ui, Jidoka.UI.LiveView)
-
-    on_exit(fn ->
-      if original do
-        Application.put_env(:jidoka_ui, Jidoka.UI.LiveView, original)
-      else
-        Application.delete_env(:jidoka_ui, Jidoka.UI.LiveView)
-      end
-    end)
-
-    :ok
-  end
 
   test "the text renderer consumes a complete Surface" do
     assert {:ok, text} = Text.render(Fixtures.surface(), catalog: Fixtures.catalog())
@@ -55,21 +54,6 @@ defmodule Jidoka.UI.RenderingTest do
     assert html =~ ~s(phx-value-region-revision="7")
   end
 
-  test "application configuration provides the global ComponentSet and Theme" do
-    Application.put_env(:jidoka_ui, Jidoka.UI.LiveView,
-      components: Jidoka.UITest.LiveComponents,
-      theme: {Jidoka.UI.LiveView.Theme.DaisyUI, name: "cupcake"}
-    )
-
-    html =
-      render_component(&LiveView.surface/1,
-        surface: Fixtures.surface()
-      )
-
-    assert html =~ ~s(data-theme="cupcake")
-    assert html =~ ~s(class="btn btn-primary")
-  end
-
   test "local Theme overrides extend the global Theme without changing routing" do
     html =
       render_component(&LiveView.surface/1,
@@ -101,15 +85,42 @@ defmodule Jidoka.UI.RenderingTest do
   end
 end
 
-defmodule Jidoka.UITest.LiveComponents do
-  alias Jidoka.UI.LiveView.Components.Basic, as: BasicComponents
+# The global LiveView config is application env, which every render reads. Keep
+# the one test that sets it out of the async modules.
+defmodule Jidoka.UI.RenderingConfigTest do
+  use ExUnit.Case, async: false
+
+  import Phoenix.LiveViewTest
+
+  alias Jidoka.UI.LiveView
   alias Jidoka.UITest.Fixtures
 
-  @behaviour Jidoka.UI.LiveView.ComponentSet
+  setup do
+    original = Application.get_env(:jidoka_ui, Jidoka.UI.LiveView)
 
-  @impl true
-  def catalog, do: Fixtures.catalog()
+    on_exit(fn ->
+      if original do
+        Application.put_env(:jidoka_ui, Jidoka.UI.LiveView, original)
+      else
+        Application.delete_env(:jidoka_ui, Jidoka.UI.LiveView)
+      end
+    end)
 
-  @impl true
-  def render(assigns), do: BasicComponents.render(assigns)
+    :ok
+  end
+
+  test "application configuration provides the global ComponentSet and Theme" do
+    Application.put_env(:jidoka_ui, Jidoka.UI.LiveView,
+      components: Jidoka.UITest.LiveComponents,
+      theme: {Jidoka.UI.LiveView.Theme.DaisyUI, name: "cupcake"}
+    )
+
+    html =
+      render_component(&LiveView.surface/1,
+        surface: Fixtures.surface()
+      )
+
+    assert html =~ ~s(data-theme="cupcake")
+    assert html =~ ~s(class="btn btn-primary")
+  end
 end

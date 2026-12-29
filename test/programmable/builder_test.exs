@@ -1,5 +1,5 @@
 defmodule Jidoka.UI.BuilderTest do
-  use ExUnit.Case, async: false
+  use ExUnit.Case, async: true
 
   alias Jido.AgentServer
   alias Jidoka.UI.{Builder, Release}
@@ -10,24 +10,8 @@ defmodule Jidoka.UI.BuilderTest do
   @instance __MODULE__.Jido
   @persistence {Jido.Persistence.ETS, table: :jidoka_ui_builder_test}
 
-  setup do
-    start_supervised!(
-      {Jido, name: @instance, namespace: "test/jidoka_ui/builder", persistence: @persistence},
-      id: @instance
-    )
-
-    id = "builder-#{System.unique_integer([:positive, :monotonic])}"
-    {:ok, ref} = Jido.agent_address(@instance, id)
-
-    {:ok, ref} = Jido.create_agent(@instance, ref, BuilderAgent)
-    {:ok, server} = Jido.activate_agent(@instance, ref)
-
-    :ok = AgentServer.await_ready(server)
-
-    %{ref: ref, server: server, catalog: Fixtures.catalog()}
-  end
-
-  test "a persistent Builder Agent accepts repair, freezes, and activates a UI", context do
+  test "a persistent Builder Agent accepts repair, freezes, and activates a UI" do
+    context = start_builder!()
     builder_context = Builder.catalog_context!(context.catalog)
 
     {:ok, start_signal} =
@@ -110,13 +94,13 @@ defmodule Jidoka.UI.BuilderTest do
     assert restored.agent_activation_id != committed.agent_activation_id
   end
 
-  test "the one-shot Builder lifecycle returns a frozen Release and portable audit", context do
+  test "the one-shot Builder lifecycle returns a frozen Release and portable audit" do
     assert {:ok, result} =
              Builder.freeze_candidate(
                candidate(%{"label" => "Continue", "variant" => "primary"}),
                application_id: "jidoka/harness",
                goal: "Build one agent task view",
-               catalog: context.catalog,
+               catalog: Fixtures.catalog(),
                source: %{"actor_id" => "actor-1"},
                source_state_revision: 7,
                metadata: %{"designed_by" => "jidoka-harness"}
@@ -238,6 +222,24 @@ defmodule Jidoka.UI.BuilderTest do
 
     assert {:error, %Jidoka.UI.Error{code: :invalid_options}} =
              Release.open(%{"type" => "jido.ui.release", "vsn" => 1}, [:not_a_keyword])
+  end
+
+  # Only the persistent Builder test needs a running Jido instance and agent.
+  defp start_builder! do
+    start_supervised!(
+      {Jido, name: @instance, namespace: "test/jidoka_ui/builder", persistence: @persistence},
+      id: @instance
+    )
+
+    id = "builder-#{System.unique_integer([:positive, :monotonic])}"
+    {:ok, ref} = Jido.agent_address(@instance, id)
+
+    {:ok, ref} = Jido.create_agent(@instance, ref, BuilderAgent)
+    {:ok, server} = Jido.activate_agent(@instance, ref)
+
+    :ok = AgentServer.await_ready(server)
+
+    %{ref: ref, server: server, catalog: Fixtures.catalog()}
   end
 
   defp call(ref, signal, context) do

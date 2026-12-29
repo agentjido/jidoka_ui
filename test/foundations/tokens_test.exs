@@ -1,7 +1,9 @@
 defmodule Jidoka.UI.TokensTest do
   use ExUnit.Case, async: true
+  import ExUnit.CaptureIO
 
   alias Jidoka.UI.Tokens.{Color, Contrast, Lint, Stylesheet}
+  alias Mix.Tasks.JidokaUi.Scores
 
   @css_path Path.expand("../../priv/static/jidoka_ui.css", __DIR__)
 
@@ -78,5 +80,12 @@ defmodule Jidoka.UI.TokensTest do
   test "raw colors outside token blocks do not increase" do
     findings = Lint.scan(Lint.default_paths(Path.expand("../..", __DIR__)))
     assert length(findings) <= @max_raw_colors, inspect(findings)
+  end
+
+  test "the score report includes all three asset checks" do
+    output = capture_io(fn -> Scores.run([]) end)
+    assert output =~ "0 gating failures"
+    assert output =~ "0 raw colors"
+    assert output =~ ~r/CSS [1-9]\d* bytes, JS [1-9]\d* bytes/
   end
 end

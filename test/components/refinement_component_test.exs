@@ -3,11 +3,16 @@ defmodule Jidoka.UI.RefinementComponentTest do
   use Phoenix.Component
 
   alias Jidoka.UI
+  alias Jidoka.UI.Tokens.Stylesheet
   import Phoenix.LiveViewTest, only: [rendered_to_string: 1]
 
-  @css Jidoka.UI.Tokens.Stylesheet.read(Path.expand("../../priv/static/jidoka_ui.css", __DIR__))
+  setup_all do
+    %{
+      css: Stylesheet.read(Path.expand("../../priv/static/jidoka_ui.css", __DIR__))
+    }
+  end
 
-  test "accessibility palettes are accepted and defined in the stylesheet" do
+  test "accessibility palettes are accepted and defined in the stylesheet", %{css: css} do
     assigns = %{}
 
     for palette <- ~w(high-contrast colorblind) do
@@ -21,23 +26,23 @@ defmodule Jidoka.UI.RefinementComponentTest do
         """)
 
       assert html =~ ~s(data-jidoka-palette="#{palette}")
-      assert @css =~ ~s(.jidoka-ui[data-jidoka-palette="#{palette}"])
+      assert css =~ ~s(.jidoka-ui[data-jidoka-palette="#{palette}"])
     end
   end
 
-  test "every status and badge tone has a shape token" do
+  test "every status and badge tone has a shape token", %{css: css} do
     for shape <- ~w(neutral info success warning danger running stale incomplete unknown) do
-      assert @css =~ "--jidoka-shape-#{shape}:"
+      assert css =~ "--jidoka-shape-#{shape}:"
     end
 
     for state <- ~w(running warning stale incomplete unknown failed) do
-      assert @css =~ ~s(.jidoka-status[data-state="#{state}"] { --jidoka-shape:)
+      assert css =~ ~s(.jidoka-status[data-state="#{state}"] { --jidoka-shape:)
     end
   end
 
-  test "surfaces have elevation tokens and floating surfaces use the overlay" do
-    for level <- ~w(sunken raised overlay), do: assert(@css =~ "--jidoka-elevation-#{level}:")
-    assert @css =~ "--jidoka-shadow: var(--jidoka-elevation-overlay);"
+  test "surfaces have elevation tokens and floating surfaces use the overlay", %{css: css} do
+    for level <- ~w(sunken raised overlay), do: assert(css =~ "--jidoka-elevation-#{level}:")
+    assert css =~ "--jidoka-shadow: var(--jidoka-elevation-overlay);"
   end
 
   test "audit events show their kind on the rail and can be condensed" do

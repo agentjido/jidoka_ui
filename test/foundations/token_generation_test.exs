@@ -1,9 +1,10 @@
 defmodule Jidoka.UI.TokenGenerationTest do
-  use ExUnit.Case
+  # File.cd!/2 changes the working directory of the whole VM.
+  use ExUnit.Case, async: false
   import ExUnit.CaptureIO
 
   alias Jidoka.UI.Tokens.Source
-  alias Mix.Tasks.JidokaUi.{Scores, Tokens}
+  alias Mix.Tasks.JidokaUi.Tokens
 
   @tag :tmp_dir
   test "the token task rebuilds stale files from the local source", %{tmp_dir: dir} do
@@ -42,12 +43,5 @@ defmodule Jidoka.UI.TokenGenerationTest do
       assert File.read!(paths.css) == original
       assert capture_io(fn -> Tokens.run(["--check"]) end) =~ "current"
     end)
-  end
-
-  test "the score report includes all three asset checks" do
-    output = capture_io(fn -> Scores.run([]) end)
-    assert output =~ "0 gating failures"
-    assert output =~ "0 raw colors"
-    assert output =~ ~r/CSS [1-9]\d* bytes, JS [1-9]\d* bytes/
   end
 end

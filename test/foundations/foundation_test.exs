@@ -7,7 +7,7 @@ defmodule Jidoka.UI.FoundationTest do
   import Phoenix.LiveViewTest, only: [rendered_to_string: 1]
 
   @root Path.expand("../..", __DIR__)
-  @css Stylesheet.read(Path.join(@root, "priv/static/jidoka_ui.css"))
+  setup_all do: %{css: Stylesheet.read(Path.join(@root, "priv/static/jidoka_ui.css"))}
 
   test "F1: the generated token outputs match the source" do
     source = Source.load(Path.join(@root, "priv/tokens/source.json"))
@@ -42,34 +42,34 @@ defmodule Jidoka.UI.FoundationTest do
     end
   end
 
-  test "F2–F6: scale, motion, size, type, and focus tokens exist" do
-    for step <- [2, 4, 6, 8, 12, 16, 24, 32], do: assert(@css =~ "--jidoka-space-#{step}:")
+  test "F2–F6: scale, motion, size, type, and focus tokens exist", %{css: css} do
+    for step <- [2, 4, 6, 8, 12, 16, 24, 32], do: assert(css =~ "--jidoka-space-#{step}:")
 
     for name <-
           ~w(duration-instant duration-fast duration-medium ease-standard ease-enter ease-exit),
-        do: assert(@css =~ "--jidoka-#{name}:")
+        do: assert(css =~ "--jidoka-#{name}:")
 
-    for size <- [12, 16, 20, 24, 32], do: assert(@css =~ "--jidoka-size-#{size}:")
+    for size <- [12, 16, 20, 24, 32], do: assert(css =~ "--jidoka-size-#{size}:")
 
     for name <-
           ~w(type-caption type-display numeric-features id-features focus-width focus-offset focus-inset),
-        do: assert(@css =~ "--jidoka-#{name}:")
+        do: assert(css =~ "--jidoka-#{name}:")
 
-    assert @css =~ "--jidoka-space: var(--jidoka-space-16);"
-    assert @css =~ "@media (prefers-reduced-motion: reduce)"
-    assert @css =~ "outline-offset: var(--jidoka-focus-inset);"
+    assert css =~ "--jidoka-space: var(--jidoka-space-16);"
+    assert css =~ "@media (prefers-reduced-motion: reduce)"
+    assert css =~ "outline-offset: var(--jidoka-focus-inset);"
   end
 
-  test "R7 fix: table cells include padding in the row height" do
-    assert @css =~
+  test "R7 fix: table cells include padding in the row height", %{css: css} do
+    assert css =~
              ~r/\.jidoka-table :is\(th, td\) \{\s*box-sizing: border-box;\s*block-size: var\(--jidoka-row-height\);/
   end
 
-  test "the toast viewport keeps both margins without a host CSS reset" do
-    assert @css =~ ~r/\.chelekom-toast__viewport \{\s*margin: 0; padding: 0;/
+  test "the toast viewport keeps both margins without a host CSS reset", %{css: css} do
+    assert css =~ ~r/\.chelekom-toast__viewport \{\s*margin: 0; padding: 0;/
   end
 
-  test "F7: the container responds to its own width" do
+  test "F7: the container responds to its own width", %{css: css} do
     assigns = %{}
 
     html =
@@ -80,12 +80,12 @@ defmodule Jidoka.UI.FoundationTest do
       """)
 
     assert html =~ ~s(class="jidoka-container)
-    assert @css =~ "container: jidoka / inline-size;"
-    assert @css =~ "@container jidoka (max-width: 30rem)"
+    assert css =~ "container: jidoka / inline-size;"
+    assert css =~ "@container jidoka (max-width: 30rem)"
   end
 
-  test "F8: the surface ramp has four levels that keep text contrast" do
-    tokens = Stylesheet.tokens(@css)
+  test "F8: the surface ramp has four levels that keep text contrast", %{css: css} do
+    tokens = Stylesheet.tokens(css)
 
     for palette <- Stylesheet.palettes(), mode <- [:light, :dark], level <- 1..4 do
       bg = Stylesheet.resolve(tokens, palette, "--jidoka-surface-#{level}", mode)
@@ -94,8 +94,9 @@ defmodule Jidoka.UI.FoundationTest do
     end
   end
 
-  test "F9: every icon name has a mask token and renders with an accessible name only when labeled" do
-    for name <- UI.Icon.kinds() ++ UI.Icon.actions(), do: assert(@css =~ "--jidoka-icon-#{name}:")
+  test "F9: every icon name has a mask token and renders with an accessible name only when labeled",
+       %{css: css} do
+    for name <- UI.Icon.kinds() ++ UI.Icon.actions(), do: assert(css =~ "--jidoka-icon-#{name}:")
 
     assigns = %{}
 
@@ -111,8 +112,10 @@ defmodule Jidoka.UI.FoundationTest do
     assert html =~ ~s(data-jidoka-size="20")
   end
 
-  test "F10: categorical colors pass 3:1 and stay distinct for color vision deficiency" do
-    tokens = Stylesheet.tokens(@css)
+  test "F10: categorical colors pass 3:1 and stay distinct for color vision deficiency", %{
+    css: css
+  } do
+    tokens = Stylesheet.tokens(css)
 
     for mode <- [:light, :dark] do
       colors =
