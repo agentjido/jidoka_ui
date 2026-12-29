@@ -20,6 +20,8 @@
 - `use Jidoka.UI, catalog: MyApp.Catalog` now compiles when the Catalog module
   is in the same Mix project. The DSL used to fail with "Catalog module does
   not export catalog/0" if Mix had not compiled the Catalog yet.
+- `mix jidoka_ui.tokens --root DIR` reads and writes the token files under
+  `DIR` instead of the current directory. The task now rejects unknown flags.
 
 ## [0.7.0](https://github.com/agentjido/jidoka_ui/tree/v0.7.0) (2026-12-21)
 
