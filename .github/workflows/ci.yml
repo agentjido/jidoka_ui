@@ -3,105 +3,114 @@ on:
   pull_request:
   merge_group:
   push:
-    branches: [main]
+    branches: ['**']
 
-permissions:
-  actions: read
-  contents: read
+permissions: {}
+env:
+  HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  package:
-    uses: agentjido/github-actions/.github/workflows/jido-ci.yml@v5
+  wake:
+    name: Wake
+    permissions:
+      statuses: read
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      route: ${{ steps.route.outputs.route }}
+    steps:
+      - id: route
+        name: Select a runner before starting work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          route=hosted
+          key="$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT ready $GITHUB_SHA"
+          target="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+          for _ in {1..16}; do
+            state=$(timeout 5s gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/statuses?per_page=100" |
+              jq -r --arg key "$key" --arg target "$target" '
+                [.[] | select(.creator.id == 84222 and .context == "kiln/jidoka_ui/ready" and
+                  .description == $key and .target_url == $target)][0].state // "wait"') || state='wait'
+            if [[ "$state" == success ]]; then route=kiln; break; fi
+            sleep 2
+          done
+          echo "route=$route" >> "$GITHUB_OUTPUT"
+  kiln:
+    name: Kiln
+    needs: wake
+    if: needs.wake.outputs.route == 'kiln' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: agentjido/github-actions/.github/workflows/kiln-matrix.yml@b8093fffbb9523fd6d6c9a31a5026edf8c58daea
     with:
-      test_matrix: '[{"otp":"29","elixir":"1.20"}]'
-      changelog_guard: false
-      validate_hex_package: true
-      hex_package_command: |
-        export JIDOKA_UI_PATH="$RUNNER_TEMP/jidoka_ui"
-        mix hex.build --unpack -o "$JIDOKA_UI_PATH"
-        node --test test/foundations/assets.test.mjs
-        cd examples/phoenix
-        export MIX_ENV=prod
-        mix deps.get --check-locked
-        mix compile --warnings-as-errors
-        mix run --no-start -e '
-          false = Code.ensure_loaded?(Easel.LiveView)
-          false = Code.ensure_loaded?(Jidoka.UI.FlowBuilder)
-          rendered = UISpike.PrototypeLive.render(%{completed: false, __changed__: nil})
-          html = rendered |> Phoenix.HTML.Safe.to_iodata() |> IO.iodata_to_binary()
-          true = html =~ "Mark complete"
-        '
-      docs: false
-      # This library uses token and color checks in the two configurable quality jobs.
-      credo_command: mix jidoka_ui.lint_colors --verbose
-      dialyzer_command: mix jidoka_ui.tokens --check && mix jidoka_ui.contrast
-      test_command: mix test --warnings-as-errors
-  storybook:
-    runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: storybook
-    steps:
-      - uses: actions/checkout@v4
-      - uses: erlef/setup-beam@v1
-        with:
-          otp-version: "29"
-          elixir-version: "1.20"
-      - run: mix deps.get --check-locked
-      - run: mix deps.unlock --check-unused
-      - run: mix hex.audit
-      - run: mix format --check-formatted
-      - run: mix compile --warnings-as-errors
-      - run: mix jidoka_ui.index --check
-      - run: mix test --warnings-as-errors
+      checks: &checks |-
+        [
+        {"role": "test-29-120", "otp": "29.2.1", "elixir": "1.20.5-otp-29", "env": "test", "command": "mix compile --warnings-as-errors\nmix test --warnings-as-errors"},
+        {"role": "quality", "otp": "29.2.1", "elixir": "1.20.5-otp-29", "env": "dev", "command": "mix format --check-formatted\nmix deps.unlock --check-unused\nmix hex.audit\nmix jidoka_ui.lint_colors --verbose\nmix jidoka_ui.tokens --check\nmix jidoka_ui.contrast"},
+        {"role": "package", "otp": "29.2.1", "elixir": "1.20.5-otp-29", "env": "dev", "command": "export PATH=\"$HOME/actions-runner/externals/node24/bin:$PATH\"\nexport JIDOKA_UI_PATH=\"$RUNNER_TEMP/jidoka_ui\"\nmix hex.build --unpack -o \"$JIDOKA_UI_PATH\"\nnode --test test/foundations/assets.test.mjs\ncd examples/phoenix\nexport MIX_ENV=prod\nmix deps.get --check-locked\nmix compile --warnings-as-errors\nmix run --no-start -e '\n  false = Code.ensure_loaded?(Easel.LiveView)\n  false = Code.ensure_loaded?(Jidoka.UI.FlowBuilder)\n  rendered = UISpike.PrototypeLive.render(%{completed: false, __changed__: nil})\n  html = rendered |> Phoenix.HTML.Safe.to_iodata() |> IO.iodata_to_binary()\n  true = html =~ \"Mark complete\"\n'"},
+        {"role": "storybook", "otp": "29.2.1", "elixir": "1.20.5-otp-29", "env": "dev", "command": "unset MIX_ENV\ncd storybook\nmix deps.get --check-locked\nmix deps.unlock --check-unused\nmix hex.audit\nmix format --check-formatted\nmix compile --warnings-as-errors\nmix jidoka_ui.index --check\nmix test --warnings-as-errors"},
+        {"role": "northline", "otp": "29.2.1", "elixir": "1.20.5-otp-29", "env": "test", "command": "cd examples/northline\nmix deps.get --check-locked\nmix deps.unlock --check-unused\nmix format --check-formatted\nmix compile --warnings-as-errors\nmix test --warnings-as-errors"},
+        {"role": "contracts", "otp": "29.2.1", "elixir": "1.20.5-otp-29", "env": "dev", "command": "mix compile --warnings-as-errors\nmix plumbline"}
+        ]
 
-  northline:
-    name: Northline LiveView
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      MIX_ENV: test
-    defaults:
-      run:
-        working-directory: examples/northline
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1
-        with:
-          otp-version: "29"
-          elixir-version: "1.20.5"
-      - run: mix deps.get --check-locked
-      - run: mix deps.unlock --check-unused
-      - run: mix format --check-formatted
-      - run: mix compile --warnings-as-errors
-      - run: mix test --warnings-as-errors
+  sandbox:
+    name: Sandbox
+    needs: wake
+    if: needs.wake.outputs.route == 'kiln' && !(github.event_name == 'push' && github.ref == 'refs/heads/main')
+    permissions:
+      contents: read
+    uses: agentjido/github-actions/.github/workflows/kiln-matrix-sandbox.yml@b8093fffbb9523fd6d6c9a31a5026edf8c58daea
+    with:
+      checks: *checks
 
-  plumbline:
-    name: Plumbline Build
+  ci:
+    name: CI
+    needs: wake
+    if: "!cancelled() && needs.wake.outputs.route != 'kiln'"
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hosted-required.yml
+
+  summary:
+    name: Summary
+    permissions:
+      statuses: read
+    if: always()
+    needs: [wake, kiln, sandbox, ci]
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    env:
-      MIX_ENV: dev
+    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1
-        with:
-          otp-version: "29"
-          elixir-version: "1.20.5"
-      - uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
-        with:
-          path: |
-            deps
-            _build
-          key: plumbline-${{ runner.os }}-otp29-elixir1.20.5-${{ hashFiles('mix.lock') }}
-          restore-keys: |
-            plumbline-${{ runner.os }}-otp29-elixir1.20.5-
-      - run: mix deps.get --check-locked
-      - run: mix compile --warnings-as-errors
-      # Assess the committed standard in .plumbline.exs. It reads saved review
-      # evidence only; live LLM reviews never run in CI.
-      - run: mix plumbline
+      - name: Require one successful route and verified cleanup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROUTE: ${{ needs.wake.outputs.route }}
+          MANAGED: ${{ needs.kiln.result }}
+          SANDBOX: ${{ needs.sandbox.result }}
+          HOSTED: ${{ needs.ci.result }}
+        run: |
+          if [[ "$ROUTE" != kiln ]]; then
+            [[ "$HOSTED" == success && "$MANAGED" == skipped && "$SANDBOX" == skipped ]] || exit 1
+            echo 'Hosted CI passed' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ "$HOSTED" == skipped ]] || exit 1
+          key="$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT cleanup $GITHUB_SHA"
+          target="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+          for _ in {1..40}; do
+            state=$(timeout 5s gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/statuses?per_page=100" |
+              jq -r --arg key "$key" --arg target "$target" '
+                [.[] | select(.creator.id == 84222 and .context == "kiln/jidoka_ui/cleanup" and
+                  .description == $key and .target_url == $target)][0].state // "wait"') || state='wait'
+            case "$state" in
+              success) [[ "$MANAGED/$SANDBOX" == success/skipped || "$MANAGED/$SANDBOX" == skipped/success ]] || exit 1; echo 'All Kiln jobs passed and all runners and forks were removed.' >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+              failure) exit 1 ;;
+            esac
+            sleep 3
+          done
+          exit 1
