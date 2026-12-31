@@ -126,7 +126,7 @@ defmodule Jidoka.UI.MixProject do
       {:jido, "== 3.0.0-beta.3"},
       {:jsv, "~> 0.28"},
       {:spark, "~> 2.7"},
-      {:zoi, "~> 0.19.0"},
+      {:zoi, "0.20.1", override: true},
       {:jason, "~> 1.4"},
       {:plumbline, "1.0.0-rc.1", only: plumbline_envs(), runtime: false},
       {:mishka_chelekom, "0.0.10", only: :dev, runtime: false},
