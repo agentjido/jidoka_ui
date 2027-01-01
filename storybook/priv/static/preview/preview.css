@@ -105,7 +105,7 @@
   gap: 1.5rem;
   color-scheme: inherit;
   color: var(--jidoka-text);
-  font: 400 0.875rem/1.5 var(--jidoka-font);
+  font: 400 var(--jidoka-type-body)/1.5 var(--jidoka-font);
 }
 
 .jidoka-review-settings {

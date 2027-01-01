@@ -48,6 +48,10 @@
           "dark": "#345876",
           "light": "#345876"
         },
+        "slate-graphite": {
+          "dark": "#345876",
+          "light": "#345876"
+        },
         "standard": {
           "dark": "#0856af",
           "light": "#0856af"
@@ -102,6 +106,10 @@
           "dark": "#a1c6e5",
           "light": "#a1c6e5"
         },
+        "slate-graphite": {
+          "dark": "#5795ff",
+          "light": "#5795ff"
+        },
         "standard": {
           "dark": "#116dd6",
           "light": "#116dd6"
@@ -153,6 +161,10 @@
           "light": "#ca2b5b"
         },
         "slate": {
+          "dark": "#345876",
+          "light": "#345876"
+        },
+        "slate-graphite": {
           "dark": "#345876",
           "light": "#345876"
         },
@@ -210,6 +222,10 @@
           "dark": "#a1c6e5",
           "light": "#a1c6e5"
         },
+        "slate-graphite": {
+          "dark": "#88b7ff",
+          "light": "#88b7ff"
+        },
         "standard": {
           "dark": "#74b3fb",
           "light": "#74b3fb"
@@ -262,6 +278,10 @@
         },
         "slate": {
           "dark": "#111a24",
+          "light": "#f5f7f9"
+        },
+        "slate-graphite": {
+          "dark": "#151b22",
           "light": "#f5f7f9"
         },
         "standard": {
@@ -318,6 +338,10 @@
           "dark": "#111a24",
           "light": "#f5f7f9"
         },
+        "slate-graphite": {
+          "dark": "#1b222a",
+          "light": "#f5f7f9"
+        },
         "standard": {
           "dark": "#222624",
           "light": "#ffffff"
@@ -370,6 +394,10 @@
         },
         "slate": {
           "dark": "#192633",
+          "light": "#ebeff4"
+        },
+        "slate-graphite": {
+          "dark": "#2b343e",
           "light": "#ebeff4"
         },
         "standard": {
@@ -426,6 +454,10 @@
           "dark": "#16212d",
           "light": "#ffffff"
         },
+        "slate-graphite": {
+          "dark": "#222931",
+          "light": "#ffffff"
+        },
         "standard": {
           "dark": "#2c312e",
           "light": "#ffffff"
@@ -478,6 +510,10 @@
         },
         "slate": {
           "dark": "#293a49",
+          "light": "#d4dce5"
+        },
+        "slate-graphite": {
+          "dark": "#353f4a",
           "light": "#d4dce5"
         },
         "standard": {
@@ -534,6 +570,10 @@
           "dark": "#70869c",
           "light": "#74869a"
         },
+        "slate-graphite": {
+          "dark": "#758496",
+          "light": "#74869a"
+        },
         "standard": {
           "dark": "#79859a",
           "light": "#667385"
@@ -586,6 +626,10 @@
         },
         "slate": {
           "dark": "#e4ecf3",
+          "light": "#162334"
+        },
+        "slate-graphite": {
+          "dark": "#e8edf3",
           "light": "#162334"
         },
         "standard": {
@@ -642,6 +686,10 @@
           "dark": "#aab8c7",
           "light": "#52647a"
         },
+        "slate-graphite": {
+          "dark": "#a4afbd",
+          "light": "#52647a"
+        },
         "standard": {
           "dark": "#a9b4ad",
           "light": "#515a63"
@@ -694,6 +742,10 @@
         },
         "slate": {
           "dark": "#a1c6e5",
+          "light": "#345876"
+        },
+        "slate-graphite": {
+          "dark": "#5795ff",
           "light": "#345876"
         },
         "standard": {
@@ -750,6 +802,10 @@
           "dark": "#b3d2ed",
           "light": "#284863"
         },
+        "slate-graphite": {
+          "dark": "#78aaff",
+          "light": "#284863"
+        },
         "standard": {
           "dark": "#0e5db6",
           "light": "#074995"
@@ -802,6 +858,10 @@
         },
         "slate": {
           "dark": "#10253a",
+          "light": "#ffffff"
+        },
+        "slate-graphite": {
+          "dark": "#0e1217",
           "light": "#ffffff"
         },
         "standard": {
@@ -858,6 +918,10 @@
           "dark": "#a1c6e5",
           "light": "#345876"
         },
+        "slate-graphite": {
+          "dark": "#88b7ff",
+          "light": "#345876"
+        },
         "standard": {
           "dark": "#74b3fb",
           "light": "#0856af"
@@ -910,6 +974,10 @@
         },
         "slate": {
           "dark": "#16212d",
+          "light": "#203b55"
+        },
+        "slate-graphite": {
+          "dark": "#0e1217",
           "light": "#203b55"
         },
         "standard": {
@@ -966,6 +1034,10 @@
           "dark": "#e4ecf3",
           "light": "#ffffff"
         },
+        "slate-graphite": {
+          "dark": "#e8edf3",
+          "light": "#ffffff"
+        },
         "standard": {
           "dark": "#f7faff",
           "light": "#f7faff"
@@ -1018,6 +1090,10 @@
         },
         "slate": {
           "dark": "#aab8c7",
+          "light": "#d1deed"
+        },
+        "slate-graphite": {
+          "dark": "#a4afbd",
           "light": "#d1deed"
         },
         "standard": {
@@ -1074,6 +1150,10 @@
           "dark": "#192633",
           "light": "#ebeff4"
         },
+        "slate-graphite": {
+          "dark": "#2b343e",
+          "light": "#ebeff4"
+        },
         "standard": {
           "dark": "rgb(230 235 232 / 8%)",
           "light": "rgb(36 41 48 / 8%)"
@@ -1128,6 +1208,10 @@
           "dark": "#213547",
           "light": "#e0ecf6"
         },
+        "slate-graphite": {
+          "dark": "#23364e",
+          "light": "#e0ecf6"
+        },
         "standard": {
           "dark": "#2a343a",
           "light": "#e6eef7"
@@ -1180,6 +1264,10 @@
         },
         "slate": {
           "dark": "#a1c6e5",
+          "light": "#345876"
+        },
+        "slate-graphite": {
+          "dark": "#88b7ff",
           "light": "#345876"
         },
         "standard": {
@@ -1320,6 +1408,10 @@
           "dark": "#9cd8ba",
           "light": "#236654"
         },
+        "slate-graphite": {
+          "dark": "#9cd8ba",
+          "light": "#236654"
+        },
         "standard": {
           "dark": "#81d9a9",
           "light": "#1a663b"
@@ -1374,6 +1466,10 @@
           "dark": "#e8bf7c",
           "light": "#895511"
         },
+        "slate-graphite": {
+          "dark": "#e8bf7c",
+          "light": "#895511"
+        },
         "standard": {
           "dark": "#f9d276",
           "light": "#7f4e05"
@@ -1425,6 +1521,10 @@
           "light": "#a62121"
         },
         "slate": {
+          "dark": "#ff9990",
+          "light": "#b53b34"
+        },
+        "slate-graphite": {
           "dark": "#ff9990",
           "light": "#b53b34"
         },
@@ -1650,6 +1750,10 @@
           "dark": "#ffaaa3",
           "light": "#a12d27"
         },
+        "slate-graphite": {
+          "dark": "#ffaaa3",
+          "light": "#a12d27"
+        },
         "standard": {
           "dark": "#991e1e",
           "light": "#991e1e"
@@ -1674,12 +1778,18 @@
     {
       "expr": "color-mix(in srgb, var(--jidoka-text) 5%, var(--jidoka-work-plane))",
       "group": "surface",
-      "name": "--jidoka-surface-3"
+      "name": "--jidoka-surface-3",
+      "palettes": {
+        "slate-graphite": "light-dark(color-mix(in srgb, var(--jidoka-text) 5%, var(--jidoka-work-plane)), var(--jidoka-floating))"
+      }
     },
     {
       "expr": "color-mix(in srgb, var(--jidoka-text) 10%, var(--jidoka-work-plane))",
       "group": "surface",
-      "name": "--jidoka-surface-4"
+      "name": "--jidoka-surface-4",
+      "palettes": {
+        "slate-graphite": "light-dark(color-mix(in srgb, var(--jidoka-text) 10%, var(--jidoka-work-plane)), var(--jidoka-well))"
+      }
     },
     {
       "group": "data visualization",
@@ -1764,27 +1874,42 @@
     {
       "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 20%, var(--jidoka-work-plane))",
       "group": "data visualization",
-      "name": "--jidoka-data-seq-1"
+      "name": "--jidoka-data-seq-1",
+      "palettes": {
+        "slate-graphite": "color-mix(in srgb, var(--jidoka-accent) 20%, var(--jidoka-work-plane))"
+      }
     },
     {
       "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 40%, var(--jidoka-work-plane))",
       "group": "data visualization",
-      "name": "--jidoka-data-seq-2"
+      "name": "--jidoka-data-seq-2",
+      "palettes": {
+        "slate-graphite": "color-mix(in srgb, var(--jidoka-accent) 40%, var(--jidoka-work-plane))"
+      }
     },
     {
       "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 60%, var(--jidoka-work-plane))",
       "group": "data visualization",
-      "name": "--jidoka-data-seq-3"
+      "name": "--jidoka-data-seq-3",
+      "palettes": {
+        "slate-graphite": "color-mix(in srgb, var(--jidoka-accent) 60%, var(--jidoka-work-plane))"
+      }
     },
     {
       "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 80%, var(--jidoka-work-plane))",
       "group": "data visualization",
-      "name": "--jidoka-data-seq-4"
+      "name": "--jidoka-data-seq-4",
+      "palettes": {
+        "slate-graphite": "color-mix(in srgb, var(--jidoka-accent) 80%, var(--jidoka-work-plane))"
+      }
     },
     {
       "expr": "color-mix(in srgb, var(--jidoka-accent-ink) 100%, var(--jidoka-work-plane))",
       "group": "data visualization",
-      "name": "--jidoka-data-seq-5"
+      "name": "--jidoka-data-seq-5",
+      "palettes": {
+        "slate-graphite": "color-mix(in srgb, var(--jidoka-accent) 100%, var(--jidoka-work-plane))"
+      }
     },
     {
       "expr": "color-mix(in srgb, var(--jidoka-danger) 100%, var(--jidoka-work-plane))",
@@ -1815,6 +1940,7 @@
   "palettes": [
     "mineral",
     "slate",
+    "slate-graphite",
     "paper",
     "standard",
     "ocean",

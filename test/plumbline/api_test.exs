@@ -1176,6 +1176,7 @@ defmodule Jidoka.UI.PublicAPITest do
     @spec edit(map(), map()) :: {:error, String.t()} | {:ok, map()}
     @spec editor(map()) :: Phoenix.LiveView.Rendered.t()
     @spec mode_switch(map()) :: Phoenix.LiveView.Rendered.t()
+    @spec palette_label(String.t()) :: String.t()
     @spec palettes() :: [String.t()]
     @spec scope(map()) :: Phoenix.LiveView.Rendered.t()
   end

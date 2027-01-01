@@ -28,7 +28,7 @@ settings. Built by hand, each one needs its own theming and keyboard handling.
 Showing a screen that an agent proposed is riskier: model output must not pick
 your components, events or data. Jidoka UI handles both:
 
-- **One theme wrapper**: 12 palettes, three color modes, two densities. See the [Quick start](#quick-start).
+- **One theme wrapper**: 13 palettes, three color modes, two densities and two typography settings. See the [Quick start](#quick-start).
 - **Application blocks**: dashboards, streamed tables and an Easel flow editor. See [Examples](#examples).
 - **Screens as data**: one definition renders as HTML or text. See [Describe a screen as data](#describe-a-screen-as-data).
 - **Checked proposals**: a host policy rejects what you did not allow. See [Check an agent proposal](#check-an-agent-proposal-before-rendering-it).
@@ -126,9 +126,11 @@ panel shows one row with a **Ready** badge and a **Mark complete** button in
 the Inter font. Click the button: the badge changes to **Complete** and the
 button is disabled. Stop the server with Ctrl+C twice.
 
-`UI.Theme.scope` sets the palette (Mineral by default), the color mode and the
-density for everything inside it. Try `palette="plum"`, `mode="dark"` or
-`density="compact"`.
+The local checkout lets you set typography independently of palette, mode
+and density. Use `<UI.Theme.scope palette="slate" typography="compact">`
+to set body text to the control size (13px at the default browser size).
+The default body size is 14px. Controls and spacing keep their sizes.
+Use `density="compact"` to reduce spacing separately.
 
 ## How it works
 
@@ -137,7 +139,7 @@ screens when Agents or models decide what a screen shows.
 
 **Components** are Phoenix function components, such as `UI.Button.button` and
 `UI.Table.data_table`. `UI.Theme.scope` writes `data-jidoka-theme`,
-`data-jidoka-palette` and `data-jidoka-density` on a wrapper, and the
+`data-jidoka-palette`, `data-jidoka-density` and `data-jidoka-typography` on a wrapper, and the
 stylesheet reads its design tokens from those attributes. Interactive controls
 use the LiveView hooks you registered. Your LiveView owns the state and handles
 every event, as in the Quick start.
@@ -650,9 +652,9 @@ Open `http://localhost:4013/storybook`. Set `JIDOKA_STORYBOOK_PORT` if port
 - **Design System** shows visual foundations and one live preview per
   component story. **Examples** links application and marketing pages.
 
-The header switches color mode (Light, Dark or System) and the 12 palettes,
-and the palette is kept in the story URL. **Preview density** on Design System
-compares Default and Compact. The preview palette menu in Blocks and Components
+The header switches color mode (Light, Dark or System) and the 13 palettes,
+and the palette is kept in the story URL. **Preview density** and **Preview typography** on Design System
+let you compare the default and compact settings separately. The preview palette menu in Blocks and Components
 includes **Studio (custom)** for checking a custom palette. Templates
 under `/storybook/templates/` show complete screens: `advanced_chat`,
 `operations_room`, `cases_workbench`, `browse_and_inspect`,
@@ -694,12 +696,12 @@ A surface can still pass `components=` or `theme=` to override the default.
 
 Theme settings:
 
-- The defaults are the Mineral palette, system color mode and default density.
+- The defaults are the Mineral palette, system color mode, default density and default typography.
   Use `palette="standard"` to keep the earlier blue palette; the
   [migration log](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/reference/migration-log.md#mineral-defaults)
   lists the visible changes.
 - An existing `jidoka-ui` wrapper can set `data-jidoka-theme`,
-  `data-jidoka-palette` and `data-jidoka-density` directly from the host's
+  `data-jidoka-palette`, `data-jidoka-density` and `data-jidoka-typography` directly from the host's
   appearance settings.
 - The [chat and themes guide](https://github.com/agentjido/jidoka_ui/blob/v0.7.0/docs/guides/chat-and-themes.md)
   covers custom palettes and the theme editor.

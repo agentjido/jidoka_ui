@@ -1,7 +1,7 @@
 ---
 title: Contrast report
 status: generated
-last-reviewed: 2026-12-13
+last-reviewed: 2027-01-01
 evidence: lib/jidoka_ui/tokens/contrast.ex
 ---
 
@@ -229,6 +229,115 @@ decorative separators. They are not a pass condition.
 | dark | ui | `data-cat-6` | `work-plane` | 6.89 | 3.0 | pass |
 | dark | ui | `data-cat-7` | `work-plane` | 6.71 | 3.0 | pass |
 | dark | ui | `data-cat-8` | `work-plane` | 9.35 | 3.0 | pass |
+
+### slate-graphite (0 gating failures)
+
+| Mode | Kind | Foreground | Background | Ratio | Need | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| light | text | `text` | `canvas` | 14.77 | 4.5 | pass |
+| light | text | `text` | `work-plane` | 14.77 | 4.5 | pass |
+| light | text | `text` | `well` | 13.73 | 4.5 | pass |
+| light | text | `text` | `floating` | 15.86 | 4.5 | pass |
+| light | text | `muted` | `canvas` | 5.65 | 4.5 | pass |
+| light | text | `muted` | `work-plane` | 5.65 | 4.5 | pass |
+| light | text | `muted` | `well` | 5.25 | 4.5 | pass |
+| light | text | `muted` | `floating` | 6.06 | 4.5 | pass |
+| light | text | `accent-ink` | `work-plane` | 6.98 | 4.5 | pass |
+| light | text | `accent-ink` | `canvas` | 6.98 | 4.5 | pass |
+| light | text | `on-accent` | `accent` | 7.49 | 4.5 | pass |
+| light | text | `on-accent` | `accent-hover` | 9.56 | 4.5 | pass |
+| light | text | `on-accent` | `danger-action` | 7.19 | 4.5 | pass |
+| light | text | `on-accent` | `danger-action-hover` | 9.27 | 4.5 | pass |
+| light | text | `on-header` | `header` | 11.55 | 4.5 | pass |
+| light | text | `on-header-muted` | `header` | 8.46 | 4.5 | pass |
+| light | text | `text` | `hover-surface` | 13.73 | 4.5 | pass |
+| light | text | `text` | `selected-surface` | 13.22 | 4.5 | pass |
+| light | text | `muted` | `selected-surface` | 5.05 | 4.5 | pass |
+| light | text | `accent-ink` | `selected-surface` | 6.24 | 4.5 | pass |
+| light | text | `info` | `work-plane` | 7.47 | 4.5 | pass |
+| light | text | `info` | `well` | 6.94 | 4.5 | pass |
+| light | text | `success` | `work-plane` | 6.31 | 4.5 | pass |
+| light | text | `success` | `well` | 5.87 | 4.5 | pass |
+| light | text | `warning` | `work-plane` | 5.8 | 4.5 | pass |
+| light | text | `warning` | `well` | 5.39 | 4.5 | pass |
+| light | text | `danger` | `work-plane` | 5.37 | 4.5 | pass |
+| light | text | `danger` | `well` | 5.0 | 4.5 | pass |
+| light | ui | `control-border` | `work-plane` | 3.48 | 3.0 | pass |
+| light | ui | `control-border` | `canvas` | 3.48 | 3.0 | pass |
+| light | ui | `control-border` | `well` | 3.24 | 3.0 | pass |
+| light | ui | `focus` | `work-plane` | 6.98 | 3.0 | pass |
+| light | ui | `focus` | `canvas` | 6.98 | 3.0 | pass |
+| light | ui | `accent` | `work-plane` | 6.98 | 3.0 | pass |
+| light | ui | `object-agent` | `work-plane` | 5.55 | 3.0 | pass |
+| light | ui | `object-artifact` | `work-plane` | 5.2 | 3.0 | pass |
+| light | ui | `object-thread` | `work-plane` | 6.27 | 3.0 | pass |
+| light | ui | `object-evidence` | `work-plane` | 5.08 | 3.0 | pass |
+| light | decorative | `border` | `work-plane` | 1.29 | 3.0 | info |
+| light | decorative | `border` | `canvas` | 1.29 | 3.0 | info |
+| light | text | `text` | `surface-1` | 14.77 | 4.5 | pass |
+| light | text | `text` | `surface-2` | 14.77 | 4.5 | pass |
+| light | text | `text` | `surface-3` | 13.4 | 4.5 | pass |
+| light | text | `text` | `surface-4` | 12.19 | 4.5 | pass |
+| light | ui | `data-cat-1` | `work-plane` | 4.91 | 3.0 | pass |
+| light | ui | `data-cat-2` | `work-plane` | 4.34 | 3.0 | pass |
+| light | ui | `data-cat-3` | `work-plane` | 4.61 | 3.0 | pass |
+| light | ui | `data-cat-4` | `work-plane` | 5.23 | 3.0 | pass |
+| light | ui | `data-cat-5` | `work-plane` | 4.58 | 3.0 | pass |
+| light | ui | `data-cat-6` | `work-plane` | 5.81 | 3.0 | pass |
+| light | ui | `data-cat-7` | `work-plane` | 5.58 | 3.0 | pass |
+| light | ui | `data-cat-8` | `work-plane` | 4.77 | 3.0 | pass |
+| dark | text | `text` | `canvas` | 14.72 | 4.5 | pass |
+| dark | text | `text` | `work-plane` | 13.63 | 4.5 | pass |
+| dark | text | `text` | `well` | 10.72 | 4.5 | pass |
+| dark | text | `text` | `floating` | 12.48 | 4.5 | pass |
+| dark | text | `muted` | `canvas` | 7.79 | 4.5 | pass |
+| dark | text | `muted` | `work-plane` | 7.22 | 4.5 | pass |
+| dark | text | `muted` | `well` | 5.68 | 4.5 | pass |
+| dark | text | `muted` | `floating` | 6.61 | 4.5 | pass |
+| dark | text | `accent-ink` | `work-plane` | 7.84 | 4.5 | pass |
+| dark | text | `accent-ink` | `canvas` | 8.47 | 4.5 | pass |
+| dark | text | `on-accent` | `accent` | 6.4 | 4.5 | pass |
+| dark | text | `on-accent` | `accent-hover` | 8.05 | 4.5 | pass |
+| dark | text | `on-accent` | `danger-action` | 10.32 | 4.5 | pass |
+| dark | text | `on-accent` | `danger-action-hover` | 6.93 | 4.5 | pass |
+| dark | text | `on-header` | `header` | 15.96 | 4.5 | pass |
+| dark | text | `on-header-muted` | `header` | 8.45 | 4.5 | pass |
+| dark | text | `text` | `hover-surface` | 10.72 | 4.5 | pass |
+| dark | text | `text` | `selected-surface` | 10.44 | 4.5 | pass |
+| dark | text | `muted` | `selected-surface` | 5.53 | 4.5 | pass |
+| dark | text | `accent-ink` | `selected-surface` | 6.01 | 4.5 | pass |
+| dark | text | `info` | `work-plane` | 8.54 | 4.5 | pass |
+| dark | text | `info` | `well` | 6.72 | 4.5 | pass |
+| dark | text | `success` | `work-plane` | 9.89 | 4.5 | pass |
+| dark | text | `success` | `well` | 7.78 | 4.5 | pass |
+| dark | text | `warning` | `work-plane` | 9.3 | 4.5 | pass |
+| dark | text | `warning` | `well` | 7.32 | 4.5 | pass |
+| dark | text | `danger` | `work-plane` | 7.8 | 4.5 | pass |
+| dark | text | `danger` | `well` | 6.14 | 4.5 | pass |
+| dark | ui | `control-border` | `work-plane` | 4.2 | 3.0 | pass |
+| dark | ui | `control-border` | `canvas` | 4.54 | 3.0 | pass |
+| dark | ui | `control-border` | `well` | 3.3 | 3.0 | pass |
+| dark | ui | `focus` | `work-plane` | 7.84 | 3.0 | pass |
+| dark | ui | `focus` | `canvas` | 8.47 | 3.0 | pass |
+| dark | ui | `accent` | `work-plane` | 5.46 | 3.0 | pass |
+| dark | ui | `object-agent` | `work-plane` | 8.37 | 3.0 | pass |
+| dark | ui | `object-artifact` | `work-plane` | 9.04 | 3.0 | pass |
+| dark | ui | `object-thread` | `work-plane` | 5.34 | 3.0 | pass |
+| dark | ui | `object-evidence` | `work-plane` | 8.19 | 3.0 | pass |
+| dark | decorative | `border` | `work-plane` | 1.5 | 3.0 | info |
+| dark | decorative | `border` | `canvas` | 1.62 | 3.0 | info |
+| dark | text | `text` | `surface-1` | 14.72 | 4.5 | pass |
+| dark | text | `text` | `surface-2` | 13.63 | 4.5 | pass |
+| dark | text | `text` | `surface-3` | 12.48 | 4.5 | pass |
+| dark | text | `text` | `surface-4` | 10.72 | 4.5 | pass |
+| dark | ui | `data-cat-1` | `work-plane` | 6.41 | 3.0 | pass |
+| dark | ui | `data-cat-2` | `work-plane` | 6.42 | 3.0 | pass |
+| dark | ui | `data-cat-3` | `work-plane` | 7.29 | 3.0 | pass |
+| dark | ui | `data-cat-4` | `work-plane` | 5.85 | 3.0 | pass |
+| dark | ui | `data-cat-5` | `work-plane` | 8.05 | 3.0 | pass |
+| dark | ui | `data-cat-6` | `work-plane` | 6.3 | 3.0 | pass |
+| dark | ui | `data-cat-7` | `work-plane` | 6.14 | 3.0 | pass |
+| dark | ui | `data-cat-8` | `work-plane` | 8.56 | 3.0 | pass |
 
 ### paper (0 gating failures)
 
@@ -1320,4 +1429,4 @@ decorative separators. They are not a pass condition.
 | dark | ui | `data-cat-7` | `work-plane` | 5.86 | 3.0 | pass |
 | dark | ui | `data-cat-8` | `work-plane` | 8.17 | 3.0 | pass |
 
-Pairs checked: 1248. Gating failures: 0.
+Pairs checked: 1352. Gating failures: 0.

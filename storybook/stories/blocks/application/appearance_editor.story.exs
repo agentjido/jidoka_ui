@@ -19,6 +19,7 @@ defmodule JidokaUIStorybook.AppearanceEditorStory do
        error: nil,
        mode: "light",
        density: "default",
+       typography: "default",
        notice: nil,
        revision: nil,
        input: "",
@@ -97,9 +98,14 @@ defmodule JidokaUIStorybook.AppearanceEditorStory do
     end
   end
 
-  def handle_event("view", %{"mode" => mode, "density" => density}, socket)
-      when mode in ~w(light dark system) and density in ~w(default compact),
-      do: {:noreply, assign(socket, mode: mode, density: density)}
+  def handle_event(
+        "view",
+        %{"mode" => mode, "density" => density, "typography" => typography},
+        socket
+      )
+      when mode in ~w(light dark system) and density in ~w(default compact) and
+             typography in ~w(default compact),
+      do: {:noreply, assign(socket, mode: mode, density: density, typography: typography)}
 
   def handle_event("reset", _, %{assigns: %{draft: doc}} = socket),
     do: {:noreply, replace(socket, %{@default | "base" => doc["base"]})}
@@ -183,6 +189,14 @@ defmodule JidokaUIStorybook.AppearanceEditorStory do
               label="Density"
               options={[{"Default", "default"}, {"Compact", "compact"}]}
             />
+            <Field.input
+              id="preview-typography"
+              name="typography"
+              value={@typography}
+              type="select"
+              label="Typography"
+              options={[{"Default", "default"}, {"Compact", "compact"}]}
+            />
           </form>
           <p role="status">
             {if @error,
@@ -194,6 +208,7 @@ defmodule JidokaUIStorybook.AppearanceEditorStory do
             class="jidoka-studio-sample jidoka-stack"
             mode={@mode}
             density={@density}
+            typography={@typography}
             custom={@preview}
           >
             <Chat.room_header

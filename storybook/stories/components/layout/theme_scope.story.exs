@@ -21,6 +21,14 @@ defmodule JidokaUIStorybook.ThemeScopeStory do
         ]
       },
       %Variation{
+        id: :slate_graphite_dark,
+        description: "Slate Graphite with compact text and default spacing.",
+        attributes: %{mode: "dark", palette: "slate-graphite", typography: "compact"},
+        slots: [
+          "<Jidoka.UI.Layout.panel title=\"Review queue\"><p>Three checks are ready.</p><Jidoka.UI.Button.button>Review checks</Jidoka.UI.Button.button></Jidoka.UI.Layout.panel>"
+        ]
+      },
+      %Variation{
         id: :rosewood_dark_compact,
         attributes: %{mode: "dark", palette: "rosewood", density: "compact"},
         slots: [

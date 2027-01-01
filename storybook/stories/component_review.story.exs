@@ -44,6 +44,11 @@ defmodule JidokaUIStorybook.ComponentReviewStory do
           <option value="default">Default</option>
           <option value="compact">Compact</option>
         </select>
+        <label for="review-typography">Preview typography</label>
+        <select id="review-typography" class="jidoka-input" data-preview-typography>
+          <option value="default">Default</option>
+          <option value="compact">Compact</option>
+        </select>
         <p>Use the Storybook toolbar to change color mode and palette.</p>
       </div>
       <nav class="jidoka-component-review__jump" aria-label="Design System sections">
@@ -85,7 +90,7 @@ defmodule JidokaUIStorybook.ComponentReviewStory do
                 :for={name <- @types}
                 style={"font-size: var(--jidoka-type-#{String.downcase(name)})"}
               >
-                {name}
+                {if name == "Body", do: "Body · The team reviewed 12 changes.", else: name}
               </li>
               <li><code>git status</code></li>
             </ul>

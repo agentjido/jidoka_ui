@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `palette="slate-graphite"` to `Theme.scope`. Light mode keeps Slate colors. Dark mode adds a charcoal header, separate panel surfaces and blue actions. Rename any saved custom palette with the ID `slate-graphite` before upgrading. All existing presets keep their colors.
+
+- `Theme.scope` now accepts `typography="compact"` to use the control size for body text. Default typography and all density settings keep their existing behavior. Compare both sizes in Storybook under Design System, Appearance and the theme matrix.
+
 ### Upgrade notes
 
 - `Jidoka.UI.project/3` returns an `:invalid_options` error for an option

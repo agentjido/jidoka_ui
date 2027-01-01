@@ -107,14 +107,31 @@ defmodule JidokaUIStorybook.BlockLibraryTest do
   end
 
   test "settings stay independent across preview types and preserve the draft", %{socket: s} do
-    settings = %{"mode" => "dark", "palette" => "ocean", "density" => "compact"}
+    settings = %{
+      "mode" => "dark",
+      "palette" => "ocean",
+      "density" => "compact",
+      "typography" => "default"
+    }
+
     dark = event(s, "appearance", settings)
     assert dark.assigns.views == s.assigns.views
     assert dark.assigns.revision == s.assigns.revision
     assert html(dark) =~ ~s(data-jidoka-palette="ocean")
     assert html(dark) =~ ~s(data-jidoka-theme="dark")
     assert html(dark) =~ ~s(data-jidoka-density="compact")
+    assert html(dark) =~ ~s(data-jidoka-typography="default")
+    assert html(dark) =~ ~s(aria-label="Preview typography")
     refute html(dark) =~ "data-jidoka-custom"
+
+    compact =
+      event(dark, "appearance", %{settings | "density" => "default", "typography" => "compact"})
+
+    assert html(compact) =~ ~s(data-jidoka-typography="compact")
+    assert html(compact) =~ ~s(data-jidoka-density="default")
+    assert compact.assigns.views == dark.assigns.views
+    assert compact.assigns.revision == dark.assigns.revision
+    assert event(compact, "appearance", %{settings | "typography" => "tiny"}) == compact
     assert event(dark, "appearance", %{settings | "mode" => "wrong"}) == dark
     assert event(dark, "appearance", %{"density" => "default"}) == dark
 

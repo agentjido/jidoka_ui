@@ -4,7 +4,7 @@ defmodule Jidoka.UI do
 
   Alias this module as UI to use component families in HEEx, such as
   UI.Button.button and UI.Badge.badge. Load the package stylesheet and
-  use UI.Theme.scope to set the color mode, palette, and density.
+  use UI.Theme.scope to set the color mode, palette, density and typography.
 
   For programmable UI, use this module to define and project a UI, then
   instantiate a region. Author with a map, JSON or the Spark DSL

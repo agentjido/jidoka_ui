@@ -238,6 +238,10 @@
 .jidoka-ui .jidoka-badge[data-tone="warning"] { --jidoka-shape: var(--jidoka-shape-warning); }
 .jidoka-ui .jidoka-badge[data-tone="danger"] { --jidoka-shape: var(--jidoka-shape-danger); }
 
+.jidoka-ui[data-jidoka-typography="compact"] {
+  --jidoka-type-body: var(--jidoka-type-control);
+}
+
 .jidoka-ui[data-jidoka-density="compact"] {
   --jidoka-space: var(--jidoka-space-12);
   --jidoka-panel-padding: var(--jidoka-space-12);

@@ -10,7 +10,7 @@ defmodule Jidoka.UI.ThemeTest do
     names = Source.load()["palettes"]
 
     assert names ==
-             ~w(mineral slate paper standard ocean forest amethyst ember rosewood plum high-contrast colorblind)
+             ~w(mineral slate slate-graphite paper standard ocean forest amethyst ember rosewood plum high-contrast colorblind)
 
     assert names == Enum.uniq(names)
     assert names == Stylesheet.palettes()
@@ -45,6 +45,81 @@ defmodule Jidoka.UI.ThemeTest do
     assert tokens["--jidoka-row-height"] == "2.125rem"
   end
 
+  test "Slate Graphite preserves light Slate and separates dark surfaces" do
+    palettes = Source.load() |> Source.resolve()
+    graphite = Map.fetch!(palettes, "slate-graphite")
+    slate = Map.fetch!(palettes, "slate")
+
+    # These aliases always describe dark mode, even in the light export.
+    aliases = ~w(--jidoka-accent-dark --jidoka-ring-dark)
+    assert Map.drop(graphite["light"], aliases) == Map.drop(slate["light"], aliases)
+    assert slate["dark"]["--jidoka-floating"] == "#16212d"
+
+    assert %{
+             "--jidoka-header" => "#0e1217",
+             "--jidoka-canvas" => "#151b22",
+             "--jidoka-work-plane" => "#1b222a",
+             "--jidoka-floating" => "#222931",
+             "--jidoka-well" => "#2b343e",
+             "--jidoka-accent" => "#5795ff",
+             "--jidoka-data-seq-5" => "#5795ff",
+             "--jidoka-accent-ink" => "#88b7ff",
+             "--jidoka-focus" => "#88b7ff"
+           } = graphite["dark"]
+
+    assert Theme.palette_label("slate-graphite") == "Slate Graphite"
+    assert Theme.palette_label("high-contrast") == "High contrast"
+    assert Theme.colors("slate-graphite", "light") == Theme.colors("slate", "light")
+  end
+
+  test "typography defaults to the standard body size and is independent of density" do
+    assigns = %{}
+
+    default =
+      rendered_to_string(~H"""
+      <Theme.scope>Default</Theme.scope>
+      """)
+
+    assert default =~ ~s(data-jidoka-typography="default")
+
+    for typography <- ~w(default compact), density <- ~w(default compact) do
+      assigns = %{typography: typography, density: density}
+
+      html =
+        rendered_to_string(~H"""
+        <Theme.scope mode="dark" palette="slate" typography={@typography} density={@density}>
+          <p>Review checks</p>
+        </Theme.scope>
+        """)
+
+      assert html =~ ~s(data-jidoka-typography="#{typography}")
+      assert html =~ ~s(data-jidoka-density="#{density}")
+      assert html =~ ~s(data-jidoka-theme="dark")
+      assert html =~ ~s(data-jidoka-palette="slate")
+    end
+  end
+
+  test "compact typography changes only body type and a nested scope has its own default" do
+    assigns = %{}
+
+    html =
+      rendered_to_string(~H"""
+      <Theme.scope typography="compact">
+        <Theme.scope>Default again</Theme.scope>
+      </Theme.scope>
+      """)
+
+    assert html =~ ~r/data-jidoka-typography="compact".*data-jidoka-typography="default"/s
+    css = File.read!("priv/static/jidoka_ui.css")
+    [_, rules] = Regex.run(~r/\.jidoka-ui\[data-jidoka-typography="compact"\]\s*\{([^}]*)\}/, css)
+    assert String.trim(rules) == "--jidoka-type-body: var(--jidoka-type-control);"
+
+    [{_, base} | _] = Stylesheet.rules(File.read!(Source.paths().css))
+    sizes = Map.new(Stylesheet.declarations(base))
+    assert sizes["--jidoka-type-body"] == "0.875rem"
+    assert sizes["--jidoka-type-control"] == "0.8125rem"
+  end
+
   test "each generated CSS palette matches the exported color values in both modes" do
     css = Stylesheet.tokens()
     exported = Source.paths().json |> File.read!() |> Jason.decode!()
@@ -64,6 +139,24 @@ defmodule Jidoka.UI.ThemeTest do
     "light" => %{"accent" => "#005F58"},
     "dark" => %{}
   }
+
+  test "Slate Graphite is a valid base and its preset name is reserved" do
+    assert {:ok, copy} = Theme.validate(%{@studio | "base" => "slate-graphite", "light" => %{}})
+    assert {:error, _} = Theme.validate(%{copy | "id" => "slate-graphite"})
+    assigns = %{copy: copy}
+
+    html =
+      rendered_to_string(~H"""
+      <Theme.scope custom={@copy} mode="dark" typography="compact">
+        <Theme.scope palette="slate" mode="light">Slate</Theme.scope>
+      </Theme.scope>
+      """)
+
+    assert html =~ ~s(data-jidoka-custom="studio")
+    assert html =~ ~s(data-jidoka-palette="slate-graphite")
+    assert html =~ ~s(data-jidoka-typography="compact")
+    assert html =~ ~s(data-jidoka-palette="slate")
+  end
 
   test "a custom palette inherits the other mode, round-trips and stays on one scope" do
     assert {:ok, palette} = Theme.validate(Jason.encode!(@studio))
@@ -149,6 +242,8 @@ defmodule Jidoka.UI.ThemeTest do
     assert html =~ ~s(name="theme[light][accent-ink]")
     assert html =~ ~s(name="theme[dark][on-accent]")
     assert html =~ ~s(value="#005F58")
+    assert html =~ ~s(value="slate-graphite")
+    assert html =~ "Slate Graphite"
     assert {:ok, doc} = Theme.edit(@studio, %{"base" => "ocean", "id" => "copy"})
     assert doc == %{@studio | "base" => "ocean", "id" => "copy", "light" => %{}}
   end

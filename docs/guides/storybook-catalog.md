@@ -57,11 +57,13 @@ and HEEx together. **API** shows attributes, slots and usage guidance.
 When several functions share a story, each function has its own example.
 Use **Open story** to see the full context.
 
-Use **Preview mode**, **Preview palette** and **Preview density** independently.
+Use **Preview mode**, **Preview palette**, **Preview density** and **Preview typography** independently. Compare both text sizes in [Appearance](http://localhost:4013/storybook/templates/appearance). Keep density fixed and check that only the body text changes size.
 System follows the browser. Studio applies the custom palette in either mode.
 For a visual reference, compare the same controls in the
 [theme matrix](../../storybook/stories/foundations/theme_matrix.story.exs).
-The 12 presets and Studio each have four examples.
+The 13 presets and Studio each have four examples.
+Open [Slate Graphite](http://localhost:4013/storybook/overview?theme=slate-graphite)
+to compare light and dark modes. Select Slate to compare the original colors.
 
 In either list, use the up and down arrow keys to change the selection.
 Home and End select the first and last results. On a narrow screen, use
@@ -114,7 +116,7 @@ Use one scrolling page with jump links. Link to the
 [Component Library](../../storybook/stories/component_library.story.exs)
 to inspect a single function. Keep generated primitives in their own section.
 Show typography, spacing, surface levels, object and status colors, icons,
-and keyboard focus. Let the reviewer change color mode, palette, and density
+and keyboard focus. Let the reviewer change color mode, palette, density and typography
 independently.
 
 Follow the foundations with one live preview per component, grouped by family.

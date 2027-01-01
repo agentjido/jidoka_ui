@@ -199,6 +199,43 @@
   --jidoka-data-div-4: light-dark(#80a3cb, #516e8f);
 }
 
+:root.jidoka-palette-slate-graphite, .jidoka-ui[data-jidoka-palette="slate-graphite"] {
+  --jidoka-accent-light: #345876;
+  --jidoka-accent-dark: #5795ff;
+  --jidoka-ring-light: #345876;
+  --jidoka-ring-dark: #88b7ff;
+  --jidoka-canvas: light-dark(#f5f7f9, #151b22);
+  --jidoka-work-plane: light-dark(#f5f7f9, #1b222a);
+  --jidoka-well: light-dark(#ebeff4, #2b343e);
+  --jidoka-floating: light-dark(#ffffff, #222931);
+  --jidoka-border: light-dark(#d4dce5, #353f4a);
+  --jidoka-control-border: light-dark(#74869a, #758496);
+  --jidoka-text: light-dark(#162334, #e8edf3);
+  --jidoka-muted: light-dark(#52647a, #a4afbd);
+  --jidoka-accent: light-dark(#345876, #5795ff);
+  --jidoka-accent-hover: light-dark(#284863, #78aaff);
+  --jidoka-on-accent: light-dark(#ffffff, #0e1217);
+  --jidoka-accent-ink: light-dark(#345876, #88b7ff);
+  --jidoka-header: light-dark(#203b55, #0e1217);
+  --jidoka-on-header: light-dark(#ffffff, #e8edf3);
+  --jidoka-on-header-muted: light-dark(#d1deed, #a4afbd);
+  --jidoka-hover-surface: light-dark(#ebeff4, #2b343e);
+  --jidoka-selected-surface: light-dark(#e0ecf6, #23364e);
+  --jidoka-focus: light-dark(#345876, #88b7ff);
+  --jidoka-surface-1: light-dark(#f5f7f9, #151b22);
+  --jidoka-surface-2: light-dark(#f5f7f9, #1b222a);
+  --jidoka-surface-3: light-dark(#eaecef, #222931);
+  --jidoka-surface-4: light-dark(#dfe2e5, #2b343e);
+  --jidoka-data-seq-1: light-dark(#ced7df, #273955);
+  --jidoka-data-seq-2: light-dark(#a8b7c5, #33507f);
+  --jidoka-data-seq-3: light-dark(#8198aa, #3f67aa);
+  --jidoka-data-seq-4: light-dark(#5b7890, #4b7ed4);
+  --jidoka-data-seq-5: light-dark(#345876, #5795ff);
+  --jidoka-data-div-2: light-dark(#d59997, #8d5e5d);
+  --jidoka-data-div-3: light-dark(#c4cbd3, #444c56);
+  --jidoka-data-div-4: light-dark(#80a3cb, #567292);
+}
+
 :root.jidoka-palette-paper, .jidoka-ui[data-jidoka-palette="paper"] {
   --jidoka-accent-dark: #accfb8;
   --jidoka-ring-light: #896329;

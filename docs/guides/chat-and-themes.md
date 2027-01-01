@@ -25,10 +25,22 @@ name, purpose or event. Select **Open story** for the complete example.
 A preset needs only its name. The default is Mineral. Use `Theme.default_palette/0`
 to get its name. Slate and Paper share the same controls. Use `palette="standard"`
 to keep the previous blue colors. See the [upgrade notes](../reference/migration-log.md#mineral-defaults).
-Mode and density are independent. System mode follows the browser.
+Use `palette="slate-graphite"` for Slate colors in light mode and charcoal
+surfaces with blue actions in dark mode. Use the header, canvas, work plane
+and floating tokens for navigation, page backgrounds, inset content and
+panels. The preset reserves the ID `slate-graphite`. Rename a custom
+palette with that ID before upgrading.
+
+Mode, density and typography are independent. System mode follows the browser.
+The new `typography` option requires the checkout that contains this change.
+Use `typography="compact"` to set body text to `--jidoka-type-control`.
+With a 16px root size, this changes body text from 14px to 13px. Headings,
+labels, controls and spacing keep their sizes. Set `density="compact"`
+separately to change spacing. Each nested scope starts with its own defaults.
 
 ~~~heex
-<Jidoka.UI.Theme.scope palette="ocean" mode="system" density="compact">
+<Jidoka.UI.Theme.scope palette="ocean" mode="system" typography="compact">
+  <p>Review the remaining check before release.</p>
   <Jidoka.UI.Button.button>Save</Jidoka.UI.Button.button>
 </Jidoka.UI.Theme.scope>
 ~~~
@@ -87,8 +99,8 @@ that copy. This example cannot enforce server-side permissions or atomic writes.
 4. On Save, check ownership, permission and revision in the host.
    Confirm the saved state only after storage succeeds. On conflict,
    retain the draft and offer a reload. Cancel restores the saved value.
-5. Keep mode, density and palette preferences separate. Check the
-   [40 samples](../../storybook/stories/foundations/theme_matrix.story.exs)
+5. Keep mode, density, typography and palette preferences separate. Check the
+   [typography and palette samples](../../storybook/stories/foundations/theme_matrix.story.exs)
    with the [keyboard checks](../reference/keyboard-contracts.md).
 
 ## Assemble a room

@@ -29,7 +29,7 @@ if (previewParams.get("component_review") === "preview") {
       let custom = [];
       const applySettings = () => {
         const next = Array.from(scope.style).filter(name => name.startsWith("--jidoka-"));
-        const { jidokaTheme, jidokaPalette, jidokaDensity } = scope.dataset;
+        const { jidokaTheme, jidokaPalette, jidokaDensity, jidokaTypography } = scope.dataset;
         // The frame's viewport scrollbar takes its palette from html, outside the story.
         const root = document.documentElement;
         const palette = Array.from(root.classList).find(name => name.startsWith("jidoka-palette-"));
@@ -37,6 +37,7 @@ if (previewParams.get("component_review") === "preview") {
         for (const node of document.querySelectorAll(":root, .psb-sandbox.jidoka-ui")) {
           node.dataset.jidokaPalette = jidokaPalette;
           node.dataset.jidokaDensity = jidokaDensity;
+          node.dataset.jidokaTypography = jidokaTypography;
           node.style.colorScheme = jidokaTheme === "system" ? "light dark" : jidokaTheme;
           // Theme.scope has already validated the Studio overrides.
           for (const name of custom) node.style.removeProperty(name);
@@ -50,14 +51,15 @@ if (previewParams.get("component_review") === "preview") {
       applySettings();
     }
   }
-  if (previewParams.get("density") === "compact") {
-    const useCompactDensity = () => {
+  const compact = ["density", "typography"].filter(key => previewParams.get(key) === "compact");
+  if (compact.length) {
+    const applyCompact = () => {
       for (const sandbox of document.querySelectorAll(".psb-sandbox.jidoka-ui")) {
-        sandbox.dataset.jidokaDensity = "compact";
+        for (const key of compact) sandbox.setAttribute("data-jidoka-" + key, "compact");
       }
     };
-    useCompactDensity();
-    new MutationObserver(useCompactDensity).observe(document.body, {
+    applyCompact();
+    new MutationObserver(applyCompact).observe(document.body, {
       childList: true,
       subtree: true,
     });
@@ -67,7 +69,7 @@ if (previewParams.get("component_review") === "preview") {
 const ComponentReview = {
   mounted() {
     this.main = document.getElementById("psb-main") || document.documentElement;
-    this.density = "default";
+    this.settings = {density: "default", typography: "default"};
     this.visibleFrames = new WeakSet();
     this.frameObserver = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
@@ -79,12 +81,13 @@ const ComponentReview = {
     }, { rootMargin: "350px" });
     this.modeObserver = new MutationObserver(() => this.updatePreviews());
     this.modeObserver.observe(this.main, { attributeFilter: ["data-psb-color-mode"] });
-    this.onDensityChange = (event) => {
-      if (!event.target.matches("[data-preview-density]")) return;
-      this.density = event.target.value;
+    this.onSettingChange = ({target}) => {
+      const key = Object.keys(this.settings).find(name => target.matches("[data-preview-" + name + "]"));
+      if (!key) return;
+      this.settings[key] = target.value;
       this.updatePreviews();
     };
-    this.el.addEventListener("change", this.onDensityChange);
+    this.el.addEventListener("change", this.onSettingChange);
     this.updatePreviews();
   },
 
@@ -93,16 +96,16 @@ const ComponentReview = {
   },
 
   destroyed() {
-    this.el.removeEventListener("change", this.onDensityChange);
+    this.el.removeEventListener("change", this.onSettingChange);
     this.modeObserver.disconnect();
     this.frameObserver.disconnect();
   },
 
   updatePreviews() {
-    const picker = this.el.querySelector("[data-preview-density]");
-    if (picker) {
-      picker.value = this.density;
-      this.el.dataset.jidokaDensity = this.density;
+    for (const [key, value] of Object.entries(this.settings)) {
+      const picker = this.el.querySelector("[data-preview-" + key + "]");
+      if (picker) picker.value = value;
+      this.el.setAttribute("data-jidoka-" + key, value);
     }
 
     for (const frame of this.el.querySelectorAll("[data-preview-src]")) {
@@ -115,7 +118,9 @@ const ComponentReview = {
     const url = new URL(frame.dataset.previewSrc, location.origin);
     const mode = this.main.dataset.psbColorMode;
     if (mode) url.searchParams.set("color_mode", mode);
-    if (this.density === "compact") url.searchParams.set("density", this.density);
+    for (const [key, value] of Object.entries(this.settings)) {
+      if (value === "compact") url.searchParams.set(key, value);
+    }
 
     const src = url.pathname + url.search;
     if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);

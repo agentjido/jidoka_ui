@@ -17697,6 +17697,7 @@
           "values": [
             "mineral",
             "slate",
+            "slate-graphite",
             "paper",
             "standard",
             "ocean",
@@ -17717,6 +17718,17 @@
           "type": ":global",
           "values": null,
           "doc": null,
+          "required": false
+        },
+        {
+          "default": "default",
+          "name": "typography",
+          "type": ":string",
+          "values": [
+            "default",
+            "compact"
+          ],
+          "doc": "Compact uses the control type size for body text. Spacing and control sizes stay the same.",
           "required": false
         }
       ],

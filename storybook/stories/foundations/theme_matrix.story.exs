@@ -27,7 +27,20 @@ defmodule JidokaUIStorybook.ThemeMatrixStory do
     ~H"""
     <main class="jidoka-stack">
       <h1>Theme comparison</h1>
-      <p>Each sample shows the same states. Studio uses a custom palette based on Plum.</p>
+      <section aria-label="Typography comparison" class="jidoka-studio-grid">
+        <Theme.scope
+          :for={size <- ~w(default compact)}
+          id={"type-" <> size}
+          typography={size}
+          palette="slate"
+          class="jidoka-studio-sample jidoka-stack"
+        >
+          <h2>{String.capitalize(size)} typography</h2>
+          <p>Review the remaining check before the team publishes this release.</p>
+          <Badge.badge tone="info">In review</Badge.badge>
+        </Theme.scope>
+      </section>
+      <p>Each sample below shows the same states. Studio uses a custom palette based on Plum.</p>
       <div class="jidoka-studio-grid">
         <Theme.scope
           :for={sample <- @samples}
@@ -38,7 +51,7 @@ defmodule JidokaUIStorybook.ThemeMatrixStory do
           custom={sample.custom}
           class="jidoka-studio-sample jidoka-stack"
         >
-          <h2>{sample.name} · {sample.mode} · {sample.density}</h2>
+          <h2>{Theme.palette_label(sample.name)} · {sample.mode} · {sample.density}</h2>
           <Field.input
             id={"name-" <> sample.id}
             name={"name-" <> sample.id}

@@ -28,17 +28,32 @@ defmodule JidokaUIStorybook.Demo.Appearance do
   @palettes Theme.palettes() ++ ["studio"]
   @modes ~w(light dark system)
   @densities ~w(default compact)
+  @typography ~w(default compact)
 
   def initial(palette) do
-    %{palette: palette, mode: "light", density: "default"}
+    %{palette: palette, mode: "light", density: "default", typography: "default"}
   end
 
-  def change(%{"palette" => palette, "mode" => mode, "density" => density}, socket)
-      when palette in @palettes and mode in @modes and density in @densities do
-    {:noreply, assign(socket, :appearance, %{palette: palette, mode: mode, density: density})}
+  def change(
+        %{"palette" => palette, "mode" => mode, "density" => density, "typography" => typography},
+        socket
+      )
+      when palette in @palettes and mode in @modes and density in @densities and
+             typography in @typography do
+    {:noreply,
+     assign(socket, :appearance, %{
+       palette: palette,
+       mode: mode,
+       density: density,
+       typography: typography
+     })}
   end
 
   def change(_, socket), do: {:noreply, socket}
+
+  defp option_label(:palette, "studio"), do: "Studio (custom)"
+  defp option_label(:palette, id), do: Theme.palette_label(id)
+  defp option_label(_, value), do: String.capitalize(value)
 
   attr(:settings, :map, required: true)
 
@@ -47,7 +62,8 @@ defmodule JidokaUIStorybook.Demo.Appearance do
       assign(assigns, :choices, [
         {"Mode", :mode, @modes},
         {"Palette", :palette, @palettes},
-        {"Density", :density, @densities}
+        {"Density", :density, @densities},
+        {"Typography", :typography, @typography}
       ])
 
     ~H"""
@@ -63,9 +79,7 @@ defmodule JidokaUIStorybook.Demo.Appearance do
         class="jidoka-input"
       >
         <option :for={value <- options} value={value} selected={@settings[key] == value}>
-          {if value == "studio",
-            do: "Studio (custom)",
-            else: String.capitalize(String.replace(value, "-", " "))}
+          {if key in [:density, :typography], do: label <> " · "}{option_label(key, value)}
         </option>
       </select>
     </form>
@@ -81,6 +95,7 @@ defmodule JidokaUIStorybook.Demo.Appearance do
     <Theme.scope
       mode={@settings.mode}
       density={@settings.density}
+      typography={@settings.typography}
       palette={@settings.palette}
       custom={if @settings.palette == "studio", do: studio()}
       class={@class}

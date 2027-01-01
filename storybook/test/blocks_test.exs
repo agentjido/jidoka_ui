@@ -58,6 +58,18 @@ defmodule JidokaUIStorybook.BlocksTest do
     assert {:noreply, ^s} = story.handle_event("respond-to-card", answer, s)
   end
 
+  test "a custom color preview keeps the draft when the typography changes" do
+    {story, s} = start(JidokaUIStorybook.AppearanceEditorStory)
+    params = %{"mode" => "dark", "density" => "default", "typography" => "compact"}
+    assert {:noreply, next} = story.handle_event("view", params, s)
+    assert next.assigns.draft == s.assigns.draft
+    assert next.assigns.typography == "compact"
+    assert next.assigns.density == "default"
+
+    assert {:noreply, ^next} =
+             story.handle_event("view", %{params | "typography" => "tiny"}, next)
+  end
+
   test "the preview draft survives a picker toggle and can be cleared" do
     {story, s} = start(JidokaUIStorybook.AppearanceEditorStory)
     {:noreply, s} = story.handle_event("draft", %{"draft" => "Keep this"}, s)

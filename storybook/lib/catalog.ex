@@ -15,7 +15,7 @@ defmodule JidokaUIStorybook.Catalog do
     js_script_type: "module",
     themes:
       Enum.map(Jidoka.UI.Theme.palettes(), fn name ->
-        {String.to_atom(name), [name: name |> String.replace("-", " ") |> String.capitalize()]}
+        {String.to_atom(name), [name: Jidoka.UI.Theme.palette_label(name)]}
       end),
     compilation_mode: :eager
 

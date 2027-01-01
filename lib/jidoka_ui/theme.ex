@@ -1,5 +1,5 @@
 defmodule Jidoka.UI.Theme do
-  @moduledoc "Color mode, palette, and density for a scoped part of an application."
+  @moduledoc "Color mode, palette, density and typography for a scoped part of an application."
   use Phoenix.Component
 
   alias Jidoka.UI.Theme.Palette
@@ -14,6 +14,11 @@ defmodule Jidoka.UI.Theme do
   @doc "Returns preset names in display order, with the default first."
   @spec palettes() :: [String.t()]
   def palettes, do: @palettes
+
+  @doc "Returns the display name for a palette ID in a theme selector."
+  @spec palette_label(String.t()) :: String.t()
+  def palette_label("slate-graphite"), do: "Slate Graphite"
+  def palette_label(id), do: id |> String.replace("-", " ") |> String.capitalize()
 
   @doc "Validates a version 1 custom theme map or JSON document, including both modes."
   defdelegate validate(document), to: Palette
@@ -86,7 +91,7 @@ defmodule Jidoka.UI.Theme do
   def editor(assigns) do
     assigns =
       assign(assigns,
-        presets: Enum.map(@palettes, &{String.capitalize(String.replace(&1, "-", " ")), &1}),
+        presets: Enum.map(@palettes, &{palette_label(&1), &1}),
         labels: [
           {"accent", "Accent"},
           {"accent-hover", "Hover"},
@@ -188,6 +193,14 @@ defmodule Jidoka.UI.Theme do
   )
 
   attr(:density, :string, values: ~w(default compact), default: "default")
+
+  attr(:typography, :string,
+    values: ~w(default compact),
+    default: "default",
+    doc:
+      "Compact uses the control type size for body text. Spacing and control sizes stay the same."
+  )
+
   attr(:class, :any, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -203,6 +216,7 @@ defmodule Jidoka.UI.Theme do
       data-jidoka-theme={@mode}
       data-jidoka-palette={@palette}
       data-jidoka-density={@density}
+      data-jidoka-typography={@typography}
       {@rest}
     >
       {render_slot(@inner_block)}

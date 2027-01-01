@@ -103,10 +103,10 @@ defmodule JidokaUIStorybook.OverviewStory do
         <h1>Jidoka UI</h1>
         <nav aria-label="Compare palettes">
           <a
-            :for={name <- ~w(mineral slate paper)}
+            :for={name <- ~w(mineral slate slate-graphite paper)}
             aria-current={name == @palette && "page"}
             href={"/storybook/overview?theme=#{name}"}
-          >{String.capitalize(name)}</a>
+          >{Theme.palette_label(name)}</a>
           <a href={"/storybook/foundations/theme_matrix?theme=#{@palette}"}>All themes</a>
         </nav>
       </header>
@@ -117,7 +117,7 @@ defmodule JidokaUIStorybook.OverviewStory do
           palette={@palette}
           class="overview-panel"
         >
-          <h2>{String.capitalize(@palette)} <span>{String.capitalize(scheme)}</span></h2>
+          <h2>{Theme.palette_label(@palette)} <span>{String.capitalize(scheme)}</span></h2>
           <div class="overview-line">
             <Button.group label={"#{scheme} records"}>
               <Button.button

@@ -54,10 +54,76 @@ defmodule JidokaUIStorybook.LibraryTest do
     end
   end
 
+  test "Slate Graphite appears in the toolbar, both overview modes and the component preview" do
+    alias JidokaUIStorybook.{Catalog, OverviewStory, ThemeScopeStory}
+    assert Catalog.config(:themes)[:"slate-graphite"][:name] == "Slate Graphite"
+
+    {:ok, socket} =
+      OverviewStory.mount(%{}, %{"theme" => :"slate-graphite"}, %Phoenix.LiveView.Socket{})
+
+    page = OverviewStory.render(socket.assigns) |> Phoenix.LiveViewTest.rendered_to_string()
+    assert page =~ ~s(href="/storybook/overview?theme=slate-graphite")
+    assert length(Regex.scan(~r/data-jidoka-palette="slate-graphite"/, page)) == 2
+
+    for mode <- ~w(light dark) do
+      assert page =~ ~s(data-jidoka-theme="#{mode}")
+    end
+
+    preview = Enum.find(ThemeScopeStory.variations(), &(&1.id == :slate_graphite_dark))
+    assert preview.attributes == %{mode: "dark", palette: "slate-graphite", typography: "compact"}
+  end
+
+  test "the appearance example keeps typography independent of density and color mode" do
+    alias JidokaUIStorybook.AppearanceStory, as: Story
+    {:ok, socket} = Story.mount(%{}, %{}, %Phoenix.LiveView.Socket{})
+    assert socket.assigns.typography == "default"
+
+    for palette <- ~w(slate slate-graphite),
+        density <- ~w(default compact),
+        size <- ~w(default compact),
+        mode <- ~w(light dark system) do
+      params = %{"mode" => mode, "palette" => palette, "density" => density, "typography" => size}
+      {:noreply, next} = Story.handle_event("appearance", %{"appearance" => params}, socket)
+      page = Story.render(next.assigns) |> Phoenix.LiveViewTest.rendered_to_string()
+      assert page =~ ~s(name="appearance[typography]")
+      assert page =~ ~s(data-jidoka-typography="#{size}")
+      assert page =~ ~s(data-jidoka-density="#{density}")
+      assert page =~ ~s(data-jidoka-theme="#{mode}")
+      assert page =~ ~s(data-jidoka-palette="#{palette}")
+      assert page =~ "Slate Graphite"
+      assert page =~ "Review the remaining check"
+    end
+  end
+
+  test "invalid or incomplete preview settings keep the last selected typography" do
+    alias JidokaUIStorybook.AppearanceStory, as: Story
+    {:ok, socket} = Story.mount(%{}, %{}, %Phoenix.LiveView.Socket{})
+
+    valid = %{
+      "mode" => "dark",
+      "palette" => "slate",
+      "density" => "default",
+      "typography" => "compact"
+    }
+
+    {:noreply, selected} = Story.handle_event("appearance", %{"appearance" => valid}, socket)
+
+    for key <- Map.keys(valid),
+        invalid <- [Map.delete(valid, key), Map.put(valid, key, "invalid")] do
+      assert {:noreply, ^selected} =
+               Story.handle_event("appearance", %{"appearance" => invalid}, selected)
+    end
+  end
+
   test "the reference includes each appearance and distinct control IDs" do
     html =
       JidokaUIStorybook.ThemeMatrixStory.render(%{__changed__: %{}})
       |> Phoenix.LiveViewTest.rendered_to_string()
+
+    for size <- ~w(default compact) do
+      assert html =~ ~s(id="type-#{size}")
+      assert html =~ ~s(data-jidoka-typography="#{size}")
+    end
 
     for palette <- Jidoka.UI.Theme.palettes() ++ ["studio"],
         mode <- ~w(light dark),
